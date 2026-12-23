@@ -1,0 +1,64 @@
+package es.hinata.araceae.registry;
+
+import es.hinata.araceae.Araceae;
+import es.hinata.araceae.item.CuttingItem;
+import es.hinata.araceae.item.SeedItem;
+import es.hinata.araceae.item.VarietyItem;
+import es.hinata.araceae.plant.Variety;
+import java.util.function.Function;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+
+public final class ModItems {
+	/** De que planta es un polen o una semilla. */
+	public static final DataComponentType<Variety> VARIETY = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Araceae.id("variety"),
+			DataComponentType.<Variety>builder().persistent(Variety.CODEC).networkSynchronized(ByteBufCodecs.STRING_UTF8.map(Variety::byId, Variety::id)).build());
+
+	static {
+		ModBlocks.PLANTS.forEach((variety, block) -> register(variety.id(),
+				properties -> new CuttingItem(block, properties.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
+	}
+
+	public static final Item MOSS_POLE = register("moss_pole", properties -> new BlockItem(ModBlocks.MOSS_POLE, properties.useBlockDescriptionPrefix()));
+	public static final Item POT = register("planter", properties -> new BlockItem(ModBlocks.POT, properties.useBlockDescriptionPrefix()));
+	public static final Item POLLEN = register("pollen", VarietyItem::new);
+	public static final Item SEEDS = register("seeds", SeedItem::new);
+
+	private ModItems() {
+	}
+
+	private static Item register(String name, Function<Item.Properties, Item> factory) {
+		var key = ResourceKey.create(Registries.ITEM, Araceae.id(name));
+		Item item = factory.apply(new Item.Properties().setId(key));
+		if (item instanceof BlockItem blockItem) {
+			blockItem.registerBlocks(Item.BY_BLOCK, item);
+		}
+		return Registry.register(BuiltInRegistries.ITEM, key, item);
+	}
+
+	/** Carga la clase, y con ella los objetos, y crea su pestana del modo creativo. */
+	public static void register() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Araceae.id("main"), FabricCreativeModeTab.builder()
+				.title(Component.translatable("itemGroup.araceae"))
+				.icon(() -> new ItemStack(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_ALBO)))
+				.displayItems((parameters, output) -> {
+					ModBlocks.PLANTS.values().forEach(output::accept);
+					output.accept(MOSS_POLE);
+					output.accept(POT);
+					for (Variety variety : Variety.values()) {
+						output.accept(VarietyItem.of(SEEDS, variety, 1));
+					}
+				})
+				.build());
+	}
+}

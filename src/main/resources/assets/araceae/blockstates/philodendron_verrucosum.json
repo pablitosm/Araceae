@@ -1,0 +1,276 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"age": "0",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_0"
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_0"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_1"
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_1"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_2"
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_2"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_3"
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_3",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_3",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/philodendron_verrucosum/free_3",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "3",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_3"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_3",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/held_3",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_fruit"
+			}
+		}
+	]
+}

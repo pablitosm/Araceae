@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/monstera_deliciosa_albo/held_3",
+	"textures": {
+		"leaf": "araceae:block/monstera_deliciosa_albo_0",
+		"stem": "araceae:block/stem_5f8f45"
+	}
+}

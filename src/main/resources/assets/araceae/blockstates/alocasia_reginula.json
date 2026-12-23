@@ -1,0 +1,116 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"age": "0"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/alocasia_reginula/free_0"
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "1"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/alocasia_reginula/free_1"
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "2"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/alocasia_reginula/free_2"
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "3"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/alocasia_reginula/free_3"
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_3",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_3",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/alocasia_reginula/free_3",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "flower"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_fruit"
+			}
+		}
+	]
+}

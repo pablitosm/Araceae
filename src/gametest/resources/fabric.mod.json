@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "araceae_test",
+	"version": "1.0.0",
+	"name": "Araceae tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["es.hinata.araceae.test.PlantTests"],
+		"fabric-client-gametest": ["es.hinata.araceae.test.LookTests"]
+	},
+	"depends": {"araceae": "*"}
+}

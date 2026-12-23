@@ -1,0 +1,40 @@
+{
+	"textures": {
+		"moss": "minecraft:block/moss_block",
+		"particle": "#moss"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#moss"
+				},
+				"south": {
+					"texture": "#moss"
+				},
+				"east": {
+					"texture": "#moss"
+				},
+				"west": {
+					"texture": "#moss"
+				},
+				"up": {
+					"texture": "#moss"
+				},
+				"down": {
+					"texture": "#moss"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:philodendron_pink_princess",
+					"modifier": {
+						"type": "minecraft:copy_state",
+						"block": "araceae:philodendron_pink_princess",
+						"properties": [
+							"variegation"
+						]
+					}
+				}
+			]
+		}
+	]
+}

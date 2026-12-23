@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/monstera_deliciosa_albo/free_1",
+	"textures": {
+		"leaf": "araceae:block/monstera_deliciosa_albo_young_2",
+		"stem": "araceae:block/stem_5f8f45"
+	}
+}

@@ -1,0 +1,254 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "#leaf",
+		"leaf": "araceae:block/anthurium_warocqueanum_young",
+		"stem": "araceae:block/stem_5f8f45"
+	},
+	"elements": [
+		{
+			"from": [
+				7.5,
+				-0.2,
+				8
+			],
+			"to": [
+				8.5,
+				0.8,
+				11
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					0.3,
+					8
+				],
+				"x": -78,
+				"y": 0,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				4.75,
+				3.23,
+				7.45
+			],
+			"to": [
+				11.25,
+				3.23,
+				13.95
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					3.23,
+					8.62
+				],
+				"x": 62,
+				"y": 0,
+				"z": 0
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": "#leaf"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						7,
+						0
+					],
+					"texture": "#leaf"
+				}
+			}
+		},
+		{
+			"from": [
+				7.5,
+				-0.2,
+				8
+			],
+			"to": [
+				8.5,
+				0.8,
+				10.85
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					0.3,
+					8
+				],
+				"x": -63,
+				"y": 137.5,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				5.62,
+				2.84,
+				5.88
+			],
+			"to": [
+				12.12,
+				2.84,
+				12.38
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8.87,
+					2.84,
+					7.05
+				],
+				"x": 69,
+				"y": 137.5,
+				"z": 0
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": "#leaf"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						7,
+						0
+					],
+					"texture": "#leaf"
+				}
+			}
+		}
+	]
+}

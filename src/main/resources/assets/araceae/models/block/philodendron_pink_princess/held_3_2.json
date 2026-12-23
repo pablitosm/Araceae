@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/philodendron_pink_princess/held_3",
+	"textures": {
+		"leaf": "araceae:block/philodendron_pink_princess_2",
+		"stem": "araceae:block/stem_5f8f45"
+	}
+}

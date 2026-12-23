@@ -1,0 +1,376 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "#leaf",
+		"leaf": "araceae:block/anthurium_warocqueanum_young",
+		"stem": "araceae:block/stem_5f8f45"
+	},
+	"elements": [
+		{
+			"from": [
+				7.5,
+				-0.2,
+				8
+			],
+			"to": [
+				8.5,
+				0.8,
+				13
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					0.3,
+					8
+				],
+				"x": -78,
+				"y": 0,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				3.45,
+				5.19,
+				7.4
+			],
+			"to": [
+				12.55,
+				5.19,
+				16.5
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					5.19,
+					9.04
+				],
+				"x": 62,
+				"y": 0,
+				"z": 0
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": "#leaf"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						7,
+						0
+					],
+					"texture": "#leaf"
+				}
+			}
+		},
+		{
+			"from": [
+				7.5,
+				-0.2,
+				8
+			],
+			"to": [
+				8.5,
+				0.8,
+				12.75
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					0.3,
+					8
+				],
+				"x": -68,
+				"y": 137.5,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				4.65,
+				4.7,
+				5.05
+			],
+			"to": [
+				13.75,
+				4.7,
+				14.15
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					9.2,
+					4.7,
+					6.69
+				],
+				"x": 69,
+				"y": 137.5,
+				"z": 0
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": "#leaf"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						7,
+						0
+					],
+					"texture": "#leaf"
+				}
+			}
+		},
+		{
+			"from": [
+				7.5,
+				-0.2,
+				8
+			],
+			"to": [
+				8.5,
+				0.8,
+				12.5
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					0.3,
+					8
+				],
+				"x": -58,
+				"y": -85,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				1.07,
+				4.12,
+				6.57
+			],
+			"to": [
+				10.17,
+				4.12,
+				15.67
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					5.62,
+					4.12,
+					8.21
+				],
+				"x": 76,
+				"y": -85,
+				"z": 0
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": "#leaf"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						7,
+						0
+					],
+					"texture": "#leaf"
+				}
+			}
+		}
+	]
+}

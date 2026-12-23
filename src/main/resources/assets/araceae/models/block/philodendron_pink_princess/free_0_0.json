@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/philodendron_pink_princess/free_0",
+	"textures": {
+		"leaf": "araceae:block/philodendron_pink_princess_young_0",
+		"stem": "araceae:block/stem_5f8f45"
+	}
+}

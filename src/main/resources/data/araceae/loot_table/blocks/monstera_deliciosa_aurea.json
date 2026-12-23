@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:monstera_deliciosa_aurea",
+					"modifier": {
+						"type": "minecraft:copy_state",
+						"block": "araceae:monstera_deliciosa_aurea",
+						"properties": [
+							"variegation"
+						]
+					}
+				}
+			]
+		}
+	]
+}

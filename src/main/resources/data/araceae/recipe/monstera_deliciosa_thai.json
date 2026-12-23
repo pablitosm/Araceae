@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"araceae:monstera_deliciosa",
+		"minecraft:glass_bottle",
+		"minecraft:sugar",
+		"minecraft:diamond"
+	],
+	"result": {
+		"id": "araceae:monstera_deliciosa_thai"
+	}
+}

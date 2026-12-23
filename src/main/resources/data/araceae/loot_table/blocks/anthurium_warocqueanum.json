@@ -1,0 +1,34 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:anthurium_warocqueanum"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "araceae:anthurium_warocqueanum",
+				"state": {
+					"age": "3"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:anthurium_warocqueanum",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
+}

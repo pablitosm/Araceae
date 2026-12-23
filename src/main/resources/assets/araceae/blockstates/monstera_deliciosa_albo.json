@@ -1,0 +1,832 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"age": "0",
+				"variegation": "0",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_0"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_0"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "1",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_1"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_1"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "2",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_2"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_0_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_2"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_0_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "0",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_0"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_0"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "1",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_1"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_1"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "2",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_2"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_1_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_2"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_1_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "0",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_0"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_0"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "1",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_1"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_1"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "2",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_2"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_2_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_2"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_2_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "0",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_0"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_0",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_0",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_0",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_0"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "1",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_1"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_1",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_1"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "2",
+				"support": "none"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_2"
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/monstera_deliciosa_albo/free_3_2",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_2"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/held_3_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_fruit"
+			}
+		}
+	]
+}
