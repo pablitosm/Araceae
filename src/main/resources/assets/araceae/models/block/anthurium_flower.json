@@ -1,8 +1,6 @@
 {
-	"parent": "araceae:block/bloom_open",
+	"parent": "araceae:block/bloom",
 	"textures": {
-		"stem": "araceae:block/stem_5f8f45",
-		"spadix": "araceae:block/anthurium_spadix",
-		"spathe": "araceae:block/anthurium_spathe"
+		"bloom": "araceae:block/anthurium_flower"
 	}
 }

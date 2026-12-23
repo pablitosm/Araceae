@@ -45,4 +45,4 @@ Hace falta un JDK 25 en `JAVA_HOME`.
 - `./gradlew runClientGameTest`: abre el juego y saca capturas.
 - `node tools/plants.mjs`: vuelve a escribir texturas, modelos, recetas y textos. No se editan a mano.
 
-Para añadir una planta: una línea en `Variety.java` y otra en `tools/plants.mjs`.
+Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs`. Las que aún no tienen dibujo propio usan las hojas de `tools/leaf.mjs`.

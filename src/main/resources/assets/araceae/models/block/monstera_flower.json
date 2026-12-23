@@ -1,8 +1,6 @@
 {
-	"parent": "araceae:block/bloom_open",
+	"parent": "araceae:block/bloom",
 	"textures": {
-		"stem": "araceae:block/stem_5f8f45",
-		"spadix": "araceae:block/monstera_spadix",
-		"spathe": "araceae:block/monstera_spathe"
+		"bloom": "araceae:block/monstera_flower"
 	}
 }

@@ -1,8 +1,6 @@
 {
-	"parent": "araceae:block/bloom_open",
+	"parent": "araceae:block/bloom",
 	"textures": {
-		"stem": "araceae:block/stem_5f8f45",
-		"spadix": "araceae:block/epipremnum_spadix",
-		"spathe": "araceae:block/epipremnum_spathe"
+		"bloom": "araceae:block/epipremnum_flower"
 	}
 }

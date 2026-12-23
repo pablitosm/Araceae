@@ -1,8 +1,6 @@
 {
-	"parent": "araceae:block/bloom_closed",
+	"parent": "araceae:block/bloom",
 	"textures": {
-		"stem": "araceae:block/stem_5f8f45",
-		"spadix": "araceae:block/philodendron_unripe",
-		"spathe": "araceae:block/philodendron_spathe"
+		"bloom": "araceae:block/philodendron_pollinated"
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures": {
-		"layer0": "araceae:block/monstera_deliciosa_albo_2"
+		"layer0": "araceae:block/monstera_deliciosa_albo/free_2_2"
 	}
 }

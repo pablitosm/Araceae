@@ -1,8 +1,10 @@
 package es.hinata.araceae.test;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.plant.Variety;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
 public final class LookTests implements FabricClientGameTest {
@@ -14,6 +16,7 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("gamerule block_drops false");
 			server.runCommand("gamemode creative @a");
 			var all = Variety.values();
+			nextToVanilla(context, server);
 			for (int i = 0; i < all.length; i++) {
 				int x = (i % 6) * 2 - 5;
 				int y = -60 + i / 6;
@@ -71,5 +74,32 @@ public final class LookTests implements FabricClientGameTest {
 			context.takeScreenshot("items");
 			context.setScreen(() -> null);
 		}
+	}
+
+	/** Las del mod en fila con plantas de vanilla, para ver si pegan. Siempre la misma escena. */
+	private static void nextToVanilla(ClientGameTestContext context, TestServerContext server) {
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		String[] ground = {"minecraft:fern", "araceae:monstera_deliciosa[age=3]", "minecraft:sweet_berry_bush[age=3]", "araceae:monstera_deliciosa_albo[age=3]",
+				"minecraft:oxeye_daisy", "araceae:anthurium_clarinervium[age=3]", "minecraft:azalea"};
+		for (int i = 0; i < ground.length; i++) {
+			server.runCommand("setblock %d -60 4 %s".formatted(3 - i, ground[i]));
+		}
+		server.runCommand("tp @a 0.5 -60 0.3 0 16");
+		context.waitTicks(40);
+		context.takeScreenshot("vanilla_ground");
+		server.runCommand("fill -9 -60 3 9 -52 14 air");
+		String[] wall = {"minecraft:vine[south=true]", "araceae:monstera_dubia[age=3,support=south]", "araceae:monstera_deliciosa[age=3,support=south]", "araceae:monstera_deliciosa_albo[age=3,support=south]"};
+		for (int i = 0; i < wall.length; i++) {
+			int x = 3 - i * 2;
+			server.runCommand("fill %d -60 5 %d -58 5 %s".formatted(x, x, i < 2 ? "jungle_log" : "araceae:moss_pole"));
+			for (int y = -60; y < -57; y++) {
+				server.runCommand("setblock %d %d 4 %s".formatted(x, y, wall[i]));
+			}
+		}
+		server.runCommand("tp @a 1.5 -60 -0.2 -8 0");
+		context.waitTicks(30);
+		context.takeScreenshot("vanilla_climb");
+		server.runCommand("fill -9 -60 3 9 -52 14 air");
+		context.getInput().pressKey(InputConstants.KEY_F1);
 	}
 }

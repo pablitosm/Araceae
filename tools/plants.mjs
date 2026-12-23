@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { Image } from './png.mjs'
 import { ADULT, leaf, YOUNG } from './leaf.mjs'
+import { bloom, sprites } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
 const ROOT = process.env.ARACEAE_OUT ?? new URL('../src/main/resources/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
@@ -43,7 +44,7 @@ const es = { monstera_deliciosa: 'Costilla de Adán (Monstera deliciosa)', epipr
 const speckled = (size, colors, seed = 1) => { const i = new Image(size, size); for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) i.set(x, y, colors[(x * 7 + y * 13 + x * y * seed) % colors.length]); return i }
 const levels = p => p.unstable ? [0, 1, 2] : [1]
 const leafName = (name, p, age, level) => `block/${name}${age < 2 ? '_young' : ''}${p.unstable ? `_${level}` : ''}`
-for (const [name, p] of Object.entries(plants)) for (const level of levels(p)) for (const age of [1, 3]) {
+for (const [name, p] of Object.entries(plants)) if (!sprites[name]) for (const level of levels(p)) for (const age of [1, 3]) {
 	texture(leafName(name, p, age, level), leaf(p.leaf, level, p.seed ?? 1, age < 2 ? YOUNG : ADULT))
 }
 const stems = {}
@@ -56,9 +57,11 @@ const blooms = { // espata, espadice, fruto verde, fruto maduro
 	monstera: ['#f2ecd0', '#e8dfa0', '#6f9a4a', '#c9c65a'], philodendron: ['#c96a6a', '#f3ead6', '#8fa860', '#e0a05a'],
 	anthurium: ['#9aa65a', '#7a4f86', '#6f8a4a', '#e2762f'], alocasia: ['#dfe8c4', '#f2edd8', '#6a9448', '#cf3b2b'], epipremnum: ['#e6e2a6', '#d8c870', '#7a9a4a', '#d9843a'],
 }
-for (const [genus, colors] of Object.entries(blooms)) {
-	texture(`block/${genus}_spathe`, (() => { const big = leaf({ width: 0.62, base: colors[0], dark: '#b9b08a', vein: colors[0], attach: 0.15 }); return big })())
-	colors.slice(1).forEach((color, i) => { const c = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16)); texture(`block/${genus}_${['spadix', 'unripe', 'ripe'][i]}`, speckled(16, [c, c.map(v => Math.round(v * 0.82)), c.map(v => Math.min(255, Math.round(v * 1.1)))])) })
+const shades = (color, ...ks) => { const c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)); return ks.map(k => c.map(v => Math.min(255, Math.round(v * k)))) }
+for (const [genus, [spathe, spadix, unripe, ripe]] of Object.entries(blooms)) {
+	const [a, b] = shades(spathe, 1, 0.8), [y] = shades(spadix, 1), berry = color => { const [x, y, z] = shades(color, 1.12, 1, 0.78); return { x, y, z } }
+	texture(`block/${genus}_flower`, bloom('flower', { a, b, y }))
+	texture(`block/${genus}_pollinated`, bloom('fruit', berry(unripe))); texture(`block/${genus}_fruit`, bloom('fruit', berry(ripe)))
 }
 const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
@@ -99,14 +102,38 @@ const shapes = {
 			from: [r2(8 - s / 2), r2(y - s), z], to: [r2(8 + s / 2), y, z], shade: false, rotation: { origin: [8, y, z], x: 0, y: 0, z: side * 62 },
 			faces: { south: { uv: [0, 0, PX[age], PX[age]], texture: '#leaf' }, north: { uv: [PX[age], 0, 0, PX[age]], texture: '#leaf' } } } })] },
 }
-const bloomModel = ripe => ({ ambientocclusion: false, textures: { particle: '#spadix' }, elements: [
-	box([10.5, 0, 10.5], [11.5, 13, 11.5], '#stem'), box([10, 13, 10], [12, 19, 12], '#spadix'),
-	...(ripe ? [] : [{ from: [6, 11, 9.6], to: [16, 21, 9.6], shade: false, rotation: { origin: [11, 12, 9.6], x: -12, y: 0, z: 0 }, faces: { south: { uv: [0, 15, 15, 0], texture: '#spathe' }, north: { uv: [15, 15, 0, 0], texture: '#spathe' } } }]),
-] })
-asset('models/block/bloom_open', bloomModel(false)); asset('models/block/bloom_closed', bloomModel(true))
+const sheet = (from, to, sides) => ({ from, to, shade: false, faces: Object.fromEntries(sides.map(f => [f, { uv: [0, 0, 16, 16], texture: '#bloom' }])) })
+asset('models/block/bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4, 8], [16, 20, 8], ['north', 'south']), sheet([8, 4, 0], [8, 20, 16], ['east', 'west'])] })
 const STEM = '#5f8f45'
-for (const genus of Object.keys(blooms)) for (const [state, tex, shape] of [['flower', 'spadix', 'open'], ['pollinated', 'unripe', 'closed'], ['fruit', 'ripe', 'closed']]) {
-	asset(`models/block/${genus}_${state}`, { parent: own(`block/bloom_${shape}`), textures: { stem: stemTexture(STEM), spadix: own(`block/${genus}_${tex}`), spathe: own(`block/${genus}_spathe`) } })
+
+for (const genus of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/${genus}_${state}`, { parent: own('block/bloom'), textures: { bloom: own(`block/${genus}_${state}`) } })
+
+/** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
+function vanillaLook(name, p) {
+	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = []
+	for (const level of levels(p)) {
+		const drawn = sprites[name](p.unstable ? level : undefined), suffix = p.unstable ? `_${level}` : ''
+		for (const age of [0, 1, 2, 3]) {
+			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, image); return own(`block/${name}/${kind}_${age}${suffix}`) } }
+			const when = { age: String(age), ...(p.unstable && { variegation: String(level) }) }, free = put('free')
+			asset(`models/block/${name}/free_${age}${suffix}`, { parent: 'minecraft:block/cross', textures: { cross: free } })
+			parts.push({ when: { ...when, ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
+			if (!climbs) continue
+			const front = put('held'), out = put('out'), stem = stemTexture(p.stem ?? STEM)
+			asset(`models/block/${name}/held_${age}${suffix}`, { ambientocclusion: false, textures: { particle: front, front, stem, ...(out && { out }) }, elements: [
+				{ from: [0, 0, 0.8], to: [16, 16, 0.8], shade: false, faces: { south: { uv: [0, 0, 16, 16], texture: '#front' }, north: { uv: [16, 0, 0, 16], texture: '#front' } } },
+				...(out ? [{ from: [8, 0, 0.8], to: [8, 16, 16.8], shade: false, faces: { east: { uv: [16, 0, 0, 16], texture: '#out' }, west: { uv: [0, 0, 16, 16], texture: '#out' } } }] : []),
+				...roots([6, 11, 16, 16][age]),
+			] })
+			for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: turned(own(`block/${name}/held_${age}${suffix}`), y) })
+		}
+		asset(`models/item/${name}${suffix}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`block/${name}/free_2${suffix}`) } })
+	}
+	for (const state of ['flower', 'pollinated', 'fruit']) parts.push({ when: { bloom: state }, apply: { model: own(`block/${p.genus}_${state}`) } })
+	asset(`blockstates/${name}`, { multipart: parts })
+	const icon = level => ({ type: 'minecraft:model', model: own(`item/${name}${p.unstable ? `_${level}` : ''}`) })
+	asset(`items/${name}`, { model: p.unstable ? { type: 'minecraft:select', property: 'minecraft:block_state', block_state_property: 'variegation', cases: [0, 2].map(l => ({ when: String(l), model: icon(l) })), fallback: icon(1) } : icon(1) })
+	loot(name, p)
 }
 
 const drop = (name, more = {}) => ({ type: 'minecraft:item', name, ...more })
@@ -114,6 +141,7 @@ const chance = value => ({ type: 'minecraft:random_chance', chance: value })
 const TURNS = { north: 0, east: 90, south: 180, west: 270 }
 const turned = (model, y) => ({ model, ...(y && { y }) })
 for (const [name, p] of Object.entries(plants)) {
+	if (sprites[name]) { vanillaLook(name, p); continue }
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', free = p.habit === 'shingle' ? 'climber' : p.habit, held = p.habit === 'shingle' ? 'shingling' : 'climbing'
 	const parts = []
 	for (const age of [0, 1, 2, 3]) {
@@ -135,6 +163,9 @@ for (const [name, p] of Object.entries(plants)) {
 	const icon = level => { const path = `item/${name}${p.unstable ? `_${level}` : ''}`; asset(`models/${path}`, { parent: 'minecraft:item/generated', textures: { layer0: own(leafName(name, p, 3, level)) } }); return { type: 'minecraft:model', model: own(path) } }
 	asset(`items/${name}`, { model: p.unstable ? { type: 'minecraft:select', property: 'minecraft:block_state', block_state_property: 'variegation', cases: [0, 2].map(l => ({ when: String(l), model: icon(l) })), fallback: icon(1) } : icon(1) })
 
+	loot(name, p)
+}
+function loot(name, p) {
 	const keep = p.unstable ? { modifier: { type: 'minecraft:copy_state', block: own(name), properties: ['variegation'] } } : {}
 	data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [
 		{ rolls: 1, entries: [drop(own(name), keep)] },

@@ -1,7 +1,215 @@
 {
-	"parent": "araceae:block/monstera_deliciosa_albo/held_3",
+	"ambientocclusion": false,
 	"textures": {
-		"leaf": "araceae:block/monstera_deliciosa_albo_2",
-		"stem": "araceae:block/stem_5f8f45"
-	}
+		"particle": "araceae:block/monstera_deliciosa_albo/held_3_2",
+		"front": "araceae:block/monstera_deliciosa_albo/held_3_2",
+		"stem": "araceae:block/stem_5f8f45",
+		"out": "araceae:block/monstera_deliciosa_albo/out_3_2"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0.8
+			],
+			"to": [
+				16,
+				16,
+				0.8
+			],
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#front"
+				},
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#front"
+				}
+			}
+		},
+		{
+			"from": [
+				8,
+				0,
+				0.8
+			],
+			"to": [
+				8,
+				16,
+				16.8
+			],
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#out"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#out"
+				}
+			}
+		},
+		{
+			"from": [
+				7.5,
+				4,
+				-6
+			],
+			"to": [
+				8.5,
+				5,
+				1
+			],
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		},
+		{
+			"from": [
+				7.5,
+				12,
+				-6
+			],
+			"to": [
+				8.5,
+				13,
+				1
+			],
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stem"
+				}
+			}
+		}
+	]
 }

@@ -1,77 +1,41 @@
 {
 	"ambientocclusion": false,
 	"textures": {
-		"particle": "#leaf",
-		"leaf": "araceae:block/monstera_deliciosa_young",
+		"particle": "araceae:block/monstera_deliciosa/held_0",
+		"front": "araceae:block/monstera_deliciosa/held_0",
 		"stem": "araceae:block/stem_5f8f45"
 	},
 	"elements": [
 		{
 			"from": [
-				7.4,
 				0,
-				0.6
+				0,
+				0.8
 			],
 			"to": [
-				8.6,
-				6,
-				1.8
+				16,
+				16,
+				0.8
 			],
 			"shade": false,
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
 				"south": {
 					"uv": [
 						0,
 						0,
-						2,
-						8
+						16,
+						16
 					],
-					"texture": "#stem"
+					"texture": "#front"
 				},
-				"east": {
+				"north": {
 					"uv": [
+						16,
 						0,
 						0,
-						2,
-						8
+						16
 					],
-					"texture": "#stem"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
+					"texture": "#front"
 				}
 			}
 		},
@@ -210,250 +174,6 @@
 						8
 					],
 					"texture": "#stem"
-				}
-			}
-		},
-		{
-			"from": [
-				7.5,
-				1.9,
-				1.4
-			],
-			"to": [
-				8.5,
-				2.9,
-				3.4
-			],
-			"shade": false,
-			"rotation": {
-				"origin": [
-					8,
-					2.4,
-					1.4
-				],
-				"x": -28,
-				"y": -52,
-				"z": 0
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				}
-			}
-		},
-		{
-			"from": [
-				4.11,
-				3.34,
-				1.59
-			],
-			"to": [
-				9.11,
-				3.34,
-				6.59
-			],
-			"shade": false,
-			"rotation": {
-				"origin": [
-					6.61,
-					3.34,
-					2.49
-				],
-				"x": 50,
-				"y": -52,
-				"z": 0
-			},
-			"faces": {
-				"up": {
-					"uv": [
-						0,
-						0,
-						7,
-						7
-					],
-					"texture": "#leaf"
-				},
-				"down": {
-					"uv": [
-						0,
-						7,
-						7,
-						0
-					],
-					"texture": "#leaf"
-				}
-			}
-		},
-		{
-			"from": [
-				7.5,
-				4.9,
-				1.4
-			],
-			"to": [
-				8.5,
-				5.9,
-				3.4
-			],
-			"shade": false,
-			"rotation": {
-				"origin": [
-					8,
-					5.4,
-					1.4
-				],
-				"x": -28,
-				"y": 48,
-				"z": 0
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						2,
-						8
-					],
-					"texture": "#stem"
-				}
-			}
-		},
-		{
-			"from": [
-				6.81,
-				6.34,
-				1.68
-			],
-			"to": [
-				11.81,
-				6.34,
-				6.68
-			],
-			"shade": false,
-			"rotation": {
-				"origin": [
-					9.31,
-					6.34,
-					2.58
-				],
-				"x": 50,
-				"y": 48,
-				"z": 0
-			},
-			"faces": {
-				"up": {
-					"uv": [
-						0,
-						0,
-						7,
-						7
-					],
-					"texture": "#leaf"
-				},
-				"down": {
-					"uv": [
-						0,
-						7,
-						7,
-						0
-					],
-					"texture": "#leaf"
 				}
 			}
 		}

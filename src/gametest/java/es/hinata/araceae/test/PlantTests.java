@@ -13,6 +13,8 @@ import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +22,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -233,20 +236,33 @@ public final class PlantTests {
 		helper.succeed();
 	}
 
-	@GameTest(maxTicks = 400)
+	/** La luz va en otro hilo y aqui los ticks vuelan: contar ticks no basta, hay que esperar a que acabe. */
+	private static void settleLight(ServerLevel level, BlockPos pos) {
+		var engine = level.getChunkSource().getLightEngine();
+		var done = engine.waitForPendingTasks(pos.getX() >> 4, pos.getZ() >> 4).orTimeout(20, TimeUnit.SECONDS);
+		while (!done.isDone()) {
+			engine.tryScheduleUpdate();
+			LockSupport.parkNanos(1_000_000);
+		}
+		done.join();
+	}
+
+	@GameTest
 	public void waterMakesTheAirHumid(GameTestHelper helper) {
 		soil(helper);
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
-		helper.setBlock(POS, plant(Variety.ANTHURIUM_CLARINERVIUM).defaultBlockState());
-		// La luz se recalcula aparte: se espera a cada cambio. El techo da luz, como un invernadero.
-		helper.startSequence()
-				.thenWaitUntil(() -> helper.assertValueEqual(Health.of(level, pos, Variety.ANTHURIUM_CLARINERVIUM), Health.SUNBURNT, "in the open"))
-				.thenExecute(() -> helper.setBlock(POS.above(), Blocks.GLOWSTONE))
-				.thenWaitUntil(() -> helper.assertValueEqual(Health.of(level, pos, Variety.ANTHURIUM_CLARINERVIUM), Health.DRY, "without water"))
-				.thenExecute(() -> helper.setBlock(new BlockPos(1, 1, 3), Blocks.WATER))
-				.thenWaitUntil(() -> helper.assertValueEqual(Health.of(level, pos, Variety.ANTHURIUM_CLARINERVIUM), Health.GOOD, "with water"))
-				.thenSucceed();
+		var variety = Variety.ANTHURIUM_CLARINERVIUM;
+		helper.setBlock(POS, plant(variety).defaultBlockState());
+		settleLight(level, pos);
+		helper.assertValueEqual(Health.of(level, pos, variety), Health.SUNBURNT, "in the open");
+		// El techo da luz, como un invernadero.
+		helper.setBlock(POS.above(), Blocks.GLOWSTONE);
+		settleLight(level, pos);
+		helper.assertValueEqual(Health.of(level, pos, variety), Health.DRY, "without water");
+		helper.setBlock(new BlockPos(1, 1, 3), Blocks.WATER);
+		helper.assertValueEqual(Health.of(level, pos, variety), Health.GOOD, "with water");
+		helper.succeed();
 	}
 
 	@GameTest
