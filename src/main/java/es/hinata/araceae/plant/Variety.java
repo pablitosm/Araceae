@@ -67,7 +67,7 @@ public enum Variety {
 	FICUS_TINEKE(FICUS_ELASTICA, 7, false),
 	FICUS_LYRATA(Group.TREE, Habit.UPRIGHT, 6, 0, false, true),
 	FICUS_BENJAMINA(Group.TREE, Habit.UPRIGHT, 5, 0, true, true),
-	STRELITZIA_NICOLAI(Group.TREE, Habit.UPRIGHT, 7, 0, true, true),
+	STRELITZIA_REGINAE(Group.TREE, Habit.UPRIGHT, 7, 0, true, true),
 	PACHIRA_AQUATICA(Group.TREE, Habit.UPRIGHT, 5, 0, false, true),
 	HEPTAPLEURUM_ARBORICOLA(Group.TREE, Habit.UPRIGHT, 4, 0, false, true),
 	GOEPPERTIA_ORBIFOLIA(Group.LEAFY, Habit.ROSETTE, 6, 0, false, false),

@@ -40,6 +40,17 @@ public final class LookTests implements FabricClientGameTest {
 				context.waitTicks(5);
 				return;
 			}
+			// El ave del paraiso: flor, polinizada y fruto; en maceta y en el suelo.
+			String[] birds = {"flower", "pollinated", "fruit"};
+			for (int i = 0; i < 3; i++) {
+				server.runCommand("setblock %d -60 4 araceae:strelitzia_reginae[age=3,bloom=%s]".formatted(3 - i * 2, birds[i]));
+			}
+			server.runCommand("setblock 5 -60 4 araceae:white_pot");
+			server.runCommand("setblock 5 -59 4 araceae:strelitzia_reginae[age=3,bloom=flower]");
+			server.runCommand("tp @a 2.5 -60 -0.5 0 -4");
+			context.waitTicks(30);
+			context.takeScreenshot("paradise");
+			server.runCommand("fill -5 -60 4 7 -58 4 air");
 			nextToVanilla(context, server);
 			for (int i = 0; i < all.length; i++) {
 				int x = 13 - (i % 14) * 2;
@@ -285,7 +296,7 @@ public final class LookTests implements FabricClientGameTest {
 					if (!sick && page * 18 + n >= all.length) {
 						break;
 					}
-					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + "[age=3]";
+					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + (all[page * 18 + n] == Variety.STRELITZIA_REGINAE ? "[age=3,bloom=flower]" : "[age=3]");
 					server.runCommand("setblock %d %d 5 araceae:%s_pot".formatted(8 - i * 3, y + 1, sick ? "terracotta" : pots[n]));
 					server.runCommand("setblock %d %d 5 araceae:%s".formatted(8 - i * 3, y + 2, plant));
 				}

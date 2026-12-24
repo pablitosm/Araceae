@@ -283,6 +283,20 @@ const lobed = { free: [
 	['...h...h', '..hlh.hl', '.hlsl.ls', '.lhs.hls', 'h.lsh.ls', 'lhsl..hl', '.lslh.ls', 'h.s..hls', 'lhslh.ls', '.lsl...s', '..sl...s', '...slh.s', '....slds', '.....dss', '......ds'],
 ].map(half => mirrored(half, bluestar)) }
 
+// La cabeza del ave: pico a la derecha, cresta naranja y lengua azul. El tallo entra por la izquierda.
+const bird = ['...o....o....', '.o.oq..oq..b.', '.oq.oq.oq.bb.', '..oq.oooqbb..', '...oqooqbbn..', '.gggroqbbn...', 'sggrrrrrrrkkk', 's.gggrrkk....', 's............']
+const birds = { flower: { o: '#ff9a2e', q: '#e8641c', b: '#4a6cf0', n: '#2b3fa8', g: '#5f9a4c', r: '#c2486a', k: '#7d2f4c' }, pollinated: { g: '#5f9a4c', r: '#7a9a4a', k: '#4c7038' }, fruit: { o: '#e8641c', g: '#8a6a42', r: '#6b4c2e', k: '#4a3320' } }
+/** Flores del ave del paraiso, en 32x32: tres varas que asoman sobre las hojas. */
+export function paradise(state) {
+	const image = new Image(32, 32), tones = birds[state]
+	for (const [x0, y0, flip] of [[2, 6, true], [18, 4, false], [9, 0, false]]) {
+		const foot = flip ? x0 + 12 : x0
+		line(image, [15, 31], [foot, y0 + 14], '#4f7f3c'); line(image, [foot, y0 + 14], [foot, y0 + 6], '#6f9f4c')
+		bird.forEach((row, y) => [...row].forEach((ch, x) => { const color = ch === 's' ? '#6f9f4c' : state === 'fruit' && ch === 'o' && y < 4 ? null : tones[ch]; if (color) image.set(x0 + (flip ? 12 - x : x), y0 + y, color) }))
+	}
+	return image
+}
+
 /** Todas, con el mismo formato que en sprites.mjs. */
 export const houseplants = {
 	epipremnum_marble_queen: () => climber(pothos, { small: 'small', mid: 'plain' }, 'marble', pale),
@@ -331,9 +345,9 @@ export const houseplants = {
 		for (const [x, y] of spots) { stamp(image, 'drop', x, y, weeping); stamp(image, 'drop', x + 1, y + 3, weeping, F); stamp(image, 'drop', x - 2, y + 2, weeping) }
 		return image
 	}),
-	strelitzia_nicolai: () => ({ free: [
+	strelitzia_reginae: () => ({ free: [
 		bush([['rubberSmall', 3, 7], ['rubberSmall', 9, 9, F]], paddle), bush([['paddle', 1, 4], ['paddle', 9, 2, F]], paddle), bush([['paddle', 5, 0], ['paddle', 0, 3], ['paddle', 11, 4, F]], paddle),
-		bush([['paddleHuge', 11, 0], ['paddleHuge', 1, 2], ['paddleHuge', 22, 3, F], ['paddle', 7, 15], ['paddle', 19, 16, F]], paddle, 32)] }),
+		bush([['paddleHuge', 11, 7], ['paddleHuge', 1, 9], ['paddleHuge', 22, 10, F], ['paddle', 7, 20], ['paddle', 19, 21, F]], paddle, 32)] }),
 	pachira_aquatica: () => handed(money, { counts: [3, 5, 5, 6], width: 2.6, bark: '#a08a62', dark: '#77633f', braided: true, spread: 1.8, spots: [[15, 9, 9], [6, 11, 8], [25, 11, 8], [15, 15, 8]] }),
 	heptapleurum_arboricola: () => handed(umbrella, { counts: [4, 5, 6, 7], width: 2, bark: '#8f7d5c', dark: '#6b5b40', spread: 2.1, spots: [[15, 7, 7], [6, 9, 7], [25, 10, 7], [9, 18, 7], [23, 20, 7]] }),
 	goeppertia_orbifolia: () => clump(orbifolia, 'roundSmall', 'round'),

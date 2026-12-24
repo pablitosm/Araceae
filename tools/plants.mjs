@@ -4,7 +4,7 @@ import { dirname } from 'node:path'
 import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
-import { houseplants } from './houseplants.mjs'
+import { houseplants, paradise } from './houseplants.mjs'
 import { bloom, looks, sprites as aroids, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
@@ -73,7 +73,7 @@ const plants = {
 	ficus_tineke: { en: 'Rubber Plant Tineke', group: 'tree', habit: 'upright', wild: 1 },
 	ficus_lyrata: { en: 'Fiddle Leaf Fig', group: 'tree', habit: 'upright', wild: 40 },
 	ficus_benjamina: { en: 'Weeping Fig', group: 'tree', habit: 'upright', wild: 60 },
-	strelitzia_nicolai: { en: 'Bird of Paradise', group: 'tree', habit: 'upright', wild: 60, place: 'savanna' },
+	strelitzia_reginae: { en: 'Bird of Paradise', group: 'tree', habit: 'upright', wild: 60, place: 'savanna', bloom: 'paradise' },
 	pachira_aquatica: { en: 'Money Tree', group: 'tree', habit: 'upright', wild: 60 },
 	heptapleurum_arboricola: { en: 'Umbrella Tree', group: 'tree', habit: 'upright', wild: 60 },
 	goeppertia_orbifolia: { en: 'Calathea Orbifolia', group: 'leafy', habit: 'rosette', wild: 60 },
@@ -128,7 +128,7 @@ const es = {
 	ficus_tineke: 'Ficus Tineke',
 	ficus_lyrata: 'Ficus lira',
 	ficus_benjamina: 'Ficus benjamina',
-	strelitzia_nicolai: 'Ave del paraíso',
+	strelitzia_reginae: 'Ave del paraíso',
 	pachira_aquatica: 'Pachira',
 	heptapleurum_arboricola: 'Cheflera',
 	goeppertia_orbifolia: 'Calathea orbifolia',
@@ -171,6 +171,7 @@ for (const [kind, [spathe, spadix, unripe, ripe, shape = 'flower']] of Object.en
 	texture(`block/${kind}_flower`, bloom(shape, { a, b, y }))
 	texture(`block/${kind}_pollinated`, bloom('fruit', berry(unripe))); texture(`block/${kind}_fruit`, bloom('fruit', berry(ripe)))
 }
+for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/paradise_${state}`, paradise(state))
 const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
@@ -208,6 +209,9 @@ const SINK = 7
 const lowered = (width, height) => [45, -45].map(angle => ({ from: [8 - width / 2, -SINK, 8], to: [8 + width / 2, height - SINK, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) }))
 asset('models/block/low_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(16, 16) })
 asset('models/block/low_big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(32, 32) })
+// La flor del ave del paraiso es tan alta como la planta.
+const bigBloom = drop => [['north', 'south'], ['east', 'west']].map((sides, i) => ({ ...sheet(i ? [8, -drop, -8] : [-8, -drop, 8], i ? [8, 32 - drop, 24] : [24, 32 - drop, 8], sides) }))
+for (const state of ['flower', 'pollinated', 'fruit']) for (const [prefix, drop] of [['', 0], ['low_', SINK]]) asset(`models/block/${prefix}paradise_${state}`, { ambientocclusion: false, textures: { bloom: own(`block/paradise_${state}`), particle: '#bloom' }, elements: bigBloom(drop) })
 asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${kind}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 

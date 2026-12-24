@@ -109,7 +109,7 @@ export const notes = {
 	ficus_tineke: ['Cream and pink edges.', 'Bordes crema y rosa.'],
 	ficus_lyrata: ['Ficus lyrata. The one in every photo.', 'Ficus lyrata. La de todas las fotos.'],
 	ficus_benjamina: ['Ficus benjamina. A small indoor tree.', 'Ficus benjamina. Un arbolito de interior.'],
-	strelitzia_nicolai: ['Strelitzia nicolai. Huge leaves; loves sun.', 'Strelitzia nicolai. Hojas enormes; quiere sol.'],
+	strelitzia_reginae: ['Strelitzia reginae. Orange and blue flowers; loves sun.', 'Strelitzia reginae. Flores naranjas y azules; quiere sol.'],
 	pachira_aquatica: ['Pachira aquatica. Braided trunk.', 'Pachira aquatica. Tronco trenzado.'],
 	heptapleurum_arboricola: ['Heptapleurum arboricola. Easy and quick.', 'Heptapleurum arboricola. Fácil y rápida.'],
 	goeppertia_orbifolia: ['Goeppertia orbifolia. Hates dry air.', 'Goeppertia orbifolia. Odia el aire seco.'],
