@@ -36,25 +36,32 @@ public final class GuideScreen extends Screen {
 	/** Cada problema y lo que lo arregla. */
 	private static final Map<String, List<ItemLike>> PROBLEMS = new LinkedHashMap<>();
 
-	/** Una receta, por filas; null es un hueco. */
-	private record Recipe(ItemLike result, int count, ItemLike[]... rows) {
+	/** Una receta, por filas; null es un hueco. Si no lleva orden, va en una sola fila. */
+	private record Recipe(ItemLike result, int count, boolean ordered, ItemLike[]... rows) {
+		private static Recipe shaped(ItemLike result, int count, ItemLike[]... rows) {
+			return new Recipe(result, count, true, rows);
+		}
+
+		private static Recipe loose(ItemLike result, ItemLike... items) {
+			return new Recipe(result, 1, false, items);
+		}
+
 		private Component name() {
-			return new ItemStack(this.result).getHoverName();
-		}
-
-		/** Con una sola fila, el nombre va debajo de todo; si no, bajo lo que sale. */
-		private boolean flat() {
-			return this.rows.length == 1;
-		}
-
-		private int height(Font font) {
-			return this.flat() ? SLOT + 16 : Math.max(this.rows.length * SLOT, SLOT + 2 + LINE * lines(font, this.name(), NAME)) + 6;
+			// El nombre entero de la Thai no cabe en una linea.
+			return this.result == ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_THAI) ? text("thai") : new ItemStack(this.result).getHoverName();
 		}
 	}
 
 	private static final int SLOT = 17;
-	/** Lo ancho del nombre junto a la cuadricula. */
-	private static final int NAME = PAGE - 3 * SLOT - 6;
+	private static final int SLOT_EDGE = 0xFF8A6D45;
+	private static final int SLOT_LIGHT = 0xFFF7EDD2;
+	private static final int SLOT_FILL = 0xFFC9B286;
+	private static final int GRID = 3;
+	private static final int RECIPES_PER_PAGE = 2;
+	private static final int RECIPE_HEIGHT = 72;
+	/** Donde empieza lo que hay a la derecha de la cuadricula: la flecha y, tras ella, lo que sale. */
+	private static final int ARROW = GRID * SLOT + 7;
+	private static final int RESULT = ARROW + 23;
 	private static final List<Recipe> RECIPES;
 
 	static {
@@ -68,21 +75,24 @@ public final class GuideScreen extends Screen {
 
 		var pots = ModBlocks.POTS;
 		var white = pots.get("white_pot");
+		var anyCutting = ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA);
 		RECIPES = List.of(
-				new Recipe(ModItems.WATERING_CAN, 1, row(null, null, Items.COPPER_INGOT), row(Items.COPPER_INGOT, Items.BUCKET, null)),
-				new Recipe(ModItems.METER, 1, row(Items.COPPER_INGOT), row(Items.REDSTONE), row(Items.STICK)),
-				new Recipe(ModItems.SOAP, 1, row(Items.GLASS_BOTTLE, Items.CHARCOAL, Items.WHEAT_SEEDS)),
-				new Recipe(ModItems.FUNGICIDE, 1, row(Items.GLASS_BOTTLE, Items.COPPER_NUGGET, Items.BONE_MEAL)),
-				new Recipe(ModItems.MOSS_POLE, 4, row(Items.MOSS_BLOCK), row(Items.STICK), row(Items.MOSS_BLOCK)),
-				new Recipe(ModItems.POT, 1, row(Items.BRICK, Items.DIRT, Items.BRICK), row(null, Items.BRICK, null)),
-				new Recipe(pots.get("clear_cup"), 4, row(Items.GLASS_PANE, Items.DIRT, Items.GLASS_PANE), row(null, Items.GLASS_PANE, null)),
-				new Recipe(pots.get("basket_pot"), 1, row(Items.BAMBOO, Items.DIRT, Items.BAMBOO), row(Items.BAMBOO, Items.BAMBOO, Items.BAMBOO)),
-				new Recipe(pots.get("stand_pot"), 1, row(null, white, null), row(Items.STICK, null, Items.STICK)),
-				new Recipe(pots.get("terracotta_pot"), 1, row(Items.FLOWER_POT, Items.DIRT)),
-				new Recipe(pots.get("face_pot"), 1, row(white, Items.INK_SAC)),
-				new Recipe(pots.get("leaf_pot"), 1, row(white, Items.VINE)),
-				new Recipe(pots.get("tile_pot"), 1, row(white, Items.LAPIS_LAZULI)),
-				new Recipe(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_THAI), 1, row(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA), Items.GLASS_BOTTLE), row(Items.SUGAR, Items.DIAMOND)));
+				Recipe.loose(ModItems.GUIDE, Items.BOOK, anyCutting),
+				Recipe.shaped(ModItems.METER, 1, row(null, Items.COPPER_INGOT, null), row(null, Items.REDSTONE, null), row(null, Items.STICK, null)),
+				Recipe.shaped(ModItems.WATERING_CAN, 1, row(null, null, Items.COPPER_INGOT), row(Items.COPPER_INGOT, Items.BUCKET, null)),
+				Recipe.shaped(ModItems.MOSS_POLE, 4, row(null, Items.MOSS_BLOCK, null), row(null, Items.STICK, null), row(null, Items.MOSS_BLOCK, null)),
+				Recipe.loose(ModItems.SOAP, Items.GLASS_BOTTLE, Items.CHARCOAL, Items.WHEAT_SEEDS),
+				Recipe.loose(ModItems.FUNGICIDE, Items.GLASS_BOTTLE, Items.COPPER_NUGGET, Items.BONE_MEAL),
+				Recipe.shaped(ModItems.POT, 1, row(Items.BRICK, Items.DIRT, Items.BRICK), row(null, Items.BRICK, null)),
+				Recipe.shaped(pots.get("clear_cup"), 4, row(Items.GLASS_PANE, Items.DIRT, Items.GLASS_PANE), row(null, Items.GLASS_PANE, null)),
+				Recipe.loose(pots.get("terracotta_pot"), Items.FLOWER_POT, Items.DIRT),
+				Recipe.loose(white, pots.get("terracotta_pot"), Items.DYE.white()),
+				Recipe.shaped(pots.get("basket_pot"), 1, row(Items.BAMBOO, Items.DIRT, Items.BAMBOO), row(Items.BAMBOO, Items.BAMBOO, Items.BAMBOO)),
+				Recipe.shaped(pots.get("stand_pot"), 1, row(null, white, null), row(Items.STICK, null, Items.STICK)),
+				Recipe.loose(pots.get("face_pot"), white, Items.INK_SAC),
+				Recipe.loose(pots.get("leaf_pot"), white, Items.VINE),
+				Recipe.loose(pots.get("tile_pot"), white, Items.LAPIS_LAZULI),
+				Recipe.loose(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_THAI), anyCutting, Items.GLASS_BOTTLE, Items.SUGAR, Items.DIAMOND));
 	}
 
 	private static final int THUMB_WIDTH = 24;
@@ -108,10 +118,10 @@ public final class GuideScreen extends Screen {
 		this.add("problems", this::gallery, graphics -> this.book().paragraph(graphics, Guide.body("problems"), RIGHT, this.book().heading(graphics, RIGHT, text("problems")), PAGE, INK));
 		PROBLEMS.forEach((id, remedies) -> this.add(id, graphics -> this.symptoms(graphics, id), graphics -> this.remedy(graphics, id, remedies)));
 
-		var recipes = recipePages(this.font);
-		for (int i = 0; i < recipes.size(); i += 2) {
-			var left = recipes.get(i);
-			var right = i + 1 < recipes.size() ? recipes.get(i + 1) : List.<Recipe>of();
+		for (int i = 0; i < RECIPES.size(); i += 2 * RECIPES_PER_PAGE) {
+			int half = Math.min(i + RECIPES_PER_PAGE, RECIPES.size());
+			var left = RECIPES.subList(i, half);
+			var right = RECIPES.subList(half, Math.min(half + RECIPES_PER_PAGE, RECIPES.size()));
 			this.add("recipes", graphics -> this.recipes(graphics, LEFT, left), graphics -> this.recipes(graphics, RIGHT, right));
 		}
 
@@ -226,49 +236,52 @@ public final class GuideScreen extends Screen {
 
 	// --- Recetas
 
-	private static List<List<Recipe>> recipePages(Font font) {
-		List<List<Recipe>> pages = new ArrayList<>();
-		int left = 0;
-		for (Recipe recipe : RECIPES) {
-			if (recipe.height(font) > left) {
-				pages.add(new ArrayList<>());
-				left = ARROW_Y - BODY;
-			}
-			pages.getLast().add(recipe);
-			left -= recipe.height(font);
-		}
-		return pages;
-	}
-
+	/** Como en la mesa de trabajo: la cuadricula entera, la flecha y lo que sale. */
 	private void recipes(GuiGraphicsExtractor graphics, int x, List<Recipe> recipes) {
 		if (recipes.isEmpty()) {
 			return;
 		}
-		int y = this.book.heading(graphics, x, text("recipes"));
+		int y = this.book.heading(graphics, x, text("recipes")) - 3;
 		for (Recipe recipe : recipes) {
-			for (int i = 0; i < recipe.rows().length; i++) {
-				var row = recipe.rows()[i];
-				for (int j = 0; j < row.length; j++) {
-					if (row[j] != null) {
-						this.slot(graphics, new ItemStack(row[j]), x + j * SLOT, y + i * SLOT);
-					}
-				}
+			graphics.text(this.font, recipe.name(), x, y, GREEN, false);
+			int top = y + 12;
+			for (int i = 0; i < GRID * GRID; i++) {
+				this.slot(graphics, recipe.ordered() ? shaped(recipe, i) : loose(recipe, i), x + i % GRID * SLOT, top + i / GRID * SLOT);
 			}
-			var result = new ItemStack(recipe.result());
-			int side = x + 3 * SLOT + 6;
-			this.slot(graphics, result, side, y);
+			int middle = top + SLOT;
+			art(graphics, x + ARROW, middle + 4, 320, 200, 16, 9);
+			graphics.fill(x + RESULT - 4, middle - 4, x + RESULT + SLOT + 4, middle + SLOT + 4, SLOT_EDGE);
+			graphics.fill(x + RESULT - 3, middle - 3, x + RESULT + SLOT + 4, middle + SLOT + 4, SLOT_LIGHT);
+			graphics.fill(x + RESULT - 3, middle - 3, x + RESULT + SLOT + 3, middle + SLOT + 3, SLOT_FILL);
+			this.slot(graphics, new ItemStack(recipe.result()), x + RESULT, middle);
 			if (recipe.count() > 1) {
-				graphics.text(this.font, "x" + recipe.count(), side + SLOT + 4, y + 5, FADED, false);
+				graphics.text(this.font, "x" + recipe.count(), x + RESULT + SLOT + 8, middle + 5, INK, false);
 			}
-			this.book.paragraph(graphics, recipe.name(), recipe.flat() ? x : side, y + SLOT + 2, recipe.flat() ? PAGE : NAME, INK);
-			y += recipe.height(this.font);
+			if (!recipe.ordered()) {
+				graphics.text(this.font, text("loose"), x + ARROW, top + 2 * SLOT + 9, FADED, false);
+			}
+			y += RECIPE_HEIGHT;
 		}
 	}
 
+	private static ItemStack shaped(Recipe recipe, int place) {
+		int row = place / GRID;
+		var item = row < recipe.rows().length ? recipe.rows()[row][place % GRID] : null;
+		return item == null ? ItemStack.EMPTY : new ItemStack(item);
+	}
+
+	private static ItemStack loose(Recipe recipe, int place) {
+		var items = recipe.rows()[0];
+		return place < items.length ? new ItemStack(items[place]) : ItemStack.EMPTY;
+	}
+
 	private void slot(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
-		graphics.fill(x, y, x + SLOT, y + SLOT, 0xFFC6B083);
-		graphics.fill(x + 1, y + 1, x + SLOT, y + SLOT, 0xFFFFFAEA);
-		graphics.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, 0xFFEBDDB6);
+		graphics.fill(x, y, x + SLOT, y + SLOT, SLOT_EDGE);
+		graphics.fill(x + 1, y + 1, x + SLOT, y + SLOT, SLOT_LIGHT);
+		graphics.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, SLOT_FILL);
+		if (stack.isEmpty()) {
+			return;
+		}
 		graphics.fakeItem(stack, x, y);
 		if (this.book.hovered(x, y, SLOT, SLOT)) {
 			this.book.tooltip(graphics, stack.getHoverName());
@@ -433,8 +446,9 @@ public final class GuideScreen extends Screen {
 				wrong.add("%s: %d lines; ".formatted(id, lines));
 			}
 		});
+		wrong.add(tooLong(font, "loose", text("loose"), PAGE - ARROW, 1));
 		for (Recipe recipe : RECIPES) {
-			wrong.add(tooLong(font, "recipe of " + recipe.name().getString(), recipe.name(), recipe.flat() ? PAGE : NAME, recipe.flat() ? 1 : 4));
+			wrong.add(tooLong(font, "recipe of " + recipe.name().getString(), recipe.name(), PAGE, 1));
 		}
 		for (Variety plant : Variety.values()) {
 			wrong.add(PlantBook.overflow(font, plant, text("name." + plant.id())));

@@ -50,7 +50,7 @@ export const guide = {
 	variegation: ['Variegation', 'Variegadas'], 'variegation.text': [
 		'Albo, Aurea and Pink Princess change with each leaf: greener or paler.\n\nWith no green left it cannot feed itself: prune it.\n\nSeeds almost never keep it. Cuttings usually do.',
 		'Albo, Aurea y Pink Princess cambian en cada hoja: más verdes o más blancas.\n\nSin nada de verde no se alimenta: pódala.\n\nPor semilla casi nunca se conserva; por esqueje, casi siempre.'],
-	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
+	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], thai: ['Thai Constellation', 'Thai Constellation'], loose: ['Any order', 'Sin orden'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
 	// Las notas pegadas bajo la foto de cada tema.
 	'start.tip': ['Jungles have the most. Take a cutting and leave the plant.', 'En la selva hay más. Llévate un esqueje y deja la planta.'],
 	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],

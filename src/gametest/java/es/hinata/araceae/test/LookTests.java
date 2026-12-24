@@ -267,7 +267,12 @@ public final class LookTests implements FabricClientGameTest {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(8);
 			context.takeScreenshot("guide_" + page);
-			if (page.equals("recipes") || page.equals("plants") || page.equals("ficus_lyrata")) {
+			for (int more = 1; page.equals("recipes") && more < 4; more++) {
+				context.getInput().pressKey(InputConstants.KEY_RIGHT);
+				context.waitTicks(8);
+				context.takeScreenshot("guide_recipes_" + more);
+			}
+			if (page.equals("plants") || page.equals("ficus_lyrata")) {
 				context.getInput().pressKey(InputConstants.KEY_RIGHT);
 				context.waitTicks(8);
 				context.takeScreenshot("guide_" + page + "_next");
