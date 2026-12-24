@@ -100,8 +100,9 @@ function leaf(x, t, { variegated = false, seed = 0 } = {}) {
 	return light
 }
 
-function banner() {
-	const W = 427, H = 134, grid = new Image(W, H)
+/** right and down move the leaves, so the same drawing fits another shape. */
+function banner(name, W, H, k, right = 0, down = 0) {
+	const grid = new Image(W, H)
 	// Centre of the stalk, length, turn, how open it is, light; the first ones are in front.
 	const leaves = [
 		{ x: 278, y: 30, long: 98, turn: 0.2, wide: 1.02, level: 1 },
@@ -118,21 +119,21 @@ function banner() {
 	const stalks = [{ from: [330, 140], bend: [276, 70], to: [278, 30], level: 1 }, { from: [344, 140], bend: [378, 90], to: [368, 30], level: 0.9 }]
 	const onStalk = (x, y) => stalks.some(({ from, bend, to }) => { for (let i = 0; i <= 90; i++) { const t = i / 90, u = 1 - t; if (Math.hypot(u * u * from[0] + 2 * u * t * bend[0] + t * t * to[0] - x, u * u * from[1] + 2 * u * t * bend[1] + t * t * to[1] - y) < 1.3) return true } return false })
 	for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-		const text = smooth(0.75, 1.35, Math.hypot((x - 84) / 104, (y - 66) / 62))
-		let value = (0.35 + noise(x / 34, y / 26, 1) * 1.1 + noise(x / 11, y / 9, 2) * 0.5) * (0.45 + 0.55 * smooth(120, 330, x)), shadow = 1
+		const text = smooth(0.75, 1.35, Math.hypot((x - 84) / 104, (y - 66 - down) / 62))
+		let value = (0.35 + noise(x / 34, y / 26, 1) * 1.1 + noise(x / 11, y / 9, 2) * 0.5) * (0.45 + 0.55 * smooth(120, 330, x - right)), shadow = 1
 		for (const l of leaves) {
-			const dx = x - l.x, dy = y - l.y, cos = Math.cos(l.turn), sin = Math.sin(l.turn), across = (dx * cos + dy * sin) / l.long / l.wide, along = (-dx * sin + dy * cos) / l.long
+			const dx = x - right - l.x, dy = y - down - l.y, cos = Math.cos(l.turn), sin = Math.sin(l.turn), across = (dx * cos + dy * sin) / l.long / l.wide, along = (-dx * sin + dy * cos) / l.long
 			const light = leaf(across, along, l)
 			if (light !== null) { value = (light * 4.3 + 0.25) * l.level * (0.9 + noise(x / 20, y / 20, 7) * 0.2) * shadow; break }
 			// What is behind a leaf gets its shadow.
 			if (leaf(across - 0.05, along - 0.06, l) !== null) shadow *= 0.62
 		}
-		if (shadow === 1 && value < 1.8 && onStalk(x, y)) value = 2.7
+		if (shadow === 1 && value < 1.8 && onStalk(x - right, y - down)) value = 2.7
 		grid.set(x, y, dither(value * text, x, y))
 	}
-	write(grid, 'Araceae', 27, 38, '#f0f0f0', 3)
-	write(grid, 'Rare plants to grow,', 27, 76, '#57b457'); write(grid, 'breed and keep alive', 27, 88, '#57b457')
-	enlarge(grid, 6).save(DOCS + 'banner.png')
+	write(grid, 'Araceae', 27, 38 + down, '#f0f0f0', 3)
+	write(grid, 'Rare plants to grow,', 27, 76 + down, '#57b457'); write(grid, 'breed and keep alive', 27, 88 + down, '#57b457')
+	enlarge(grid, k).save(DOCS + name + '.png')
 }
 
 const NAMES = {
@@ -141,7 +142,9 @@ const NAMES = {
 	anthurium_clarinervium: 'clarinervium', anthurium_warocqueanum: 'warocqueanum', alocasia_reginula: 'Black Velvet', epipremnum_aureum: 'aureum',
 }
 
-banner()
+banner('banner', 427, 134, 6)
+// 1280x640, for the link previews of GitHub: it is uploaded by hand in Settings.
+banner('social', 320, 160, 4, -104, 16)
 
 // --- Pictures from the game.
 /** Only what Minecraft writes: 8 bits, with or without alpha, not interlaced. */

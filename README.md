@@ -1,6 +1,13 @@
 <p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow, breed and keep alive"></p>
 
 <p align="center">
+<img src="https://img.shields.io/badge/Minecraft-26.4.1-46904a?style=flat-square&labelColor=0a0a0a" alt="Minecraft 26.4.1">
+<img src="https://img.shields.io/badge/Loader-Fabric-205a38?style=flat-square&labelColor=0a0a0a" alt="Loader Fabric">
+<img src="https://img.shields.io/badge/Plants-70-46904a?style=flat-square&labelColor=0a0a0a" alt="Plants 70">
+<img src="https://img.shields.io/badge/Languages-English_·_Español-205a38?style=flat-square&labelColor=0a0a0a" alt="In English and Spanish">
+</p>
+
+<p align="center">
 <a href="#the-plants">The plants</a> ·
 <a href="#keeping-them-alive">Keeping them alive</a> ·
 <a href="#pots">Pots</a> ·
@@ -15,6 +22,18 @@ in the wild, take them home, and then the real work starts: water, light, pests,
 leaf you have been waiting for.
 
 > **They look like they belong.** Every plant is drawn in 16x16 pixels, or 32x32 for the big ones, to sit next to the ferns and flowers of the game.
+
+<p align="center">
+<img src="tools/photos/monstera_deliciosa_albo_home.png" width="24%" alt="Monstera deliciosa Albo in a pot on a stand">
+<img src="tools/photos/anthurium_andraeanum_home.png" width="24%" alt="Flamingo flower on a table">
+<img src="tools/photos/goeppertia_orbifolia_home.png" width="24%" alt="Calathea orbifolia in a yellow pot">
+<img src="tools/photos/guide_pots_home.png" width="24%" alt="Three small pots, one with a sleepy face">
+<img src="tools/photos/philodendron_pink_princess_wild.png" width="24%" alt="Pink Princess climbing a trunk">
+<img src="tools/photos/strelitzia_reginae_wild.png" width="24%" alt="Bird of paradise in bloom">
+<img src="tools/photos/phalaenopsis_amabilis_wild.png" width="24%" alt="Orchid in the jungle">
+<img src="tools/photos/aloe_vera_wild.png" width="24%" alt="Aloe vera in dry land">
+</p>
+<p align="center"><sub>Pictures of the plants in the game, from its own book.</sub></p>
 
 ## The plants
 
@@ -157,11 +176,11 @@ The mod is left in `build/libs`.
 | | |
 |---|---|
 | `./gradlew runGameTest` | Tests on a server, with no window |
-| `./gradlew runClientGameTest` | Opens the game, checks the guide and takes pictures |
+| `./gradlew runClientGameTest` | Opens the game, checks both books and takes pictures |
 | `node tools/plants.mjs` | Writes every texture, model, recipe and text. They are never edited by hand |
 | `node tools/readme.mjs` | Draws the pictures of this page |
 
-To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/houseplants.mjs` and its note in
-`tools/guide.mjs`.
+To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/houseplants.mjs`, its note in
+`tools/guide.mjs`, its story in `tools/book.mjs` and its two photos in `tools/photos`.
 
 <sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>
