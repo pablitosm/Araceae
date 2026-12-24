@@ -4,6 +4,7 @@ import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.CuttingItem;
 import es.hinata.araceae.item.SeedItem;
 import es.hinata.araceae.item.VarietyItem;
+import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.plant.Variety;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -31,6 +32,11 @@ public final class ModItems {
 
 	public static final Item MOSS_POLE = register("moss_pole", properties -> new BlockItem(ModBlocks.MOSS_POLE, properties.useBlockDescriptionPrefix()));
 	public static final Item POT = register("planter", properties -> new BlockItem(ModBlocks.POT, properties.useBlockDescriptionPrefix()));
+	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
+	/** Contra las plagas. */
+	public static final Item SOAP = register("soap", Item::new);
+	/** Contra los hongos. */
+	public static final Item FUNGICIDE = register("fungicide", Item::new);
 	public static final Item POLLEN = register("pollen", VarietyItem::new);
 	public static final Item SEEDS = register("seeds", SeedItem::new);
 
@@ -55,6 +61,9 @@ public final class ModItems {
 					ModBlocks.PLANTS.values().forEach(output::accept);
 					output.accept(MOSS_POLE);
 					output.accept(POT);
+					output.accept(WATERING_CAN);
+					output.accept(SOAP);
+					output.accept(FUNGICIDE);
 					for (Variety variety : Variety.values()) {
 						output.accept(VarietyItem.of(SEEDS, variety, 1));
 					}

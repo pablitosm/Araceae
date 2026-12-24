@@ -26,7 +26,7 @@ public enum Health {
 	}
 
 	public static Health of(ServerLevel level, BlockPos pos, Variety variety) {
-		if (level.getRawBrightness(pos, 0) < 9) {
+		if (level.getRawBrightness(pos, 0) < variety.minLight()) {
 			return DARK;
 		}
 		boolean sky = level.canSeeSky(pos);

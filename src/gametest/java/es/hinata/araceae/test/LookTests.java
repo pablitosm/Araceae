@@ -24,6 +24,9 @@ public final class LookTests implements FabricClientGameTest {
 					context.waitTicks(20);
 					context.takeScreenshot("garden_" + (27 - x));
 				}
+				server.runCommand("tp @a 0.5 -58 -15 180 22");
+				context.waitTicks(20);
+				context.takeScreenshot("garden_sick");
 				server.runCommand("tp @a 0.5 -60 0.5 0 0");
 				context.waitTicks(5);
 				return;
@@ -76,7 +79,9 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"2\"}]");
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"0\"}]");
 			server.runCommand("give @a araceae:moss_pole");
-			server.runCommand("give @a araceae:planter");
+			for (String tool : new String[] {"planter", "watering_can", "soap", "fungicide"}) {
+				server.runCommand("give @a araceae:" + tool);
+			}
 			server.runCommand("give @a araceae:seeds[araceae:variety=\"philodendron_glorious\"]");
 			server.runCommand("give @a araceae:pollen[araceae:variety=\"alocasia_reginula\"]");
 			server.runCommand("gamemode survival @a");
@@ -127,7 +132,22 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("setblock %d -60 %d araceae:planter".formatted(x, z));
 			server.runCommand("setblock %d -59 %d araceae:%s[age=3]".formatted(x, z, all[i].id()));
 		}
+		sick(server, -20);
 		server.runCommand("tp @a 0.5 -55 -3 0 18");
+	}
+
+	/** Lo que se ve cuando algo va mal, con su nombre. */
+	private static void sick(TestServerContext server, int z) {
+		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
+		String[] names = {"Sana", "Con sed", "Raiz podrida", "Quemada", "Hongos", "Plagas"};
+		String[] plants = {"anthurium_clarinervium", "philodendron_pink_princess", "monstera_deliciosa"};
+		for (int i = 0; i < looks.length; i++) {
+			int x = i * 3 - 7;
+			label(server, x, -57.2, z - 2, names[i]);
+			for (int j = 0; j < plants.length; j++) {
+				server.runCommand("setblock %d -60 %d araceae:%s[age=3,look=%s]".formatted(x, z - j * 3, plants[j], looks[i]));
+			}
+		}
 	}
 
 	/** Las del mod en fila con plantas de vanilla, para ver si pegan. Siempre la misma escena. */

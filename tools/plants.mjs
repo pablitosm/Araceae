@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { Image } from './png.mjs'
-import { bloom, sprites } from './sprites.mjs'
+import { bloom, looks, sprites, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
 const ROOT = process.env.ARACEAE_OUT ?? new URL('../src/main/resources/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
@@ -58,6 +58,9 @@ for (const [genus, [spathe, spadix, unripe, ripe]] of Object.entries(blooms)) {
 }
 const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
+texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
+const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
+texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
 // --- Modelos
@@ -77,11 +80,11 @@ asset('models/block/big_cross', { ambientocclusion: false, textures: { particle:
 /** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = []
-	for (const level of levels(p)) {
-		const drawn = sprites[name](p.unstable ? level : undefined), suffix = p.unstable ? `_${level}` : ''
+	for (const level of levels(p)) for (const look of looks) {
+		const drawn = sprites[name](p.unstable ? level : undefined), suffix = (p.unstable ? `_${level}` : '') + (look === 'healthy' ? '' : `_${look}`)
 		for (const age of [0, 1, 2, 3]) {
-			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, image); return own(`block/${name}/${kind}_${age}${suffix}`) } }
-			const when = { age: String(age), ...(p.unstable && { variegation: String(level) }) }, free = put('free')
+			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, withLook(image, look, Image, kind === 'free')); return own(`block/${name}/${kind}_${age}${suffix}`) } }
+			const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, free = put('free')
 			asset(`models/block/${name}/free_${age}${suffix}`, drawn.free[age].width === 32 ? { parent: own('block/big_cross'), textures: { cross: free } } : { parent: 'minecraft:block/cross', textures: { cross: free } })
 			parts.push({ when: { ...when, ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
 			if (!climbs) continue
@@ -94,7 +97,7 @@ function vanillaLook(name, p) {
 			] })
 			for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: turned(own(`block/${name}/held_${age}${suffix}`), y) })
 		}
-		asset(`models/item/${name}${suffix}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`block/${name}/free_2${suffix}`) } })
+		if (look === 'healthy') asset(`models/item/${name}${suffix}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`block/${name}/free_2${suffix}`) } })
 	}
 	for (const state of ['flower', 'pollinated', 'fruit']) parts.push({ when: { bloom: state }, apply: { model: own(`block/${p.genus}_${state}`) } })
 	asset(`blockstates/${name}`, { multipart: parts })
@@ -130,7 +133,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 function recipe(name, unlock, json) {
 	data(`recipe/${name}`, json)
@@ -138,13 +141,17 @@ function recipe(name, unlock, json) {
 }
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
 recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', ' B '], key: { B: 'minecraft:brick', D: 'minecraft:dirt' }, result: { id: own('planter') } })
+recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
+// Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
+recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
+recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
 // Cultivo in vitro: la unica forma de conseguir la Thai, como en la vida real.
 recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own('monstera_deliciosa'), 'minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:diamond'], result: { id: own('monstera_deliciosa_thai') } })
 
 // --- Mundo
 const wild = Object.entries(plants).filter(([, p]) => p.wild)
 data('worldgen/feature/wild_aroids', { type: 'minecraft:simple_block', to_place: { type: 'minecraft:weighted', entries: wild.flatMap(([name, p]) => {
-	const extra = { ...(p.habit === 'climber' || p.habit === 'shingle' ? { support: 'none' } : {}), ...(p.unstable ? { variegation: '1' } : {}), bloom: 'none' }
+	const extra = { ...(p.habit === 'climber' || p.habit === 'shingle' ? { support: 'none' } : {}), ...(p.unstable ? { variegation: '1' } : {}), bloom: 'none', look: 'healthy' }
 	return [1, 2, 3].map(age => ({ data: { id: own(name), properties: { ...extra, age: String(age) } }, weight: p.wild }))
 }) } })
 const spread = n => ({ type: 'minecraft:trapezoid', min: -n, max: n, plateau: 0 })
@@ -169,6 +176,12 @@ const texts = {
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
 	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['dry air: put water nearby', 'aire seco: pon agua cerca'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
 	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
+	'message.araceae.health.soggy': ['waterlogged: let it dry', 'encharcada: deja que se seque'], 'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
+	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
+	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
+	'message.araceae.tended': ['%s · water %s · vigour %s · %s', '%s · agua %s · vigor %s · %s'],
+	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
+	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }

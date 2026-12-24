@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/alocasia_reginula/free_0_yellow"
+	}
+}

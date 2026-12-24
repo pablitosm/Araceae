@@ -31,6 +31,7 @@ public final class SeedItem extends VarietyItem {
 		if (level instanceof ServerLevel serverLevel) {
 			var state = ModBlocks.PLANTS.get(variety(stack).sow(level.getRandom())).getStateForPlacement(context);
 			serverLevel.setBlock(pos, state, Block.UPDATE_ALL);
+			state.getBlock().setPlacedBy(serverLevel, pos, state, player, stack);
 			serverLevel.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 			serverLevel.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1, 1);
 			stack.consume(1, player);

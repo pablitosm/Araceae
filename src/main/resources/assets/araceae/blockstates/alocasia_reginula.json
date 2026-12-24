@@ -2,7 +2,8 @@
 	"multipart": [
 		{
 			"when": {
-				"age": "0"
+				"age": "0",
+				"look": "healthy"
 			},
 			"apply": {
 				"model": "araceae:block/alocasia_reginula/free_0"
@@ -10,7 +11,8 @@
 		},
 		{
 			"when": {
-				"age": "1"
+				"age": "1",
+				"look": "healthy"
 			},
 			"apply": {
 				"model": "araceae:block/alocasia_reginula/free_1"
@@ -18,7 +20,8 @@
 		},
 		{
 			"when": {
-				"age": "2"
+				"age": "2",
+				"look": "healthy"
 			},
 			"apply": {
 				"model": "araceae:block/alocasia_reginula/free_2"
@@ -26,10 +29,191 @@
 		},
 		{
 			"when": {
-				"age": "3"
+				"age": "3",
+				"look": "healthy"
 			},
 			"apply": {
 				"model": "araceae:block/alocasia_reginula/free_3"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_3_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_3_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_3_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_3_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested"
+			},
+			"apply": {
+				"model": "araceae:block/alocasia_reginula/free_3_infested"
 			}
 		},
 		{

@@ -9,6 +9,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -20,6 +21,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -31,6 +33,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -43,6 +46,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -55,6 +59,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -67,6 +72,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -79,6 +85,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -91,6 +98,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -103,6 +111,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -114,6 +123,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -125,6 +135,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -136,6 +147,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -147,6 +159,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -158,6 +171,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -169,6 +183,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -180,6 +195,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -191,6 +207,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -202,6 +219,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -213,6 +231,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -224,6 +243,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -235,6 +255,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -247,6 +268,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -259,6 +281,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -271,6 +294,7 @@
 						"support": "none",
 						"variegation": "1",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -281,6 +305,7 @@
 					"id": "araceae:philodendron_gloriosum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -291,6 +316,7 @@
 					"id": "araceae:philodendron_gloriosum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -301,6 +327,7 @@
 					"id": "araceae:philodendron_gloriosum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -312,6 +339,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -323,6 +351,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -334,6 +363,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -345,6 +375,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -356,6 +387,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -367,6 +399,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -377,6 +410,7 @@
 					"id": "araceae:anthurium_clarinervium",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -387,6 +421,7 @@
 					"id": "araceae:anthurium_clarinervium",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -397,6 +432,7 @@
 					"id": "araceae:anthurium_clarinervium",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -407,6 +443,7 @@
 					"id": "araceae:anthurium_warocqueanum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -417,6 +454,7 @@
 					"id": "araceae:anthurium_warocqueanum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -427,6 +465,7 @@
 					"id": "araceae:anthurium_warocqueanum",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -437,6 +476,7 @@
 					"id": "araceae:alocasia_reginula",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -447,6 +487,7 @@
 					"id": "araceae:alocasia_reginula",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -457,6 +498,7 @@
 					"id": "araceae:alocasia_reginula",
 					"properties": {
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},
@@ -468,6 +510,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "1"
 					}
 				},
@@ -479,6 +522,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "2"
 					}
 				},
@@ -490,6 +534,7 @@
 					"properties": {
 						"support": "none",
 						"bloom": "none",
+						"look": "healthy",
 						"age": "3"
 					}
 				},

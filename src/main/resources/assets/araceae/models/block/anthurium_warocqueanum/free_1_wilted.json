@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/anthurium_warocqueanum/free_1_wilted"
+	}
+}

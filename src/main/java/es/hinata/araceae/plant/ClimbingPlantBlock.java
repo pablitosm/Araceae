@@ -53,6 +53,16 @@ public class ClimbingPlantBlock extends PlantBlock {
 				|| level.getBlockState(pos.below()).is(this) && Support.find(level, pos, Support.NONE) != Support.NONE;
 	}
 
+	/** Los tramos comparten raiz. */
+	@Override
+	public BlockPos base(BlockGetter level, BlockPos pos) {
+		BlockPos base = pos;
+		while (level.getBlockState(base.below()).is(this)) {
+			base = base.below();
+		}
+		return base;
+	}
+
 	/** Agarrada crece por tramos de un bloque. */
 	@Override
 	public boolean isCramped(BlockState state, LevelReader level, BlockPos pos) {

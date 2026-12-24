@@ -240,6 +240,7 @@ public final class PlantTests {
 		player.setItemInHand(InteractionHand.MAIN_HAND, VarietyItem.of(ModItems.SEEDS, Variety.ALOCASIA_REGINULA, 2));
 		ModItems.SEEDS.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, ground(pos)));
 		helper.assertBlockPresent(plant(Variety.ALOCASIA_REGINULA), POS);
+		helper.assertTrue(((PlantBlockEntity) level.getBlockEntity(pos)).care().tended(), "a sown plant needs care");
 		helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "seeds left");
 		player.discard();
 		helper.succeed();
@@ -300,7 +301,7 @@ public final class PlantTests {
 	@GameTest
 	public void recipesAndWorldgenLoad(GameTestHelper helper) {
 		var server = helper.getLevel().getServer();
-		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai")) {
+		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "fungicide")) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
 		var features = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);

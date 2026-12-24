@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/monstera_deliciosa_albo/free_1_0_wilted"
+	}
+}

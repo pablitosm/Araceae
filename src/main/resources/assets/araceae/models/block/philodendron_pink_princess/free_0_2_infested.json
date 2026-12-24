@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/philodendron_pink_princess/free_0_2_infested"
+	}
+}

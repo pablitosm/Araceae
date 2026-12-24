@@ -239,3 +239,32 @@ export function bloom(rows, tones) {
 	;(rows === 'flower' ? flower : fruit).forEach((row, y) => [...row].forEach((ch, x) => ch !== '.' && image.set(x + 4, y, ch === 's' ? green.s : tones[ch])))
 	return image
 }
+
+// --- Aspectos de una planta mal cuidada, a partir de su dibujo sano.
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k))
+const noise = (x, y) => ((x * 73 + y * 151 + x * y * 31) % 97 + 97) % 97
+const paintLook = {
+	// Lacia y sin color.
+	wilted: (c, light) => mix(c, [60 + light * 90, 62 + light * 66, 32 + light * 40], 0.7),
+	yellow: (c, light) => mix(c, [120 + light * 125, 100 + light * 115, 28 + light * 50], 0.78),
+	// Puntas secas y calvas palidas.
+	burnt: (c, light, x, y, edge) => edge ? [112, 70, 36] : noise(x >> 1, y >> 1) < 30 ? [206, 178, 120] : c,
+	// Manchas pardas con cerco amarillo.
+	spotted: (c, light, x, y) => { const n = noise(x >> 1, y >> 1); return n < 24 ? ((x + y) % 3 ? [74, 44, 26] : [196, 176, 62]) : c },
+	// Punteado palido y borra blanca.
+	infested: (c, light, x, y) => { const n = noise(x, y); return n < 14 ? [240, 238, 228] : mix(c, [168, 166, 112], n % 2 ? 0.55 : 0.2) },
+}
+export const looks = ['healthy', ...Object.keys(paintLook)]
+
+/** droop: las hojas de fuera cuelgan. Solo sirve con la planta suelta; agarrada se descolocaria del tallo. */
+export function withLook(image, look, Image, droop) {
+	if (look === 'healthy') return image
+	const out = new Image(image.width, image.height), at = (x, y) => x < 0 || y < 0 || x >= image.width || y >= image.height ? 0 : image.data[(y * image.width + x) * 4 + 3]
+	for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
+		if (!at(x, y)) continue
+		const i = (y * image.width + x) * 4, c = [...image.data.subarray(i, i + 3)], light = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255
+		const edge = !at(x - 1, y) || !at(x + 1, y) || !at(x, y + 1), fall = look === 'wilted' && droop ? Math.floor(Math.abs(x - image.width / 2 + 0.5) / 3) : 0
+		out.set(x, Math.min(image.height - 1, y + fall), paintLook[look](c, light, x, y, edge))
+	}
+	return out
+}

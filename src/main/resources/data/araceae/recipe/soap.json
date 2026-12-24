@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:glass_bottle",
+		"minecraft:charcoal",
+		"minecraft:wheat_seeds"
+	],
+	"result": {
+		"id": "araceae:soap"
+	}
+}

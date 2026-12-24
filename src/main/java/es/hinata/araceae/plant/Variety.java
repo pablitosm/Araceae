@@ -34,7 +34,17 @@ public enum Variety {
 	ALOCASIA_REGINULA(Genus.ALOCASIA, Habit.ROSETTE, 6, 3, false),
 	EPIPREMNUM_AUREUM(Genus.EPIPREMNUM, Habit.CLIMBER, 3, 6, true);
 
-	public enum Genus { MONSTERA, PHILODENDRON, ANTHURIUM, ALOCASIA, EPIPREMNUM }
+	public enum Genus {
+		MONSTERA(9, 2), PHILODENDRON(9, 2), ANTHURIUM(9, 3), ALOCASIA(11, 3), EPIPREMNUM(7, 1);
+
+		private final int minLight;
+		private final int thirst;
+
+		Genus(int minLight, int thirst) {
+			this.minLight = minLight;
+			this.thirst = thirst;
+		}
+	}
 
 	private static final Map<String, Variety> BY_ID = Arrays.stream(values()).collect(Collectors.toMap(Variety::id, Function.identity()));
 	public static final Codec<Variety> CODEC = Codec.STRING.xmap(Variety::byId, Variety::id);
@@ -108,6 +118,16 @@ public enum Variety {
 
 	public boolean likesSun() {
 		return this.likesSun;
+	}
+
+	/** Luz con la que ya vive. Los cultivares variegados piden algo mas: tienen menos verde. */
+	public int minLight() {
+		return this.genus.minLight + (this.species == null ? 0 : 1);
+	}
+
+	/** Agua que gasta cada vez. */
+	public int thirst() {
+		return this.genus.thirst;
 	}
 
 	/** Su variegacion cambia de hoja en hoja y de esqueje en esqueje. */

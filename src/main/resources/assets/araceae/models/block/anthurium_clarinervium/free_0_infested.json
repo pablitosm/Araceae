@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/anthurium_clarinervium/free_0_infested"
+	}
+}

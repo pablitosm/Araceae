@@ -15,13 +15,34 @@ Las silvestres salen en selvas y, menos, en pantanos y manglares. Una variegada 
 
 ## Cuidados
 
-Clic derecho con la mano vacía dice la etapa de la planta y qué le falta.
+Las plantas que plantas tú dependen de ti. Las silvestres se cuidan solas, hasta que las riegas: entonces pasan a ser tuyas.
+Clic derecho con la mano vacía dice la etapa, el agua, el vigor y lo más urgente. Solo pasa el tiempo si la zona está cargada.
 
-- **Luz**: 9 o más. El sol directo frena a casi todas; la deliciosa verde y el poto lo aguantan.
-- **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad.
+- **Riego**: regadera (8 usos, se llena en cualquier agua) o frasco de agua. Entre 25 y 100 está bien; por debajo tiene sed y por encima se encharca. Bien regada aguanta de día y medio (Anthurium y Alocasia) a cuatro días (poto). La lluvia riega sin encharcar, y la maceta suelta antes lo que sobra.
+- **Luz**: mínimo 7 el poto, 9 Monstera, Philodendron y Anthurium, 11 la Alocasia; las variegadas, uno más.
+- **Sol directo**: quema de día, también a través del cristal, y casi el doble a las variegadas. Unas hojas encima bastan. La deliciosa verde y el poto lo aguantan.
+- **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad y les sale araña roja.
 - **Frío**: en biomas nevados, solo bajo techo.
 - **Suelo**: tierra o la maceta grande.
 - **Sitio**: las de hoja grande (deliciosa, erubescens, Pink Princess, melanochrysum, verrucosum, Splendid y warocqueanum), sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
+
+Con vigor bajo se pone amarilla y deja de crecer. A cero pierde un tramo o una etapa, y si ya era un esqueje se seca del todo.
+
+| Problema | Se ve | Por qué | Remedio |
+|---|---|---|---|
+| Sed | Mustia | Sin regar | Regar |
+| Raíz podrida | Amarilla | Encharcada | Tijeras |
+| Quemadura | Bordes marrones | Sol directo | Sombra |
+| Hongos | Manchas pardas | Lluvia en las hojas o poca luz | Fungicida o poda |
+| Araña roja | Punteado blanco | Aire seco | Jabón; con humedad se va sola |
+| Trips | Punteado blanco | Mala suerte | Jabón |
+| Cochinilla | Punteado blanco | Planta débil | Jabón |
+
+Hongos y plagas se contagian a 3 bloques. Un tratamiento protege algo más de un día.
+
+- **Regadera**: dos lingotes de cobre y un cubo.
+- **Jabón potásico**: frasco de cristal, carbón vegetal y semillas de trigo.
+- **Fungicida de cobre**: frasco de cristal, pepita de cobre y polvo de hueso.
 
 ## Crecer y multiplicar
 

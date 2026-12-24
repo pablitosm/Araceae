@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/big_cross",
+	"textures": {
+		"cross": "araceae:block/anthurium_warocqueanum/free_3_infested"
+	}
+}
