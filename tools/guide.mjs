@@ -47,8 +47,8 @@ export const guide = {
 	remedies: ['Remedies', 'Remedios'], 'remedies.text': [
 		'Soap: glass bottle, charcoal and wheat seeds.\n\nFungicide: glass bottle, copper nugget and bone meal.', 'Jabón: frasco, carbón vegetal y semillas de trigo.\n\nFungicida: frasco, pepita de cobre y polvo de hueso.'],
 	pots: ['Pots', 'Macetas'], 'pots.text': [
-		'Cuttings root twice as fast in a clear cup, and you can see the roots. Adults do not fit.\n\nPots start empty: fill them with substrate.\n\nIn small pots they do not climb or spread.',
-		'En un vasito arraigan el doble de rápido y se ven las raíces. Adultas no caben.\n\nLas macetas vienen vacías: llénalas de sustrato.\n\nEn las pequeñas ni trepan ni se extienden.'],
+		'Cuttings root twice as fast in a clear cup. Adults do not fit.\n\nOrchid pots have slots: more air and less rot. Other plants dry out in them.\n\nIn small pots they do not climb or spread.',
+		'En un vasito arraigan el doble de rápido. Adultas no caben.\n\nLas de orquídea tienen ranuras: más aire y menos pudrición. A las demás se les secan.\n\nEn las pequeñas ni trepan ni se extienden.'],
 	pot_recipes: ['Making pots', 'Hacer macetas'], 'pot_recipes.text': [
 		'Cup: 3 glass panes.\nTerracotta: a flower pot. Dye it any colour.\nBasket: 5 bamboo.\n\nWhite pot plus...\nface: ink sac\nleaf: vine\ntile: lapis lazuli\nstand: 2 sticks',
 		'Vasito: 3 paneles de cristal.\nBarro: una maceta. Se tiñe.\nCesta: 5 bambúes.\n\nMaceta blanca y...\ncarita: saco de tinta\nhoja: enredadera\nazulejo: lapislázuli\npatas: 2 palos'],

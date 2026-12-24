@@ -1,30 +1,21 @@
 package es.hinata.araceae.plant;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Vasito transparente para esquejes: se ven las raices, arraigan antes, pero no caben de adultas. */
-public final class CupBlock extends PotBlock {
-	/** Sin planta, y luego segun crece. */
-	public static final IntegerProperty ROOTS = IntegerProperty.create("roots", 0, 3);
+/** Vasito transparente para esquejes, la mas pequena de todas: arraigan antes, pero no caben de adultas. */
+public final class CupBlock extends ClearPotBlock {
+	/** Lo que baja aqui la planta, en pixeles. */
+	public static final int CUP_SINK = 10;
+	private static final VoxelShape CUP = Block.column(6, 0, 8);
 
 	public CupBlock(BlockBehaviour.Properties properties) {
-		super(true, properties);
-		this.registerDefaultState(this.defaultBlockState().setValue(ROOTS, 0));
-	}
-
-	@Override
-	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		super.createBlockStateDefinition(builder);
-		builder.add(ROOTS);
+		super(properties);
 	}
 
 	@Override
@@ -33,8 +24,12 @@ public final class CupBlock extends PotBlock {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side,
-			BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
-		return side != Direction.UP ? state : state.setValue(ROOTS, neighbour.getBlock() instanceof PlantBlock ? Math.min(3, neighbour.getValue(PlantBlock.AGE) + 1) : 0);
+	public int sink() {
+		return CUP_SINK;
+	}
+
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return CUP;
 	}
 }

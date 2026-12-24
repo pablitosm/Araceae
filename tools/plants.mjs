@@ -8,7 +8,7 @@ import { orchids } from './orchids.mjs'
 import { fills, hollow, items as pottingItems, pottingArt, tables, texts as pottingTexts } from './potting.mjs'
 import { homes, places, trader } from './wild.mjs'
 import { Image } from './png.mjs'
-import { cup, pots } from './pots.mjs'
+import { clearPots, pots, rooted, roots } from './pots.mjs'
 import { houseplants, leafy, orchidBloom, paradise } from './houseplants.mjs'
 import { vanilla } from './vanilla.mjs'
 import { bloom, looks, piece, sprites as aroids, withLook } from './sprites.mjs'
@@ -363,12 +363,12 @@ asset('blockstates/drip_tank', { variants: Object.fromEntries(Array.from({ lengt
 asset('items/drip_tank', { model: { type: 'minecraft:model', model: own('block/drip_tank_2') } })
 data('loot_table/blocks/drip_tank', { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own('drip_tank'))] }] })
 
-// La planta seca de las macetas; en las pequenas, 7 pixeles mas abajo.
-for (const [model, down] of [['dead_plant', 0], ['low_dead_plant', 7]]) asset(`models/block/${model}`, { ambientocclusion: false, textures: { cross: 'minecraft:block/dead_bush', particle: '#cross' }, elements: [
+// La planta seca de las macetas; en las pequenas, 7 pixeles mas abajo, y 10 en el vasito.
+for (const [model, down] of [['dead_plant', 0], ['low_dead_plant', 7], ['cup_dead_plant', 10]]) asset(`models/block/${model}`, { ambientocclusion: false, textures: { cross: 'minecraft:block/dead_bush', particle: '#cross' }, elements: [
 	{ from: [0.8, -down, 8], to: [15.2, 16 - down, 8], rotation: { origin: [8, 8, 8], axis: 'y', angle: 45, rescale: true }, shade: false, faces: { north: { uv: [0, 0, 16, 16], texture: '#cross' }, south: { uv: [0, 0, 16, 16], texture: '#cross' } } },
 	{ from: [8, -down, 0.8], to: [8, 16 - down, 15.2], rotation: { origin: [8, 8, 8], axis: 'y', angle: 45, rescale: true }, shade: false, faces: { west: { uv: [0, 0, 16, 16], texture: '#cross' }, east: { uv: [0, 0, 16, 16], texture: '#cross' } } },
 ] })
-asset('blockstates/dead_plant', { variants: { 'sunk=false': { model: own('block/dead_plant') }, 'sunk=true': { model: own('block/low_dead_plant') } } })
+asset('blockstates/dead_plant', { variants: { 'cup=false,sunk=false': { model: own('block/dead_plant') }, 'cup=false,sunk=true': { model: own('block/low_dead_plant') }, 'cup=true': { model: own('block/cup_dead_plant') } } })
 data('loot_table/blocks/dead_plant', { type: 'minecraft:block', pools: [{ rolls: { type: 'minecraft:uniform', min: 0, max: 2 }, entries: [drop('minecraft:stick')] }] })
 
 // Macetas bonitas
@@ -381,16 +381,20 @@ for (const [name, pot] of Object.entries(pots)) {
 	asset(`models/item/${name}`, { parent: own(`block/${name}`), ...(!pot.wood && { display: shown }) })
 	filled(name, pot.wood ? 'tall' : 'small'); itself(name)
 }
-texture('block/pot/clear_cup', cup.plastic)
-for (const [fill, image] of Object.entries(fills)) [0, 1, 2, 3].forEach(i => {
-	const rooted = cup.rooted(i, image); texture(`block/pot/roots_${fill}_${i}`, rooted)
-	asset(`models/block/clear_cup_${fill}_${i}`, { parent: own('block/clear_cup_0'), textures: { roots: own(`block/pot/roots_${fill}_${i}`) } })
-})
-asset('models/block/clear_cup_empty', { parent: 'minecraft:block/block', textures: { plastic: own('block/pot/clear_cup'), particle: '#plastic' }, elements: cup.elements.slice(1) })
-cup.roots.forEach((image, i) => { texture(`block/pot/roots_${i}`, image); asset(`models/block/clear_cup_${i}`, { parent: 'minecraft:block/block', textures: { roots: own(`block/pot/roots_${i}`), plastic: own('block/pot/clear_cup'), particle: '#roots' }, elements: cup.elements }) })
-asset('models/item/clear_cup', { parent: own('block/clear_cup_empty'), display: shown })
-asset('blockstates/clear_cup', { variants: Object.fromEntries(['plain', 'empty', ...Object.keys(fills)].flatMap(fill => cup.roots.map((_, i) => [`fill=${fill},roots=${i}`, { model: own(`block/clear_cup_${fill === 'plain' ? i : fill === 'empty' ? 'empty' : `${fill}_${i}`}`) }]))) }); itself('clear_cup')
-const allPots = ['clear_cup', ...Object.keys(pots)]
+texture('block/pot/void', hollow)
+roots.forEach((image, i) => texture(`block/pot/roots_${i}`, image))
+for (const [fill, image] of Object.entries(fills)) [0, 1, 2, 3].forEach(i => texture(`block/pot/roots_${fill}_${i}`, rooted(i, image)))
+for (const [name, pot] of Object.entries(clearPots)) {
+	if (pot.texture) texture(`block/pot/${name}`, pot.texture)
+	const outer = pot.wood ?? own(`block/pot/${name}`), model = image => ({ parent: 'minecraft:block/block', textures: { roots: own(`block/pot/${image}`), outer, particle: '#outer' }, elements: [pot.inner, ...pot.outer] })
+	const inside = ['plain', ...Object.keys(fills)].flatMap(fill => roots.map((_, i) => [fill, i, fill === 'plain' ? `${i}` : `${fill}_${i}`]))
+	for (const [, , image] of inside) asset(`models/block/${name}_${image}`, model(`roots_${image}`))
+	asset(`models/block/${name}_empty`, pot.dark ? model('void') : { parent: 'minecraft:block/block', textures: { outer, particle: '#outer' }, elements: pot.outer })
+	asset(`models/item/${name}`, { parent: own(`block/${name}_empty`), display: pot.scale ? { ...shown, gui: { ...shown.gui, translation: [0, 3.5, 0], scale: [pot.scale, pot.scale, pot.scale] } } : shown })
+	asset(`blockstates/${name}`, { variants: Object.fromEntries([...inside.map(([fill, i, image]) => [`fill=${fill},roots=${i}`, { model: own(`block/${name}_${image}`) }]), ...roots.map((_, i) => [`fill=empty,roots=${i}`, { model: own(`block/${name}_empty`) }])]) })
+	itself(name)
+}
+const allPots = [...Object.keys(clearPots), ...Object.keys(pots)]
 
 // La mesa, el saquito de sustrato y la planta que se lleva en la mano: la maceta debajo y la planta encima.
 for (const [part, model] of Object.entries(tables)) asset(`models/block/potting_table_${part}`, model)
@@ -404,7 +408,9 @@ asset('items/substrate', { model: { type: 'minecraft:model', model: own('item/su
 const hand = (lift, scale) => ({ firstperson_righthand: { rotation: [0, 25, 0], translation: [0, 1 + lift, 0], scale: [scale, scale, scale] }, thirdperson_righthand: { rotation: [0, 0, 0], translation: [0, 3 + lift, 1], scale: [scale, scale, scale] } })
 const low = { ...hand(0, 0.4), gui: { rotation: [30, 225, 0], translation: [0, -2.5, 0], scale: [0.62, 0.62, 0.62] }, ground: { translation: [0, 1, 0], scale: [0.35, 0.35, 0.35] }, fixed: { translation: [0, -2, 0], scale: [0.6, 0.6, 0.6] } }
 const high = { ...hand(4.5, 0.55), gui: { translation: [0, 3, 0], scale: [0.8, 0.8, 0.8] }, ground: { translation: [0, 5, 0], scale: [0.4, 0.4, 0.4] }, fixed: { translation: [0, 4, 0], scale: [0.7, 0.7, 0.7] } }
-for (const name of ['planter', ...allPots]) asset(`models/item/held/${name}`, { parent: own(`block/${name === 'clear_cup' ? 'clear_cup_1' : name}`), display: low })
+/** El vasito, mas arriba, para que la planta le llegue. */
+const raised = lift => Object.fromEntries(Object.entries(low).map(([place, t]) => [place, { ...t, translation: [t.translation[0], t.translation[1] + lift * t.scale[1], t.translation[2]] }]))
+for (const name of ['planter', ...allPots]) asset(`models/item/held/${name}`, { parent: own(`block/${clearPots[name] ? `${name}_1` : name}`), display: clearPots[name]?.lift ? raised(clearPots[name].lift) : low })
 asset('models/item/held/roots', { parent: 'minecraft:item/generated', textures: { layer0: own('item/roots') }, display: { firstperson_righthand: { rotation: [0, 25, 0], translation: [0, 4.5, 0], scale: [0.55, 0.55, 0.55] }, thirdperson_righthand: { translation: [0, 7.5, 1], scale: [0.55, 0.55, 0.55] } } })
 for (const [name, p] of Object.entries(plants)) asset(`models/item/held/${name}`, { parent: own(`item/${name}${p.unstable ? '_1' : ''}`), display: high })
 const picked = (index, names, fallback) => ({ type: 'minecraft:select', property: 'minecraft:custom_model_data', index, cases: names.map(name => ({ when: name, model: { type: 'minecraft:model', model: own(`item/held/${name}`) } })), fallback: { type: 'minecraft:model', model: own(`item/held/${fallback}`) } })
@@ -421,6 +427,9 @@ recipe('plant_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shap
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
 const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
 recipe('clear_cup', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['G G', ' G '], key: { G: 'minecraft:glass_pane' }, result: { id: own('clear_cup'), count: 4 } })
+recipe('orchid_pot', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['G G', 'GGG'], key: { G: 'minecraft:glass_pane' }, result: { id: own('orchid_pot'), count: 2 } })
+shapeless('orchid_ceramic_pot', [own('white_pot'), 'minecraft:flint'])
+recipe('orchid_basket', 'minecraft:string', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' T ', 'S S', 'SSS'], key: { T: 'minecraft:string', S: 'minecraft:stick' }, result: { id: own('orchid_basket') } })
 shapeless('terracotta_pot', ['minecraft:flower_pot'])
 for (const [name, pot] of Object.entries(pots)) if (pot.dye) shapeless(name, ['#araceae:dyeable_pots', `minecraft:${pot.dye}_dye`])
 shapeless('face_pot', [own('white_pot'), 'minecraft:ink_sac']); shapeless('leaf_pot', [own('white_pot'), 'minecraft:vine']); shapeless('tile_pot', [own('white_pot'), 'minecraft:lapis_lazuli'])
@@ -520,6 +529,7 @@ const texts = {
 	'gui.araceae.album.missing': ['%s. %s', '%s. %s'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
+for (const [name, pot] of Object.entries(clearPots)) if (pot.en) texts[`block.araceae.${name}`] = [pot.en, pot.es]
 for (const [name, pot] of Object.entries(pots)) texts[`block.araceae.${name}`] = [pot.en, pot.es]
 for (const [key, text] of Object.entries(guide)) texts[`guide.araceae.${key}`] = text
 for (const [name, p] of Object.entries(plants)) {

@@ -512,6 +512,63 @@ public final class SoilTests {
 		helper.succeed();
 	}
 
+	/** Las macetas de orquidea dan aire y escurren antes; a las demas plantas se les secan. */
+	@GameTest
+	public void orchidPotsBreathe(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		int slotted = 0;
+		for (PotBlock pot : pots()) {
+			slotted += pot.slotted() ? 1 : 0;
+			for (Variety variety : Variety.values()) {
+				helper.setBlock(POS, Blocks.AIR);
+				helper.setBlock(POT, pot);
+				helper.setBlock(POS, plant(variety).defaultBlockState().setValue(PlantBlock.AGE, pot.maxAge()));
+				// Con su propio sustrato van bien en todas, y si solo le falta un poco de aire, solo en estas.
+				PotBlock.fill(level, pos.below(), variety.soil().recipe(), 0);
+				helper.assertValueEqual(plant(variety).fit(level, pos), Soil.Fit.GOOD, variety + " in " + pot);
+			}
+			var bark = Soil.ORCHID.recipe();
+			int packed = 0;
+			while (packed < Mix.MAX_WEAR && Soil.fit(Variety.CATTLEYA_LABIATA, 3, bark, packed) == Soil.Fit.GOOD) {
+				packed++;
+			}
+			helper.setBlock(POS, plant(Variety.CATTLEYA_LABIATA).defaultBlockState().setValue(PlantBlock.AGE, pot.maxAge()));
+			PotBlock.fill(level, pos.below(), bark, packed);
+			helper.assertValueEqual(plant(Variety.CATTLEYA_LABIATA).fit(level, pos), pot.slotted() ? Soil.Fit.GOOD : Soil.Fit.PACKED, "old bark in " + pot);
+		}
+		helper.assertValueEqual(slotted, 3, "orchid pots");
+		var random = RandomSource.create(5);
+		for (Variety variety : Variety.values()) {
+			int[] left = new int[2];
+			int[] spilled = new int[2];
+			for (int i = 0; i < 2; i++) {
+				var site = new Care.Site(Health.GOOD, false, true, true, Soil.Fit.GOOD, i == 1);
+				var care = new Care(variety);
+				care.step(site, variety, random);
+				left[i] = care.water();
+				care.water(Care.MAX_WATER);
+				care.step(site, variety, random);
+				spilled[i] = care.water();
+			}
+			helper.assertTrue(variety.group() == Variety.Group.ORCHID ? left[1] == left[0] : left[1] < left[0], variety + " drinks " + left[0] + " and " + left[1]);
+			helper.assertTrue(spilled[1] < spilled[0], variety + " drains " + spilled[0] + " and " + spilled[1]);
+		}
+		// El vasito es mas pequeno y la planta baja con el, tambien seca.
+		var cup = ModBlocks.POTS.get("clear_cup");
+		var orchidPot = ModBlocks.POTS.get("orchid_pot");
+		helper.assertTrue(cup.sink() > orchidPot.sink(), "the cup is not smaller");
+		for (PotBlock pot : new PotBlock[] {cup, orchidPot}) {
+			helper.setBlock(POS, Blocks.AIR);
+			helper.setBlock(POT, pot);
+			helper.setBlock(POS, plant(Variety.EPIPREMNUM_AUREUM).defaultBlockState().setValue(PlantBlock.SUNK, true));
+			helper.assertValueEqual((int) Math.round(level.getBlockState(pos).getShape(level, pos).min(Direction.Axis.Y) * -16), pot.sink(), "a plant in " + pot);
+			helper.setBlock(POS, ModBlocks.DEAD_PLANT.in(pot));
+			helper.assertValueEqual((int) Math.round(level.getBlockState(pos).getShape(level, pos).min(Direction.Axis.Y) * -16), pot.sink(), "a dead plant in " + pot);
+		}
+		helper.succeed();
+	}
+
 	private static int tablesOnTheFloor(GameTestHelper helper) {
 		var items = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(5)).stream().filter(item -> item.isAlive() && item.getItem().is(ModItems.POTTING_TABLE)).toList();
 		int count = items.stream().mapToInt(item -> item.getItem().getCount()).sum();

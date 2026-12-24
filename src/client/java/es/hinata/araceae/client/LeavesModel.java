@@ -137,7 +137,7 @@ public final class LeavesModel implements BlockStateModel {
 		int[] leaves = plant.leaves(saved, state, pos);
 		if (support == Support.NONE) {
 			int walls = walls(level, pos) | (state.getValue(PlantBlock.AGE) == PlantBlock.ADULT && plant.variety().tall() ? walls(level, pos.above()) : 0);
-			int down = state.getValue(PlantBlock.SUNK) ? -PotBlock.SINK : 0;
+			int down = state.getValue(PlantBlock.SUNK) ? -PotBlock.sink(level, pos) : 0;
 			for (int leaf : leaves) {
 				this.loose(emitter, leaf, look, turn, down, walls);
 			}

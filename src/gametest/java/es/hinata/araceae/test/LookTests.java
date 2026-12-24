@@ -623,8 +623,25 @@ public final class LookTests implements FabricClientGameTest {
 		context.waitTicks(20);
 		context.takeScreenshot("pots_filled");
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		// Las de orquidea: vacias, con corteza y con su planta, al lado de un vasito.
+		String[] orchidPots = {"orchid_pot", "orchid_ceramic_pot", "orchid_basket", "clear_cup"};
+		String[] orchids = {"phalaenopsis_schilleriana[age=3,bloom=flower]", "cattleya_labiata[age=3,bloom=flower]", "vanda_coerulea[age=3,bloom=flower]", "phalaenopsis_amabilis[age=1]"};
+		for (int i = 0; i < orchidPots.length; i++) {
+			server.runCommand("setblock %d -60 2 araceae:%s[fill=empty]".formatted(2 - i, orchidPots[i]));
+			server.runCommand("setblock %d -60 4 araceae:%s[fill=bark]".formatted(2 - i, orchidPots[i]));
+			server.runCommand("setblock %d -59 4 araceae:%s".formatted(2 - i, orchids[i]));
+		}
+		server.runCommand("tp @a 1 -59.6 0.2 0 30");
+		context.waitTicks(20);
+		context.takeScreenshot("orchid_pots");
 		server.runCommand("clear @a");
-		String[] moved = {"cattleya_labiata terracotta_pot", "monstera_deliciosa planter", "ficus_lyrata stand_pot", "aloe_vera face_pot", "ludisia_discolor roots", "epipremnum_aureum clear_cup"};
+		server.runCommand("fill -4 -60 2 4 -60 2 air");
+		server.runCommand("tp @a 1 -60 1.6 0 32");
+		context.waitTicks(20);
+		context.takeScreenshot("orchid_pots_near");
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("clear @a");
+		String[] moved = {"cattleya_labiata terracotta_pot", "monstera_deliciosa planter", "ficus_lyrata stand_pot", "aloe_vera face_pot", "ludisia_discolor roots", "epipremnum_aureum clear_cup", "phalaenopsis_schilleriana orchid_pot", "cattleya_labiata orchid_ceramic_pot", "vanda_coerulea orchid_basket"};
 		for (String each : moved) {
 			String[] parts = each.split(" ");
 			server.runCommand("give @a araceae:planted[custom_model_data={strings:[\"%s\",\"%s\"]}]".formatted(parts[1], parts[0]));
@@ -695,8 +712,8 @@ public final class LookTests implements FabricClientGameTest {
 		String[] plants = {"monstera_deliciosa", "alocasia_reginula", "anthurium_clarinervium", "epipremnum_aureum", "philodendron_pink_princess", "philodendron_gloriosum", "monstera_adansonii", "monstera_deliciosa_albo"};
 		int i = 0;
 		for (String pot : ModBlocks.POTS.keySet()) {
-			int x = 6 - i % 12;
-			int z = i < 12 ? front : back;
+			int x = 6 - i % 13;
+			int z = i < 13 ? front : back;
 			server.runCommand("setblock %d -60 %d araceae:%s".formatted(x, z, pot));
 			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]{tended:1b,water:70,vigor:100}".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
 			i++;

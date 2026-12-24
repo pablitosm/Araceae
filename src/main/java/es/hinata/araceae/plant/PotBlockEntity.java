@@ -40,7 +40,7 @@ public final class PotBlockEntity extends BlockEntity {
 	}
 
 	public Soil.Fit fit(Variety plant, int age) {
-		return this.mix == null ? Soil.Fit.GOOD : Soil.fit(plant, age, this.mix, this.wear);
+		return this.mix == null ? Soil.Fit.GOOD : Soil.fit(plant, age, this.mix, this.wear, this.getBlockState().getBlock() instanceof PotBlock pot && pot.slotted());
 	}
 
 	@Override

@@ -1,10 +1,13 @@
 {
 	"variants": {
-		"sunk=false": {
+		"cup=false,sunk=false": {
 			"model": "araceae:block/dead_plant"
 		},
-		"sunk=true": {
+		"cup=false,sunk=true": {
 			"model": "araceae:block/low_dead_plant"
+		},
+		"cup=true": {
+			"model": "araceae:block/cup_dead_plant"
 		}
 	}
 }

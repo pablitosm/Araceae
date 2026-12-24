@@ -81,6 +81,9 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	private static final VoxelShape[] SUNK_SHAPES = {Block.column(8, -PotBlock.SINK, 3), Block.column(12, -PotBlock.SINK, 4), Block.column(14, -PotBlock.SINK, 8), Block.column(16, -PotBlock.SINK, 9)};
 
+	/** En el vasito solo caben hasta jovenes. */
+	private static final VoxelShape[] CUP_SHAPES = {Block.column(8, -CupBlock.CUP_SINK, 1), Block.column(12, -CupBlock.CUP_SINK, 2), Block.column(14, -CupBlock.CUP_SINK, 5), Block.column(16, -CupBlock.CUP_SINK, 6)};
+
 	protected final Variety variety;
 
 	public PlantBlock(Variety variety, BlockBehaviour.Properties properties) {
@@ -105,7 +108,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return (state.getValue(SUNK) ? SUNK_SHAPES : SHAPES)[state.getValue(AGE)];
+		return (!state.getValue(SUNK) ? SHAPES : PotBlock.sink(level, pos) == CupBlock.CUP_SINK ? CUP_SHAPES : SUNK_SHAPES)[state.getValue(AGE)];
 	}
 
 	@Override
@@ -193,9 +196,10 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	/** Pasa el tiempo para una planta cultivada: bebe, enferma, contagia y, si no puede mas, se va secando. */
 	private void age(PlantBlockEntity plant, Health health, ServerLevel level, BlockPos pos, RandomSource random) {
 		Care care = plant.care();
-		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), level.getBlockState(pos.below()).getBlock() instanceof PotBlock, this.fit(level, pos));
-		if (level.getBlockEntity(pos.below()) instanceof PotBlockEntity pot) {
-			pot.age();
+		var pot = level.getBlockState(pos.below()).getBlock() instanceof PotBlock found ? found : null;
+		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), pot != null, this.fit(level, pos), pot != null && pot.slotted());
+		if (level.getBlockEntity(pos.below()) instanceof PotBlockEntity substrate) {
+			substrate.age();
 		}
 		boolean alive = care.step(site, this.variety, random);
 		if (alive && care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {

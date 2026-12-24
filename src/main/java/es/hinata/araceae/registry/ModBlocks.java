@@ -6,6 +6,7 @@ import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.DeadPlantBlock;
 import es.hinata.araceae.plant.DripTankBlock;
 import es.hinata.araceae.plant.MossPoleBlock;
+import es.hinata.araceae.plant.OrchidPotBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
 import es.hinata.araceae.plant.PotBlock;
@@ -48,6 +49,10 @@ public final class ModBlocks {
 
 	static {
 		POTS.put("clear_cup", register("clear_cup", Blocks.FLOWER_POT, properties -> new CupBlock(properties.sound(BlockSoundSets.GLASS))));
+		for (String name : new String[] {"orchid_pot", "orchid_ceramic_pot", "orchid_basket"}) {
+			var sound = name.equals("orchid_pot") ? BlockSoundSets.GLASS : name.equals("orchid_basket") ? BlockSoundSets.SCAFFOLDING : BlockSoundSets.DECORATED_POT;
+			POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new OrchidPotBlock(properties.sound(sound))));
+		}
 		pot("terracotta_pot", true, BlockSoundSets.DECORATED_POT);
 		for (DyeColor color : DyeColor.values()) {
 			pot(color.getSerializedName() + "_pot", true, BlockSoundSets.DECORATED_POT);

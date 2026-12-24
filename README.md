@@ -187,6 +187,8 @@ use a fresh bag on the pot to renew it. The plant meter tells you how it is doin
 ![A shelf with plants in clear cups, painted, glazed, terracotta and wicker pots, and pots on wooden stands](docs/pots.png)
 
 - **Clear nursery cups** for cuttings: they root twice as fast and you can watch the roots grow. Adults do not fit.
+- **Orchid pots**, with slots: clear plastic, glazed ceramic or a basket of wooden slats. You see the roots, more air gets in and extra water
+  drains twice as fast, so orchids rot less and their bark lasts longer. Other plants dry out in them.
 - **Small pots**: terracotta, glazed in 16 colours, a sleepy face, a painted leaf, tiles and wicker.
 - **Big ones**: the planter and the pot on a stand, for climbers with a moss pole.
 
@@ -234,6 +236,9 @@ They are all in the recipe book of the game.
 | **Perlite** | Smelt gravel |
 | **Planter** | 5 bricks |
 | **Clear cup** | 3 glass panes |
+| **Clear orchid pot** | 5 glass panes give 2 |
+| **Ceramic orchid pot** | White pot and flint |
+| **Slatted orchid basket** | 5 sticks and string |
 | **Terracotta pot** | A flower pot. Add any dye to glaze it |
 | **Face, leaf or tile pot** | White pot and an ink sac, a vine or lapis lazuli |
 | **Wicker basket** | 5 bamboo |

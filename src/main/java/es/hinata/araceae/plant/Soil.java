@@ -32,6 +32,9 @@ public enum Soil {
 		}
 	}
 
+	/** El aire de mas que entra por las ranuras de una maceta de orquidea. */
+	public static final int SLOTS_AIR = 12;
+
 	private final Mix recipe;
 	private final int minWater;
 	private final int maxWater;
@@ -65,12 +68,20 @@ public enum Soil {
 	}
 
 	public Fit fit(Mix mix, int wear) {
-		return mix.air(wear) < this.minAir ? Fit.PACKED : mix.water() > this.maxWater ? Fit.WET : mix.water() < this.minWater ? Fit.DRY : Fit.GOOD;
+		return this.fit(mix, wear, false);
+	}
+
+	private Fit fit(Mix mix, int wear, boolean slotted) {
+		return mix.air(wear) + (slotted ? SLOTS_AIR : 0) < this.minAir ? Fit.PACKED : mix.water() > this.maxWater ? Fit.WET : mix.water() < this.minWater ? Fit.DRY : Fit.GOOD;
 	}
 
 	/** Un esqueje se conforma con el de enraizar o con el suyo de adulta. */
 	public static Fit fit(Variety plant, int age, Mix mix, int wear) {
-		Fit fit = plant.soil().fit(mix, wear);
-		return age < 2 && ROOTING.fit(mix, wear) == Fit.GOOD ? Fit.GOOD : fit;
+		return fit(plant, age, mix, wear, false);
+	}
+
+	public static Fit fit(Variety plant, int age, Mix mix, int wear, boolean slotted) {
+		Fit fit = plant.soil().fit(mix, wear, slotted);
+		return age < 2 && ROOTING.fit(mix, wear, slotted) == Fit.GOOD ? Fit.GOOD : fit;
 	}
 }

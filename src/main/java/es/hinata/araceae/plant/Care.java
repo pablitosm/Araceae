@@ -23,7 +23,11 @@ public final class Care {
 	private static final int SHIELD = 20;
 
 	/** Lo que le llega de fuera. */
-	public record Site(Health health, boolean rain, boolean day, boolean drains, Soil.Fit soil) {
+	public record Site(Health health, boolean rain, boolean day, boolean drains, Soil.Fit soil, boolean slotted) {
+		public Site(Health health, boolean rain, boolean day, boolean drains, Soil.Fit soil) {
+			this(health, rain, day, drains, soil, false);
+		}
+
 		public Site(Health health, boolean rain, boolean day, boolean drains) {
 			this(health, rain, day, drains, Soil.Fit.GOOD);
 		}
@@ -123,9 +127,9 @@ public final class Care {
 			this.water = Math.max(this.water, Math.min(Math.min(RAIN_LIMIT, this.soggy), this.water + 15));
 			return;
 		}
-		int used = variety.thirst() + (site.health() == Health.DRY || burning ? 1 : 0) + (site.soil() == Soil.Fit.DRY ? 2 : 0);
+		int used = variety.thirst() + (site.health() == Health.DRY || burning ? 1 : 0) + (site.soil() == Soil.Fit.DRY ? 2 : 0) + (site.slotted() && variety.group() != Variety.Group.ORCHID ? 1 : 0);
 		// La maceta suelta lo que sobra; la tierra tarda.
-		this.water = Math.max(0, this.water - (this.water > this.soggy && site.drains() && !site.soil().stifles() ? used + 12 : used));
+		this.water = Math.max(0, this.water - (this.water > this.soggy && site.drains() && !site.soil().stifles() ? used + (site.slotted() ? 24 : 12) : used));
 		this.rested |= this.water < REST;
 	}
 

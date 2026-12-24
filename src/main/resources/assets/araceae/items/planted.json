@@ -22,6 +22,27 @@
 						}
 					},
 					{
+						"when": "orchid_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/orchid_pot"
+						}
+					},
+					{
+						"when": "orchid_ceramic_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/orchid_ceramic_pot"
+						}
+					},
+					{
+						"when": "orchid_basket",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/orchid_basket"
+						}
+					},
+					{
 						"when": "terracotta_pot",
 						"model": {
 							"type": "minecraft:model",

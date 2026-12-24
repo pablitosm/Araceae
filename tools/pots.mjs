@@ -1,4 +1,4 @@
-// Macetas pequenas: texturas y modelos. Miden 10x9; la planta baja 7 pixeles para entrar (PotBlock.SINK).
+// Macetas pequenas: texturas y modelos. Miden 10x9; la planta baja 7 pixeles para entrar (PotBlock.SINK), y 10 en el vasito.
 import { Image, rgb } from './png.mjs'
 
 const GLAZES = { white: '#eceae2', orange: '#e08a3c', magenta: '#c25aa8', light_blue: '#86c5dc', yellow: '#ecc64c', lime: '#9cc850', pink: '#eea6b8', gray: '#5c6266', light_gray: '#b4b6b0', cyan: '#3a9a9c', purple: '#8458a8', blue: '#3f5aa6', brown: '#8a5f42', green: '#5c7c40', red: '#b84440', black: '#2e2d33' }
@@ -29,11 +29,11 @@ function weave() {
 	for (let y = 7; y < 16; y++) for (let x = 3; x < 13; x++) image.set(x, y, shade('#c79a5c', y === 7 || y === 15 ? 0.72 : ((x >> 1) + y) % 2 ? 1.08 : 0.82))
 	return image
 }
-/** Vaso de plastico: casi invisible, con brillos y aros. */
-function plastic() {
-	const image = new Image(16, 16)
-	for (let y = 6; y < 16; y++) for (let x = 4; x < 12; x++) {
-		const bright = x === 5 && y > 7, line = y === 6 || y === 9 || y === 15 || x === 4 || x === 11
+/** Plastico: casi invisible, con brillos y aros. */
+function plastic(x0, y0) {
+	const image = new Image(16, 16), x1 = 15 - x0
+	for (let y = y0; y < 16; y++) for (let x = x0; x <= x1; x++) {
+		const bright = x === x0 + 1 && y > y0 + 1, line = y === y0 || y === y0 + 3 || y === 15 || x === x0 || x === x1
 		image.set(x, y, bright ? [255, 255, 255, 190] : line ? [226, 240, 246, 150] : [214, 232, 240, 45])
 	}
 	return image
@@ -67,7 +67,35 @@ pots.stand_pot = { en: 'Pot on a Stand', es: 'Maceta con patas', side: side('#ec
 	...[[2, 2], [13, 2], [2, 13], [13, 13]].map(([x, z]) => leg(x, z)), box([2, 5, 7.5], [14, 6, 8.5], '#wood', [2, 7, 14, 8]), box([7.5, 5, 2], [8.5, 6, 14], '#wood', [2, 7, 14, 8]),
 	box([4, 6, 4], [12, 7, 12], '#side', [4, 15, 12, 16]), box([3, 7, 3], [13, 16, 13], '#side', [3, 7, 13, 16], '#top')] }
 
-export const cup = { plastic: plastic(), rooted, roots: [0, 1, 2, 3].map(level => rooted(level)), elements: [
-	box([4.5, 0.5, 4.5], [11.5, 9, 11.5], '#roots', [4.5, 7, 11.5, 15.5]),
-	{ from: [4, 0, 4], to: [12, 10, 12], faces: Object.fromEntries(['north', 'south', 'east', 'west', 'down'].map(f => [f, { uv: f === 'down' ? [5, 10, 6, 11] : [4, 6, 12, 16], texture: '#plastic' }])) },
-] }
+/** Le abre ranuras, con el canto mas claro a la izquierda. */
+function slots(image, columns, from, to, rim) {
+	for (const x of columns) for (let y = from; y <= to; y++) { image.set(x, y, [0, 0, 0, 0]); if (rim) image.set(x - 1, y, rim) }
+	return image
+}
+function ceramic(color) {
+	const image = new Image(16, 16)
+	for (let y = 6; y < 16; y++) for (let x = 3; x < 13; x++) image.set(x, y, shade(color, y === 6 ? 1.14 : y === 7 ? 0.94 : y === 8 ? 0.8 : x === 5 ? 1.1 : x > 9 ? 0.86 : y > 14 ? 0.82 : 1))
+	return slots(image, [6, 9], 10, 13)
+}
+const outer = (from, to, texture) => ({ from, to, faces: Object.fromEntries(['north', 'south', 'east', 'west', 'down'].map(f => [f, { uv: f === 'down' ? [from[0], 15, to[0], 16] : [from[0], 16 - to[1], to[0], 16 - from[1]], texture }])) })
+/** De plastico: laminas que se ven por los dos lados, para que vacia no parezca rota. */
+const sheets = ([x0, y0, z0], [x1, y1, z1]) => {
+	const uv = [x0, 16 - y1, x1, 16 - y0], both = (from, to, a, b, uv) => ({ from, to, faces: { [a]: { uv, texture: '#outer' }, [b]: { uv, texture: '#outer' } } })
+	return [both([x0, y0, z0], [x1, y1, z0], 'north', 'south', uv), both([x0, y0, z1], [x1, y1, z1], 'north', 'south', uv), both([x0, y0, z0], [x0, y1, z1], 'east', 'west', uv), both([x1, y0, z0], [x1, y1, z1], 'east', 'west', uv), both([x0, y0 + 0.02, z0], [x1, y0 + 0.02, z1], 'up', 'down', [x0, 15, x1, 16])]
+}
+const GLAZE = '#9fc4b4', clearCup = plastic(5, 8), clearPot = slots(plastic(4, 6), [6, 9], 10, 13, [240, 250, 252, 210])
+const roots = [0, 1, 2, 3].map(level => rooted(level))
+/** Los listones de la cesta, cruzados por capas como un jaulon. */
+const slat = (from, to) => { const long = Math.max(to[0] - from[0], to[2] - from[2]); return { from, to, faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map((f, i) => { const wide = i > 3 ? to[0] - from[0] : i < 2 ? to[0] - from[0] : to[2] - from[2]; return [f, { uv: wide === long ? [2, 4, 2 + long, 6] : [2, 4, 4, 6], texture: '#outer' }] })) } }
+const slats = [0, 1, 2, 3, 4].flatMap(i => { const y = i * 2; return i % 2 ? [slat([3, y, 2], [5, y + 2, 14]), slat([11, y, 2], [13, y + 2, 14])] : [slat([2, y, 3], [14, y + 2, 5]), slat([2, y, 11], [14, y + 2, 13])] })
+
+/** En las que se ven las raices. inner: el sustrato; void: si vacia se le ve el fondo oscuro. */
+export const clearPots = {
+	clear_cup: { texture: clearCup, outer: sheets([5, 0, 5], [11, 8, 11]), inner: box([5.5, 0.5, 5.5], [10.5, 6, 10.5], '#roots', [5, 8, 11, 15]), scale: 1.25, lift: 3 },
+	orchid_pot: { en: 'Clear Orchid Pot', es: 'Orquidera transparente', texture: clearPot, outer: sheets([4, 0, 4], [12, 10, 12]), inner: box([4.5, 0.5, 4.5], [11.5, 9, 11.5], '#roots', [4.5, 7, 11.5, 15.5]) },
+	orchid_ceramic_pot: { en: 'Ceramic Orchid Pot', es: 'Orquidera de cerámica', texture: ceramic(GLAZE), dark: true, outer: [outer([4, 0, 4], [12, 8, 12], '#outer'),
+		...[[[3, 8, 3], [13, 10, 4]], [[3, 8, 12], [13, 10, 13]], [[3, 8, 4], [4, 10, 12]], [[12, 8, 4], [13, 10, 12]]].map(([from, to]) => box(from, to, '#outer', [from[0] === 3 && to[0] === 13 ? 3 : 4, 6, from[0] === 3 && to[0] === 13 ? 13 : 12, 8], '#outer')).map(e => { e.faces.up.uv = [4, 6, 12, 7]; e.faces.down.uv = [4, 8, 12, 9]; return e })],
+		inner: box([4.2, 0.5, 4.2], [11.8, 9, 11.8], '#roots', [4.5, 7, 11.5, 15.5]) },
+	orchid_basket: { en: 'Slatted Orchid Basket', es: 'Orquidera de listones', wood: 'minecraft:block/stripped_spruce_log', outer: slats, inner: box([4.5, 0.5, 4.5], [11.5, 9, 11.5], '#roots', [4.5, 7, 11.5, 15.5]) },
+}
+export { roots, rooted }

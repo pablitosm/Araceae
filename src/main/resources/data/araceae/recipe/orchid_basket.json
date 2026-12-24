@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" T ",
+		"S S",
+		"SSS"
+	],
+	"key": {
+		"T": "minecraft:string",
+		"S": "minecraft:stick"
+	},
+	"result": {
+		"id": "araceae:orchid_basket"
+	}
+}

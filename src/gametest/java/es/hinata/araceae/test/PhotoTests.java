@@ -23,6 +23,8 @@ public final class PhotoTests implements FabricClientGameTest {
 	private static final Set<Variety.Group> SHOWY = Set.of(Variety.Group.ANTHURIUM, Variety.Group.FLOWER, Variety.Group.ORCHID, Variety.Group.SUCCULENT);
 	private static final String[] POTS = {"terracotta_pot", "white_pot", "tile_pot", "light_blue_pot", "basket_pot", "yellow_pot", "leaf_pot", "pink_pot", "green_pot", "gray_pot"};
 
+	private static final String[] ORCHID_POTS = {"orchid_pot", "orchid_ceramic_pot", "orchid_basket"};
+
 	/** Las de la guia: nombre y lo que se pone encima de la mesa. */
 	private static final String[][] PROBLEMS = {{"thirst", "spathiphyllum_wallisii[age=3,look=wilted]", "white_pot"}, {"root_rot", "epipremnum_aureum[age=3,look=yellow]", "terracotta_pot"}, {"sunburn", "goeppertia_orbifolia[age=3,look=burnt]", "tile_pot"},
 			{"leaf_spot", "anthurium_clarinervium[age=3,look=spotted]", "yellow_pot"}, {"spider_mites", "goeppertia_insignis[age=3,look=infested]", "light_blue_pot"}, {"thrips", "monstera_adansonii[age=3,look=infested]", "basket_pot"}, {"mealybugs", "crassula_ovata[age=3,look=mealy]", "pink_pot"}};
@@ -189,7 +191,7 @@ public final class PhotoTests implements FabricClientGameTest {
 	private static void place(TestServerContext server, Scene scene, Variety plant) {
 		String id = "araceae:" + plant.id();
 		if (scene == SHELF || scene == FLOOR) {
-			String pot = scene == FLOOR ? plant.ordinal() % 2 == 0 ? "planter" : "stand_pot" : POTS[plant.ordinal() % POTS.length];
+			String pot = scene == FLOOR ? plant.ordinal() % 2 == 0 ? "planter" : "stand_pot" : plant.group() == Variety.Group.ORCHID ? ORCHID_POTS[plant.ordinal() % ORCHID_POTS.length] : POTS[plant.ordinal() % POTS.length];
 			server.runCommand("setblock %d %d %d araceae:%s".formatted(scene.x, scene.y - 1, scene.z, pot));
 			server.runCommand("setblock %d %d %d %s[age=3%s]".formatted(scene.x, scene.y, scene.z, id, plant.group() == Variety.Group.ORCHID ? ",bloom=flower" : ""));
 		} else if (scene == TRUNK || scene == FOREST) {

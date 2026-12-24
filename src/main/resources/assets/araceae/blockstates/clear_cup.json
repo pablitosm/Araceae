@@ -12,18 +12,6 @@
 		"fill=plain,roots=3": {
 			"model": "araceae:block/clear_cup_3"
 		},
-		"fill=empty,roots=0": {
-			"model": "araceae:block/clear_cup_empty"
-		},
-		"fill=empty,roots=1": {
-			"model": "araceae:block/clear_cup_empty"
-		},
-		"fill=empty,roots=2": {
-			"model": "araceae:block/clear_cup_empty"
-		},
-		"fill=empty,roots=3": {
-			"model": "araceae:block/clear_cup_empty"
-		},
 		"fill=soil,roots=0": {
 			"model": "araceae:block/clear_cup_soil_0"
 		},
@@ -71,6 +59,18 @@
 		},
 		"fill=grit,roots=3": {
 			"model": "araceae:block/clear_cup_grit_3"
+		},
+		"fill=empty,roots=0": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=1": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=2": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=3": {
+			"model": "araceae:block/clear_cup_empty"
 		}
 	}
 }

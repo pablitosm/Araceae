@@ -91,6 +91,21 @@ public class PotBlock extends Block implements EntityBlock {
 		return this.small;
 	}
 
+	/** Lo que baja la planta para llegar a la tierra, en pixeles. */
+	public int sink() {
+		return this.small ? SINK : 0;
+	}
+
+	/** Cierto si tiene ranuras para que respiren las raices. */
+	public boolean slotted() {
+		return false;
+	}
+
+	/** Lo que baja una planta en lo que tenga debajo. */
+	public static int sink(BlockGetter level, BlockPos plant) {
+		return level.getBlockState(plant.below()).getBlock() instanceof PotBlock pot ? pot.sink() : SINK;
+	}
+
 	/** La edad a la que se le queda pequena a la planta. */
 	public int maxAge() {
 		return PlantBlock.ADULT;

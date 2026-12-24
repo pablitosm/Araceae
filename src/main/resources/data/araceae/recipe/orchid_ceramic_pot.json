@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"araceae:white_pot",
+		"minecraft:flint"
+	],
+	"result": {
+		"id": "araceae:orchid_ceramic_pot"
+	}
+}
