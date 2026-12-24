@@ -591,11 +591,11 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(2);
 			context.takeScreenshot("table_" + language + "_full");
 			context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
-			for (int i = 1; i <= 36; i++) {
+			for (int i = 1; i <= 100; i++) {
 				double[] at = onTable(context, 226 + Math.cos(i * 0.4) * 36, 102 + Math.sin(i * 0.4) * 19);
 				context.getInput().setCursorPos(at[0], at[1]);
 				context.waitTick();
-				if (i == 16) {
+				if (i == 48) {
 					context.takeScreenshot("table_" + language + "_stirring");
 				}
 			}

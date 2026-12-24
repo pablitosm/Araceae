@@ -27,7 +27,7 @@ public final class PottingMenu extends AbstractContainerMenu {
 	public static final int EMPTY_BOWL = Ingredient.values().length;
 	public static final int STIR = EMPTY_BOWL + 1;
 	/** Las vueltas que hacen falta, en cuartos. */
-	public static final int STIRS = 8;
+	public static final int STIRS = 24;
 	public static final int BATCH = 4;
 	private static final int STIRRED = Mix.SCOOPS;
 	private static final int OWNED = STIRRED + 1;
