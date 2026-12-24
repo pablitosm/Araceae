@@ -11,6 +11,7 @@ import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.Health;
 import es.hinata.araceae.plant.Ingredient;
+import es.hinata.araceae.plant.LightReading;
 import es.hinata.araceae.plant.Mix;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
@@ -457,6 +458,58 @@ public final class SoilTests {
 		click(helper, player, ItemStack.EMPTY, POS);
 		helper.assertTrue(player.containerMenu instanceof PottingMenu, "the table opens nothing");
 		return (PottingMenu) player.containerMenu;
+	}
+
+	/** El medidor de luz dice lo mismo que nota la planta: a oscuras, con lampara, tras un cristal y bajo unas hojas. */
+	@GameTest
+	public void theLightMeterAgreesWithThePlants(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		// Una caja cerrada con el techo de lo que toque.
+		for (Block roof : new Block[] {Blocks.STONE, Blocks.GLASS, Blocks.OAK_LEAVES}) {
+			for (int lamp : new int[] {0, 8, 15}) {
+				for (int x = 1; x < 6; x++) {
+					for (int z = 1; z < 6; z++) {
+						for (int y = 1; y < 6; y++) {
+							boolean wall = x == 1 || x == 5 || z == 1 || z == 5 || y == 1;
+							helper.setBlock(new BlockPos(x, y, z), y == 5 ? roof : wall ? Blocks.STONE : Blocks.AIR);
+						}
+					}
+				}
+				helper.setBlock(POT, Blocks.GRASS_BLOCK);
+				if (lamp > 0) {
+					helper.setBlock(POS.above(2), Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, lamp));
+				}
+				GardenTests.settleLight(level, pos);
+				for (Variety variety : Variety.values()) {
+					helper.setBlock(POS, plant(variety).defaultBlockState());
+					var reading = LightReading.at(level, pos);
+					var health = Health.of(level, pos, variety);
+					String name = variety + " under " + roof + " with lamp " + lamp + ": " + reading + ", " + health;
+					helper.assertValueEqual(reading.plant(), variety, "plant");
+					switch (reading.verdict(variety)) {
+						case DARK -> helper.assertValueEqual(health, Health.DARK, name);
+						case BURNS -> helper.assertValueEqual(health, Health.SUNBURNT, name);
+						default -> helper.assertTrue(health == Health.GOOD || health == Health.DRY, name);
+					}
+				}
+				helper.setBlock(POS, Blocks.AIR);
+				var spot = LightReading.at(level, pos);
+				helper.assertTrue(spot.plant() == null, "a plant in an empty spot");
+				helper.assertTrue(roof != Blocks.STONE || lamp > 0 || spot.suited() == 0, "plants for a dark room: " + spot);
+				helper.assertTrue(roof != Blocks.GLASS || spot.sun() && spot.suited() > 5 && spot.suited() < 30, "plants for the sun: " + spot);
+				helper.assertTrue(roof != Blocks.STONE || lamp < 15 || !spot.sun() && spot.suited() == 78, "plants under a lamp: " + spot);
+			}
+		}
+		// Apuntando: a la planta, a su maceta y al suelo.
+		helper.setBlock(POT, ModBlocks.POT);
+		helper.setBlock(POS, plant(Variety.ALOE_VERA));
+		for (BlockPos aimed : new BlockPos[] {pos, pos.below()}) {
+			helper.assertValueEqual(LightReading.of(level, new BlockHitResult(Vec3.atCenterOf(aimed), Direction.NORTH, aimed, false)).plant(), Variety.ALOE_VERA, "aiming at " + aimed);
+		}
+		helper.setBlock(POS, Blocks.AIR);
+		helper.assertTrue(LightReading.of(level, new BlockHitResult(Vec3.atCenterOf(pos.below()), Direction.NORTH, pos.below(), false)).plant() == null, "an empty pot");
+		helper.succeed();
 	}
 
 	private static int tablesOnTheFloor(GameTestHelper helper) {

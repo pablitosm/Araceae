@@ -504,7 +504,7 @@ public final class PlantTests {
 		for (String name : ModBlocks.POTS.keySet()) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
-		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "fungicide", "guide", "plant_meter")) {
+		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "fungicide", "guide", "plant_meter", "light_meter")) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
 		var features = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);

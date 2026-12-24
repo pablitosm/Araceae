@@ -57,6 +57,8 @@ public final class ModItems {
 	/** No esta en el creativo: solo sale de recoger una planta. */
 	public static final Item PLANTED = register("planted", properties -> new PlantedItem(properties.stacksTo(1)));
 	/** Usado en una planta abre su lectura. */
+	/** Lo que ensena lo dibuja LightMeterHud, en el cliente. */
+	public static final Item LIGHT_METER = register("light_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
 	/** Contra las plagas. */
@@ -99,6 +101,7 @@ public final class ModItems {
 						output.accept(SubstrateItem.of(soil.recipe(), 1));
 					}
 					output.accept(METER);
+					output.accept(LIGHT_METER);
 					output.accept(WATERING_CAN);
 					output.accept(DRIP_TANK);
 					output.accept(SOAP);

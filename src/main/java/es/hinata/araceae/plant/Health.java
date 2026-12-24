@@ -27,13 +27,13 @@ public enum Health {
 	}
 
 	public static Health of(ServerLevel level, BlockPos pos, Variety variety) {
-		if (level.getRawBrightness(pos, 0) < variety.minLight()) {
+		if (LightReading.light(level, pos) < variety.minLight()) {
 			return DARK;
 		}
 		if (freezing(level, pos)) {
 			return COLD;
 		}
-		if (level.canSeeSky(pos) && !variety.likesSun()) {
+		if (LightReading.sun(level, pos) && !variety.likesSun()) {
 			return SUNBURNT;
 		}
 		return variety.hardy() || humid(level, pos) ? GOOD : DRY;

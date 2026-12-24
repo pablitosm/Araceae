@@ -84,6 +84,7 @@ public final class GuideScreen extends Screen {
 				Recipe.loose(ModItems.GUIDE, Items.BOOK, anyCutting),
 				Recipe.loose(ModItems.ALBUM, Items.BOOK, Items.PAPER, anyCutting),
 				Recipe.shaped(ModItems.METER, 1, row(null, Items.COPPER_INGOT, null), row(null, Items.REDSTONE, null), row(null, Items.STICK, null)),
+				Recipe.shaped(ModItems.LIGHT_METER, 1, row(null, Items.GLASS_PANE, null), row(null, Items.REDSTONE, null), row(null, Items.COPPER_INGOT, null)),
 				Recipe.shaped(ModItems.WATERING_CAN, 1, row(null, null, Items.COPPER_INGOT), row(Items.COPPER_INGOT, Items.BUCKET, null)),
 				Recipe.shaped(ModItems.DRIP_TANK, 1, row(null, Items.COPPER_INGOT, null), row(Items.GLASS, Items.BUCKET, Items.GLASS), row(null, Items.COPPER_INGOT, null)),
 				Recipe.shaped(ModItems.MOSS_POLE, 4, row(null, Items.MOSS_BLOCK, null), row(null, Items.STICK, null), row(null, Items.MOSS_BLOCK, null)),

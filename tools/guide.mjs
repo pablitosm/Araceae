@@ -74,7 +74,7 @@ export const guide = {
 	'moving.tip': ['Too dark or too sunny? Carry it somewhere better.', '¿Poca luz o mucho sol? Llévatela a otro sitio.'],
 	'orchids.tip': ['Cattleya, Vanda and Dendrobium want the most light.', 'Cattleya, Vanda y Dendrobium son las que más luz piden.'],
 	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],
-	'light.tip': ['A lamp next to it does the job in a dark room.', 'En un cuarto oscuro, basta una lámpara al lado.'],
+	'light.tip': ['Hold a light meter and look at a plant, or at an empty spot.', 'Con el medidor de luz en la mano, mira la planta o el hueco.'],
 	'place.tip': ['Put a water block nearby: a small pond looks nice.', 'Pon agua cerca: un estanque queda bonito.'],
 	'reading.tip': ['Red numbers and notes tell you what to fix first.', 'Lo que sale en rojo es lo primero que hay que arreglar.'],
 	'pots.tip': ['Terracotta pots can be dyed any colour.', 'Las de barro se tiñen de cualquier color.'], 'pots.photo': ['Face, leaf and tile', 'Carita, hoja y azulejo'],

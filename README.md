@@ -132,6 +132,9 @@ their own photos, taken at home and in the wild. All of it is in English and Spa
 Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
 pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
 
+Not sure? Hold the **light meter** and look at a plant: it tells you at once if the light is too little, fine or too much. It works on empty
+spots too, before you put anything there.
+
 For humid air, pick a jungle or keep water within 4 blocks. Where it snows, keep them under a roof.
 
 ### A house full of plants
@@ -220,6 +223,7 @@ They are all in the recipe book of the game.
 | **Guide book** | Book and any cutting |
 | **Collector's album** | Book, paper and any cutting |
 | **Plant meter** | Copper ingot, redstone and stick, in a column |
+| **Light meter** | Glass pane, redstone and copper ingot, in a column |
 | **Watering can** | 2 copper ingots and a bucket |
 | **Drip tank** | 2 copper ingots, 2 glass and a bucket |
 | **Soap** | Glass bottle, charcoal and wheat seeds |

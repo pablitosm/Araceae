@@ -63,6 +63,8 @@ public final class LookTests implements FabricClientGameTest {
 				}
 				guide(context, server);
 				server.runCommand("clear @a");
+				lightMeter(context, server);
+				server.runCommand("clear @a");
 				potting(context, server);
 				server.runCommand("clear @a");
 				meter(context, server);
@@ -479,6 +481,40 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("gamemode creative @a");
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
 		server.runCommand("clear @a");
+	}
+
+	/** El cartel del medidor de luz: una bien, una que se quema, una a oscuras y un hueco. */
+	private static void lightMeter(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("give @a araceae:light_meter");
+		server.runCommand("fill -5 -60 8 5 -56 8 oak_planks");
+		server.runCommand("fill -5 -56 1 -1 -56 8 oak_planks");
+		server.runCommand("fill -6 -60 1 -6 -56 8 oak_planks");
+		server.runCommand("setblock -3 -57 4 lantern[hanging=true]");
+		String[][] scenes = {{"burns", "4", "goeppertia_orbifolia"}, {"sunny", "2", "aloe_vera"}, {"good", "-3", "monstera_deliciosa"}, {"dark", "-5", "vanda_coerulea"}};
+		for (String[] scene : scenes) {
+			server.runCommand("setblock %s -60 3 araceae:white_pot".formatted(scene[1]));
+			server.runCommand("setblock %s -59 3 araceae:%s[age=3]".formatted(scene[1], scene[2]));
+		}
+		for (String language : new String[] {"en_us", "es_es"}) {
+			context.runOnClient(client -> {
+				client.getLanguageManager().setSelected(language);
+				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+				String wrong = es.hinata.araceae.client.LightMeterHud.overflow(client.font);
+				if (!wrong.isEmpty()) {
+					throw new AssertionError("light meter in " + language + ": " + wrong);
+				}
+			});
+			// Los textos se miden en los dos idiomas; las fotos, solo en uno.
+			for (String[] scene : language.equals("es_es") ? scenes : new String[0][]) {
+				server.runCommand("tp @a %s -60 0.6 0 32".formatted(Integer.parseInt(scene[1]) + 0.5));
+				context.waitTicks(15);
+				context.takeScreenshot("light_" + language + "_" + scene[0]);
+			}
+			server.runCommand("tp @a 0.5 -60 0.6 0 50");
+			context.waitTicks(15);
+			context.takeScreenshot("light_" + language + "_spot");
+		}
 	}
 
 	private static double[] onTable(ClientGameTestContext context, double x, double y) {

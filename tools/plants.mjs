@@ -188,6 +188,7 @@ texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
 texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwwwcm', '...kcwwrwgcm', '...kcwrwwgcm', '...kcwwkwwcm', '...kcccccccm', '....mmmmmmm', '......ks', '......ks', '......ks', '......ks', '......ks', '.......k'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', w: '#efe6cc', r: '#b8332c', g: '#5c9a3a', s: '#b9bcc0' }))
+texture('item/light_meter', draw(['', '.....wwww', '....wllllw', '...wllllllw', '...wlllllld', '....wlllld', '...kkkkkkkk', '...kcccccck', '...kcpppryk', '...kcpprpck', '...kcprppck', '...kcccccmk', '...kcyccgmk', '...kccccmmk', '...kkkkkkkk'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', p: '#efe6cc', r: '#b8332c', g: '#5c9a3a', y: '#f2b632', w: '#cfd8da', l: '#fbfdf6', d: '#a9b4b8' }))
 texture('gui/potting_table', pottingArt)
 for (const [name, image] of Object.entries(pottingItems)) texture(`item/${name}`, image)
 // El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
@@ -343,7 +344,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter', 'light_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
 const tank = new Image(16, 16), tankWater = new Image(16, 16)
@@ -415,6 +416,7 @@ function recipe(name, unlock, json) {
 }
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
 recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['B B', 'BBB'], key: { B: 'minecraft:brick' }, result: { id: own('planter') } })
+recipe('light_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['G', 'R', 'C'], key: { G: 'minecraft:glass_pane', R: 'minecraft:redstone', C: 'minecraft:copper_ingot' }, result: { id: own('light_meter') } })
 recipe('plant_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['C', 'R', 'S'], key: { C: 'minecraft:copper_ingot', R: 'minecraft:redstone', S: 'minecraft:stick' }, result: { id: own('plant_meter') } })
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
 const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
@@ -490,6 +492,10 @@ const texts = {
 	'block.araceae.dead_plant': ['Dead Plant', 'Planta seca'],
 	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.too_small_to_cut': ['Too small to cut: let it grow first', 'Aún es pequeña para cortarla: deja que crezca'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
+	'item.araceae.light_meter': ['Light Meter', 'Medidor de luz'], 'gui.araceae.light.spot': ['This spot', 'Este hueco'], 'gui.araceae.light.here': ['Where you stand', 'Donde estás'],
+	'gui.araceae.light.good': ['Good: it needs %s or more', 'Bien: pide %s o más'], 'gui.araceae.light.sunny': ['Good: it can take the sun', 'Bien: aguanta el sol directo'],
+	'gui.araceae.light.dark': ['Too little: it needs %s', 'Muy poca: pide %s o más'], 'gui.araceae.light.burns': ['Too much: direct sun burns it', 'Te pasas: el sol la quema'],
+	'gui.araceae.light.suits': ['Fine for %s of %s plants', 'Bien para %s de %s plantas'], 'gui.araceae.light.suits.sun': ['Direct sun: only %s of %s like it', 'Sol directo: solo para %s de %s'],
 	'item.araceae.plant_meter': ['Plant Meter', 'Medidor de plantas'],
 	'gui.araceae.meter.wild': ['%s, wild', '%s, silvestre'],
 	'gui.araceae.meter.water': ['Water', 'Agua'], 'gui.araceae.meter.vigour': ['Vigour', 'Vigor'], 'gui.araceae.meter.light': ['Light', 'Luz'],
