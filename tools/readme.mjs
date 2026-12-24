@@ -216,7 +216,12 @@ if (shots && existsSync(shots)) {
 	const back = new Image(400, 150)
 	for (let y = 0; y < back.height; y++) for (let x = 0; x < back.width; x++) back.set(x, y, dither(1.9 * (1 - smooth(0.2, 1, Math.hypot((x - 200) / 215, (y - 75) / 90))) * (0.7 + noise(x / 30, y / 22, 5) * 0.6), x, y))
 	const screens = enlarge(back, K)
-	paste(screens, cut(crop(shot('readme_meter'), 536, 228, 532, 446)), 70, 77)
-	paste(screens, cut(crop(shot('readme_book_2'), 572, 6, 442, 546)), 640, 27); paste(screens, cut(crop(shot(readdirSync(shots).filter(f => /readme_book_\d+/.test(f)).at(-1)), 572, 6, 442, 546)), 1100, 27)
+	paste(screens, cut(crop(shot('readme_book_2'), 572, 6, 442, 546)), 330, 27); paste(screens, cut(crop(shot(readdirSync(shots).filter(f => /readme_book_\d+/.test(f)).at(-1)), 572, 6, 442, 546)), 830, 27)
 	screens.save(DOCS + 'screens.png')
+	// The meter's book: its three double pages, one after another.
+	const desk = new Image(400, 486)
+	for (let y = 0; y < desk.height; y++) for (let x = 0; x < desk.width; x++) desk.set(x, y, dither(1.9 * (1 - smooth(0.2, 1, Math.hypot((x - 200) / 215, (y - 243) / 300))) * (0.7 + noise(x / 30, y / 22, 5) * 0.6), x, y))
+	const meter = enlarge(desk, K)
+	for (let i = 0; i < 3; i++) paste(meter, cut(crop(shot('readme_meter_' + i), 326, 150, 948, 600)), 326, 36 + i * 636)
+	meter.save(DOCS + 'meter.png')
 }

@@ -50,10 +50,14 @@ from the forest. Finding a variegated one out there is a once-in-a-world thing.
 Wild plants look after themselves. **The ones you plant, or water, depend on you.** Time only counts while the area is
 loaded, so nothing dies while you are far away.
 
-![The plant meter, and two pages of the guide book](docs/screens.png)
+![Two pages of the guide book](docs/screens.png)
 
-The **plant meter** tells you how a plant is doing and what it needs most. The **guide book** explains everything inside the
-game, with a page for each plant. Both are in English and Spanish.
+The **guide book** explains everything inside the game, with a page for each plant. The **plant meter** opens a book about the
+plant you point it at: how it is doing right now and what it needs most, what the real plant likes, and its story. All 70 have
+their own photos, taken at home and in the wild. Both books are in English and Spanish. The stories come from the articles on
+[Wikipedia](https://en.wikipedia.org), put in our own words.
+
+![The plant meter's book: how the plant is today, what it likes, and its story](docs/meter.png)
 
 | | Light, at least | Water, about every | Dry air |
 |---|---|---|---|

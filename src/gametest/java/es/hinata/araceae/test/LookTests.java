@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.locale.Language;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
 public final class LookTests implements FabricClientGameTest {
@@ -32,6 +33,9 @@ public final class LookTests implements FabricClientGameTest {
 			""";
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		if (System.getenv("ARACEAE_PHOTOS") != null) {
+			return;
+		}
 		try (var world = context.worldBuilder().create()) {
 			var server = world.getServer();
 			server.runCommand("time set noon");
@@ -41,6 +45,11 @@ public final class LookTests implements FabricClientGameTest {
 			var all = Variety.values();
 			if (System.getenv("ARACEAE_README") != null) {
 				readme(context, server);
+				return;
+			}
+			if (System.getenv("ARACEAE_METER") != null) {
+				server.runCommand("gamemode survival @a");
+				meter(context, server);
 				return;
 			}
 			if (System.getenv("ARACEAE_GARDEN") != null) {
@@ -249,12 +258,30 @@ public final class LookTests implements FabricClientGameTest {
 		context.setScreen(() -> null);
 	}
 
-	/** El panel del medidor con una planta sana, una con problemas y una silvestre de nombre largo. */
+	/** El libro del medidor: que quepan los textos de todas las plantas en los dos idiomas, y las paginas de una sana, una con problemas y una silvestre. */
 	private static void meter(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
 		server.runCommand("give @a araceae:plant_meter");
-		server.runCommand("setblock 2 -60 3 water");
+		server.runCommand("setblock 2 -61 3 water");
 		server.runCommand("tp @a 0.5 -60 0.5 0 35");
+		for (String language : new String[] {"en_us", "es_es"}) {
+			context.runOnClient(client -> {
+				client.getLanguageManager().setSelected(language);
+				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+				var wrong = new StringBuilder();
+				for (Variety plant : Variety.values()) {
+					wrong.append(MeterScreen.overflow(client.font, plant.id(), ModBlocks.PLANTS.get(plant).getName()));
+					for (String part : new String[] {"name", "family", "origin", "size", "about", "fact", "light", "water", "air", "warmth", "soil", "pets"}) {
+						if (!Language.getInstance().has("book.araceae." + plant.id() + "." + part)) {
+							wrong.append("%s has no %s; ".formatted(plant.id(), part));
+						}
+					}
+				}
+				if (!wrong.isEmpty()) {
+					throw new AssertionError("plant meter in " + language + ": " + wrong);
+				}
+			});
+		}
 		String[][] scenes = {
 				{"healthy", "monstera_deliciosa[age=2]", "{tended:1b,water:70,vigor:100}"},
 				{"sick", "philodendron_pink_princess[age=1,look=infested]", "{tended:1b,water:12,vigor:35,ailment:\"spider_mites\"}"},
@@ -266,7 +293,15 @@ public final class LookTests implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyUse);
 			context.waitForScreen(MeterScreen.class);
 			context.waitTicks(5);
-			context.takeScreenshot("meter_" + scene[0]);
+			for (int spread = 0; spread < MeterScreen.SPREADS; spread++) {
+				context.takeScreenshot("meter_" + scene[0] + "_" + spread);
+				context.getInput().pressKey(InputConstants.KEY_RIGHT);
+				context.waitTicks(spread == 0 ? 2 : 10);
+				if (spread == 0) {
+					context.takeScreenshot("meter_" + scene[0] + "_turning");
+					context.waitTicks(10);
+				}
+			}
 			context.setScreen(() -> null);
 			context.waitTicks(5);
 		}
@@ -321,7 +356,11 @@ public final class LookTests implements FabricClientGameTest {
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(MeterScreen.class);
 		context.waitTicks(5);
-		context.takeScreenshot("readme_meter");
+		for (int spread = 0; spread < MeterScreen.SPREADS; spread++) {
+			context.takeScreenshot("readme_meter_" + spread);
+			context.getInput().pressKey(InputConstants.KEY_RIGHT);
+			context.waitTicks(12);
+		}
 		context.setScreen(() -> null);
 		server.runCommand("fill -3 -59 -3 3 -55 3 air");
 		server.runCommand("kill @e[type=item]");

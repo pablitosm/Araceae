@@ -1,6 +1,8 @@
 // Escribe texturas, modelos y datos de todas las plantas.   node tools/plants.mjs
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { book, care } from './book.mjs'
+import { bookArt } from './bookart.mjs'
 import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
@@ -178,15 +180,14 @@ texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
 texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwwwcm', '...kcwwrwgcm', '...kcwrwwgcm', '...kcwwkwwcm', '...kcccccccm', '....mmmmmmm', '......ks', '......ks', '......ks', '......ks', '......ks', '.......k'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', w: '#efe6cc', r: '#b8332c', g: '#5c9a3a', s: '#b9bcc0' }))
-// Fondo del medidor: el panel gris de vanilla, un hueco para la planta, tres barras y una raya.
-const panel = new Image(256, 256), rect = (x, y, w, h, color) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) panel.set(i, j, color) }
-const inset = (x, y, w, h) => { rect(x, y, w, h, '#ffffff'); rect(x, y, w - 1, h - 1, '#373737'); rect(x + 1, y + 1, w - 2, h - 2, '#8b8b8b') }
-const [PW, PH] = [176, 148]
-rect(2, 0, PW - 5, PH, '#000000'); rect(0, 2, PW, PH - 5, '#000000'); rect(1, 1, PW - 3, PH - 3, '#000000'); rect(3, 3, PW - 4, PH - 4, '#000000')
-rect(3, 3, PW - 4, PH - 4, '#555555'); rect(1, 1, PW - 4, PH - 4, '#ffffff'); rect(3, 3, PW - 6, PH - 6, '#c6c6c6')
-inset(8, 8, 18, 18); for (const y of [42, 55, 68]) inset(44, y, 98, 7)
-rect(8, 106, 160, 1, '#8b8b8b'); rect(8, 107, 160, 1, '#ffffff')
-texture('gui/plant_meter', panel)
+// El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
+texture('gui/plant_book', bookArt)
+mkdirSync(`${ROOT}assets/${ID}/textures/gui/photo`, { recursive: true })
+for (const name of Object.keys(plants)) for (const kind of ['home', 'wild']) {
+	const photo = `${ROOT}assets/${ID}/textures/gui/photo/${name}_${kind}.png`
+	copyFileSync(new URL(`./photos/${name}_${kind}.png`, import.meta.url), photo)
+	writeFileSync(photo + '.mcmeta', '{"texture": {"blur": true, "clamp": true}}\n')
+}
 texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
 texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
@@ -413,7 +414,14 @@ const texts = {
 	'gui.araceae.meter.wild': ['%s, wild', '%s, silvestre'],
 	'gui.araceae.meter.water': ['Water', 'Agua'], 'gui.araceae.meter.vigour': ['Vigour', 'Vigor'], 'gui.araceae.meter.light': ['Light', 'Luz'],
 	'gui.araceae.meter.air': ['Air', 'Aire'], 'gui.araceae.meter.air.humid': ['Humid', 'Húmedo'], 'gui.araceae.meter.air.dry': ['Dry', 'Seco'], 'gui.araceae.meter.air.freezing': ['Freezing', 'Helado'],
-	'gui.araceae.meter.sun': ['Sun', 'Sol'], 'gui.araceae.meter.sun.shade': ['In the shade', 'A la sombra'], 'gui.araceae.meter.sun.direct': ['Direct, it likes it', 'Directo, lo aguanta'], 'gui.araceae.meter.sun.burns': ['Direct, it burns', 'Directo, se quema'],
+	'gui.araceae.meter.sun': ['Sun', 'Sol'], 'gui.araceae.meter.sun.shade': ['In the shade', 'A la sombra'], 'gui.araceae.meter.sun.direct': ['Direct: fine', 'Directo: bien'], 'gui.araceae.meter.sun.burns': ['Direct: it burns', 'Directo: quema'],
+	'gui.araceae.book.today': ['How it is today', 'Cómo está hoy'], 'gui.araceae.book.likes': ['What it likes', 'Lo que le gusta'], 'gui.araceae.book.more': ['Soil and home', 'Tierra y casa'], 'gui.araceae.book.story': ['Its story', 'Su historia'],
+	'gui.araceae.book.photo.home': ['At home', 'En casa'], 'gui.araceae.book.photo.wild': ['In the wild', 'En la naturaleza'],
+	'gui.araceae.book.family': ['Family: ', 'Familia: '], 'gui.araceae.book.origin': ['From: ', 'Origen: '], 'gui.araceae.book.size': ['Height: ', 'Altura: '],
+	'gui.araceae.book.light': ['Light', 'Luz'], 'gui.araceae.book.water': ['Watering', 'Riego'], 'gui.araceae.book.air': ['Humidity', 'Humedad'], 'gui.araceae.book.warmth': ['Temperature', 'Temperatura'], 'gui.araceae.book.soil': ['Soil', 'Tierra'], 'gui.araceae.book.pets': ['Pets and children', 'Mascotas y niños'],
+	'gui.araceae.book.needs': ['In your world', 'En tu mundo'], 'gui.araceae.book.needs.light': ['Light %s or more', 'Luz %s o más'], 'gui.araceae.book.needs.water': ['Water %s to %s', 'Agua entre %s y %s'],
+	'gui.araceae.book.needs.air.humid': ['Water nearby', 'Agua cerca'], 'gui.araceae.book.needs.air.any': ['Any air, no frost', 'Cualquier aire, sin helar'], 'gui.araceae.book.needs.sun.shade': ['Out of direct sun', 'Sin sol directo'], 'gui.araceae.book.needs.sun.any': ['Direct sun is fine', 'Aguanta sol directo'],
+	'gui.araceae.book.fact': ['Did you know?', '¿Sabías que...?'], 'gui.araceae.book.source': ['Source: Wikipedia', 'Fuente: Wikipedia'],
 	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
 	'tag.item.araceae.cuttings': ['Plant Cuttings', 'Esquejes'], 'item.araceae.guide': ['Plant Guide', 'Guía de plantas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
@@ -427,6 +435,11 @@ for (const [name, p] of Object.entries(plants)) {
 	texts[`guide.araceae.name.${name}`] = [plain, common ? es[name] : plain]
 	texts[`guide.araceae.short.${name}`] = common ? [plain, es[name]] : Array(2).fill(plain.split(' ').slice(1).join(' '))
 	texts[`guide.araceae.note.${name}`] = notes[name]
+}
+for (const name of Object.keys(plants)) {
+	const { min, size, name: latin, family, origin, about, fact, ...likes } = book[name], page = { name: [latin, latin], size: [size, size], family, origin, about, fact, warmth: [`${min} °C or more.`, `${min} °C o más.`] }
+	for (const [need, code] of Object.entries(likes)) page[need] = care[need][code]
+	for (const [part, text] of Object.entries(page)) texts[`book.araceae.${name}.${part}`] = text
 }
 for (const [name, p] of Object.entries(plants)) texts[`block.araceae.${name}`] = [p.en, es[name] ?? p.en]
 for (const key of Object.keys(texts)) if (/^message\.araceae\.(health|age)\./.test(key)) texts[key] = texts[key].map(t => t[0].toUpperCase() + t.slice(1))
