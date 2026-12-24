@@ -1,0 +1,13 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "maranta_leuconeura",
+			"weight": 2
+		},
+		{
+			"plant": "adiantum_raddianum",
+			"weight": 2
+		}
+	]
+}

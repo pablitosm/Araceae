@@ -1,0 +1,13 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "aloe_vera",
+			"weight": 3
+		},
+		{
+			"plant": "haworthiopsis_attenuata",
+			"weight": 2
+		}
+	]
+}

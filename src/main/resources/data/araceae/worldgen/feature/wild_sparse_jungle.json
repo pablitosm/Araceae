@@ -1,0 +1,28 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "philodendron_hederaceum",
+			"weight": 5,
+			"rare": [
+				"philodendron_brasil"
+			]
+		},
+		{
+			"plant": "syngonium_podophyllum",
+			"weight": 5
+		},
+		{
+			"plant": "tradescantia_zebrina",
+			"weight": 4
+		},
+		{
+			"plant": "chamaedorea_elegans",
+			"weight": 4
+		},
+		{
+			"plant": "platycerium_bifurcatum",
+			"weight": 2
+		}
+	]
+}

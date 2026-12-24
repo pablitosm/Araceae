@@ -1,0 +1,13 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "echeveria_elegans",
+			"weight": 1
+		},
+		{
+			"plant": "crassula_ovata",
+			"weight": 1
+		}
+	]
+}

@@ -88,6 +88,9 @@ final class PlantBook {
 		void draw(GuiGraphicsExtractor graphics);
 	}
 
+	/** La ficha de una planta. */
+	private static final String[] CARD = {"family", "origin", "size"};
+
 	/** Dos paginas enfrentadas. */
 	record Spread(Page left, Page right) {
 	}
@@ -293,6 +296,11 @@ final class PlantBook {
 		return Component.translatable("book.araceae." + plant.id() + "." + part);
 	}
 
+	/** En que bioma del juego sale. */
+	static MutableComponent home(Variety plant) {
+		return Component.translatable("guide.araceae.home." + plant.id());
+	}
+
 	/** Foto en casa, nombre, nombre cientifico si es otro, y una linea verde. */
 	void portrait(GuiGraphicsExtractor graphics, Variety plant, Component name, Component below) {
 		this.photo(graphics, plant.id() + "_home", Component.translatable("gui.araceae.book.photo.home"), -1.4F);
@@ -307,7 +315,7 @@ final class PlantBook {
 	void origins(GuiGraphicsExtractor graphics, Variety plant) {
 		this.photo(graphics, plant.id() + "_wild", Component.translatable("gui.araceae.book.photo.wild"), 1.2F);
 		int y = BELOW_PHOTO;
-		for (String part : new String[] {"family", "origin", "size"}) {
+		for (String part : CARD) {
 			var line = Component.translatable("gui.araceae.book." + part).withColor(GREEN & 0xFFFFFF).append(about(plant, part).withColor(INK & 0xFFFFFF));
 			y = this.paragraph(graphics, line, LEFT, y, PAGE, INK) + 1;
 		}
@@ -393,7 +401,7 @@ final class PlantBook {
 	static String overflow(Font font, Variety plant, Component name) {
 		int names = lines(font, name.copy().withStyle(ChatFormatting.BOLD), PAGE) + lines(font, about(plant, "name").withStyle(ChatFormatting.ITALIC), PAGE);
 		int card = 0;
-		for (String part : new String[] {"family", "origin", "size"}) {
+		for (String part : CARD) {
 			card += lines(font, Component.translatable("gui.araceae.book." + part).append(about(plant, part)), PAGE);
 		}
 		int story = lines(font, about(plant, "about"), PAGE) + lines(font, about(plant, "fact"), PAGE);

@@ -171,7 +171,7 @@ public final class AlbumScreen extends Screen {
 					x + (FRAME_X - 1 - SHADOW) / 2, y + FRAME_Y - 3 - SHADOW, 0, 0, SHADOW, SHADOW, SHADOW, SHADOW, SHADOW_COLOR);
 		}
 		if (hovered) {
-			this.book.tooltip(graphics, day == null ? text("missing", plant.displayName()) : text("day", plant.displayName(), day));
+			this.book.tooltip(graphics, day == null ? text("missing", plant.displayName(), home(plant)) : text("day", plant.displayName(), day));
 		}
 	}
 

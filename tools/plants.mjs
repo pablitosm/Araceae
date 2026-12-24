@@ -4,6 +4,7 @@ import { dirname } from 'node:path'
 import { book, care } from './book.mjs'
 import { bookArt } from './bookart.mjs'
 import { guide, notes } from './guide.mjs'
+import { homes, places } from './wild.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
 import { houseplants, leafy, paradise } from './houseplants.mjs'
@@ -22,78 +23,78 @@ const texture = (path, image) => image.save(`${ROOT}assets/${ID}/textures/${path
 
 const sprites = { ...aroids, ...houseplants }
 
-// --- Catalogo. wild: peso entre las silvestres de su sitio; place: donde sale, si no es la selva; bloom: su flor, si no es la del grupo; stem: color de las raices aereas.
+// --- Catalogo. Donde sale cada una esta en wild.mjs. bloom: su flor, si no es la del grupo; stem: color de las raices aereas.
 const plants = {
-	monstera_deliciosa: { en: 'Monstera deliciosa', group: 'monstera', habit: 'climber', wild: 200 },
-	monstera_deliciosa_albo: { en: 'Monstera deliciosa Albo Variegata', group: 'monstera', habit: 'climber', wild: 1, unstable: true },
-	monstera_deliciosa_aurea: { en: 'Monstera deliciosa Aurea Variegata', group: 'monstera', habit: 'climber', wild: 1, unstable: true },
-	monstera_deliciosa_thai: { en: 'Monstera deliciosa Thai Constellation', group: 'monstera', habit: 'climber', wild: 0 },
-	monstera_adansonii: { en: 'Monstera adansonii', group: 'monstera', habit: 'climber', wild: 200 },
-	monstera_obliqua: { en: 'Monstera obliqua', group: 'monstera', habit: 'climber', wild: 20 },
-	monstera_dubia: { en: 'Monstera dubia', group: 'monstera', habit: 'shingle', wild: 80 },
-	philodendron_erubescens: { en: 'Philodendron erubescens', group: 'philodendron', habit: 'climber', wild: 100 },
-	philodendron_pink_princess: { en: 'Philodendron Pink Princess', group: 'philodendron', habit: 'climber', wild: 1, unstable: true },
-	philodendron_gloriosum: { en: 'Philodendron gloriosum', group: 'philodendron', habit: 'creeper', wild: 80 },
-	philodendron_melanochrysum: { en: 'Philodendron melanochrysum', group: 'philodendron', habit: 'climber', wild: 60 },
-	philodendron_verrucosum: { en: 'Philodendron verrucosum', group: 'philodendron', habit: 'climber', wild: 60, stem: '#8f3f35' },
-	philodendron_glorious: { en: 'Philodendron Glorious', group: 'philodendron', habit: 'creeper', wild: 0 },
-	philodendron_splendid: { en: 'Philodendron Splendid', group: 'philodendron', habit: 'climber', wild: 0, stem: '#7a4a38' },
-	anthurium_clarinervium: { en: 'Anthurium clarinervium', group: 'anthurium', habit: 'rosette', wild: 60 },
-	anthurium_warocqueanum: { en: 'Anthurium warocqueanum', group: 'anthurium', habit: 'rosette', wild: 30 },
-	alocasia_reginula: { en: 'Alocasia reginula Black Velvet', group: 'alocasia', habit: 'rosette', wild: 60 },
-	epipremnum_aureum: { en: 'Epipremnum aureum', group: 'epipremnum', habit: 'climber', wild: 150 },
-	epipremnum_marble_queen: { en: 'Marble Queen Pothos', group: 'epipremnum', habit: 'climber', wild: 1 },
-	epipremnum_neon: { en: 'Neon Pothos', group: 'epipremnum', habit: 'climber', wild: 1 },
-	epipremnum_pinnatum: { en: 'Cebu Blue Pothos', group: 'epipremnum', habit: 'climber', wild: 60 },
-	scindapsus_pictus: { en: 'Satin Pothos', group: 'aroid', habit: 'climber', wild: 60 },
-	syngonium_podophyllum: { en: 'Arrowhead Vine', group: 'aroid', habit: 'climber', wild: 100 },
-	philodendron_hederaceum: { en: 'Heartleaf Philodendron', group: 'philodendron', habit: 'climber', wild: 100 },
-	philodendron_brasil: { en: 'Philodendron Brasil', group: 'philodendron', habit: 'climber', wild: 1 },
-	zamioculcas_zamiifolia: { en: 'ZZ Plant', group: 'dracaena', habit: 'rosette', wild: 60, place: 'savanna' },
-	spathiphyllum_wallisii: { en: 'Peace Lily', group: 'aroid', habit: 'rosette', wild: 80, bloom: 'white' },
-	aglaonema_commutatum: { en: 'Chinese Evergreen', group: 'aroid', habit: 'rosette', wild: 60 },
-	dieffenbachia_seguine: { en: 'Dumb Cane', group: 'aroid', habit: 'rosette', wild: 60 },
-	caladium_bicolor: { en: 'Caladium', group: 'aroid', habit: 'rosette', wild: 60 },
-	anthurium_andraeanum: { en: 'Flamingo Flower', group: 'anthurium', habit: 'rosette', wild: 60, bloom: 'red' },
-	chamaedorea_elegans: { en: 'Parlour Palm', group: 'palm', habit: 'upright', wild: 100 },
-	howea_forsteriana: { en: 'Kentia Palm', group: 'palm', habit: 'upright', wild: 40 },
-	dypsis_lutescens: { en: 'Areca Palm', group: 'palm', habit: 'upright', wild: 60 },
-	rhapis_excelsa: { en: 'Lady Palm', group: 'palm', habit: 'upright', wild: 40 },
-	phoenix_roebelenii: { en: 'Pygmy Date Palm', group: 'palm', habit: 'upright', wild: 40 },
-	nephrolepis_exaltata: { en: 'Boston Fern', group: 'fern', habit: 'rosette', wild: 100 },
-	adiantum_raddianum: { en: 'Maidenhair Fern', group: 'fern', habit: 'rosette', wild: 60 },
-	asplenium_nidus: { en: "Bird's Nest Fern", group: 'fern', habit: 'rosette', wild: 80 },
-	platycerium_bifurcatum: { en: 'Staghorn Fern', group: 'fern', habit: 'rosette', wild: 40 },
-	phlebodium_aureum: { en: 'Blue Star Fern', group: 'fern', habit: 'rosette', wild: 60 },
-	asparagus_setaceus: { en: 'Asparagus Fern', group: 'fern', habit: 'rosette', wild: 40, place: 'savanna' },
-	dracaena_trifasciata: { en: 'Snake Plant', group: 'dracaena', habit: 'rosette', wild: 100, place: 'savanna' },
-	dracaena_laurentii: { en: 'Snake Plant Laurentii', group: 'dracaena', habit: 'rosette', wild: 1, place: 'savanna' },
-	dracaena_fragrans: { en: 'Corn Plant', group: 'dracaena', habit: 'upright', wild: 60, place: 'savanna' },
-	dracaena_reflexa: { en: 'Song of India', group: 'dracaena', habit: 'upright', wild: 40, place: 'savanna' },
-	dracaena_marginata: { en: 'Dragon Tree', group: 'dracaena', habit: 'upright', wild: 60, place: 'savanna' },
-	chlorophytum_comosum: { en: 'Spider Plant', group: 'dracaena', habit: 'rosette', wild: 100, place: 'savanna' },
-	ficus_elastica: { en: 'Rubber Plant', group: 'tree', habit: 'upright', wild: 60 },
-	ficus_tineke: { en: 'Rubber Plant Tineke', group: 'tree', habit: 'upright', wild: 1 },
-	ficus_lyrata: { en: 'Fiddle Leaf Fig', group: 'tree', habit: 'upright', wild: 40 },
-	ficus_benjamina: { en: 'Weeping Fig', group: 'tree', habit: 'upright', wild: 60 },
-	strelitzia_reginae: { en: 'Bird of Paradise', group: 'tree', habit: 'upright', wild: 60, place: 'savanna', bloom: 'paradise' },
-	pachira_aquatica: { en: 'Money Tree', group: 'tree', habit: 'upright', wild: 60 },
-	heptapleurum_arboricola: { en: 'Umbrella Tree', group: 'tree', habit: 'upright', wild: 60 },
-	goeppertia_orbifolia: { en: 'Calathea Orbifolia', group: 'leafy', habit: 'rosette', wild: 60 },
-	goeppertia_insignis: { en: 'Rattlesnake Plant', group: 'leafy', habit: 'rosette', wild: 60 },
-	maranta_leuconeura: { en: 'Prayer Plant', group: 'leafy', habit: 'rosette', wild: 60 },
-	begonia_maculata: { en: 'Polka Dot Begonia', group: 'leafy', habit: 'rosette', wild: 60 },
-	pilea_peperomioides: { en: 'Chinese Money Plant', group: 'leafy', habit: 'rosette', wild: 40 },
-	peperomia_argyreia: { en: 'Watermelon Peperomia', group: 'leafy', habit: 'rosette', wild: 60 },
-	tradescantia_zebrina: { en: 'Inch Plant', group: 'trailing', habit: 'creeper', wild: 100 },
-	hoya_carnosa: { en: 'Wax Plant', group: 'trailing', habit: 'climber', wild: 40 },
-	hedera_helix: { en: 'English Ivy', group: 'trailing', habit: 'climber', wild: 100, place: 'forest' },
-	aloe_vera: { en: 'Aloe Vera', group: 'succulent', habit: 'rosette', wild: 100, place: 'savanna' },
-	crassula_ovata: { en: 'Jade Plant', group: 'succulent', habit: 'rosette', wild: 80, place: 'savanna' },
-	echeveria_elegans: { en: 'Echeveria', group: 'succulent', habit: 'rosette', wild: 60, place: 'savanna' },
-	haworthiopsis_attenuata: { en: 'Zebra Haworthia', group: 'succulent', habit: 'rosette', wild: 60, place: 'savanna' },
-	phalaenopsis_amabilis: { en: 'Moth Orchid', group: 'flower', habit: 'rosette', wild: 40 },
-	streptocarpus_ionanthus: { en: 'African Violet', group: 'flower', habit: 'rosette', wild: 60 },
+	monstera_deliciosa: { en: 'Monstera deliciosa', group: 'monstera', habit: 'climber' },
+	monstera_deliciosa_albo: { en: 'Monstera deliciosa Albo Variegata', group: 'monstera', habit: 'climber', unstable: true },
+	monstera_deliciosa_aurea: { en: 'Monstera deliciosa Aurea Variegata', group: 'monstera', habit: 'climber', unstable: true },
+	monstera_deliciosa_thai: { en: 'Monstera deliciosa Thai Constellation', group: 'monstera', habit: 'climber' },
+	monstera_adansonii: { en: 'Monstera adansonii', group: 'monstera', habit: 'climber' },
+	monstera_obliqua: { en: 'Monstera obliqua', group: 'monstera', habit: 'climber' },
+	monstera_dubia: { en: 'Monstera dubia', group: 'monstera', habit: 'shingle' },
+	philodendron_erubescens: { en: 'Philodendron erubescens', group: 'philodendron', habit: 'climber' },
+	philodendron_pink_princess: { en: 'Philodendron Pink Princess', group: 'philodendron', habit: 'climber', unstable: true },
+	philodendron_gloriosum: { en: 'Philodendron gloriosum', group: 'philodendron', habit: 'creeper' },
+	philodendron_melanochrysum: { en: 'Philodendron melanochrysum', group: 'philodendron', habit: 'climber' },
+	philodendron_verrucosum: { en: 'Philodendron verrucosum', group: 'philodendron', habit: 'climber', stem: '#8f3f35' },
+	philodendron_glorious: { en: 'Philodendron Glorious', group: 'philodendron', habit: 'creeper' },
+	philodendron_splendid: { en: 'Philodendron Splendid', group: 'philodendron', habit: 'climber', stem: '#7a4a38' },
+	anthurium_clarinervium: { en: 'Anthurium clarinervium', group: 'anthurium', habit: 'rosette' },
+	anthurium_warocqueanum: { en: 'Anthurium warocqueanum', group: 'anthurium', habit: 'rosette' },
+	alocasia_reginula: { en: 'Alocasia reginula Black Velvet', group: 'alocasia', habit: 'rosette' },
+	epipremnum_aureum: { en: 'Epipremnum aureum', group: 'epipremnum', habit: 'climber' },
+	epipremnum_marble_queen: { en: 'Marble Queen Pothos', group: 'epipremnum', habit: 'climber' },
+	epipremnum_neon: { en: 'Neon Pothos', group: 'epipremnum', habit: 'climber' },
+	epipremnum_pinnatum: { en: 'Cebu Blue Pothos', group: 'epipremnum', habit: 'climber' },
+	scindapsus_pictus: { en: 'Satin Pothos', group: 'aroid', habit: 'climber' },
+	syngonium_podophyllum: { en: 'Arrowhead Vine', group: 'aroid', habit: 'climber' },
+	philodendron_hederaceum: { en: 'Heartleaf Philodendron', group: 'philodendron', habit: 'climber' },
+	philodendron_brasil: { en: 'Philodendron Brasil', group: 'philodendron', habit: 'climber' },
+	zamioculcas_zamiifolia: { en: 'ZZ Plant', group: 'dracaena', habit: 'rosette' },
+	spathiphyllum_wallisii: { en: 'Peace Lily', group: 'aroid', habit: 'rosette', bloom: 'white' },
+	aglaonema_commutatum: { en: 'Chinese Evergreen', group: 'aroid', habit: 'rosette' },
+	dieffenbachia_seguine: { en: 'Dumb Cane', group: 'aroid', habit: 'rosette' },
+	caladium_bicolor: { en: 'Caladium', group: 'aroid', habit: 'rosette' },
+	anthurium_andraeanum: { en: 'Flamingo Flower', group: 'anthurium', habit: 'rosette', bloom: 'red' },
+	chamaedorea_elegans: { en: 'Parlour Palm', group: 'palm', habit: 'upright' },
+	howea_forsteriana: { en: 'Kentia Palm', group: 'palm', habit: 'upright' },
+	dypsis_lutescens: { en: 'Areca Palm', group: 'palm', habit: 'upright' },
+	rhapis_excelsa: { en: 'Lady Palm', group: 'palm', habit: 'upright' },
+	phoenix_roebelenii: { en: 'Pygmy Date Palm', group: 'palm', habit: 'upright' },
+	nephrolepis_exaltata: { en: 'Boston Fern', group: 'fern', habit: 'rosette' },
+	adiantum_raddianum: { en: 'Maidenhair Fern', group: 'fern', habit: 'rosette' },
+	asplenium_nidus: { en: "Bird's Nest Fern", group: 'fern', habit: 'rosette' },
+	platycerium_bifurcatum: { en: 'Staghorn Fern', group: 'fern', habit: 'rosette' },
+	phlebodium_aureum: { en: 'Blue Star Fern', group: 'fern', habit: 'rosette' },
+	asparagus_setaceus: { en: 'Asparagus Fern', group: 'fern', habit: 'rosette' },
+	dracaena_trifasciata: { en: 'Snake Plant', group: 'dracaena', habit: 'rosette' },
+	dracaena_laurentii: { en: 'Snake Plant Laurentii', group: 'dracaena', habit: 'rosette' },
+	dracaena_fragrans: { en: 'Corn Plant', group: 'dracaena', habit: 'upright' },
+	dracaena_reflexa: { en: 'Song of India', group: 'dracaena', habit: 'upright' },
+	dracaena_marginata: { en: 'Dragon Tree', group: 'dracaena', habit: 'upright' },
+	chlorophytum_comosum: { en: 'Spider Plant', group: 'dracaena', habit: 'rosette' },
+	ficus_elastica: { en: 'Rubber Plant', group: 'tree', habit: 'upright' },
+	ficus_tineke: { en: 'Rubber Plant Tineke', group: 'tree', habit: 'upright' },
+	ficus_lyrata: { en: 'Fiddle Leaf Fig', group: 'tree', habit: 'upright' },
+	ficus_benjamina: { en: 'Weeping Fig', group: 'tree', habit: 'upright' },
+	strelitzia_reginae: { en: 'Bird of Paradise', group: 'tree', habit: 'upright', bloom: 'paradise' },
+	pachira_aquatica: { en: 'Money Tree', group: 'tree', habit: 'upright' },
+	heptapleurum_arboricola: { en: 'Umbrella Tree', group: 'tree', habit: 'upright' },
+	goeppertia_orbifolia: { en: 'Calathea Orbifolia', group: 'leafy', habit: 'rosette' },
+	goeppertia_insignis: { en: 'Rattlesnake Plant', group: 'leafy', habit: 'rosette' },
+	maranta_leuconeura: { en: 'Prayer Plant', group: 'leafy', habit: 'rosette' },
+	begonia_maculata: { en: 'Polka Dot Begonia', group: 'leafy', habit: 'rosette' },
+	pilea_peperomioides: { en: 'Chinese Money Plant', group: 'leafy', habit: 'rosette' },
+	peperomia_argyreia: { en: 'Watermelon Peperomia', group: 'leafy', habit: 'rosette' },
+	tradescantia_zebrina: { en: 'Inch Plant', group: 'trailing', habit: 'creeper' },
+	hoya_carnosa: { en: 'Wax Plant', group: 'trailing', habit: 'climber' },
+	hedera_helix: { en: 'English Ivy', group: 'trailing', habit: 'climber' },
+	aloe_vera: { en: 'Aloe Vera', group: 'succulent', habit: 'rosette' },
+	crassula_ovata: { en: 'Jade Plant', group: 'succulent', habit: 'rosette' },
+	echeveria_elegans: { en: 'Echeveria', group: 'succulent', habit: 'rosette' },
+	haworthiopsis_attenuata: { en: 'Zebra Haworthia', group: 'succulent', habit: 'rosette' },
+	phalaenopsis_amabilis: { en: 'Moth Orchid', group: 'flower', habit: 'rosette' },
+	streptocarpus_ionanthus: { en: 'African Violet', group: 'flower', habit: 'rosette' },
 }
 const es = {
 	monstera_deliciosa: 'Costilla de Adán (Monstera deliciosa)', epipremnum_aureum: 'Poto (Epipremnum aureum)',
@@ -390,21 +391,18 @@ recipe('guide', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', cat
 recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own('monstera_deliciosa'), 'minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:diamond'], result: { id: own('monstera_deliciosa_thai') } })
 
 // --- Mundo
-for (const where of ['jungle', 'savanna', 'forest']) data(`worldgen/feature/wild_${where}`, { type: 'minecraft:simple_block', to_place: { type: 'minecraft:weighted', entries: Object.entries(plants).filter(([, p]) => p.wild && (p.place ?? 'jungle') === where).flatMap(([name, p]) => {
-	const extra = { ...(p.habit === 'climber' || p.habit === 'shingle' ? { support: 'none' } : {}), ...(p.unstable ? { variegation: '1' } : {}), bloom: 'none', look: 'healthy', sunk: 'false' }
-	return [1, 2, 3].map(age => ({ data: { id: own(name), properties: { ...extra, age: String(age) } }, weight: p.wild }))
-}) } })
-const spread = n => ({ type: 'minecraft:trapezoid', min: -n, max: n, plateau: 0 })
-for (const [place, rarity] of [['jungle', 2], ['swamp', 12], ['savanna', 10], ['forest', 24]]) data(`worldgen/placed_feature/wild_${place}`, { feature: own(place === 'swamp' ? 'wild_jungle' : `wild_${place}`), placement: [
-	{ type: 'minecraft:rarity_filter', chance: rarity }, { type: 'minecraft:in_square' }, { type: 'minecraft:heightmap', heightmap: 'MOTION_BLOCKING_NO_LEAVES' }, { type: 'minecraft:biome' },
-	{ type: 'minecraft:count', count: 20 }, { type: 'minecraft:offset', x: spread(6), y: spread(3), z: spread(6) },
-	{ type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:all_of', predicates: [{ type: 'minecraft:matching_block_tag', tag: 'minecraft:air' }, { type: 'minecraft:matching_blocks', blocks: 'minecraft:grass_block', offset: [0, -1, 0] }] } },
-] })
+for (const [place, { biomes, every, cave, plants: here }] of Object.entries(places)) {
+	data(`worldgen/feature/wild_${place}`, { type: own('wild_patch'), plants: Object.entries(here).map(([plant, [weight, ...rare]]) => ({ plant, weight, ...(rare.length && { rare }) })) })
+	data(`worldgen/placed_feature/wild_${place}`, { feature: own(`wild_${place}`), placement: cave ? [
+		{ type: 'minecraft:count', count: cave }, { type: 'minecraft:in_square' }, { type: 'minecraft:height_range', height: { type: 'minecraft:uniform', min_inclusive: { above_bottom: 0 }, max_inclusive: { absolute: 256 } } },
+		{ type: 'minecraft:environment_scan', direction_of_search: 'down', max_steps: 12, allowed_search_condition: { type: 'minecraft:matching_block_tag', tag: 'minecraft:air' }, target_condition: { type: 'minecraft:solid' } },
+		{ type: 'minecraft:offset', x: 0, y: 1, z: 0 }, { type: 'minecraft:biome' },
+	] : [{ type: 'minecraft:rarity_filter', chance: every }, { type: 'minecraft:in_square' }, { type: 'minecraft:heightmap', heightmap: 'MOTION_BLOCKING_NO_LEAVES' }, { type: 'minecraft:biome' }] })
+}
 const tag = (path, values) => data(`tags/${path}`, { values })
-tag('worldgen/biome/wild_jungle', ['#minecraft:is_jungle'])
-tag('worldgen/biome/wild_swamp', ['minecraft:swamp', 'minecraft:mangrove_swamp'])
-tag('worldgen/biome/wild_savanna', ['#minecraft:is_savanna'])
-tag('worldgen/biome/wild_forest', ['minecraft:forest', 'minecraft:birch_forest', 'minecraft:dark_forest', 'minecraft:old_growth_birch_forest'])
+for (const [place, { biomes }] of Object.entries(places)) tag(`worldgen/biome/wild_${place}`, biomes.map(biome => biome[0] === '#' ? biome : 'minecraft:' + biome))
+if (/PLACES = List.of\((.*?)\)/.exec(readFileSync(new URL('../src/main/java/es/hinata/araceae/registry/ModWorldgen.java', import.meta.url), 'utf8'))[1].replaceAll('"', '') !== Object.keys(places).join(', ')) throw new Error('Los sitios de wild.mjs no son los de ModWorldgen')
+for (const name of Object.keys(plants)) if (!homes[name]) throw new Error('No se sabe donde sale ' + name)
 tag('worldgen/biome/humid', ['#minecraft:is_jungle', '#minecraft:is_river', '#minecraft:is_beach', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:lush_caves', 'minecraft:mushroom_fields'])
 tag('item/cuttings', Object.keys(plants).map(own))
 tag('item/dyeable_pots', ['terracotta_pot', ...Object.keys(pots).filter(name => pots[name].dye)].map(own))
@@ -460,7 +458,7 @@ const texts = {
 	'message.araceae.album.wild': ['It is wild: grow one of your own', 'Es silvestre: cultiva una tuya'], 'message.araceae.album.small': ['Not an adult yet', 'Aún no es adulta'],
 	'message.araceae.album.sick': ['It does not look its best: cure it first', 'No está en su mejor momento: cúrala antes'], 'message.araceae.album.complete': ['Your album is complete: all %s plants!', '¡Álbum completo: las %s plantas!'],
 	'gui.araceae.album.empty': ['Your first photo', 'Tu primera foto'], 'gui.araceae.album.last': ['The latest one', 'La última'], 'gui.araceae.album.count': ['%s of %s plants', '%s de %s plantas'], 'gui.araceae.album.complete': ['Complete!', '¡Completo!'],
-	'gui.araceae.album.missing': ['%s: still missing', '%s: te falta'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
+	'gui.araceae.album.missing': ['%s. %s', '%s. %s'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
 for (const [name, pot] of Object.entries(pots)) texts[`block.araceae.${name}`] = [pot.en, pot.es]
@@ -472,6 +470,7 @@ for (const [name, p] of Object.entries(plants)) {
 	texts[`guide.araceae.short.${name}`] = common ? [plain, es[name]] : Array(2).fill(plain.split(' ').slice(1).join(' '))
 	texts[`guide.araceae.note.${name}`] = notes[name]
 	// En el libro de cuero el nombre cientifico ya sale bajo la foto.
+	texts[`guide.araceae.home.${name}`] = homes[name]
 	const latin = name[0].toUpperCase() + name.slice(1).replace('_', ' ') + '. '
 	texts[`guide.araceae.tip.${name}`] = notes[name].map(text => text.startsWith(latin) ? text.slice(latin.length) : text)
 }

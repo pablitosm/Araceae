@@ -1,0 +1,25 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "phalaenopsis_amabilis",
+			"weight": 3
+		},
+		{
+			"plant": "hoya_carnosa",
+			"weight": 2
+		},
+		{
+			"plant": "pilea_peperomioides",
+			"weight": 3
+		},
+		{
+			"plant": "heptapleurum_arboricola",
+			"weight": 2
+		},
+		{
+			"plant": "rhapis_excelsa",
+			"weight": 2
+		}
+	]
+}

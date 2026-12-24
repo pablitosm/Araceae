@@ -1,47 +1,9 @@
 {
-	"type": "minecraft:simple_block",
-	"to_place": {
-		"type": "minecraft:weighted",
-		"entries": [
-			{
-				"data": {
-					"id": "araceae:hedera_helix",
-					"properties": {
-						"support": "none",
-						"bloom": "none",
-						"look": "healthy",
-						"sunk": "false",
-						"age": "1"
-					}
-				},
-				"weight": 100
-			},
-			{
-				"data": {
-					"id": "araceae:hedera_helix",
-					"properties": {
-						"support": "none",
-						"bloom": "none",
-						"look": "healthy",
-						"sunk": "false",
-						"age": "2"
-					}
-				},
-				"weight": 100
-			},
-			{
-				"data": {
-					"id": "araceae:hedera_helix",
-					"properties": {
-						"support": "none",
-						"bloom": "none",
-						"look": "healthy",
-						"sunk": "false",
-						"age": "3"
-					}
-				},
-				"weight": 100
-			}
-		]
-	}
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "hedera_helix",
+			"weight": 1
+		}
+	]
 }

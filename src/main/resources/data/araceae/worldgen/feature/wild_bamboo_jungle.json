@@ -1,0 +1,40 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "epipremnum_aureum",
+			"weight": 5,
+			"rare": [
+				"epipremnum_marble_queen",
+				"epipremnum_neon"
+			]
+		},
+		{
+			"plant": "epipremnum_pinnatum",
+			"weight": 3
+		},
+		{
+			"plant": "scindapsus_pictus",
+			"weight": 3
+		},
+		{
+			"plant": "aglaonema_commutatum",
+			"weight": 4
+		},
+		{
+			"plant": "alocasia_reginula",
+			"weight": 2
+		},
+		{
+			"plant": "ficus_elastica",
+			"weight": 3,
+			"rare": [
+				"ficus_tineke"
+			]
+		},
+		{
+			"plant": "ficus_benjamina",
+			"weight": 3
+		}
+	]
+}

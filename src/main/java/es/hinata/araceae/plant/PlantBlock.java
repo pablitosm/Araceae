@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -368,6 +369,12 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	protected final void change(BlockState state, ServerLevel level, BlockPos pos) {
 		level.setBlock(pos, state, Block.UPDATE_ALL);
 		level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+	}
+
+	/** Las palmeras y las suculentas viven tambien en la arena. */
+	@Override
+	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+		return super.mayPlaceOn(state, level, pos) || state.is(BlockTags.SAND) && (this.variety.group() == Variety.Group.PALM || this.variety.group() == Variety.Group.SUCCULENT);
 	}
 
 	// --- Cuidados

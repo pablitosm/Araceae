@@ -13,6 +13,7 @@ import es.hinata.araceae.plant.Support;
 import es.hinata.araceae.plant.VariegatedPlantBlock;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
+import es.hinata.araceae.registry.ModWorldgen;
 import es.hinata.araceae.registry.ModItems;
 import java.util.Arrays;
 import java.util.List;
@@ -27,6 +28,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -507,13 +509,13 @@ public final class PlantTests {
 		}
 		var features = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
 		var biomes = server.registryAccess().lookupOrThrow(Registries.BIOME);
-		var wild = features.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Araceae.id("wild_jungle"))).value();
-		helper.assertTrue(biomes.getOrThrow(Biomes.JUNGLE).value().getGenerationSettings().hasFeature(wild), "jungle has aroids");
-		for (var place : List.of(Map.entry("savanna", Biomes.SAVANNA), Map.entry("forest", Biomes.FOREST), Map.entry("swamp", Biomes.SWAMP))) {
-			var here = features.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Araceae.id("wild_" + place.getKey()))).value();
-			helper.assertTrue(biomes.getOrThrow(place.getValue()).value().getGenerationSettings().hasFeature(here), place.getKey() + " has plants");
+		for (String place : ModWorldgen.PLACES) {
+			var here = features.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Araceae.id("wild_" + place))).value();
+			var tag = biomes.getOrThrow(TagKey.create(Registries.BIOME, Araceae.id("wild_" + place)));
+			helper.assertTrue(tag.size() > 0, place + " has no biomes");
+			tag.forEach(biome -> helper.assertTrue(biome.value().getGenerationSettings().hasFeature(here), place + " has no plants in " + biome));
+			helper.assertTrue(!biomes.getOrThrow(Biomes.PLAINS).value().getGenerationSettings().hasFeature(here), "plains have " + place);
 		}
-		helper.assertTrue(!biomes.getOrThrow(Biomes.PLAINS).value().getGenerationSettings().hasFeature(wild), "plains have no aroids");
 		helper.succeed();
 	}
 }

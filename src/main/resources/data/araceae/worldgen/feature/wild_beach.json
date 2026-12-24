@@ -1,0 +1,13 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "howea_forsteriana",
+			"weight": 1
+		},
+		{
+			"plant": "dypsis_lutescens",
+			"weight": 1
+		}
+	]
+}

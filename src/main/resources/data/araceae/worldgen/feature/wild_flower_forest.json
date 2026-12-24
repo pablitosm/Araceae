@@ -1,0 +1,13 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "begonia_maculata",
+			"weight": 1
+		},
+		{
+			"plant": "peperomia_argyreia",
+			"weight": 1
+		}
+	]
+}

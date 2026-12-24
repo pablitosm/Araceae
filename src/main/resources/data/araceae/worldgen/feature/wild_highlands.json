@@ -1,0 +1,21 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "dracaena_fragrans",
+			"weight": 3
+		},
+		{
+			"plant": "dracaena_marginata",
+			"weight": 3
+		},
+		{
+			"plant": "dracaena_reflexa",
+			"weight": 2
+		},
+		{
+			"plant": "ficus_lyrata",
+			"weight": 2
+		}
+	]
+}

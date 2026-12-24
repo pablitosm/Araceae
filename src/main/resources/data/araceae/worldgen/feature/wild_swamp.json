@@ -1,0 +1,17 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "spathiphyllum_wallisii",
+			"weight": 4
+		},
+		{
+			"plant": "caladium_bicolor",
+			"weight": 4
+		},
+		{
+			"plant": "nephrolepis_exaltata",
+			"weight": 4
+		}
+	]
+}

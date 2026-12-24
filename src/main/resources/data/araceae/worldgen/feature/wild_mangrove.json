@@ -1,0 +1,21 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "pachira_aquatica",
+			"weight": 4
+		},
+		{
+			"plant": "dieffenbachia_seguine",
+			"weight": 4
+		},
+		{
+			"plant": "phoenix_roebelenii",
+			"weight": 3
+		},
+		{
+			"plant": "asplenium_nidus",
+			"weight": 4
+		}
+	]
+}

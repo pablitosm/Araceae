@@ -1,5 +1,6 @@
 package es.hinata.araceae.test;
 
+import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.Album;
 import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Care;
@@ -9,12 +10,20 @@ import es.hinata.araceae.plant.PlantBlockEntity;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
+import es.hinata.araceae.registry.ModWorldgen;
+import es.hinata.araceae.world.WildPatch;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Stream;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -205,6 +214,53 @@ public final class CollectorTests {
 		helper.assertValueEqual(Album.of(reborn).get(Variety.MONSTERA_DELICIOSA_ALBO), 12, "day");
 		back.discard();
 		reborn.discard();
+		helper.succeed();
+	}
+
+	/** Cada especie sale en un sitio y solo en uno, menos las que hay que fabricar; y sus matas nacen enteras y aguantan. */
+	@GameTest(maxTicks = 200)
+	public void everyPlantGrowsWildSomewhere(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var features = level.registryAccess().lookupOrThrow(Registries.FEATURE);
+		var homes = new HashMap<Variety, String>();
+		for (String place : ModWorldgen.PLACES) {
+			var patch = (WildPatch) features.getOrThrow(ResourceKey.create(Registries.FEATURE, Araceae.id("wild_" + place))).value();
+			boolean sand = place.equals("desert") || place.equals("badlands") || place.equals("beach");
+			for (var kind : patch.plants()) {
+				Stream.concat(Stream.of(kind.plant()), kind.rare().stream()).forEach(plant -> helper.assertTrue(homes.put(plant, place) == null, plant + " in two places"));
+				var only = new WildPatch(List.of(kind));
+				boolean grew = false;
+				boolean rare = kind.rare().isEmpty();
+				for (int round = 0; round < 400 && !(grew && rare && round >= 6); round++) {
+					for (BlockPos at : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(7, 7, 7))) {
+						helper.setBlock(at, at.getY() == 1 ? sand ? Blocks.SAND : Blocks.GRASS_BLOCK : (at.getX() == 3 || at.getX() == 4) && at.getZ() == 4 ? Blocks.JUNGLE_LOG : Blocks.AIR);
+					}
+					only.place(level, level.getChunkSource().getGenerator(), RandomSource.create(round * 31L), helper.absolutePos(new BlockPos(3, 2, 2)));
+					int count = 0;
+					for (BlockPos at : BlockPos.betweenClosed(new BlockPos(0, 2, 0), new BlockPos(7, 7, 7))) {
+						var state = helper.getBlockState(at);
+						if (state.getBlock() instanceof PlantBlock block) {
+							count++;
+							rare |= kind.rare().contains(block.variety());
+							var pos = helper.absolutePos(at);
+							helper.assertTrue(state.canSurvive(level, pos), block.variety() + " would fall");
+							helper.assertTrue(!((PlantBlockEntity) level.getBlockEntity(block.base(level, pos))).care().tended(), block.variety() + " is not wild");
+							helper.assertTrue(block.variety() == kind.plant() || kind.rare().contains(block.variety()), block.variety() + " among " + kind.plant());
+							if (block.variety().habit().climbs()) {
+								helper.assertTrue(block.isHeld(state), block.variety() + " does not climb next to a trunk");
+							}
+						}
+					}
+					grew |= count >= 2;
+				}
+				helper.assertTrue(grew, kind.plant() + " never grows in " + place);
+				helper.assertTrue(rare, kind.plant() + " never hides a rare one");
+			}
+		}
+		for (Variety plant : Variety.values()) {
+			boolean made = plant == Variety.MONSTERA_DELICIOSA_THAI || plant == Variety.PHILODENDRON_GLORIOUS || plant == Variety.PHILODENDRON_SPLENDID;
+			helper.assertValueEqual(homes.containsKey(plant), !made, plant + " grows wild");
+		}
 		helper.succeed();
 	}
 }

@@ -1,0 +1,21 @@
+{
+	"type": "araceae:wild_patch",
+	"plants": [
+		{
+			"plant": "anthurium_clarinervium",
+			"weight": 3
+		},
+		{
+			"plant": "philodendron_gloriosum",
+			"weight": 3
+		},
+		{
+			"plant": "philodendron_verrucosum",
+			"weight": 2
+		},
+		{
+			"plant": "streptocarpus_ionanthus",
+			"weight": 3
+		}
+	]
+}

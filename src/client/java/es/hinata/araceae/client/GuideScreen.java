@@ -348,7 +348,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	private void portrait(GuiGraphicsExtractor graphics, Variety plant) {
-		this.book.portrait(graphics, plant, text("name." + plant.id()), Component.empty());
+		this.book.portrait(graphics, plant, text("name." + plant.id()), home(plant));
 		var back = text("back.list", name(plant.group()));
 		int width = this.font.width(back);
 		this.book.link(graphics, back, LEFT + PAGE - width, ARROW_Y - 1, width, LINE, LEFT + PAGE - width, this.lists.get(plant));
@@ -464,6 +464,10 @@ public final class GuideScreen extends Screen {
 		}
 		for (Variety plant : Variety.values()) {
 			wrong.add(PlantBook.overflow(font, plant, text("name." + plant.id())));
+			int under = lines(font, text("name." + plant.id()).copy().withStyle(ChatFormatting.BOLD), PAGE) + (text("name." + plant.id()).getString().contains(about(plant, "name").getString().replace("'", "")) ? 0 : lines(font, about(plant, "name"), PAGE)) + lines(font, home(plant), PAGE);
+			if (under > 5) {
+				wrong.add("under the photo of %s: %d of 5; ".formatted(plant.id(), under));
+			}
 			wrong.add(tooLong(font, "short " + plant.id(), text("short." + plant.id()), PAGE - THUMB_WIDTH - 5, 2));
 			wrong.add(tooLong(font, "note " + plant.id(), text("tip." + plant.id()), PAGE - 14, 3));
 			int y = BODY;

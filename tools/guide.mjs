@@ -3,8 +3,8 @@ export const guide = {
 	cover: ["The Plant Collector's Guide", 'Guía del coleccionista de plantas'], 'cover.text': ['How to grow them and keep them alive.', 'Cómo cultivarlas y que no se mueran.'],
 	index: ['Contents', 'Índice'], 'cover.hint': ['Click a title to go back.', 'Pulsa un título para volver.'], back: ['Go back', 'Volver'],
 	start: ['Getting started', 'Empezar'], 'start.text': [
-		'Look for wild plants in jungles, and a few in swamps, savannas and forests.\n\nPlant them in soil or in a planter.\n\nWild ones look after themselves. The ones you plant, or water, depend on you.',
-		'Busca plantas silvestres en la selva; hay algunas en pantanos, sabanas y bosques.\n\nPlántalas en tierra o en una maceta.\n\nLas silvestres se cuidan solas. Las que plantas o riegas dependen de ti.'],
+		'Each plant has its biome: jungles, swamps, deserts, even caves. Its page says which.\n\nPlant them in soil or in a planter.\n\nWild ones look after themselves. The ones you plant, or water, depend on you.',
+		'Cada planta sale en su bioma: selvas, pantanos, desiertos, hasta cuevas. En su página pone dónde.\n\nPlántalas en tierra o en una maceta.\n\nLas silvestres se cuidan solas. Las que plantas o riegas dependen de ti.'],
 	watering: ['Watering', 'Riego'], 'watering.text': [
 		'Use a can (%s uses, fill it at any water) or a water bottle.\n\nKeep it between %s and %s. Above that, the roots rot.', 'Con regadera (%s usos, se llena en el agua) o frasco de agua.\n\nMantenla entre %s y %s. Si te pasas, se pudre.'],
 	drip: ['Drip tank', 'Riego por goteo'], 'drip.text': [
@@ -58,7 +58,7 @@ export const guide = {
 		'Albo, Aurea y Pink Princess cambian en cada hoja: más verdes o más blancas.\n\nSin nada de verde no se alimenta: pódala.\n\nPor semilla casi nunca se conserva; por esqueje, casi siempre.'],
 	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], thai: ['Thai Constellation', 'Thai Constellation'], loose: ['Any order', 'Sin orden'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
 	// Las notas pegadas bajo la foto de cada tema.
-	'start.tip': ['Jungles have the most. Take a cutting and leave the plant.', 'En la selva hay más. Llévate un esqueje y deja la planta.'],
+	'start.tip': ['Look on jungle trunks: the climbers are up there.', 'Mira en los troncos de la selva: ahí están las trepadoras.'],
 	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
 	'drip.tip': ['It only waters. Pests and leaf spot are still up to you.', 'Solo riega. De las plagas y los hongos te encargas tú.'],
 	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],

@@ -62,8 +62,29 @@ Each one grows the way it does in real life:
 - **Clumps**, like the anthuriums, stay where you put them.
 - **Palms and small trees** grow straight up and need two free blocks.
 
-Most grow wild in jungles and, less often, in swamps. Succulents, dracaenas and other tough ones come from the savanna, and ivy
-from the forest. Finding a variegated one out there is a once-in-a-world thing.
+### Where to find them
+
+Each one grows wild in the biome that looks most like its real home, in patches of the same kind. Climbers are already up the trunks.
+
+| Biome | What grows there |
+|---|---|
+| **Jungle** | Monsteras, *erubescens*, *melanochrysum*, *warocqueanum*, flamingo flower, calatheas, blue star fern |
+| **Sparse jungle** | Heartleaf philodendron, arrowhead vine, inch plant, parlour palm, staghorn fern |
+| **Bamboo jungle** | Pothos, satin pothos, Chinese evergreen, Black Velvet, rubber plant, weeping fig |
+| **Swamp** | Peace lily, caladium, Boston fern |
+| **Mangrove swamp** | Money tree, dumb cane, pygmy date palm, bird's nest fern |
+| **Beach** | Kentia and areca palms |
+| **Savanna** | Snake plant, ZZ plant, spider plant, bird of paradise, asparagus fern |
+| **Savanna plateau** | Corn plant, dragon tree, song of India, fiddle leaf fig |
+| **Desert** | Aloe vera, zebra haworthia |
+| **Badlands** | Echeveria, jade plant |
+| **Flower forest** | Polka dot begonia, watermelon peperomia |
+| **Forest** | English ivy |
+| **Dark forest** | Prayer plant, maidenhair fern |
+| **Cherry grove** | Moth orchid, wax plant, Chinese money plant, umbrella tree, lady palm |
+| **Lush caves** | *Clarinervium*, *gloriosum*, *verrucosum*, African violet |
+
+One patch in 40 hides a rare one among its own kind: an Albo among the *deliciosas*, a Pink Princess among the *erubescens*.
 
 ## Keeping them alive
 
