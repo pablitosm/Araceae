@@ -4,7 +4,6 @@ import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.registry.ModItems;
-import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -199,10 +198,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	/** Pierde el tramo de arriba, luego las hojas de una en una, las viejas primero, y al final se seca. Falso si ha muerto. */
 	private boolean wither(ServerLevel level, BlockPos base) {
-		BlockPos top = base;
-		while (this.base(level, top.above()).equals(base) && level.getBlockState(top.above()).is(this)) {
-			top = top.above();
-		}
+		BlockPos top = this.top(level, base);
 		var state = level.getBlockState(base);
 		if (!top.equals(base)) {
 			level.destroyBlock(top, false);
@@ -223,6 +219,15 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	/** Donde estan las raices, que es donde se guardan los cuidados. */
 	public BlockPos base(BlockGetter level, BlockPos pos) {
 		return pos;
+	}
+
+	/** El tramo mas alto de la planta que nace en esa base. */
+	private BlockPos top(BlockGetter level, BlockPos base) {
+		BlockPos top = base;
+		while (level.getBlockState(top.above()).is(this) && this.base(level, top.above()).equals(base)) {
+			top = top.above();
+		}
+		return top;
 	}
 
 	/** Guarda los cuidados y pone toda la planta con el aspecto que le toca. */
@@ -402,13 +407,14 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (stack.is(Items.SHEARS) && (this.canPrune(state) || state.getValue(LOOK) == Look.YELLOW)) {
+		if (stack.is(Items.SHEARS)) {
 			if (level instanceof ServerLevel serverLevel) {
 				if (this.treat(serverLevel, pos, Ailment.Remedy.SHEARS)) {
 					play(serverLevel, pos, SoundEvents.SHEEP_SHEAR);
-				} else if (this.canPrune(state)) {
-					this.prune(state, serverLevel, pos);
+				} else if (this.canPrune(state, level, pos)) {
+					this.prune(serverLevel, pos);
 				} else {
+					tell(player, Component.translatable("message.araceae.too_small_to_cut"));
 					return InteractionResult.SUCCESS;
 				}
 				stack.hurtAndBreak(1, player, hand);
@@ -512,23 +518,63 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return place == Condition.GOOD && care != null && !care.thrives() ? Condition.WEAK : place;
 	}
 
-	public boolean canPrune(BlockState state) {
-		return state.getValue(AGE) >= 2;
+	/** Por la base, si ya es joven o tiene tramos encima; por un tramo de arriba, siempre. */
+	public boolean canPrune(BlockState state, BlockGetter level, BlockPos pos) {
+		BlockPos base = this.base(level, pos);
+		return state.getValue(AGE) >= 2 || !pos.equals(base) || !this.top(level, base).equals(base);
 	}
 
-	/** Saca un esqueje con nudo y deja la planta juvenil. */
-	public void prune(BlockState state, ServerLevel level, BlockPos pos) {
-		var random = level.getRandom();
-		Block.popResource(level, pos, this.cutting(this.offspring(state, random)));
-		// Se quedan las de abajo, que son las mas viejas.
-		int[] leaves = this.leaves(state, level, pos);
-		var stump = this.newLeaf(state.setValue(AGE, 1).setValue(BLOOM, Bloom.NONE), random);
-		this.change(stump, Arrays.copyOf(leaves, Math.min(leaves.length, Leaves.least(1, this.isHeld(stump)))), level, pos);
-		if (level.getBlockEntity(pos) instanceof PlantBlockEntity plant && plant.care().tended()) {
+	/** Corta por ahi: cae todo lo que hay de ese tramo para arriba, un esqueje por tramo. La base rebrota. */
+	public void prune(ServerLevel level, BlockPos pos) {
+		BlockPos base = this.base(level, pos);
+		// De arriba abajo, para que ninguno se quede sin apoyo antes de tiempo.
+		for (BlockPos piece = this.top(level, base); piece.getY() >= pos.getY() && !piece.equals(base); piece = piece.below()) {
+			this.takeCutting(level, piece);
+			level.destroyBlock(piece, false);
+		}
+		if (pos.equals(base)) {
+			this.cutBack(level, base);
+		}
+		if (level.getBlockEntity(base) instanceof PlantBlockEntity plant && plant.care().tended()) {
 			plant.care().prune();
-			this.refresh(plant, level, pos);
+			this.refresh(plant, level, base);
 		}
 		play(level, pos, SoundEvents.SHEEP_SHEAR);
+	}
+
+	/** Suelta un esqueje con nudo y, si lo hay, el fruto. */
+	private void takeCutting(ServerLevel level, BlockPos pos) {
+		var state = level.getBlockState(pos);
+		if (state.getValue(BLOOM) == Bloom.FRUIT) {
+			this.harvest(state, level, pos);
+		}
+		Block.popResource(level, pos, this.cutting(this.offspring(state, level.getRandom())));
+	}
+
+	/** Deja la base juvenil, con las hojas pequenas que tuviera. Si ya era pequena no da esqueje. */
+	private void cutBack(ServerLevel level, BlockPos base) {
+		var state = level.getBlockState(base);
+		int age = Math.min(state.getValue(AGE), 1);
+		if (state.getValue(AGE) > age) {
+			this.takeCutting(level, base);
+		} else if (this.hasChlorophyll(state)) {
+			return;
+		}
+		if (level.getBlockEntity(base) instanceof PlantBlockEntity plant) {
+			plant.setSeeds(null);
+		}
+		var stump = this.resprout(state).setValue(AGE, age).setValue(BLOOM, Bloom.NONE);
+		int least = Leaves.least(age, this.isHeld(stump));
+		int[] leaves = this.hasChlorophyll(state) ? Leaves.small(this.leaves(state, level, base), age, least) : new int[0];
+		while (leaves.length < least) {
+			leaves = Leaves.sprout(leaves, age, this.variegation(stump), level.getRandom());
+		}
+		this.change(stump, leaves, level, base);
+	}
+
+	/** Como rebrota despues de cortarla. */
+	protected BlockState resprout(BlockState state) {
+		return state;
 	}
 
 	/** Esqueje que guarda la variegacion, si la tiene. */

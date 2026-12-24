@@ -1,10 +1,10 @@
 package es.hinata.araceae.plant;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,16 +55,13 @@ public final class VariegatedPlantBlock extends ClimbingPlantBlock {
 
 	/** La albina se poda antes: es lo que se hace para que rebrote con verde. */
 	@Override
-	public boolean canPrune(BlockState state) {
-		return super.canPrune(state) || !this.hasChlorophyll(state);
+	public boolean canPrune(BlockState state, BlockGetter level, BlockPos pos) {
+		return super.canPrune(state, level, pos) || !this.hasChlorophyll(state);
 	}
 
 	@Override
-	public void prune(BlockState state, ServerLevel level, BlockPos pos) {
-		super.prune(state, level, pos);
-		if (!this.hasChlorophyll(state)) {
-			this.change(level.getBlockState(pos).setValue(VARIEGATION, 1), level, pos);
-		}
+	protected BlockState resprout(BlockState state) {
+		return this.hasChlorophyll(state) ? state : state.setValue(VARIEGATION, 1);
 	}
 
 	@Override

@@ -408,7 +408,7 @@ const texts = {
 	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
 	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
-	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
+	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.too_small_to_cut': ['Too small to cut: let it grow first', 'Aún es pequeña para cortarla: deja que crezca'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
 	'item.araceae.plant_meter': ['Plant Meter', 'Medidor de plantas'],
 	'gui.araceae.meter.wild': ['%s, wild', '%s, silvestre'],

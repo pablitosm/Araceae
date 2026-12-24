@@ -2,6 +2,7 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.VarietyItem;
+import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Health;
@@ -33,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -99,8 +101,10 @@ public final class PlantTests {
 		helper.assertTrue(Arrays.equals(loaded.leaves(), before), "leaves after loading");
 		var sent = level.getBlockEntity(pos).getUpdateTag(level.registryAccess()).getIntArray("leaves").orElseThrow();
 		helper.assertTrue(Arrays.equals(sent, before), "leaves sent to the client");
-		block.prune(level.getBlockState(pos), level, pos);
-		helper.assertTrue(Arrays.equals(block.leaves(level.getBlockState(pos), level, pos), Arrays.copyOf(before, Leaves.least(1, false))), "pruning keeps the oldest leaves");
+		block.prune(level, pos);
+		int[] stump = block.leaves(level.getBlockState(pos), level, pos);
+		helper.assertValueEqual(stump.length, Leaves.least(1, false), "leaves after pruning");
+		helper.assertTrue(Arrays.stream(stump).allMatch(leaf -> Leaves.age(leaf) <= 1), "a pruned plant keeps no big leaves");
 		helper.succeed();
 	}
 
@@ -206,7 +210,7 @@ public final class PlantTests {
 		var drop = Block.getDrops(ghost, level, pos, null, null, ItemStack.EMPTY).getFirst();
 		helper.assertValueEqual(drop.get(DataComponents.BLOCK_STATE).get(VariegatedPlantBlock.VARIEGATION), 2, "variegation of the drop");
 		helper.assertTrue(!block.hasChlorophyll(ghost), "a ghost cannot feed itself");
-		block.prune(ghost, level, pos);
+		block.prune(level, pos);
 		var pruned = level.getBlockState(pos);
 		helper.assertTrue(block.hasChlorophyll(pruned) && pruned.getValue(PlantBlock.AGE) == 1, "pruning brings green back");
 		helper.assertTrue(dropped(helper).stream().anyMatch(s -> s.is(block.asItem())), "no cutting");
@@ -217,6 +221,144 @@ public final class PlantTests {
 		drop.getItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, ground(pos)));
 		helper.assertValueEqual(level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION), 2, "variegation when placed");
 		player.discard();
+		helper.succeed();
+	}
+
+	/** Una trepadora de tres bloques en su tutor, cultivada. */
+	private static void climber(GameTestHelper helper, Variety variety) {
+		soil(helper);
+		for (int y = 0; y < 3; y++) {
+			helper.setBlock(POS.north().above(y), ModBlocks.MOSS_POLE);
+		}
+		for (int y = 0; y < 3; y++) {
+			helper.setBlock(POS.above(y), adult(variety).setValue(ClimbingPlantBlock.SUPPORT, Support.NORTH));
+		}
+		plant(variety).tend(helper.getLevel(), helper.absolutePos(POS));
+	}
+
+	private static int count(GameTestHelper helper, ItemLike item) {
+		return dropped(helper).stream().filter(s -> s.is(item.asItem())).mapToInt(ItemStack::getCount).sum();
+	}
+
+	/** Clic con las tijeras en la planta. Devuelve lo que se gastan. */
+	private static int shear(GameTestHelper helper, BlockPos at) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(at);
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		var shears = new ItemStack(Items.SHEARS);
+		player.setItemInHand(InteractionHand.MAIN_HAND, shears);
+		level.getBlockState(pos).useItemOn(shears, level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+		player.discard();
+		return shears.getDamageValue();
+	}
+
+	@GameTest
+	public void cuttingAClimberAtTheBottomTakesItAll(GameTestHelper helper) {
+		climber(helper, Variety.MONSTERA_DELICIOSA);
+		helper.assertValueEqual(shear(helper, POS), 1, "shears used");
+		helper.assertBlockPresent(Blocks.AIR, POS.above());
+		helper.assertBlockPresent(Blocks.AIR, POS.above(2));
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 1, "age of the stump");
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 3, "cuttings");
+		// Vuelve a crecer y a trepar.
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = plant(Variety.MONSTERA_DELICIOSA);
+		for (int i = 0; i < 40; i++) {
+			block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		}
+		helper.assertBlockPresent(block, POS.above());
+		helper.succeed();
+	}
+
+	@GameTest
+	public void cuttingAClimberHigherKeepsWhatIsBelow(GameTestHelper helper) {
+		climber(helper, Variety.MONSTERA_DELICIOSA);
+		// Un tramo recien salido tambien se corta.
+		helper.setBlock(POS.above(2), helper.getBlockState(POS.above(2)).setValue(PlantBlock.AGE, 0));
+		var care = ((PlantBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS))).care();
+		care.infect(Ailment.LEAF_SPOT);
+		shear(helper, POS.above(2));
+		helper.assertBlockPresent(Blocks.AIR, POS.above(2));
+		helper.assertBlockPresent(plant(Variety.MONSTERA_DELICIOSA), POS.above());
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 1, "cuttings from the top");
+		helper.assertValueEqual(care.ailment(), Ailment.NONE, "leaf spot after pruning");
+		shear(helper, POS.above());
+		helper.assertBlockPresent(Blocks.AIR, POS.above());
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age at the bottom");
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 2, "cuttings from the middle");
+		helper.succeed();
+	}
+
+	/** Las que se quedaron flotando con la version anterior: un corte abajo las quita. */
+	@GameTest
+	public void cuttingClearsPiecesLeftInTheAir(GameTestHelper helper) {
+		climber(helper, Variety.MONSTERA_DELICIOSA);
+		helper.setBlock(POS, helper.getBlockState(POS).setValue(PlantBlock.AGE, 1));
+		shear(helper, POS);
+		helper.assertBlockPresent(Blocks.AIR, POS.above());
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 1, "age of the stump");
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 2, "cuttings");
+		helper.succeed();
+	}
+
+	/** Arrancar la base a mano tampoco deja nada en el aire. */
+	@GameTest
+	public void breakingTheBottomBringsItAllDown(GameTestHelper helper) {
+		climber(helper, Variety.MONSTERA_DELICIOSA);
+		helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+		for (int y = 0; y < 3; y++) {
+			helper.assertBlockPresent(Blocks.AIR, POS.above(y));
+		}
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 3, "cuttings");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void everyPlantCanBeCut(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		for (Variety variety : Variety.values()) {
+			for (int age = 0; age <= PlantBlock.ADULT; age++) {
+				helper.setBlock(POS, Blocks.AIR);
+				helper.setBlock(POS, adult(variety).setValue(PlantBlock.AGE, age).setValue(PlantBlock.BLOOM, age == PlantBlock.ADULT && variety.flowers() ? Bloom.FRUIT : Bloom.NONE));
+				boolean grown = age >= 2;
+				String name = variety + " at age " + age;
+				helper.assertValueEqual(shear(helper, POS), grown ? 1 : 0, "shears used on " + name);
+				helper.assertValueEqual(count(helper, plant(variety)), grown ? 1 : 0, "cuttings of " + name);
+				var left = level.getBlockState(pos);
+				helper.assertValueEqual(left.getValue(PlantBlock.AGE), Math.min(age, 1), "age left of " + name);
+				helper.assertValueEqual(left.getValue(PlantBlock.BLOOM), Bloom.NONE, "bloom left of " + name);
+				helper.assertTrue(Arrays.stream(plant(variety).leaves(left, level, pos)).allMatch(leaf -> Leaves.age(leaf) <= 1), "big leaves left on " + name);
+				if (age == PlantBlock.ADULT && variety.flowers()) {
+					helper.assertTrue(count(helper, ModItems.SEEDS) >= 2, "fruit lost with " + name);
+				}
+				level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(4)).forEach(ItemEntity::discard);
+			}
+		}
+		helper.succeed();
+	}
+
+	/** Cortar no cambia los colores de la que queda, y una albina pequena rebrota pero no regala esquejes. */
+	@GameTest
+	public void cuttingVariegatedPlants(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var albo = adult(Variety.MONSTERA_DELICIOSA_ALBO);
+		for (int i = 0; i < 60; i++) {
+			helper.setBlock(POS, albo);
+			plant(Variety.MONSTERA_DELICIOSA_ALBO).prune(level, pos);
+			helper.assertValueEqual(level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION), 1, "variegation left");
+		}
+		level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(4)).forEach(ItemEntity::discard);
+		helper.setBlock(POS, albo.setValue(PlantBlock.AGE, 0).setValue(VariegatedPlantBlock.VARIEGATION, 2));
+		shear(helper, POS);
+		helper.assertValueEqual(level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION), 1, "a small ghost sprouts green");
+		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 0, "age of a small ghost");
+		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA_ALBO)), 0, "free cuttings");
 		helper.succeed();
 	}
 

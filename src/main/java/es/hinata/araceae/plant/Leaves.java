@@ -76,6 +76,11 @@ public final class Leaves {
 		return Arrays.copyOfRange(leaves, 1, leaves.length);
 	}
 
+	/** Las mas viejas de las que no pasan de esa edad: las grandes se van con el corte. */
+	public static int[] small(int[] leaves, int age, int count) {
+		return Arrays.stream(leaves).filter(leaf -> age(leaf) <= age).limit(count).toArray();
+	}
+
 	private static int pack(int age, int variegation, int direction, int height, int drawing) {
 		return age | variegation << 2 | (direction & DIRECTIONS - 1) << 4 | (height & HEIGHTS - 1) << 10 | (drawing & 0xFFFF) << 14;
 	}
