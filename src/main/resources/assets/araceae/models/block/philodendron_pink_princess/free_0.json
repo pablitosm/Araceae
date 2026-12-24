@@ -15,7 +15,7 @@
 				3,
 				8.5
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"north": {
 					"uv": [
@@ -84,7 +84,7 @@
 				3.5,
 				10
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					8,
@@ -163,7 +163,7 @@
 				4.29,
 				13.63
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					8,
@@ -206,7 +206,7 @@
 				2.3,
 				10
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					8,
@@ -285,7 +285,7 @@
 				3.09,
 				10.97
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					9.04,

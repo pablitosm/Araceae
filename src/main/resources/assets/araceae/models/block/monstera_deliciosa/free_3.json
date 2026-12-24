@@ -1,5 +1,5 @@
 {
-	"parent": "minecraft:block/cross",
+	"parent": "araceae:block/big_cross",
 	"textures": {
 		"cross": "araceae:block/monstera_deliciosa/free_3"
 	}

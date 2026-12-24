@@ -110,8 +110,16 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 	}
 
+	/** Cierto si para hacerse adulta le falta el bloque de encima. */
+	public boolean isCramped(BlockState state, LevelReader level, BlockPos pos) {
+		return this.variety.tall() && state.getValue(AGE) == ADULT - 1 && !level.isEmptyBlock(pos.above());
+	}
+
 	/** Un paso: una hoja mas y, si ya es adulta, trepar o extenderse. */
 	public void grow(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (this.isCramped(state, level, pos)) {
+			return;
+		}
 		if (state.getValue(AGE) < ADULT) {
 			this.change(this.newLeaf(state.setValue(AGE, state.getValue(AGE) + 1), random), level, pos);
 		} else {
@@ -213,7 +221,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	/** Etapa y salud, para la linea de encima de la barra. */
 	public Component describe(BlockState state, ServerLevel level, BlockPos pos) {
-		String health = this.hasChlorophyll(state) ? Health.of(level, pos, this.variety).name().toLowerCase(Locale.ROOT) : "albino";
+		String health = this.isCramped(state, level, pos) ? "cramped" : this.hasChlorophyll(state) ? Health.of(level, pos, this.variety).name().toLowerCase(Locale.ROOT) : "albino";
 		return Component.translatable("message.araceae.status", this.asItem().getName(this.cutting(state)),
 				Component.translatable("message.araceae.age." + state.getValue(AGE)), Component.translatable("message.araceae.health." + health));
 	}
@@ -282,7 +290,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	@Override
 	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-		return state.getValue(AGE) < ADULT && this.hasChlorophyll(state);
+		return state.getValue(AGE) < ADULT && this.hasChlorophyll(state) && !this.isCramped(state, level, pos);
 	}
 
 	@Override

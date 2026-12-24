@@ -16,6 +16,7 @@
 	"message.araceae.health.sunburnt": "too much direct sun: give it shade",
 	"message.araceae.health.dark": "too dark to grow",
 	"message.araceae.health.cold": "too cold: put it under a roof",
+	"message.araceae.health.cramped": "no room above: it needs two blocks",
 	"message.araceae.health.albino": "no green left: prune it with shears",
 	"message.araceae.variegation.0": "%s (reverted)",
 	"message.araceae.variegation.2": "%s (ghost)",

@@ -17,7 +17,7 @@
 				1.4,
 				8.8
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"north": {
 					"uv": [
@@ -86,7 +86,7 @@
 				1.5,
 				11
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					8,
@@ -165,7 +165,7 @@
 				3.85,
 				12.81
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {
 				"origin": [
 					8.6,

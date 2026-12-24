@@ -112,6 +112,29 @@ public final class PlantTests {
 	}
 
 	@GameTest
+	public void tallPlantsNeedRoom(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = plant(Variety.MONSTERA_DELICIOSA);
+		var young = block.defaultBlockState().setValue(PlantBlock.AGE, 2);
+		helper.setBlock(POS, young);
+		helper.setBlock(POS.above(), Blocks.GLASS);
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 2, "age under a low roof");
+		// En un tutor no le hace falta.
+		helper.setBlock(POS.north(), ModBlocks.MOSS_POLE);
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 3, "age on a pole");
+		helper.setBlock(POS.north(), Blocks.AIR);
+		helper.setBlock(POS, young);
+		helper.setBlock(POS.above(), Blocks.AIR);
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 3, "age with room");
+		helper.succeed();
+	}
+
+	@GameTest
 	public void creepersSpreadWithLimit(GameTestHelper helper) {
 		soil(helper);
 		var level = helper.getLevel();

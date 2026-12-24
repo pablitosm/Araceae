@@ -16,6 +16,7 @@
 	"message.araceae.health.sunburnt": "demasiado sol directo: dale sombra",
 	"message.araceae.health.dark": "sin luz para crecer",
 	"message.araceae.health.cold": "demasiado frío: ponla bajo techo",
+	"message.araceae.health.cramped": "sin sitio arriba: necesita dos bloques",
 	"message.araceae.health.albino": "no le queda verde: pódala con tijeras",
 	"message.araceae.variegation.0": "%s (casi verde)",
 	"message.araceae.variegation.2": "%s (albina)",

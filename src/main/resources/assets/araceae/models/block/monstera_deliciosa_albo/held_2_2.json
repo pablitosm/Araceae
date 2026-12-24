@@ -18,7 +18,7 @@
 				16,
 				0.8
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"south": {
 					"uv": [
@@ -51,7 +51,7 @@
 				16,
 				16.8
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"east": {
 					"uv": [
@@ -84,7 +84,7 @@
 				5,
 				1
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"north": {
 					"uv": [
@@ -153,7 +153,7 @@
 				13,
 				1
 			],
-			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"north": {
 					"uv": [

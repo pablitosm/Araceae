@@ -91,37 +91,37 @@ public final class LookTests implements FabricClientGameTest {
 		for (String command : new String[] {"defaultgamemode creative", "setworldspawn 0 -60 0", "gamerule respawn_radius 0", "gamerule random_tick_speed 0", "gamerule spawn_mobs false"}) {
 			server.runCommand(command);
 		}
-		String[] redone = {"monstera_deliciosa", "monstera_deliciosa_albo", "anthurium_clarinervium", "monstera_dubia"};
-		String[] names = {"Deliciosa", "Albo", "Clarinervium", "Dubia"};
+		String[] redone = {"monstera_deliciosa", "monstera_deliciosa_albo", "monstera_deliciosa_thai", "monstera_deliciosa_aurea", "anthurium_clarinervium", "monstera_dubia"};
+		String[] names = {"Deliciosa", "Albo", "Thai", "Aurea", "Clarinervium", "Dubia"};
 		for (int i = 0; i < redone.length; i++) {
-			int x = 6 - i * 4;
+			int x = 8 - i * 4;
 			label(server, x, -58.3, 5, names[i]);
 			for (int age = 0; age < 4; age++) {
 				server.runCommand("setblock %d -60 %d araceae:%s[age=%d]".formatted(x, 5 + age * 2, redone[i], age));
 			}
-			server.runCommand("setblock %d -60 11 araceae:%s[age=3,bloom=flower]".formatted(x - 1, redone[i]));
-			if (i == 2) {
+			server.runCommand("setblock %d -60 13 araceae:%s[age=3,bloom=flower]".formatted(x, redone[i]));
+			if (i == 4) {
 				continue;
 			}
-			server.runCommand("fill %d -60 16 %d -57 16 %s".formatted(x, x, i == 3 ? "jungle_log" : "araceae:moss_pole"));
+			server.runCommand("fill %d -60 18 %d -57 18 %s".formatted(x, x, i == 5 ? "jungle_log" : "araceae:moss_pole"));
 			for (int y = 0; y < 4; y++) {
-				server.runCommand("setblock %d %d 15 araceae:%s[age=%d,support=south]".formatted(x, y - 60, redone[i], y == 3 ? 2 : 3));
+				server.runCommand("setblock %d %d 17 araceae:%s[age=%d,support=south]".formatted(x, y - 60, redone[i], y == 3 ? 2 : 3));
 			}
 		}
 		String[] vanilla = {"fern", "sweet_berry_bush[age=3]", "oxeye_daisy", "azalea", "allium", "cornflower"};
-		label(server, 11, -58.3, 5, "Vanilla");
+		label(server, 13, -58.3, 5, "Vanilla");
 		for (int i = 0; i < vanilla.length; i++) {
-			server.runCommand("setblock 11 -60 %d %s".formatted(5 + i * 2, vanilla[i]));
+			server.runCommand("setblock 13 -60 %d %s".formatted(5 + i * 2, vanilla[i]));
 		}
-		label(server, 0, -57.5, -7, "Todas (14 con el aspecto antiguo)");
+		label(server, 0, -57.5, -7, "Todas (12 con el aspecto antiguo)");
 		var all = Variety.values();
 		for (int i = 0; i < all.length; i++) {
-			int x = 8 - i % 9 * 2;
-			int z = -6 - i / 9 * 3;
+			int x = 12 - i % 9 * 3;
+			int z = -6 - i / 9 * 4;
 			server.runCommand("setblock %d -60 %d araceae:planter".formatted(x, z));
 			server.runCommand("setblock %d -59 %d araceae:%s[age=3]".formatted(x, z, all[i].id()));
 		}
-		server.runCommand("tp @a 1.5 -58 -0.5 0 15");
+		server.runCommand("tp @a 2.5 -57.5 2 -8 22");
 	}
 
 	/** Las del mod en fila con plantas de vanilla, para ver si pegan. Siempre la misma escena. */

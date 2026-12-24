@@ -119,6 +119,11 @@ public enum Variety {
 		return this.species == null ? this : this.species;
 	}
 
+	/** Suelta y adulta ocupa dos bloques de alto. */
+	public boolean tall() {
+		return this.species() == MONSTERA_DELICIOSA;
+	}
+
 	/** Lo que llevan las semillas al polinizar esta planta con otra, o null si no son compatibles. */
 	public @Nullable Variety cross(Variety father) {
 		return this.species() == father.species() ? this : HYBRIDS.get(Set.of(this.species(), father.species()));

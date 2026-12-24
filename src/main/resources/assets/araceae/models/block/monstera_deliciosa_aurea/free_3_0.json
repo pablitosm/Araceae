@@ -1,7 +1,6 @@
 {
-	"parent": "araceae:block/monstera_deliciosa_aurea/free_3",
+	"parent": "araceae:block/big_cross",
 	"textures": {
-		"leaf": "araceae:block/monstera_deliciosa_aurea_0",
-		"stem": "araceae:block/stem_5f8f45"
+		"cross": "araceae:block/monstera_deliciosa_aurea/free_3_0"
 	}
 }

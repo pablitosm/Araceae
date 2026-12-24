@@ -21,6 +21,7 @@ Clic derecho con la mano vacía dice la etapa de la planta y qué le falta.
 - **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad.
 - **Frío**: en biomas nevados, solo bajo techo.
 - **Suelo**: tierra o la maceta grande.
+- **Sitio**: la deliciosa y sus variegadas, sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
 
 ## Crecer y multiplicar
 

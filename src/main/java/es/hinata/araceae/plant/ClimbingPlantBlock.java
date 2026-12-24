@@ -53,6 +53,12 @@ public class ClimbingPlantBlock extends PlantBlock {
 				|| level.getBlockState(pos.below()).is(this) && Support.find(level, pos, Support.NONE) != Support.NONE;
 	}
 
+	/** Agarrada crece por tramos de un bloque. */
+	@Override
+	public boolean isCramped(BlockState state, LevelReader level, BlockPos pos) {
+		return state.getValue(SUPPORT) == Support.NONE && super.isCramped(state, level, pos);
+	}
+
 	@Override
 	protected void proliferate(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		BlockPos above = pos.above();

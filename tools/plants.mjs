@@ -70,14 +70,14 @@ texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd
 // --- Modelos. Cada hoja es un plano al final de un peciolo; sirven a todas las especies con la misma forma.
 const rad = a => a * Math.PI / 180, r2 = v => Math.round(v * 100) / 100
 const both = px => ({ up: { uv: [0, 0, px, px], texture: '#leaf' }, down: { uv: [0, px, px, 0], texture: '#leaf' } })
-const box = (from, to, tex, rotation) => ({ from: from.map(r2), to: to.map(r2), shade: false, ...(rotation && { rotation }), faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { uv: [0, 0, 2, 8], texture: tex }])) })
+const box = (from, to, tex, rotation) => ({ from: from.map(r2), to: to.map(r2), shade_direction_override: 'up', ...(rotation && { rotation }), faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { uv: [0, 0, 2, 8], texture: tex }])) })
 /** azimuth: giro (0 = sur); rise: elevacion del peciolo; droop: caida de la hoja. */
 function frond([x, y, z], azimuth, rise, length, size, droop, px) {
 	const a = rad(azimuth), e = rad(rise), end = [x + Math.sin(a) * Math.cos(e) * length, y + Math.sin(e) * length, z + Math.cos(a) * Math.cos(e) * length]
 	const [ex, ey, ez] = end, back = size * 0.18
 	return [
 		box([x - 0.5, y - 0.5, z], [x + 0.5, y + 0.5, z + length], '#stem', { origin: [x, y, z].map(r2), x: -rise, y: azimuth, z: 0 }),
-		{ from: [ex - size / 2, ey, ez - back].map(r2), to: [ex + size / 2, ey, ez + size - back].map(r2), shade: false, rotation: { origin: end.map(r2), x: droop, y: azimuth, z: 0 }, faces: both(px) },
+		{ from: [ex - size / 2, ey, ez - back].map(r2), to: [ex + size / 2, ey, ez + size - back].map(r2), shade_direction_override: 'up', rotation: { origin: end.map(r2), x: droop, y: azimuth, z: 0 }, faces: both(px) },
 	]
 }
 const norm = a => ((a + 180) % 360 + 360) % 360 - 180
@@ -99,14 +99,17 @@ const shapes = {
 	// Hojas planas contra el soporte, a izquierda y derecha del tallo.
 	shingling: (age, size) => { const h = [6, 11, 16, 16][age], n = [2, 4, 6, 6][age], s = [5, 6, 7.5, 9][age] * size / 0.6; return [box([7.6, 0, 0.1], [8.4, h, 0.5], '#stem'), ...roots(h),
 		...Array.from({ length: n }, (_, i) => { const y = r2(Math.min(15.6, h * (i + 1) / n)), z = r2(0.55 + i * 0.03), side = i % 2 ? 1 : -1; return {
-			from: [r2(8 - s / 2), r2(y - s), z], to: [r2(8 + s / 2), y, z], shade: false, rotation: { origin: [8, y, z], x: 0, y: 0, z: side * 62 },
+			from: [r2(8 - s / 2), r2(y - s), z], to: [r2(8 + s / 2), y, z], shade_direction_override: 'up', rotation: { origin: [8, y, z], x: 0, y: 0, z: side * 62 },
 			faces: { south: { uv: [0, 0, PX[age], PX[age]], texture: '#leaf' }, north: { uv: [PX[age], 0, 0, PX[age]], texture: '#leaf' } } } })] },
 }
-const sheet = (from, to, sides) => ({ from, to, shade: false, faces: Object.fromEntries(sides.map(f => [f, { uv: [0, 0, 16, 16], texture: '#bloom' }])) })
+const sheet = (from, to, sides) => ({ from, to, shade_direction_override: 'up', faces: Object.fromEntries(sides.map(f => [f, { uv: [0, 0, 16, 16], texture: '#bloom' }])) })
 asset('models/block/bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4, 8], [16, 20, 8], ['north', 'south']), sheet([8, 4, 0], [8, 20, 16], ['east', 'west'])] })
 const STEM = '#5f8f45'
 
 for (const genus of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/${genus}_${state}`, { parent: own('block/bloom'), textures: { bloom: own(`block/${genus}_${state}`) } })
+
+const plane = angle => ({ from: [-8, 0, 8], to: [24, 32, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) })
+asset('models/block/big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: [plane(45), plane(-45)] })
 
 /** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
 function vanillaLook(name, p) {
@@ -116,13 +119,14 @@ function vanillaLook(name, p) {
 		for (const age of [0, 1, 2, 3]) {
 			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, image); return own(`block/${name}/${kind}_${age}${suffix}`) } }
 			const when = { age: String(age), ...(p.unstable && { variegation: String(level) }) }, free = put('free')
-			asset(`models/block/${name}/free_${age}${suffix}`, { parent: 'minecraft:block/cross', textures: { cross: free } })
+			asset(`models/block/${name}/free_${age}${suffix}`, drawn.free[age].width === 32 ? { parent: own('block/big_cross'), textures: { cross: free } } : { parent: 'minecraft:block/cross', textures: { cross: free } })
 			parts.push({ when: { ...when, ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
 			if (!climbs) continue
+			const big = drawn.held[age].width === 32, [x0, x1, reach, v] = big ? [-8, 24, 32, 8] : [0, 16, 16.8, 16]
 			const front = put('held'), out = put('out'), stem = stemTexture(p.stem ?? STEM)
 			asset(`models/block/${name}/held_${age}${suffix}`, { ambientocclusion: false, textures: { particle: front, front, stem, ...(out && { out }) }, elements: [
-				{ from: [0, 0, 0.8], to: [16, 16, 0.8], shade: false, faces: { south: { uv: [0, 0, 16, 16], texture: '#front' }, north: { uv: [16, 0, 0, 16], texture: '#front' } } },
-				...(out ? [{ from: [8, 0, 0.8], to: [8, 16, 16.8], shade: false, faces: { east: { uv: [16, 0, 0, 16], texture: '#out' }, west: { uv: [0, 0, 16, 16], texture: '#out' } } }] : []),
+				{ from: [x0, 0, 0.8], to: [x1, 16, 0.8], shade_direction_override: 'up', faces: { south: { uv: [0, 0, 16, v], texture: '#front' }, north: { uv: [16, 0, 0, v], texture: '#front' } } },
+				...(out ? [{ from: [8, 0, 0.8], to: [8, 16, reach], shade_direction_override: 'up', faces: { east: { uv: [big ? 15.6 : 16, 0, 0, v], texture: '#out' }, west: { uv: [0, 0, big ? 15.6 : 16, v], texture: '#out' } } }] : []),
 				...roots([6, 11, 16, 16][age]),
 			] })
 			for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: turned(own(`block/${name}/held_${age}${suffix}`), y) })
@@ -223,7 +227,7 @@ const texts = {
 	'message.araceae.status': ['%s · %s · %s', '%s · %s · %s'],
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
 	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['dry air: put water nearby', 'aire seco: pon agua cerca'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
-	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
+	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
