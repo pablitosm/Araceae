@@ -7,15 +7,14 @@ const deep = { h: '#4d8a52', l: '#38734a', m: '#28593c', d: '#1d4230', k: '#142e
 const silver = { h: '#9dbd98', l: '#5c8f5f', m: '#3d6f48', d: '#295239', k: '#1a3a2b', s: '#5b6b35' }
 const pale = { h: '#fbfbf0', l: '#eef2e0', m: '#d5e0c6', d: '#b3c5a5', k: '#8fa686', s: '#a9bf83' }
 
+// Ninguna pasa de 7 pixeles: mas grande, el cruce de los dos planos la parte y parece un bloque.
 const leaves = {
 	// Deliciosa: luz a la izquierda y cortes que entran por los bordes, a distinta altura en cada lado.
-	big: ['.hl.ml..', 'hhllmmd.', '.hhlmmmd', 'hhhlmm..', 'hl.lmmd.', '..hlmdk.', '.hhlm...', '...lmk..', '....k...'],
 	mid: ['.hl.m..', 'hhllmd.', '..hlmmd', 'hhllm..', '.h.lmd.', '...mk..'],
 	side: ['..hhl..', 'hhllmm.', '.hl.mmd', 'hhlmm..', 'l.lm.d.', '..mdk..'],
 	small: ['.hl.', 'hllm', 'hlmd', '.md.'],
 	tiny: ['hl.', 'lmd', '.d.'],
 	// Clarinervium: corazon oscuro con el nervio claro insinuado.
-	heart: ['.ll.mm..', 'lvllmvm.', 'llvwvmmd', 'lllwmmmd', 'lvvwvvd.', '.llwmmd.', '..lwmd..', '...md...'],
 	heartMid: ['.l..m.', 'lvlmvd', 'llwwmd', 'lvwvmd', '.lwmd.', '..md..'],
 	heartSmall: ['l.m.', 'lwmd', '.wd.', '.d..'],
 	// Dubia: escama plateada con el nervio oscuro.
@@ -70,16 +69,16 @@ const monstera = {
 		[['small', 3, 8], ['tiny', 9, 10, F]],
 		[['small', 1, 7], ['small', 10, 6, F], ['small', 6, 3]],
 		[['mid', 5, 1], ['mid', 0, 5], ['side', 9, 5, F], ['small', 3, 11], ['small', 10, 11, F]],
-		[['big', 4, 0], ['big', 0, 5], ['big', 8, 4, F], ['small', 6, 11]],
+		[['mid', 5, 0], ['mid', 0, 3], ['side', 9, 3, F], ['side', 1, 9], ['mid', 9, 9, F]],
 	],
 	held: [
 		[6, [['tiny', 5, 10]]],
 		[11, [['small', 3, 10], ['small', 9, 6, F]]],
-		[16, [['mid', 1, 0], ['mid', 8, 4, F], ['mid', 1, 9], ['small', 9, 12, F]]],
-		[16, [['big', 0, 0], ['big', 8, 5, F], ['side', 1, 10], ['small', 10, 0, F]]],
+		[16, [['mid', 1, 0], ['small', 9, 5, F], ['small', 3, 9], ['mid', 8, 11, F]]],
+		[16, [['mid', 0, 0], ['side', 9, 4, F], ['side', 0, 8], ['mid', 9, 12, F]]],
 	],
 	// De perfil: el tallo a la izquierda, contra el soporte, y las hojas hacia fuera.
-	out: [null, null, [16, [['mid', 2, 2], ['mid', 3, 10, F]]], [16, [['big', 3, 0], ['mid', 2, 10]]]],
+	out: [null, null, [16, [['mid', 2, 2], ['mid', 3, 10, F]]], [16, [['mid', 2, 0], ['side', 7, 4, F], ['mid', 2, 10]]]],
 }
 const patchy = [ // Por hoja, en orden, segun lo blanca que sea la planta.
 	['spot', undefined, undefined, undefined, undefined], ['left', 'right', 'spot', 'all', 'right'], ['all', 'all', 'all', 'all', 'all'],
@@ -97,7 +96,7 @@ const anthurium = [
 	[['heartSmall', 3, 8], ['heartSmall', 9, 10, F]],
 	[['heartSmall', 1, 7], ['heartSmall', 10, 7, F], ['heartSmall', 6, 4]],
 	[['heartMid', 5, 1], ['heartMid', 0, 5], ['heartMid', 10, 5, F], ['heartSmall', 6, 9]],
-	[['heart', 4, 0], ['heart', 0, 6], ['heart', 8, 5, F]],
+	[['heartMid', 5, 0], ['heartMid', 0, 3], ['heartMid', 10, 3, F], ['heartMid', 1, 9], ['heartMid', 9, 9, F]],
 ]
 const scales = [
 	[6, [['scaleSmall', 4, 10]]],
@@ -112,7 +111,7 @@ export const sprites = {
 	monstera_deliciosa_albo: level => monsteraSprites(level),
 	anthurium_clarinervium: () => ({ free: anthurium.map(list => bush(list, deep)) }),
 	monstera_dubia: () => ({
-		free: [[['scaleSmall', 6, 10]], [['scaleSmall', 3, 9], ['scaleSmall', 9, 7, F]], [['scaleSmall', 2, 8], ['scaleSmall', 10, 7, F], ['scaleSmall', 6, 4]], [['scale', 1, 4], ['scale', 8, 2, F], ['scaleSmall', 6, 9]]].map(list => bush(list, silver)),
+		free: [[['scaleSmall', 6, 10]], [['scaleSmall', 3, 9], ['scaleSmall', 9, 7, F]], [['scaleSmall', 2, 8], ['scaleSmall', 10, 7, F], ['scaleSmall', 6, 4]], [['scaleSmall', 6, 1], ['scaleSmall', 1, 4], ['scaleSmall', 11, 4, F], ['scaleSmall', 2, 10], ['scaleSmall', 10, 9, F]]].map(list => bush(list, silver)),
 		held: scales.map(([h, list]) => vine(list, silver, h)),
 		out: [null, null, null, null],
 	}),
