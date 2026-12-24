@@ -202,7 +202,7 @@ public final class PhotoTests implements FabricClientGameTest {
 		}
 	}
 
-	private static void build(TestServerContext server) {
+	static void build(TestServerContext server) {
 		for (int x : new int[] {0, 20}) {
 			// Un cuarto con ventana a la izquierda.
 			run(server, x, "fill ~-6 -61 -3 ~6 -61 8 oak_planks", "fill ~-6 -60 8 ~6 -55 8 white_terracotta", "fill ~6 -60 -3 ~6 -55 8 white_terracotta", "fill ~-6 -60 -3 ~-6 -55 8 white_terracotta",
@@ -227,7 +227,7 @@ public final class PhotoTests implements FabricClientGameTest {
 				"setblock ~5 -60 11 short_dry_grass", "setblock ~-1 -60 11 short_dry_grass", "setblock ~1 -60 7 short_dry_grass", "fill ~6 -60 12 ~7 -58 12 acacia_log", "fill ~3 -57 10 ~9 -56 14 acacia_leaves[persistent=true]");
 	}
 
-	private static void run(TestServerContext server, int x, String... lines) {
+	static void run(TestServerContext server, int x, String... lines) {
 		for (String line : lines) {
 			server.runCommand("execute positioned %d 0 0 run %s".formatted(x, line));
 		}

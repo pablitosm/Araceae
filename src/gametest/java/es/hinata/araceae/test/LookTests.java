@@ -39,7 +39,7 @@ public final class LookTests implements FabricClientGameTest {
 			""";
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("ARACEAE_PHOTOS") != null) {
+		if (System.getenv("ARACEAE_PHOTOS") != null || System.getenv("ARACEAE_VIDEO") != null) {
 			return;
 		}
 		try (var world = context.worldBuilder().create()) {
