@@ -29,6 +29,7 @@ public final class ModItems {
 			DataComponentType.<Variety>builder().persistent(Variety.CODEC).networkSynchronized(ByteBufCodecs.STRING_UTF8.map(Variety::byId, Variety::id)).build());
 
 	static {
+		ModBlocks.POTS.forEach((name, block) -> register(name, properties -> new BlockItem(block, properties.useBlockDescriptionPrefix())));
 		ModBlocks.PLANTS.forEach((variety, block) -> register(variety.id(),
 				properties -> new CuttingItem(block, properties.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
 	}
@@ -67,6 +68,7 @@ public final class ModItems {
 					ModBlocks.PLANTS.values().forEach(output::accept);
 					output.accept(MOSS_POLE);
 					output.accept(POT);
+					ModBlocks.POTS.values().forEach(output::accept);
 					output.accept(WATERING_CAN);
 					output.accept(SOAP);
 					output.accept(FUNGICIDE);

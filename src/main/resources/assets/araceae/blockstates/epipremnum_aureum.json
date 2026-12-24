@@ -4,6 +4,17 @@
 			"when": {
 				"age": "0",
 				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -57,6 +68,17 @@
 			"when": {
 				"age": "1",
 				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -110,6 +132,17 @@
 			"when": {
 				"age": "2",
 				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -163,6 +196,17 @@
 			"when": {
 				"age": "3",
 				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -216,6 +260,17 @@
 			"when": {
 				"age": "0",
 				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -269,6 +324,17 @@
 			"when": {
 				"age": "1",
 				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -322,6 +388,17 @@
 			"when": {
 				"age": "2",
 				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -375,6 +452,17 @@
 			"when": {
 				"age": "3",
 				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -428,6 +516,17 @@
 			"when": {
 				"age": "0",
 				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -481,6 +580,17 @@
 			"when": {
 				"age": "1",
 				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -534,6 +644,17 @@
 			"when": {
 				"age": "2",
 				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -587,6 +708,17 @@
 			"when": {
 				"age": "3",
 				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -640,6 +772,17 @@
 			"when": {
 				"age": "0",
 				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -693,6 +836,17 @@
 			"when": {
 				"age": "1",
 				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -746,6 +900,17 @@
 			"when": {
 				"age": "2",
 				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -799,6 +964,17 @@
 			"when": {
 				"age": "3",
 				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -852,6 +1028,17 @@
 			"when": {
 				"age": "0",
 				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -905,6 +1092,17 @@
 			"when": {
 				"age": "1",
 				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -958,6 +1156,17 @@
 			"when": {
 				"age": "2",
 				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1011,6 +1220,17 @@
 			"when": {
 				"age": "3",
 				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1064,6 +1284,17 @@
 			"when": {
 				"age": "0",
 				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1117,6 +1348,17 @@
 			"when": {
 				"age": "1",
 				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1170,6 +1412,17 @@
 			"when": {
 				"age": "2",
 				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1223,6 +1476,17 @@
 			"when": {
 				"age": "3",
 				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/epipremnum_aureum/low_3_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1274,7 +1538,8 @@
 		},
 		{
 			"when": {
-				"bloom": "flower"
+				"bloom": "flower",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/epipremnum_flower"
@@ -1282,7 +1547,17 @@
 		},
 		{
 			"when": {
-				"bloom": "pollinated"
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_epipremnum_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/epipremnum_pollinated"
@@ -1290,10 +1565,29 @@
 		},
 		{
 			"when": {
-				"bloom": "fruit"
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_epipremnum_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/epipremnum_fruit"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_epipremnum_fruit"
 			}
 		}
 	]

@@ -27,7 +27,7 @@ Clic derecho con la mano vacía dice la etapa, el agua, el vigor y lo más urgen
 - **Sol directo**: quema de día, también a través del cristal, y casi el doble a las variegadas. Unas hojas encima bastan. La deliciosa verde y el poto lo aguantan.
 - **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad y les sale araña roja.
 - **Frío**: en biomas nevados, solo bajo techo.
-- **Suelo**: tierra o la maceta grande.
+- **Suelo**: tierra o cualquier maceta del mod.
 - **Sitio**: las de hoja grande (deliciosa, erubescens, Pink Princess, melanochrysum, verrucosum, Splendid y warocqueanum), sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
 
 Con vigor bajo se pone amarilla y deja de crecer. A cero pierde un tramo o una etapa, y si ya era un esqueje se seca del todo.
@@ -47,6 +47,14 @@ Hongos y plagas se contagian a 3 bloques. Un tratamiento protege algo más de un
 - **Regadera**: dos lingotes de cobre y un cubo.
 - **Jabón potásico**: frasco de cristal, carbón vegetal y semillas de trigo.
 - **Fungicida de cobre**: frasco de cristal, pepita de cobre y polvo de hueso.
+
+## Macetas
+
+- **Vasito transparente**: para esquejes. Arraigan el doble de rápido y se ven crecer las raíces, pero no caben de adultas.
+- **Pequeñas**: barro, cerámica en 16 colores, con carita, con hoja, de azulejo y cesta de mimbre. La planta entra dentro; ahí ni trepa ni se extiende.
+- **Altas**: la maceta grande y la de patas. Para las trepadoras con tutor.
+- **Trasplantar**: clic en la planta con la maceta nueva. No pierde nada y devuelve la vieja.
+- Todas sueltan el agua que sobra, y pulsar la maceta vale como pulsar la planta.
 
 ## Crecer y multiplicar
 

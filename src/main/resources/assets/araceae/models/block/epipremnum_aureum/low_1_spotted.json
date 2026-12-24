@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/epipremnum_aureum/free_1_spotted"
+	}
+}

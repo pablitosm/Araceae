@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
+import { cup, pots } from './pots.mjs'
 import { bloom, looks, sprites, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
@@ -79,6 +80,14 @@ for (const genus of Object.keys(blooms)) for (const state of ['flower', 'pollina
 const plane = angle => ({ from: [-8, 0, 8], to: [24, 32, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) })
 asset('models/block/big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: [plane(45), plane(-45)] })
 
+// Las mismas, bajadas para entrar en una maceta pequena: PotBlock.SINK.
+const SINK = 7
+const lowered = (width, height) => [45, -45].map(angle => ({ from: [8 - width / 2, -SINK, 8], to: [8 + width / 2, height - SINK, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) }))
+asset('models/block/low_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(16, 16) })
+asset('models/block/low_big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(32, 32) })
+asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
+for (const genus of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${genus}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${genus}_${state}`) } })
+
 /** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = []
@@ -88,7 +97,9 @@ function vanillaLook(name, p) {
 			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, withLook(image, look, Image, kind === 'free')); return own(`block/${name}/${kind}_${age}${suffix}`) } }
 			const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, free = put('free')
 			asset(`models/block/${name}/free_${age}${suffix}`, drawn.free[age].width === 32 ? { parent: own('block/big_cross'), textures: { cross: free } } : { parent: 'minecraft:block/cross', textures: { cross: free } })
-			parts.push({ when: { ...when, ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
+			asset(`models/block/${name}/low_${age}${suffix}`, { parent: own(drawn.free[age].width === 32 ? 'block/low_big_cross' : 'block/low_cross'), textures: { cross: free } })
+			parts.push({ when: { ...when, sunk: 'true' }, apply: { model: own(`block/${name}/low_${age}${suffix}`) } })
+			parts.push({ when: { ...when, sunk: 'false', ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
 			if (!climbs) continue
 			const big = drawn.held[age].width === 32, [x0, x1, reach, v] = big ? [-8, 24, 32, 8] : [0, 16, 16.8, 16]
 			const front = put('held'), out = put('out'), stem = stemTexture(p.stem ?? STEM)
@@ -101,7 +112,7 @@ function vanillaLook(name, p) {
 		}
 		if (look === 'healthy') asset(`models/item/${name}${suffix}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`block/${name}/free_2${suffix}`) } })
 	}
-	for (const state of ['flower', 'pollinated', 'fruit']) parts.push({ when: { bloom: state }, apply: { model: own(`block/${p.genus}_${state}`) } })
+	for (const state of ['flower', 'pollinated', 'fruit']) for (const low of [false, true]) parts.push({ when: { bloom: state, sunk: String(low) }, apply: { model: own(`block/${low ? 'low_' : ''}${p.genus}_${state}`) } })
 	asset(`blockstates/${name}`, { multipart: parts })
 	const icon = level => ({ type: 'minecraft:model', model: own(`item/${name}${p.unstable ? `_${level}` : ''}`) })
 	asset(`items/${name}`, { model: p.unstable ? { type: 'minecraft:select', property: 'minecraft:block_state', block_state_property: 'variegation', cases: [0, 2].map(l => ({ when: String(l), model: icon(l) })), fallback: icon(1) } : icon(1) })
@@ -137,6 +148,22 @@ asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/mo
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
 for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
+// Macetas bonitas
+const itself = name => { asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }); data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own(name))] }] }) }
+// En la mano y en el inventario, algo mas grandes y centradas.
+const shown = { gui: { rotation: [30, 225, 0], translation: [0, 2.5, 0], scale: [0.9, 0.9, 0.9] }, ground: { translation: [0, 3, 0], scale: [0.4, 0.4, 0.4] }, fixed: { translation: [0, 3, 0], scale: [0.8, 0.8, 0.8] } }
+for (const [name, pot] of Object.entries(pots)) {
+	texture(`block/pot/${name}_side`, pot.side); texture(`block/pot/${name}_top`, pot.top)
+	asset(`models/block/${name}`, { parent: 'minecraft:block/block', textures: { side: own(`block/pot/${name}_side`), top: own(`block/pot/${name}_top`), particle: '#side', ...(pot.wood && { wood: pot.wood }) }, elements: pot.elements })
+	asset(`models/item/${name}`, { parent: own(`block/${name}`), ...(!pot.wood && { display: shown }) })
+	asset(`blockstates/${name}`, { variants: { '': { model: own(`block/${name}`) } } }); itself(name)
+}
+texture('block/pot/clear_cup', cup.plastic)
+cup.roots.forEach((image, i) => { texture(`block/pot/roots_${i}`, image); asset(`models/block/clear_cup_${i}`, { parent: 'minecraft:block/block', textures: { roots: own(`block/pot/roots_${i}`), plastic: own('block/pot/clear_cup'), particle: '#roots' }, elements: cup.elements }) })
+asset('models/item/clear_cup', { parent: own('block/clear_cup_0'), display: shown })
+asset('blockstates/clear_cup', { variants: Object.fromEntries(cup.roots.map((_, i) => [`roots=${i}`, { model: own(`block/clear_cup_${i}`) }])) }); itself('clear_cup')
+const allPots = ['clear_cup', ...Object.keys(pots)]
+
 function recipe(name, unlock, json) {
 	data(`recipe/${name}`, json)
 	data(`advancement/recipes/${name}`, { parent: 'minecraft:recipes/root', criteria: { has_ingredient: { trigger: 'minecraft:inventory_changed', conditions: { items: [{ items: unlock }] } }, has_the_recipe: { trigger: 'minecraft:recipe_unlocked', conditions: { recipes: own(name) } } }, requirements: [['has_the_recipe', 'has_ingredient']], rewards: { recipes: [own(name)] } })
@@ -144,6 +171,13 @@ function recipe(name, unlock, json) {
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
 recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', ' B '], key: { B: 'minecraft:brick', D: 'minecraft:dirt' }, result: { id: own('planter') } })
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
+const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
+recipe('clear_cup', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['GDG', ' G '], key: { G: 'minecraft:glass_pane', D: 'minecraft:dirt' }, result: { id: own('clear_cup'), count: 4 } })
+shapeless('terracotta_pot', ['minecraft:flower_pot', 'minecraft:dirt'])
+for (const [name, pot] of Object.entries(pots)) if (pot.dye) shapeless(name, ['#araceae:dyeable_pots', `minecraft:${pot.dye}_dye`])
+shapeless('face_pot', [own('white_pot'), 'minecraft:ink_sac']); shapeless('leaf_pot', [own('white_pot'), 'minecraft:vine']); shapeless('tile_pot', [own('white_pot'), 'minecraft:lapis_lazuli'])
+recipe('basket_pot', 'minecraft:bamboo', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', 'BBB'], key: { B: 'minecraft:bamboo', D: 'minecraft:dirt' }, result: { id: own('basket_pot') } })
+recipe('stand_pot', own('white_pot'), { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' P ', 'S S'], key: { P: own('white_pot'), S: 'minecraft:stick' }, result: { id: own('stand_pot') } })
 // Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
 recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
 recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
@@ -154,7 +188,7 @@ recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:
 // --- Mundo
 const wild = Object.entries(plants).filter(([, p]) => p.wild)
 data('worldgen/feature/wild_aroids', { type: 'minecraft:simple_block', to_place: { type: 'minecraft:weighted', entries: wild.flatMap(([name, p]) => {
-	const extra = { ...(p.habit === 'climber' || p.habit === 'shingle' ? { support: 'none' } : {}), ...(p.unstable ? { variegation: '1' } : {}), bloom: 'none', look: 'healthy' }
+	const extra = { ...(p.habit === 'climber' || p.habit === 'shingle' ? { support: 'none' } : {}), ...(p.unstable ? { variegation: '1' } : {}), bloom: 'none', look: 'healthy', sunk: 'false' }
 	return [1, 2, 3].map(age => ({ data: { id: own(name), properties: { ...extra, age: String(age) } }, weight: p.wild }))
 }) } })
 const spread = n => ({ type: 'minecraft:trapezoid', min: -n, max: n, plateau: 0 })
@@ -168,8 +202,9 @@ tag('worldgen/biome/wild_jungle', ['#minecraft:is_jungle'])
 tag('worldgen/biome/wild_swamp', ['minecraft:swamp', 'minecraft:mangrove_swamp'])
 tag('worldgen/biome/humid', ['#minecraft:is_jungle', '#minecraft:is_river', '#minecraft:is_beach', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:lush_caves', 'minecraft:mushroom_fields'])
 tag('item/cuttings', Object.keys(plants).map(own))
+tag('item/dyeable_pots', ['terracotta_pot', ...Object.keys(pots).filter(name => pots[name].dye)].map(own))
 for (const name of ['lectern_books', 'bookshelf_books']) write(`data/minecraft/tags/item/${name}.json`, { values: [own('guide')] })
-write('data/minecraft/tags/block/supports_vegetation.json', { values: [own('planter')] })
+write('data/minecraft/tags/block/supports_vegetation.json', { values: ['planter', ...allPots].map(own) })
 write('data/minecraft/tags/block/mineable/pickaxe.json', { values: [own('planter')] })
 
 // --- Dibujos del libro: letras de una fuente, en el mismo orden que los enum de Java (item/Guide.java).
@@ -195,12 +230,15 @@ const texts = {
 	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
 	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
 	'message.araceae.tended': ['%s · water %s · vigour %s · %s', '%s · agua %s · vigor %s · %s'],
+	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
+	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
 	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
 	'tag.item.araceae.cuttings': ['Aroid Cuttings', 'Esquejes de aráceas'], 'item.araceae.guide': ['Aroid Guide', 'Guía de aráceas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
+for (const [name, pot] of Object.entries(pots)) texts[`block.araceae.${name}`] = [pot.en, pot.es]
 for (const [key, text] of Object.entries(guide)) texts[`guide.araceae.${key}`] = text
 for (const [name, p] of Object.entries(plants)) {
 	const plain = p.en.replace(' Variegata', '')

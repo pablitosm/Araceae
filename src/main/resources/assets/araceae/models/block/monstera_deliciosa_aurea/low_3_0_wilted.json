@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_big_cross",
+	"textures": {
+		"cross": "araceae:block/monstera_deliciosa_aurea/free_3_0_wilted"
+	}
+}

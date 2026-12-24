@@ -301,6 +301,9 @@ public final class PlantTests {
 	@GameTest
 	public void recipesAndWorldgenLoad(GameTestHelper helper) {
 		var server = helper.getLevel().getServer();
+		for (String name : ModBlocks.POTS.keySet()) {
+			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
+		}
 		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "fungicide", "guide")) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}

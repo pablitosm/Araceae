@@ -1,13 +1,10 @@
 package es.hinata.araceae.plant;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,19 +29,9 @@ public class ClimbingPlantBlock extends PlantBlock {
 
 	@Override
 	protected BlockState adapt(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.setValue(SUPPORT, Support.find(level, pos, state.getValue(SUPPORT)));
-	}
-
-	@Override
-	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		return this.adapt(this.defaultBlockState(), context.getLevel(), context.getClickedPos());
-	}
-
-	@Override
-	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side,
-			BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
-		BlockState updated = super.updateShape(state, level, ticks, pos, side, neighbourPos, neighbour, random);
-		return updated.is(this) ? this.adapt(updated, level, pos) : updated;
+		// En una maceta pequena no trepa: hay que pasarla a una grande.
+		BlockState adapted = super.adapt(state, level, pos);
+		return adapted.setValue(SUPPORT, adapted.getValue(SUNK) ? Support.NONE : Support.find(level, pos, state.getValue(SUPPORT)));
 	}
 
 	@Override
@@ -71,6 +58,9 @@ public class ClimbingPlantBlock extends PlantBlock {
 
 	@Override
 	protected void proliferate(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (state.getValue(SUNK)) {
+			return;
+		}
 		BlockPos above = pos.above();
 		int height = 1;
 		while (height < MAX_HEIGHT && level.getBlockState(pos.below(height)).is(this)) {

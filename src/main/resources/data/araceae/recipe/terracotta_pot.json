@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:flower_pot",
+		"minecraft:dirt"
+	],
+	"result": {
+		"id": "araceae:terracotta_pot"
+	}
+}

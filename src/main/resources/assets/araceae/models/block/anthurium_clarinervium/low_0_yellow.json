@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/anthurium_clarinervium/free_0_yellow"
+	}
+}

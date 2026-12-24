@@ -10,6 +10,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -22,6 +23,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -34,6 +36,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -47,6 +50,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -60,6 +64,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -73,6 +78,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -86,6 +92,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -99,6 +106,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -112,6 +120,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -124,6 +133,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -136,6 +146,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -148,6 +159,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -160,6 +172,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -172,6 +185,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -184,6 +198,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -196,6 +211,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -208,6 +224,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -220,6 +237,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -232,6 +250,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -244,6 +263,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -256,6 +276,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -269,6 +290,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -282,6 +304,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -295,6 +318,7 @@
 						"variegation": "1",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -306,6 +330,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -317,6 +342,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -328,6 +354,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -340,6 +367,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -352,6 +380,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -364,6 +393,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -376,6 +406,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -388,6 +419,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -400,6 +432,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -411,6 +444,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -422,6 +456,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -433,6 +468,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -444,6 +480,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -455,6 +492,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -466,6 +504,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -477,6 +516,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -488,6 +528,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -499,6 +540,7 @@
 					"properties": {
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},
@@ -511,6 +553,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "1"
 					}
 				},
@@ -523,6 +566,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "2"
 					}
 				},
@@ -535,6 +579,7 @@
 						"support": "none",
 						"bloom": "none",
 						"look": "healthy",
+						"sunk": "false",
 						"age": "3"
 					}
 				},

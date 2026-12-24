@@ -49,6 +49,8 @@ public final class Guide {
 			new Section("mealybugs", false, look(Look.INFESTED)),
 			new Section("tools", true, 0),
 			new Section("remedies", false, TOOL_PICTURES + 1),
+			new Section("pots", true, 0),
+			new Section("pot_recipes", false, 0),
 			new Section("growing", true, 0, ClimbingPlantBlock.MAX_HEIGHT),
 			new Section("cuttings", true, 0),
 			new Section("seeds", true, TOOL_PICTURES + 2),

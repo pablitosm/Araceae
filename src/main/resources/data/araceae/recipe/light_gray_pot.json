@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#araceae:dyeable_pots",
+		"minecraft:light_gray_dye"
+	],
+	"result": {
+		"id": "araceae:light_gray_pot"
+	}
+}

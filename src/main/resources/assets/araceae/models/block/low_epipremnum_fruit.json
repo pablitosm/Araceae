@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_bloom",
+	"textures": {
+		"bloom": "araceae:block/epipremnum_fruit"
+	}
+}

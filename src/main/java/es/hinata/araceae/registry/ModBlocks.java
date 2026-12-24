@@ -2,12 +2,15 @@ package es.hinata.araceae.registry;
 
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
+import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.MossPoleBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
+import es.hinata.araceae.plant.PotBlock;
 import es.hinata.araceae.plant.VariegatedPlantBlock;
 import es.hinata.araceae.plant.Variety;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -15,19 +18,34 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ModBlocks {
 	public static final Map<Variety, PlantBlock> PLANTS = new EnumMap<>(Variety.class);
 	public static final Block MOSS_POLE = register("moss_pole", Blocks.MOSS_BLOCK, properties -> new MossPoleBlock(properties.noOcclusion()));
 	/** Maceta: ocupa el bloque entero para que la planta de encima no quede en el aire. */
-	public static final Block POT = register("planter", Blocks.TERRACOTTA, properties -> new Block(properties.strength(0.6F).noOcclusion()));
+	public static final Block POT = register("planter", Blocks.TERRACOTTA, properties -> new PotBlock(false, properties.strength(0.6F).noOcclusion()));
+	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
+	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final BlockEntityType<PlantBlockEntity> PLANT_ENTITY;
 
 	static {
+		POTS.put("clear_cup", register("clear_cup", Blocks.FLOWER_POT, properties -> new CupBlock(properties.sound(BlockSoundSets.GLASS))));
+		pot("terracotta_pot", true, BlockSoundSets.DECORATED_POT);
+		for (DyeColor color : DyeColor.values()) {
+			pot(color.getSerializedName() + "_pot", true, BlockSoundSets.DECORATED_POT);
+		}
+		for (String painted : new String[] {"face_pot", "leaf_pot", "tile_pot"}) {
+			pot(painted, true, BlockSoundSets.DECORATED_POT);
+		}
+		pot("basket_pot", true, BlockSoundSets.SCAFFOLDING);
+		pot("stand_pot", false, BlockSoundSets.DECORATED_POT);
 		for (Variety variety : Variety.values()) {
 			PLANTS.put(variety, register(variety.id(), Blocks.SHORT_GRASS, base -> {
 				var properties = base.randomTicks().offsetType(BlockBehaviour.OffsetType.NONE);
@@ -40,6 +58,10 @@ public final class ModBlocks {
 	}
 
 	private ModBlocks() {
+	}
+
+	private static void pot(String name, boolean small, ResourceKey<BlockSoundSet> sound) {
+		POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new PotBlock(small, properties.sound(sound))));
 	}
 
 	private static <T extends Block> T register(String name, Block like, Function<BlockBehaviour.Properties, T> factory) {

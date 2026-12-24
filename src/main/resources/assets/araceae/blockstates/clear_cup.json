@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"roots=0": {
+			"model": "araceae:block/clear_cup_0"
+		},
+		"roots=1": {
+			"model": "araceae:block/clear_cup_1"
+		},
+		"roots=2": {
+			"model": "araceae:block/clear_cup_2"
+		},
+		"roots=3": {
+			"model": "araceae:block/clear_cup_3"
+		}
+	}
+}

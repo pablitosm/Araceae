@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"araceae:white_pot",
+		"minecraft:vine"
+	],
+	"result": {
+		"id": "araceae:leaf_pot"
+	}
+}

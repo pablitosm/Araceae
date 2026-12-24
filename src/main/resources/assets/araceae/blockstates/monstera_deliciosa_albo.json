@@ -5,6 +5,18 @@
 				"age": "0",
 				"look": "healthy",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -63,6 +75,18 @@
 				"age": "1",
 				"look": "healthy",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -121,6 +145,18 @@
 				"age": "2",
 				"look": "healthy",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -179,6 +215,18 @@
 				"age": "3",
 				"look": "healthy",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -237,6 +285,18 @@
 				"age": "0",
 				"look": "wilted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -295,6 +355,18 @@
 				"age": "1",
 				"look": "wilted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -353,6 +425,18 @@
 				"age": "2",
 				"look": "wilted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -411,6 +495,18 @@
 				"age": "3",
 				"look": "wilted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -469,6 +565,18 @@
 				"age": "0",
 				"look": "yellow",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -527,6 +635,18 @@
 				"age": "1",
 				"look": "yellow",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -585,6 +705,18 @@
 				"age": "2",
 				"look": "yellow",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -643,6 +775,18 @@
 				"age": "3",
 				"look": "yellow",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -701,6 +845,18 @@
 				"age": "0",
 				"look": "burnt",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -759,6 +915,18 @@
 				"age": "1",
 				"look": "burnt",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -817,6 +985,18 @@
 				"age": "2",
 				"look": "burnt",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -875,6 +1055,18 @@
 				"age": "3",
 				"look": "burnt",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -933,6 +1125,18 @@
 				"age": "0",
 				"look": "spotted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -991,6 +1195,18 @@
 				"age": "1",
 				"look": "spotted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1049,6 +1265,18 @@
 				"age": "2",
 				"look": "spotted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1107,6 +1335,18 @@
 				"age": "3",
 				"look": "spotted",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1165,6 +1405,18 @@
 				"age": "0",
 				"look": "infested",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1223,6 +1475,18 @@
 				"age": "1",
 				"look": "infested",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1281,6 +1545,18 @@
 				"age": "2",
 				"look": "infested",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1339,6 +1615,18 @@
 				"age": "3",
 				"look": "infested",
 				"variegation": "0",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"variegation": "0",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1397,6 +1685,18 @@
 				"age": "0",
 				"look": "healthy",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1455,6 +1755,18 @@
 				"age": "1",
 				"look": "healthy",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1513,6 +1825,18 @@
 				"age": "2",
 				"look": "healthy",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1571,6 +1895,18 @@
 				"age": "3",
 				"look": "healthy",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1629,6 +1965,18 @@
 				"age": "0",
 				"look": "wilted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1687,6 +2035,18 @@
 				"age": "1",
 				"look": "wilted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1745,6 +2105,18 @@
 				"age": "2",
 				"look": "wilted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1803,6 +2175,18 @@
 				"age": "3",
 				"look": "wilted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1861,6 +2245,18 @@
 				"age": "0",
 				"look": "yellow",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1919,6 +2315,18 @@
 				"age": "1",
 				"look": "yellow",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -1977,6 +2385,18 @@
 				"age": "2",
 				"look": "yellow",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2035,6 +2455,18 @@
 				"age": "3",
 				"look": "yellow",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2093,6 +2525,18 @@
 				"age": "0",
 				"look": "burnt",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2151,6 +2595,18 @@
 				"age": "1",
 				"look": "burnt",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2209,6 +2665,18 @@
 				"age": "2",
 				"look": "burnt",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2267,6 +2735,18 @@
 				"age": "3",
 				"look": "burnt",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2325,6 +2805,18 @@
 				"age": "0",
 				"look": "spotted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2383,6 +2875,18 @@
 				"age": "1",
 				"look": "spotted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2441,6 +2945,18 @@
 				"age": "2",
 				"look": "spotted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2499,6 +3015,18 @@
 				"age": "3",
 				"look": "spotted",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2557,6 +3085,18 @@
 				"age": "0",
 				"look": "infested",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2615,6 +3155,18 @@
 				"age": "1",
 				"look": "infested",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2673,6 +3225,18 @@
 				"age": "2",
 				"look": "infested",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2731,6 +3295,18 @@
 				"age": "3",
 				"look": "infested",
 				"variegation": "1",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"variegation": "1",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2789,6 +3365,18 @@
 				"age": "0",
 				"look": "healthy",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2847,6 +3435,18 @@
 				"age": "1",
 				"look": "healthy",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2905,6 +3505,18 @@
 				"age": "2",
 				"look": "healthy",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -2963,6 +3575,18 @@
 				"age": "3",
 				"look": "healthy",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3021,6 +3645,18 @@
 				"age": "0",
 				"look": "wilted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3079,6 +3715,18 @@
 				"age": "1",
 				"look": "wilted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3137,6 +3785,18 @@
 				"age": "2",
 				"look": "wilted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3195,6 +3855,18 @@
 				"age": "3",
 				"look": "wilted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3253,6 +3925,18 @@
 				"age": "0",
 				"look": "yellow",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3311,6 +3995,18 @@
 				"age": "1",
 				"look": "yellow",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3369,6 +4065,18 @@
 				"age": "2",
 				"look": "yellow",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3427,6 +4135,18 @@
 				"age": "3",
 				"look": "yellow",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3485,6 +4205,18 @@
 				"age": "0",
 				"look": "burnt",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3543,6 +4275,18 @@
 				"age": "1",
 				"look": "burnt",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3601,6 +4345,18 @@
 				"age": "2",
 				"look": "burnt",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3659,6 +4415,18 @@
 				"age": "3",
 				"look": "burnt",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3717,6 +4485,18 @@
 				"age": "0",
 				"look": "spotted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3775,6 +4555,18 @@
 				"age": "1",
 				"look": "spotted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3833,6 +4625,18 @@
 				"age": "2",
 				"look": "spotted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3891,6 +4695,18 @@
 				"age": "3",
 				"look": "spotted",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -3949,6 +4765,18 @@
 				"age": "0",
 				"look": "infested",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_0_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -4007,6 +4835,18 @@
 				"age": "1",
 				"look": "infested",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_1_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -4065,6 +4905,18 @@
 				"age": "2",
 				"look": "infested",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_2_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -4123,6 +4975,18 @@
 				"age": "3",
 				"look": "infested",
 				"variegation": "2",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/low_3_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"variegation": "2",
+				"sunk": "false",
 				"support": "none"
 			},
 			"apply": {
@@ -4178,7 +5042,8 @@
 		},
 		{
 			"when": {
-				"bloom": "flower"
+				"bloom": "flower",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/monstera_flower"
@@ -4186,7 +5051,17 @@
 		},
 		{
 			"when": {
-				"bloom": "pollinated"
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_monstera_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/monstera_pollinated"
@@ -4194,10 +5069,29 @@
 		},
 		{
 			"when": {
-				"bloom": "fruit"
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_monstera_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
 			},
 			"apply": {
 				"model": "araceae:block/monstera_fruit"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_monstera_fruit"
 			}
 		}
 	]

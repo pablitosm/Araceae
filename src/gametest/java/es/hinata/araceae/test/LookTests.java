@@ -3,6 +3,7 @@ package es.hinata.araceae.test;
 import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.plant.Variety;
+import es.hinata.araceae.registry.ModBlocks;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -94,6 +95,30 @@ public final class LookTests implements FabricClientGameTest {
 			context.takeScreenshot("items");
 			context.setScreen(() -> null);
 			guide(context, server);
+			server.runCommand("gamemode creative @a");
+			server.runCommand("clear @a");
+			server.runCommand("fill -12 -60 0 12 -52 14 air");
+			pots(server, 3, 5);
+			server.runCommand("tp @a 0.5 -58.6 0.2 0 30");
+			context.waitTicks(30);
+			context.takeScreenshot("pots");
+			server.runCommand("fill -12 -60 0 12 -52 14 air");
+			for (int age = 0; age < 3; age++) {
+				server.runCommand("setblock %d -60 2 araceae:clear_cup".formatted(1 - age));
+				server.runCommand("setblock %d -59 2 araceae:monstera_deliciosa_albo[age=%d]".formatted(1 - age, age));
+			}
+			server.runCommand("tp @a 0.5 -60 0.4 0 42");
+			context.waitTicks(20);
+			context.takeScreenshot("cups");
+			server.runCommand("fill -12 -60 0 12 -52 14 air");
+			String[] fancy = {"clear_cup", "terracotta_pot", "face_pot", "leaf_pot", "tile_pot", "basket_pot", "stand_pot"};
+			for (int i = 0; i < fancy.length; i++) {
+				server.runCommand("setblock %d -60 4 araceae:%s".formatted(3 - i, fancy[i]));
+				server.runCommand("setblock %d -59 4 araceae:%s[age=1]".formatted(3 - i, i % 2 == 0 ? "monstera_deliciosa" : "alocasia_reginula"));
+			}
+			server.runCommand("tp @a 0.5 -60 0.8 0 18");
+			context.waitTicks(20);
+			context.takeScreenshot("fancy");
 		}
 	}
 
@@ -128,6 +153,19 @@ public final class LookTests implements FabricClientGameTest {
 			context.takeScreenshot("guide_" + page);
 		}
 		context.setScreen(() -> null);
+	}
+
+	/** Todas las macetas en dos filas, cada una con una planta que le pega. */
+	private static void pots(TestServerContext server, int front, int back) {
+		String[] plants = {"monstera_deliciosa", "alocasia_reginula", "anthurium_clarinervium", "epipremnum_aureum", "philodendron_pink_princess", "philodendron_gloriosum", "monstera_adansonii", "monstera_deliciosa_albo"};
+		int i = 0;
+		for (String pot : ModBlocks.POTS.keySet()) {
+			int x = 6 - i % 12;
+			int z = i < 12 ? front : back;
+			server.runCommand("setblock %d -60 %d araceae:%s".formatted(x, z, pot));
+			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
+			i++;
+		}
 	}
 
 	private static void label(TestServerContext server, double x, double y, double z, String text) {
@@ -170,7 +208,8 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("setblock %d -59 %d araceae:%s[age=3]".formatted(x, z, all[i].id()));
 		}
 		sick(server, -20);
-		server.runCommand("setblock 2 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
+		pots(server, 3, 4);
+		server.runCommand("setblock 8 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
 		server.runCommand("tp @a 0.5 -55 -3 0 18");
 	}
 

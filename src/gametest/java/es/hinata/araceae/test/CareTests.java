@@ -4,10 +4,12 @@ import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
+import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.Health;
 import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
+import es.hinata.araceae.plant.PotBlock;
 import es.hinata.araceae.plant.Support;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,24 +70,29 @@ public final class CareTests {
 		level.getBlockState(pos).useItemOn(stack, level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
 	}
 
+	/** Sin regar. Las plagas se le quitan, porque taparian lo mustio y aqui se mira la sed. */
 	@GameTest
 	public void neglectKillsLeafByLeaf(GameTestHelper helper) {
-		plant(helper, POS, state(Variety.MONSTERA_ADANSONII, 3), true);
-		boolean wilted = false;
-		int ticks = 0;
-		int leaves = 0;
-		while (!helper.getBlockState(POS).is(Blocks.DEAD_BUSH) && ticks < 400) {
-			int before = helper.getBlockState(POS).getValue(PlantBlock.AGE);
-			wilted |= helper.getBlockState(POS).getValue(PlantBlock.LOOK) == Look.WILTED;
-			tick(helper, POS, 1);
-			ticks++;
-			var now = helper.getBlockState(POS);
-			leaves += now.is(Blocks.DEAD_BUSH) || now.getValue(PlantBlock.AGE) < before ? 1 : 0;
+		for (int plant = 0; plant < 25; plant++) {
+			plant(helper, POS, state(Variety.MONSTERA_ADANSONII, 3), true);
+			boolean wilted = false;
+			int ticks = 0;
+			int leaves = 0;
+			while (!helper.getBlockState(POS).is(Blocks.DEAD_BUSH) && ticks < 400) {
+				int before = helper.getBlockState(POS).getValue(PlantBlock.AGE);
+				wilted |= helper.getBlockState(POS).getValue(PlantBlock.LOOK) == Look.WILTED;
+				care(helper, POS).treat(care(helper, POS).ailment().remedy());
+				tick(helper, POS, 1);
+				ticks++;
+				var now = helper.getBlockState(POS);
+				leaves += now.is(Blocks.DEAD_BUSH) || now.getValue(PlantBlock.AGE) < before ? 1 : 0;
+			}
+			helper.assertBlockPresent(Blocks.DEAD_BUSH, POS);
+			helper.assertTrue(leaves == 4, "leaves lost one by one: " + leaves);
+			helper.assertTrue(wilted, "it never looked thirsty");
+			helper.assertTrue(ticks > 18, "it died in less than a day: " + ticks);
+			helper.setBlock(POS, Blocks.AIR);
 		}
-		helper.assertBlockPresent(Blocks.DEAD_BUSH, POS);
-		helper.assertTrue(leaves == 4, "leaves lost one by one: " + leaves);
-		helper.assertTrue(wilted, "it never looked thirsty");
-		helper.assertTrue(ticks > 18, "it died in less than a day: " + ticks);
 		helper.succeed();
 	}
 
@@ -284,6 +292,86 @@ public final class CareTests {
 		var saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
 		var loaded = ((PlantBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess())).care();
 		helper.assertTrue(loaded.tended() && loaded.water() == 63 && loaded.vigor() == 80 && loaded.ailment() == Ailment.MEALYBUGS, "care after loading");
+		helper.succeed();
+	}
+
+	private static PotBlock pot(String name) {
+		return ModBlocks.POTS.get(name);
+	}
+
+	@GameTest
+	public void everyPotHoldsAPlantAndDropsItself(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var below = helper.absolutePos(POS.below());
+		ModBlocks.POTS.forEach((name, pot) -> {
+			helper.setBlock(POS.below(), pot);
+			helper.setBlock(POS, state(Variety.EPIPREMNUM_AUREUM, 1));
+			// setBlock no ajusta el estado; un cambio al lado, si.
+			level.setBlock(helper.absolutePos(POS), Block.updateFromNeighbourShapes(helper.getBlockState(POS), level, helper.absolutePos(POS)), Block.UPDATE_ALL);
+			helper.assertBlockPresent(ModBlocks.PLANTS.get(Variety.EPIPREMNUM_AUREUM), POS);
+			helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.SUNK), pot.small(), "sunk in " + name);
+			helper.assertTrue(Block.getDrops(level.getBlockState(below), level, below, null, null, ItemStack.EMPTY).stream().anyMatch(s -> s.is(pot.asItem())), "drop of " + name);
+			helper.setBlock(POS, Blocks.AIR);
+		});
+		helper.succeed();
+	}
+
+	/** Del vasito a una maceta: no pierde edad ni cuidados, y devuelve el vasito. */
+	@GameTest
+	public void cuttingsOutgrowTheirCup(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = ModBlocks.PLANTS.get(Variety.ANTHURIUM_CLARINERVIUM);
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		helper.setBlock(POS.below(), pot("clear_cup"));
+		level.setBlock(pos, state(Variety.ANTHURIUM_CLARINERVIUM, 0).setValue(PlantBlock.SUNK, true), Block.UPDATE_ALL);
+		block.tend(level, pos);
+		helper.assertValueEqual(helper.getBlockState(POS.below()).getValue(CupBlock.ROOTS), 1, "roots of a cutting");
+		for (int i = 0; i < 5; i++) {
+			block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		}
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 2, "age in a cup");
+		helper.assertValueEqual(helper.getBlockState(POS.below()).getValue(CupBlock.ROOTS), 3, "roots of a young plant");
+		// Regar pulsando el vaso.
+		var can = new ItemStack(ModItems.WATERING_CAN);
+		var hit = new BlockHitResult(Vec3.atCenterOf(pos.below()), Direction.NORTH, pos.below(), false);
+		level.getBlockState(pos.below()).useItemOn(can, level, player, InteractionHand.MAIN_HAND, hit);
+		helper.assertValueEqual(care(helper, POS).water(), 85, "water through the pot");
+		var pots = new ItemStack(pot("face_pot"), 2);
+		use(helper, player, pots);
+		helper.assertBlockPresent(pot("face_pot"), POS.below());
+		helper.assertValueEqual(pots.getCount(), 1, "pots left");
+		helper.assertTrue(player.getInventory().contains(new ItemStack(pot("clear_cup"))), "cup back");
+		helper.assertValueEqual(care(helper, POS).water(), 85, "water after repotting");
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age after repotting");
+		helper.assertTrue(!block.repot(level, pos, pot("clear_cup")), "an adult fits in a cup");
+		helper.assertTrue(block.repot(level, pos, (PotBlock) ModBlocks.POT), "it does not fit in the planter");
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.SUNK), false, "sunk in the planter");
+		player.discard();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void smallPotsKeepClimbersDown(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = ModBlocks.PLANTS.get(Variety.EPIPREMNUM_AUREUM);
+		for (int y = -1; y < 3; y++) {
+			helper.setBlock(POS.north().above(y), ModBlocks.MOSS_POLE);
+		}
+		helper.setBlock(POS.below(), pot("white_pot"));
+		helper.setBlock(POS, Block.updateFromNeighbourShapes(state(Variety.EPIPREMNUM_AUREUM, 3), level, pos));
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(ClimbingPlantBlock.SUPPORT), Support.NONE, "support in a small pot");
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertBlockPresent(Blocks.AIR, POS.above());
+		// En la grande se agarra y sube, y ya no vuelve a una pequena.
+		helper.assertTrue(block.repot(level, pos, (PotBlock) ModBlocks.POT), "not repotted");
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(ClimbingPlantBlock.SUPPORT), Support.NORTH, "support in the planter");
+		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		helper.assertBlockPresent(block, POS.above());
+		helper.assertTrue(!block.repot(level, pos, pot("white_pot")), "a climbing plant fits in a small pot");
 		helper.succeed();
 	}
 }

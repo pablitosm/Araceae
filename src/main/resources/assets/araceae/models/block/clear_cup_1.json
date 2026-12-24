@@ -1,0 +1,137 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"roots": "araceae:block/pot/roots_1",
+		"plastic": "araceae:block/pot/clear_cup",
+		"particle": "#roots"
+	},
+	"elements": [
+		{
+			"from": [
+				4.5,
+				0.5,
+				4.5
+			],
+			"to": [
+				11.5,
+				9,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						7,
+						11.5,
+						15.5
+					],
+					"texture": "#roots"
+				},
+				"south": {
+					"uv": [
+						4.5,
+						7,
+						11.5,
+						15.5
+					],
+					"texture": "#roots"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						7,
+						11.5,
+						15.5
+					],
+					"texture": "#roots"
+				},
+				"west": {
+					"uv": [
+						4.5,
+						7,
+						11.5,
+						15.5
+					],
+					"texture": "#roots"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						4.5,
+						11.5,
+						11.5
+					],
+					"texture": "#roots"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						4.5,
+						11.5,
+						11.5
+					],
+					"texture": "#roots"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				10,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						6,
+						12,
+						16
+					],
+					"texture": "#plastic"
+				},
+				"south": {
+					"uv": [
+						4,
+						6,
+						12,
+						16
+					],
+					"texture": "#plastic"
+				},
+				"east": {
+					"uv": [
+						4,
+						6,
+						12,
+						16
+					],
+					"texture": "#plastic"
+				},
+				"west": {
+					"uv": [
+						4,
+						6,
+						12,
+						16
+					],
+					"texture": "#plastic"
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						6,
+						11
+					],
+					"texture": "#plastic"
+				}
+			}
+		}
+	]
+}

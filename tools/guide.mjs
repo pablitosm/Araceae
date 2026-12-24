@@ -31,6 +31,12 @@ export const guide = {
 		'Regadera: 2 lingotes de cobre y un cubo.\n\nMaceta grande: 3 ladrillos y tierra.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
 	remedies: ['Remedies', 'Remedios'], 'remedies.text': [
 		'Soap: glass bottle, charcoal and wheat seeds.\n\nFungicide: glass bottle, copper nugget and bone meal.', 'Jabón: frasco, carbón vegetal y semillas de trigo.\n\nFungicida: frasco, pepita de cobre y polvo de hueso.'],
+	pots: ['Pots', 'Macetas'], 'pots.text': [
+		'Cuttings root twice as fast in a clear cup, and you can see the roots. Adults do not fit.\n\nTo repot, use the new pot on the plant.\n\nIn small pots they do not climb or spread.',
+		'En un vasito arraigan el doble de rápido y se ven las raíces. Adultas no caben.\n\nPara trasplantar, usa la maceta nueva en la planta.\n\nEn las pequeñas ni trepan ni se extienden.'],
+	pot_recipes: ['Making pots', 'Hacer macetas'], 'pot_recipes.text': [
+		'Cup: 3 glass panes and dirt.\nTerracotta: flower pot and dirt. Dye it any colour.\nBasket: 5 bamboo and dirt.\n\nWhite pot plus...\nface: ink sac\nleaf: vine\ntile: lapis lazuli\nstand: 2 sticks',
+		'Vasito: 3 paneles de cristal y tierra.\nBarro: maceta y tierra. Se tiñe.\nCesta: 5 bambúes y tierra.\n\nMaceta blanca y...\ncarita: saco de tinta\nhoja: enredadera\nazulejo: lapislázuli\npatas: 2 palos'],
 	growing: ['Growing', 'Crecer'], 'growing.text': [
 		'Climbers go up trunks, walls and moss poles, up to %s blocks. Water any part: they share roots.\n\nCreepers spread on their own.\n\nBig ones without support need two free blocks.',
 		'Las trepadoras suben por troncos, paredes y tutores, hasta %s bloques. Riega cualquier tramo: comparten raíz.\n\nLas rastreras se extienden solas.\n\nLas grandes, sueltas, piden dos bloques libres.'],

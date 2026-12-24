@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"GDG",
+		" G "
+	],
+	"key": {
+		"G": "minecraft:glass_pane",
+		"D": "minecraft:dirt"
+	},
+	"result": {
+		"id": "araceae:clear_cup",
+		"count": 4
+	}
+}
