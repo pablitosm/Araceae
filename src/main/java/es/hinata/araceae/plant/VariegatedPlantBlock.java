@@ -39,6 +39,11 @@ public final class VariegatedPlantBlock extends ClimbingPlantBlock {
 	}
 
 	@Override
+	public int variegation(BlockState state) {
+		return state.getValue(VARIEGATION);
+	}
+
+	@Override
 	protected BlockState offspring(BlockState parent, RandomSource random) {
 		return super.offspring(parent, random).setValue(VARIEGATION, shift(parent.getValue(VARIEGATION), CUTTING_SHIFT, random));
 	}

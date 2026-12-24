@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_trunk_16",
+	"textures": {
+		"trunk": "araceae:block/dracaena_marginata/trunk_2_infested"
+	}
+}

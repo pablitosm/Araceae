@@ -86,21 +86,29 @@ export function line(image, [x0, y0], [x1, y1], color) {
 	for (let i = 0; i <= n; i++) image.set(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), color)
 }
 
-/** Ejemplar que se dibuja. El 0 es el de siempre; en los otros las hojas se mueven un poco y a veces falta alguna. */
-export const variation = { n: 0 }
-export const luck = (i, k) => { let h = Math.imul(variation.n * 7919 + i * 104729 + k * 1299709, 2654435761); h = Math.imul(h ^ h >>> 15, 1597334677); return ((h ^ h >>> 13) >>> 0) / 4294967296 }
-export function shake(list, size) {
-	if (!variation.n) return list
-	const reach = size === 32 ? 3 : 1, move = (v, room, i, k) => Math.max(Math.min(0, v), Math.min(Math.max(v, room), v + Math.round((luck(i, k) - 0.5) * 2.6 * reach)))
-	const moved = list.map(([name, x, y, options], i) => [name, move(x, size - leaves[name][0].length, i, 1), move(y, size - leaves[name].length - 1, i, 2), options])
-	return variation.n === 2 && list.length > 4 ? moved.filter((_, i) => i !== list.length - 1 - Math.floor(luck(0, 3) * 2)) : moved
+/** Lo que se dibuja: la planta entera (null, para iconos y el libro), solo el tallo (-1) o solo una hoja, que sale con tamano y altura al azar. */
+export const piece = { only: null }
+export const loose = () => piece.only !== null && piece.only >= 0
+export const luck = k => { let h = Math.imul(piece.only * 7919 + k * 1299709 + 77, 2654435761); h = Math.imul(h ^ h >>> 15, 1597334677); return ((h ^ h >>> 13) >>> 0) / 4294967296 }
+/** Recorre las hojas que tocan. bunch: cuantas van juntas en cada pieza. */
+export const each = (list, draw, bunch = 1) => list.forEach((item, i) => { if (piece.only === null || Math.floor(i / bunch) === piece.only) draw(item, i) })
+/** La misma hoja, algo mas pequena: se le quitan filas y columnas, nunca el nervio. */
+function smaller(name, k) {
+	const key = name + '-' + k, rows = leaves[name], w = rows[0].length, out = [Math.floor(w / 4), w - 1 - Math.floor(w / 4)].slice(0, k)
+	leaves[key] ??= rows.filter((_, y) => !(y % 3 === 2 && y < rows.length - 3 && y <= k * 3)).map(row => [...row].filter((_, x) => !out.includes(x)).join(''))
+	return key
 }
-/** Trepando: solo se mueven las hojas que no pasan al bloque de al lado, para que todas encajen entre si. */
-const shakeHeld = list => !variation.n ? list : list.map(([name, x, y, options], i) => y < 1 || y + leaves[name].length > 15 ? [name, x, y, options] : [name, x + Math.round(luck(i, 4) - 0.5), y + Math.round((luck(i, 5) - 0.5) * 2), options])
+/** Una hoja suelta se dibuja a la derecha del tallo: el modelo ya la gira. */
+function scatter([name, x, y, options], size) {
+	const big = leaves[name].length > 9, leaf = big ? smaller(name, Math.floor(luck(1) * 3)) : leaves[name][0].length > 5 && luck(1) < 0.35 ? smaller(name, 1) : name
+	const w = leaves[leaf][0].length, h = leaves[leaf].length, away = Math.abs(x + leaves[name][0].length / 2 - size / 2)
+	const nx = Math.round(size / 2 + Math.max(w / 4, away * (0.75 + luck(2) * 0.4)) - w / 2), ny = Math.round(y + (luck(3) - 0.5) * size * 0.4)
+	return [leaf, Math.max(0, Math.min(size - w, nx)), Math.max(0, Math.min(size - h - 2, ny)), { ...options, flip: true }]
+}
 
 /** Mata: cada hoja es [dibujo, x, y, opciones]; el peciolo sale solo, curvado hacia la hoja. */
 export function bush(list, tones, size = 16) {
-	list = shake(list, size)
+	if (piece.only !== null) list = list.slice(piece.only, piece.only < 0 ? 0 : piece.only + 1).map(leaf => scatter(leaf, size))
 	const image = new Image(size, size), root = [size / 2 - 1, size - 1]
 	for (const [name, x, y] of list) {
 		const cx = x + Math.floor((leaves[name][0].length - 1) / 2), cy = y + 1, bend = [Math.round((root[0] * 2 + cx) / 3), Math.round((root[1] + cy) / 2)]
@@ -109,9 +117,19 @@ export function bush(list, tones, size = 16) {
 	for (const [name, x, y, options] of list) stamp(image, name, x, y, tones, options)
 	return image
 }
+/** Hoja de trepadora con su peciolo; el tallo queda en el borde izquierdo. */
+function sprig(leaf, tones) {
+	const image = new Image(16, 16)
+	if (!leaf) return image
+	const [name, , , options] = scatter(leaf, 16), x = leaves[name].length > 9 ? 2 : 1
+	line(image, [0, 2], [x + (leaves[name][0].length >> 1), 2], tones.s)
+	stamp(image, name, x, 1, tones, options)
+	return image
+}
 /** Tramo de trepadora: tallo hasta la altura dada y hojas; las de 16 encajan una encima de otra. */
 function vine(list, tones, height, stem = 7, size = 16) {
-	list = shakeHeld(list)
+	if (loose()) return sprig(list[piece.only], tones)
+	if (piece.only !== null) list = []
 	const image = new Image(size, size), wrap = height === 16
 	for (let y = 16 - height; y < 16; y++) { image.set(stem, y, tones.s); image.set(stem + 1, y, y % 4 ? tones.d : tones.s) }
 	for (const [name, x, y, options] of list) stamp(image, name, x, y, tones, { ...options, wrap })
@@ -138,7 +156,7 @@ const monstera = {
 const patchy = [ // Por hoja, en orden, segun lo blanca que sea la planta.
 	['spot', undefined, undefined, undefined, undefined], ['left', 'right', 'spot', 'all', 'right'], ['all', 'all', 'all', 'all', 'all'],
 ]
-const paint = (list, level, light) => level === undefined ? list : list.map(([n, x, y, o], i) => [n, x, y, { ...o, light, white: typeof level === 'string' ? level : patchy[level][(i + variation.n * 2) % 5] }])
+const paint = (list, level, light) => level === undefined ? list : list.map(([n, x, y, o], i) => [n, x, y, { ...o, light, white: typeof level === 'string' ? level : patchy[level][i % 5] }])
 
 function monsteraSprites(level, light) {
 	// La adulta va en 32x32: dos bloques de alto y de ancho si esta suelta, y uno de alto si trepa.
@@ -201,7 +219,7 @@ function creeper(tones) {
 	]
 	return { free: lists.map((list, age) => {
 		const size = age === 3 ? 32 : 16, image = bush(list, tones, size), reach = [1, 3, 5, 10][age]
-		for (let x = -reach; x <= reach; x++) image.set(size / 2 - 1 + x, size - 1, x % 3 ? '#6b4a34' : '#8a6443')
+		if (!loose()) for (let x = -reach; x <= reach; x++) image.set(size / 2 - 1 + x, size - 1, x % 3 ? '#6b4a34' : '#8a6443')
 		return image
 	}) }
 }

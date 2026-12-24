@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_2",
-	"textures": {
-		"a": "araceae:block/alocasia_reginula/free_2_v2",
-		"b": "araceae:block/alocasia_reginula/free_2"
-	}
-}

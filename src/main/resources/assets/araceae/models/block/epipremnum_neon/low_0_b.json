@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_1",
-	"textures": {
-		"a": "araceae:block/epipremnum_neon/free_0_v1",
-		"b": "araceae:block/epipremnum_neon/free_0_v2"
-	}
-}

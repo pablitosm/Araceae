@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_trunk_32",
+	"textures": {
+		"trunk": "araceae:block/ficus_elastica/trunk_3_wilted"
+	}
+}

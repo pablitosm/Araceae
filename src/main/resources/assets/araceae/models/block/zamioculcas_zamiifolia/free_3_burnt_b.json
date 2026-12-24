@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/zamioculcas_zamiifolia/free_3_burnt_v1",
-		"b": "araceae:block/zamioculcas_zamiifolia/free_3_burnt_v2"
-	}
-}

@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_2",
-	"textures": {
-		"a": "araceae:block/peperomia_argyreia/free_0_spotted_v2",
-		"b": "araceae:block/peperomia_argyreia/free_0_spotted"
-	}
-}

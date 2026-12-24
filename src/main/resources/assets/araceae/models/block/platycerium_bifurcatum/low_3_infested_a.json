@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/platycerium_bifurcatum/free_3_infested",
-		"b": "araceae:block/platycerium_bifurcatum/free_3_infested_v1"
-	}
-}

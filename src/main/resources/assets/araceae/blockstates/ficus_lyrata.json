@@ -1,58 +1,113 @@
 {
 	"multipart": [
 		{
-			"when": {
-				"age": "0",
-				"look": "healthy",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"fabric:type": "araceae:leaves",
+				"plant": "araceae:ficus_lyrata",
+				"variegated": false,
+				"flat": false,
+				"free": [
+					[
+						[
+							16,
+							7,
+							6,
+							13,
+							11
+						],
+						[
+							16,
+							7,
+							6,
+							13,
+							11
+						]
+					],
+					[
+						[
+							16,
+							7,
+							7,
+							13,
+							12
+						],
+						[
+							16,
+							7,
+							6,
+							13,
+							11
+						],
+						[
+							16,
+							7,
+							2,
+							13,
+							7
+						]
+					],
+					[
+						[
+							16,
+							7,
+							5,
+							16,
+							13
+						],
+						[
+							16,
+							7,
+							4,
+							16,
+							12
+						],
+						[
+							16,
+							7,
+							0,
+							16,
+							8
+						]
+					],
+					[
+						[
+							32,
+							15,
+							0,
+							28,
+							15
+						],
+						[
+							32,
+							15,
+							2,
+							30,
+							17
+						],
+						[
+							32,
+							15,
+							3,
+							28,
+							18
+						],
+						[
+							32,
+							15,
+							13,
+							28,
+							23
+						],
+						[
+							32,
+							15,
+							10,
+							28,
+							25
+						]
+					]
+				]
+			}
 		},
 		{
 			"when": {
@@ -60,107 +115,19 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0"
+			}
 		},
 		{
 			"when": {
-				"age": "1",
+				"age": "0",
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0"
+			}
 		},
 		{
 			"when": {
@@ -168,107 +135,19 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1"
+			}
 		},
 		{
 			"when": {
-				"age": "2",
+				"age": "1",
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1"
+			}
 		},
 		{
 			"when": {
@@ -276,107 +155,19 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2"
+			}
 		},
 		{
 			"when": {
-				"age": "3",
+				"age": "2",
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2"
+			}
 		},
 		{
 			"when": {
@@ -384,107 +175,19 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3"
+			}
 		},
 		{
 			"when": {
-				"age": "0",
-				"look": "wilted",
+				"age": "3",
+				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3"
+			}
 		},
 		{
 			"when": {
@@ -492,107 +195,19 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_wilted"
+			}
 		},
 		{
 			"when": {
-				"age": "1",
+				"age": "0",
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_wilted"
+			}
 		},
 		{
 			"when": {
@@ -600,107 +215,19 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_wilted"
+			}
 		},
 		{
 			"when": {
-				"age": "2",
+				"age": "1",
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_wilted"
+			}
 		},
 		{
 			"when": {
@@ -708,107 +235,19 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_wilted"
+			}
 		},
 		{
 			"when": {
-				"age": "3",
+				"age": "2",
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_wilted"
+			}
 		},
 		{
 			"when": {
@@ -816,107 +255,19 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_wilted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_wilted"
+			}
 		},
 		{
 			"when": {
-				"age": "0",
-				"look": "yellow",
+				"age": "3",
+				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_wilted"
+			}
 		},
 		{
 			"when": {
@@ -924,107 +275,19 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_yellow"
+			}
 		},
 		{
 			"when": {
-				"age": "1",
+				"age": "0",
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_yellow"
+			}
 		},
 		{
 			"when": {
@@ -1032,107 +295,19 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_yellow"
+			}
 		},
 		{
 			"when": {
-				"age": "2",
+				"age": "1",
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_yellow"
+			}
 		},
 		{
 			"when": {
@@ -1140,107 +315,19 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_yellow"
+			}
 		},
 		{
 			"when": {
-				"age": "3",
+				"age": "2",
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_yellow"
+			}
 		},
 		{
 			"when": {
@@ -1248,107 +335,19 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_yellow_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_yellow"
+			}
 		},
 		{
 			"when": {
-				"age": "0",
-				"look": "burnt",
+				"age": "3",
+				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_burnt_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_yellow"
+			}
 		},
 		{
 			"when": {
@@ -1356,431 +355,79 @@
 				"look": "burnt",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "1",
-				"look": "burnt",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "1",
-				"look": "burnt",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "2",
-				"look": "burnt",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "2",
-				"look": "burnt",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "3",
-				"look": "burnt",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_burnt_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "3",
-				"look": "burnt",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_burnt_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_burnt"
+			}
 		},
 		{
 			"when": {
 				"age": "0",
-				"look": "spotted",
+				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_spotted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_burnt"
+			}
 		},
 		{
 			"when": {
@@ -1788,431 +435,79 @@
 				"look": "spotted",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "1",
-				"look": "spotted",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "1",
-				"look": "spotted",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "2",
-				"look": "spotted",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "2",
-				"look": "spotted",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "3",
-				"look": "spotted",
-				"sunk": "true"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_spotted_c",
-					"y": 270
-				}
-			]
-		},
-		{
-			"when": {
-				"age": "3",
-				"look": "spotted",
-				"sunk": "false"
-			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_spotted_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_spotted"
+			}
 		},
 		{
 			"when": {
 				"age": "0",
-				"look": "infested",
+				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_0_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_spotted"
+			}
 		},
 		{
 			"when": {
@@ -2220,107 +515,19 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_0_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_infested"
+			}
 		},
 		{
 			"when": {
-				"age": "1",
+				"age": "0",
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_1_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_infested"
+			}
 		},
 		{
 			"when": {
@@ -2328,107 +535,19 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_1_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_infested"
+			}
 		},
 		{
 			"when": {
-				"age": "2",
+				"age": "1",
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_2_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_infested"
+			}
 		},
 		{
 			"when": {
@@ -2436,107 +555,19 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_2_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_infested"
+			}
 		},
 		{
 			"when": {
-				"age": "3",
+				"age": "2",
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/low_3_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_infested"
+			}
 		},
 		{
 			"when": {
@@ -2544,53 +575,19 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_a"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_a",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_a",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_a",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_b"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_b",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_b",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_b",
-					"y": 270
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_c"
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_c",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_c",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/ficus_lyrata/free_3_infested_c",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_infested"
+			}
 		},
 		{
 			"when": {

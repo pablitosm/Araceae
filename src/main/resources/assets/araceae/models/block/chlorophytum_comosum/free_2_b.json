@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/chlorophytum_comosum/free_2_v1",
-		"b": "araceae:block/chlorophytum_comosum/free_2_v2"
-	}
-}

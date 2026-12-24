@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_2",
-	"textures": {
-		"a": "araceae:block/monstera_dubia/free_3_wilted_v2",
-		"b": "araceae:block/monstera_dubia/free_3_wilted"
-	}
-}

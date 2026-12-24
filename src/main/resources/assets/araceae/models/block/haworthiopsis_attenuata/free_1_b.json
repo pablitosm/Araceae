@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/haworthiopsis_attenuata/free_1_v1",
-		"b": "araceae:block/haworthiopsis_attenuata/free_1_v2"
-	}
-}

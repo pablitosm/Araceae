@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_2",
-	"textures": {
-		"a": "araceae:block/phoenix_roebelenii/free_0_v2",
-		"b": "araceae:block/phoenix_roebelenii/free_0"
-	}
-}

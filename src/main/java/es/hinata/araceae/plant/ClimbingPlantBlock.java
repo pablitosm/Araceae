@@ -40,6 +40,11 @@ public class ClimbingPlantBlock extends PlantBlock {
 				|| level.getBlockState(pos.below()).is(this) && Support.find(level, pos, Support.NONE) != Support.NONE;
 	}
 
+	@Override
+	public boolean isHeld(BlockState state) {
+		return state.getValue(SUPPORT) != Support.NONE;
+	}
+
 	/** Los tramos comparten raiz. */
 	@Override
 	public BlockPos base(BlockGetter level, BlockPos pos) {

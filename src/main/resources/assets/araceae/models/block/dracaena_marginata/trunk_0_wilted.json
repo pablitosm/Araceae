@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/trunk_16",
+	"textures": {
+		"trunk": "araceae:block/dracaena_marginata/trunk_0_wilted"
+	}
+}

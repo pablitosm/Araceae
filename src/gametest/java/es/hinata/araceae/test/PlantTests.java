@@ -5,6 +5,7 @@ import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Health;
+import es.hinata.araceae.plant.Leaves;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
 import es.hinata.araceae.plant.Support;
@@ -12,6 +13,7 @@ import es.hinata.araceae.plant.VariegatedPlantBlock;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -63,6 +65,45 @@ public final class PlantTests {
 		return helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(POS)).inflate(3)).stream().map(ItemEntity::getItem).toList();
 	}
 
+	/** Crece hasta que cambia de edad, o hasta que no le salen mas hojas. */
+	private static void growUp(GameTestHelper helper, PlantBlock block, BlockPos pos) {
+		var level = helper.getLevel();
+		int age = level.getBlockState(pos).getValue(PlantBlock.AGE);
+		for (int i = 0; i < 5 && level.getBlockState(pos).getValue(PlantBlock.AGE) == age; i++) {
+			block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		}
+	}
+
+	/** Las hojas salen de una en una, todas distintas, y las que habia no se mueven. */
+	@GameTest
+	public void leavesComeOneByOne(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = plant(Variety.PHILODENDRON_GLORIOSUM);
+		helper.setBlock(POS, block.defaultBlockState());
+		int[] before = block.leaves(level.getBlockState(pos), level, pos);
+		helper.assertValueEqual(before.length, 1, "leaves of a seedling");
+		for (int i = 0; i < 30; i++) {
+			block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+			int[] now = block.leaves(level.getBlockState(pos), level, pos);
+			int kept = now.length - 1;
+			helper.assertTrue(now.length == before.length + 1 || now.length == before.length && now.length == Leaves.most(PlantBlock.ADULT, false), "one new leaf: " + before.length + " to " + now.length);
+			helper.assertTrue(Arrays.equals(now, 0, kept, before, before.length - kept, before.length), "the old leaves stay as they were");
+			helper.assertTrue(Arrays.stream(now).map(Leaves::direction).distinct().count() == now.length, "two leaves in the same place");
+			before = now;
+		}
+		helper.assertValueEqual(before.length, Leaves.most(PlantBlock.ADULT, false), "leaves of a full plant");
+		var saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+		var loaded = (PlantBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess());
+		helper.assertTrue(Arrays.equals(loaded.leaves(), before), "leaves after loading");
+		var sent = level.getBlockEntity(pos).getUpdateTag(level.registryAccess()).getIntArray("leaves").orElseThrow();
+		helper.assertTrue(Arrays.equals(sent, before), "leaves sent to the client");
+		block.prune(level.getBlockState(pos), level, pos);
+		helper.assertTrue(Arrays.equals(block.leaves(level.getBlockState(pos), level, pos), Arrays.copyOf(before, Leaves.least(1, false))), "pruning keeps the oldest leaves");
+		helper.succeed();
+	}
+
 	/** Clic en la cara de arriba del suelo. */
 	private static BlockHitResult ground(BlockPos pos) {
 		return new BlockHitResult(Vec3.atCenterOf(pos.below()).add(0, 0.5, 0), Direction.UP, pos.below(), false);
@@ -77,7 +118,7 @@ public final class PlantTests {
 			var block = plant(variety);
 			helper.setBlock(POS, block.defaultBlockState());
 			for (int i = 0; i < 3; i++) {
-				block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+				growUp(helper, block, pos);
 			}
 			var state = level.getBlockState(pos);
 			helper.assertValueEqual(state.getValue(PlantBlock.AGE), 3, "age of " + variety);
@@ -98,7 +139,7 @@ public final class PlantTests {
 		helper.setBlock(POS, adult(Variety.MONSTERA_DELICIOSA).setValue(ClimbingPlantBlock.SUPPORT, Support.NORTH));
 		for (int y = 0; y < 4; y++) {
 			var pos = helper.absolutePos(POS.above(y));
-			for (int i = 0; i < 4 && level.getBlockState(pos).is(block); i++) {
+			for (int i = 0; i < 6 && level.getBlockState(pos).is(block); i++) {
 				block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 			}
 		}
@@ -121,16 +162,16 @@ public final class PlantTests {
 		var young = block.defaultBlockState().setValue(PlantBlock.AGE, 2);
 		helper.setBlock(POS, young);
 		helper.setBlock(POS.above(), Blocks.GLASS);
-		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		growUp(helper, block, pos);
 		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 2, "age under a low roof");
 		// En un tutor no le hace falta.
 		helper.setBlock(POS.north(), ModBlocks.MOSS_POLE);
-		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		growUp(helper, block, pos);
 		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 3, "age on a pole");
 		helper.setBlock(POS.north(), Blocks.AIR);
 		helper.setBlock(POS, young);
 		helper.setBlock(POS.above(), Blocks.AIR);
-		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
+		growUp(helper, block, pos);
 		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 3, "age with room");
 		helper.succeed();
 	}

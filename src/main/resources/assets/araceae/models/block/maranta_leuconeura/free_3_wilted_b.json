@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/maranta_leuconeura/free_3_wilted_v1",
-		"b": "araceae:block/maranta_leuconeura/free_3_wilted_v2"
-	}
-}

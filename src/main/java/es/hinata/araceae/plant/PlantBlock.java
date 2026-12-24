@@ -4,6 +4,7 @@ import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.registry.ModItems;
+import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -117,6 +118,40 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return state;
 	}
 
+	/** Lo blanca que esta. */
+	public int variegation(BlockState state) {
+		return 1;
+	}
+
+	/** Cierto si trepa por un soporte. */
+	public boolean isHeld(BlockState state) {
+		return false;
+	}
+
+	public int[] leaves(BlockState state, BlockGetter level, BlockPos pos) {
+		int[] saved = level.getBlockEntity(pos) instanceof PlantBlockEntity plant ? plant.leaves() : new int[0];
+		return this.leaves(saved, state, pos);
+	}
+
+	/** Las que se ven, a partir de las guardadas. */
+	public int[] leaves(int[] saved, BlockState state, BlockPos pos) {
+		return Leaves.of(saved, state.getValue(AGE), this.variegation(state), this.isHeld(state), pos);
+	}
+
+	/** Cambia a la vez el estado y las hojas. */
+	private void change(BlockState state, int[] leaves, ServerLevel level, BlockPos pos) {
+		var before = level.getBlockState(pos);
+		if (before.equals(state)) {
+			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+		} else {
+			this.change(state, level, pos);
+		}
+		if (level.getBlockEntity(pos) instanceof PlantBlockEntity plant) {
+			plant.setLeaves(leaves);
+			level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+		}
+	}
+
 	/** Falso si no tiene verde con que alimentarse. */
 	public boolean hasChlorophyll(BlockState state) {
 		return true;
@@ -162,7 +197,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 	}
 
-	/** Pierde el tramo de arriba, luego hojas, y al final se seca. Falso si ha muerto. */
+	/** Pierde el tramo de arriba, luego las hojas de una en una, las viejas primero, y al final se seca. Falso si ha muerto. */
 	private boolean wither(ServerLevel level, BlockPos base) {
 		BlockPos top = base;
 		while (this.base(level, top.above()).equals(base) && level.getBlockState(top.above()).is(this)) {
@@ -171,8 +206,13 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		var state = level.getBlockState(base);
 		if (!top.equals(base)) {
 			level.destroyBlock(top, false);
-		} else if (state.getValue(AGE) > 0) {
-			this.change(state.setValue(AGE, state.getValue(AGE) - 1).setValue(BLOOM, Bloom.NONE), level, base);
+			return true;
+		}
+		int[] leaves = this.leaves(state, level, base);
+		if (leaves.length > 1) {
+			int age = state.getValue(AGE);
+			boolean younger = leaves.length <= Leaves.least(age, this.isHeld(state));
+			this.change(state.setValue(AGE, younger ? age - 1 : age).setValue(BLOOM, Bloom.NONE), Leaves.shed(leaves), level, base);
 		} else {
 			this.change(Blocks.DEAD_BUSH.defaultBlockState(), level, base);
 			return false;
@@ -222,11 +262,22 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			if (random.nextInt(RIPEN_CHANCE) == 0) {
 				this.change(state.setValue(BLOOM, Bloom.FRUIT), level, pos);
 			}
-		} else if (random.nextInt(this.slowness(state, level, pos)) == 0) {
+		} else if (random.nextFloat() * this.slowness(state, level, pos) < this.leavesToCome(state)) {
 			this.grow(state, level, pos, random);
 		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0) {
 			this.change(state.setValue(BLOOM, Bloom.FLOWER), level, pos);
 		}
+	}
+
+	/** Las hojas que separan esta edad de la siguiente: salen mas seguidas para que hacerse adulta cueste lo mismo que antes. */
+	private int leavesToCome(BlockState state) {
+		int age = state.getValue(AGE);
+		return age == ADULT ? 1 : Leaves.least(age + 1, this.isHeld(state)) - Leaves.least(age, this.isHeld(state));
+	}
+
+	/** Cierto si le toca crecer y no tiene sitio. Las hojas que caben a esta edad si le salen. */
+	private boolean isStuck(BlockState state, int leaves, LevelReader level, BlockPos pos) {
+		return state.getValue(AGE) < ADULT && leaves >= Leaves.most(state.getValue(AGE), this.isHeld(state)) && (this.isCramped(state, level, pos) || isRootbound(state, level, pos));
 	}
 
 	/** En un vasito los esquejes arraigan el doble de rapido. */
@@ -245,15 +296,23 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return this.variety.tall() && state.getValue(AGE) == ADULT - 1 && !level.isEmptyBlock(pos.above());
 	}
 
-	/** Un paso: una hoja mas y, si ya es adulta, trepar o extenderse. */
+	/** Un paso: una hoja mas, distinta de las otras. De adulta, ademas, trepa o se extiende, y cuando no caben mas hojas se cae la mas vieja. */
 	public void grow(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (this.isCramped(state, level, pos) || isRootbound(state, level, pos)) {
+		int[] leaves = this.leaves(state, level, pos);
+		if (this.isStuck(state, leaves.length, level, pos)) {
 			return;
 		}
-		if (state.getValue(AGE) < ADULT) {
-			this.change(this.newLeaf(state.setValue(AGE, state.getValue(AGE) + 1), random), level, pos);
-		} else {
-			this.proliferate(state, level, pos, random);
+		int age = state.getValue(AGE);
+		boolean full = leaves.length >= Leaves.most(age, this.isHeld(state));
+		if (full && age == ADULT) {
+			leaves = Leaves.shed(leaves);
+		} else if (full) {
+			age++;
+		}
+		var grown = this.newLeaf(state.setValue(AGE, age), random);
+		this.change(grown, Leaves.sprout(leaves, age, this.variegation(grown), random), level, pos);
+		if (state.getValue(AGE) == ADULT) {
+			this.proliferate(grown, level, pos, random);
 		}
 	}
 
@@ -461,7 +520,10 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	public void prune(BlockState state, ServerLevel level, BlockPos pos) {
 		var random = level.getRandom();
 		Block.popResource(level, pos, this.cutting(this.offspring(state, random)));
-		this.change(this.newLeaf(state.setValue(AGE, 1).setValue(BLOOM, Bloom.NONE), random), level, pos);
+		// Se quedan las de abajo, que son las mas viejas.
+		int[] leaves = this.leaves(state, level, pos);
+		var stump = this.newLeaf(state.setValue(AGE, 1).setValue(BLOOM, Bloom.NONE), random);
+		this.change(stump, Arrays.copyOf(leaves, Math.min(leaves.length, Leaves.least(1, this.isHeld(stump)))), level, pos);
 		if (level.getBlockEntity(pos) instanceof PlantBlockEntity plant && plant.care().tended()) {
 			plant.care().prune();
 			this.refresh(plant, level, pos);
@@ -517,12 +579,12 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return this.cutting(state);
 	}
 
-	// --- Polvo de hueso: adelanta un paso la mitad de las veces, pero no hace trepar ni extenderse.
+	// --- Polvo de hueso: adelanta una hoja la mitad de las veces, pero no hace trepar ni extenderse.
 
 	@Override
 	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		return state.getValue(AGE) < ADULT && state.getValue(LOOK) == Look.HEALTHY && this.hasChlorophyll(state)
-				&& !this.isCramped(state, level, pos) && !isRootbound(state, level, pos);
+				&& !this.isStuck(state, this.leaves(state, level, pos).length, level, pos);
 	}
 
 	@Override

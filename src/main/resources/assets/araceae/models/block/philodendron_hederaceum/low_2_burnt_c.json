@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_2",
-	"textures": {
-		"a": "araceae:block/philodendron_hederaceum/free_2_burnt_v2",
-		"b": "araceae:block/philodendron_hederaceum/free_2_burnt"
-	}
-}

@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/dypsis_lutescens/free_1_spotted",
-		"b": "araceae:block/dypsis_lutescens/free_1_spotted_v1"
-	}
-}

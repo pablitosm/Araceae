@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/trunk_32",
+	"textures": {
+		"trunk": "araceae:block/phoenix_roebelenii/trunk_3_burnt"
+	}
+}

@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_32_0",
-	"textures": {
-		"a": "araceae:block/ficus_lyrata/free_3_spotted",
-		"b": "araceae:block/ficus_lyrata/free_3_spotted_v1"
-	}
-}

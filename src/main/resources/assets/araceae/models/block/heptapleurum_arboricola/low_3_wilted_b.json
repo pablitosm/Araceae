@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_32_1",
-	"textures": {
-		"a": "araceae:block/heptapleurum_arboricola/free_3_wilted_v1",
-		"b": "araceae:block/heptapleurum_arboricola/free_3_wilted_v2"
-	}
-}

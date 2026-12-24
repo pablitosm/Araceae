@@ -12,6 +12,24 @@ import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
 public final class LookTests implements FabricClientGameTest {
+	/** Quince hojas de muestra, en el orden en que salen. */
+	private static final String LEAVES = """
+			68
+			129752676
+			259504453
+			389240645
+			518992069
+			648728278
+			778480086
+			908216278
+			1037967910
+			93977623
+			223713543
+			353466135
+			483201415
+			612953751
+			742689687
+			""";
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		try (var world = context.worldBuilder().create()) {
@@ -40,6 +58,25 @@ public final class LookTests implements FabricClientGameTest {
 				context.waitTicks(5);
 				return;
 			}
+			// La misma planta echando hojas: las viejas no se mueven.
+			server.runCommand("fill -3 -60 9 3 -57 9 oak_planks");
+			server.runCommand("tp @a 0.5 -60 3.5 0 0");
+			for (int n = 1; n <= 15; n++) {
+				String leaves = LEAVES.lines().limit(n).collect(java.util.stream.Collectors.joining(","));
+				int age = n < 3 ? 0 : n < 6 ? 1 : n < 10 ? 2 : 3;
+				for (int i = 0; i < 3; i++) {
+					String plant = new String[] {"monstera_deliciosa", "philodendron_gloriosum", "ficus_lyrata"}[i];
+					if (n == 1) {
+						server.runCommand("setblock %d -60 7 araceae:%s".formatted(2 - i * 2, plant));
+					}
+					server.runCommand("setblock %d -60 7 araceae:%s[age=%d]{leaves:[I;%s]}".formatted(2 - i * 2, plant, age, leaves));
+				}
+				if (n == 1 || n == 4 || n == 7 || n == 10 || n == 15) {
+					context.waitTicks(12);
+					context.takeScreenshot("growing_" + n);
+				}
+			}
+			server.runCommand("fill -3 -60 7 3 -57 9 air");
 			// Apretadas: cada una distinta, y sin parpadeos donde se cruzan.
 			String[] crowd = {"monstera_deliciosa", "strelitzia_reginae", "goeppertia_orbifolia"};
 			for (int i = 0; i < 48; i++) {

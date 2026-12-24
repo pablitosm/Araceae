@@ -18,6 +18,11 @@ public enum Support implements StringRepresentable {
 		this.side = side;
 	}
 
+	/** Hacia donde esta el soporte, o null si va suelta. */
+	public Direction side() {
+		return this.side;
+	}
+
 	@Override
 	public String getSerializedName() {
 		return this.name;

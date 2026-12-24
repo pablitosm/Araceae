@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_32_2",
-	"textures": {
-		"a": "araceae:block/rhapis_excelsa/free_3_wilted_v2",
-		"b": "araceae:block/rhapis_excelsa/free_3_wilted"
-	}
-}

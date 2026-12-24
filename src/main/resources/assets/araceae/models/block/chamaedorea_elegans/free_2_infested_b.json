@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/chamaedorea_elegans/free_2_infested_v1",
-		"b": "araceae:block/chamaedorea_elegans/free_2_infested_v2"
-	}
-}

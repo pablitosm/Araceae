@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/nephrolepis_exaltata/free_2_infested",
-		"b": "araceae:block/nephrolepis_exaltata/free_2_infested_v1"
-	}
-}

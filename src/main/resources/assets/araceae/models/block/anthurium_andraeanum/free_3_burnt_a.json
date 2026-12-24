@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_0",
-	"textures": {
-		"a": "araceae:block/anthurium_andraeanum/free_3_burnt",
-		"b": "araceae:block/anthurium_andraeanum/free_3_burnt_v1"
-	}
-}

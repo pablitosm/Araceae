@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_1",
-	"textures": {
-		"a": "araceae:block/phalaenopsis_amabilis/free_0_v1",
-		"b": "araceae:block/phalaenopsis_amabilis/free_0_v2"
-	}
-}

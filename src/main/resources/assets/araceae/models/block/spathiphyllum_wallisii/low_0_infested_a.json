@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/spathiphyllum_wallisii/free_0_infested",
-		"b": "araceae:block/spathiphyllum_wallisii/free_0_infested_v1"
-	}
-}

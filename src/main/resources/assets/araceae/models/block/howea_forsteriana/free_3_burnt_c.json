@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_32_2",
-	"textures": {
-		"a": "araceae:block/howea_forsteriana/free_3_burnt_v2",
-		"b": "araceae:block/howea_forsteriana/free_3_burnt"
-	}
-}

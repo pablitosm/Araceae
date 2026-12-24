@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_1",
-	"textures": {
-		"a": "araceae:block/phlebodium_aureum/free_3_spotted_v1",
-		"b": "araceae:block/phlebodium_aureum/free_3_spotted_v2"
-	}
-}

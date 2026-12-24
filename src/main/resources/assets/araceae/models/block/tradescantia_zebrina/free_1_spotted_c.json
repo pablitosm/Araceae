@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_2",
-	"textures": {
-		"a": "araceae:block/tradescantia_zebrina/free_1_spotted_v2",
-		"b": "araceae:block/tradescantia_zebrina/free_1_spotted"
-	}
-}

@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/pilea_peperomioides/free_1_wilted",
-		"b": "araceae:block/pilea_peperomioides/free_1_wilted_v1"
-	}
-}

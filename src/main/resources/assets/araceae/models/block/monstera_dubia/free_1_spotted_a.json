@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_0",
-	"textures": {
-		"a": "araceae:block/monstera_dubia/free_1_spotted",
-		"b": "araceae:block/monstera_dubia/free_1_spotted_v1"
-	}
-}

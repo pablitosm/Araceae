@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_2",
-	"textures": {
-		"a": "araceae:block/anthurium_clarinervium/free_1_infested_v2",
-		"b": "araceae:block/anthurium_clarinervium/free_1_infested"
-	}
-}

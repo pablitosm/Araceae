@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_32_1",
-	"textures": {
-		"a": "araceae:block/pachira_aquatica/free_3_infested_v1",
-		"b": "araceae:block/pachira_aquatica/free_3_infested_v2"
-	}
-}

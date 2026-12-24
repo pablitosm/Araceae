@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/plant_16_0",
-	"textures": {
-		"a": "araceae:block/philodendron_pink_princess/free_0_0_burnt",
-		"b": "araceae:block/philodendron_pink_princess/free_0_0_burnt_v1"
-	}
-}

@@ -8,6 +8,7 @@ import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.Health;
+import es.hinata.araceae.plant.Leaves;
 import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
@@ -58,6 +59,11 @@ public final class CareTests {
 		}
 	}
 
+	private static int leaves(GameTestHelper helper) {
+		var state = helper.getBlockState(POS);
+		return ((PlantBlock) state.getBlock()).leaves(state, helper.getLevel(), helper.absolutePos(POS)).length;
+	}
+
 	private static void tick(GameTestHelper helper, BlockPos pos, int times) {
 		ServerLevel level = helper.getLevel();
 		for (int i = 0; i < times; i++) {
@@ -80,17 +86,21 @@ public final class CareTests {
 			boolean wilted = false;
 			int ticks = 0;
 			int leaves = 0;
+			int grown = 0;
 			while (!helper.getBlockState(POS).is(Blocks.DEAD_BUSH) && ticks < 400) {
-				int before = helper.getBlockState(POS).getValue(PlantBlock.AGE);
+				int before = leaves(helper);
 				wilted |= helper.getBlockState(POS).getValue(PlantBlock.LOOK) == Look.WILTED;
 				care(helper, POS).treat(care(helper, POS).ailment().remedy());
 				tick(helper, POS, 1);
 				ticks++;
 				var now = helper.getBlockState(POS);
-				leaves += now.is(Blocks.DEAD_BUSH) || now.getValue(PlantBlock.AGE) < before ? 1 : 0;
+				int left = now.is(Blocks.DEAD_BUSH) ? 0 : leaves(helper);
+				helper.assertTrue(before - left <= 1, "it lost " + (before - left) + " leaves at once");
+				leaves += Math.max(0, before - left);
+				grown += Math.max(0, left - before);
 			}
 			helper.assertBlockPresent(Blocks.DEAD_BUSH, POS);
-			helper.assertTrue(leaves == 4, "leaves lost one by one: " + leaves);
+			helper.assertTrue(leaves == Leaves.least(PlantBlock.ADULT, false) + grown, "leaves lost one by one: " + leaves);
 			helper.assertTrue(wilted, "it never looked thirsty");
 			helper.assertTrue(ticks > 18, "it died in less than a day: " + ticks);
 			helper.setBlock(POS, Blocks.AIR);
@@ -330,10 +340,11 @@ public final class CareTests {
 		level.setBlock(pos, state(Variety.ANTHURIUM_CLARINERVIUM, 0).setValue(PlantBlock.SUNK, true), Block.UPDATE_ALL);
 		block.tend(level, pos);
 		helper.assertValueEqual(helper.getBlockState(POS.below()).getValue(CupBlock.ROOTS), 1, "roots of a cutting");
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i < 12; i++) {
 			block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		}
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 2, "age in a cup");
+		helper.assertValueEqual(leaves(helper), Leaves.most(2, false), "leaves in a cup");
 		helper.assertValueEqual(helper.getBlockState(POS.below()).getValue(CupBlock.ROOTS), 3, "roots of a young plant");
 		// Regar pulsando el vaso.
 		var can = new ItemStack(ModItems.WATERING_CAN);

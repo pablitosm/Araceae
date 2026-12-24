@@ -32,6 +32,9 @@ leaf you have been waiting for.
 
 ### How they grow
 
+Leaves come out one at a time, each with its own size, height and side, so no two plants look the same. The old ones stay where
+they are until the plant is full; then the oldest falls when a new one opens.
+
 Each one grows the way it does in real life:
 
 - **Climbers** go up trunks, walls and moss poles, up to 6 blocks, and their leaves get bigger with age.

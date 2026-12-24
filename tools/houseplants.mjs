@@ -1,6 +1,6 @@
 // Las plantas de interior de toda la vida. Las de hoja ancha se montan con hojas dibujadas; palmeras, helechos y cintas, a trazos.
 import { Image } from './png.mjs'
-import { bush, butter, climber, deep, gold, green, leaves, line, lime, luck, pale, pink, pothos, shake, stamp, variation } from './sprites.mjs'
+import { bush, butter, climber, deep, each, gold, green, leaves, line, lime, loose, luck, pale, piece, pink, pothos, stamp } from './sprites.mjs'
 
 const tones = (h, l, m, d, k, s, more) => ({ h, l, m, d, k, s, ...more })
 const neon = tones('#e2f27a', '#c6e24c', '#a6cc3a', '#83ac30', '#5f8428', '#a8c84a')
@@ -156,32 +156,36 @@ function frond(image, from, to, { leaf = 3, gap = 2, lean = 0.7, sag = 4, bare =
 function fan(image, count, { spread = 1.2, reach, fall = 0.35, from = rootOf(image), jitter = 0.12 }) {
 	const tips = []
 	for (let i = 0; i < count; i++) {
-		const k = count === 1 ? 0.15 : i / (count - 1) * 2 - 1, a = (k + (variation.n ? (luck(i, 6) - 0.5) * 0.3 : 0)) * spread, far = reach * (1 - (i % 2 ? jitter : 0)) * (variation.n ? 0.84 + luck(i, 7) * 0.16 : 1)
+		// Suelta, cada punta cae donde quiere y no siempre llega igual de lejos.
+		const k = loose() ? 0.12 + luck(i * 5 + 11) * 0.88 : count === 1 ? 0.15 : i / (count - 1) * 2 - 1, a = k * spread, far = reach * (loose() ? 0.62 + luck(i * 5 + 12) * 0.38 : 1 - (i % 2 ? jitter : 0))
 		tips.push([Math.min(image.width - 1, Math.max(0, from[0] + Math.sin(a) * far)), Math.max(0, from[1] - Math.cos(a) * far + Math.abs(k) ** 2 * fall * reach), Math.abs(k)])
 	}
-	return tips.sort((a, b) => a[2] - b[2])
+	return loose() ? tips : tips.sort((a, b) => a[2] - b[2])
 }
 const stages = make => ({ free: [0, 1, 2, 3].map(make) })
 /** Mata de frondas. */
-const ferny = (c, { tall, counts = [3, 4, 6, 8], spread = 1.25, fall = 0.3, sag = 3, scale = 1, ...options }) => stages(age => {
+const ferny = (c, { tall, counts = [3, 4, 6, 8], spread = 1.25, fall = 0.3, sag = 3, scale = 1, bunch = 1, ...options }) => stages(age => {
 	const image = canvas(age, tall), reach = Math.min(REACH[age], image.height - 1) * scale
-	fan(image, counts[age], { spread, reach, fall }).forEach(([x, y, k], i) => layer(image, c.k, top => frond(top, rootOf(image), [x, y], { t: i % 2 ? darker(c) : c, sag: sag * (0.4 + k) * image.height / 16, ...options, leaf: options.leaf * [0.6, 0.8, 1, tall ? 1.7 : 1][age] })))
+	each(fan(image, counts[age], { spread, reach, fall }), ([x, y, k], i) => layer(image, c.k, top => frond(top, rootOf(image), [x, y], { t: i % 2 ? darker(c) : c, sag: sag * (0.4 + k) * image.height / 16, ...options, leaf: options.leaf * [0.6, 0.8, 1, tall ? 1.7 : 1][age] })), bunch)
 	return image
 })
 /** Mata de cintas. */
-const strappy = (c, { counts = [3, 4, 6, 8], spread = 1.1, fall = 0.3, sag = 3, width = 2, scale = 1, shaded = true, ...options }) => stages(age => {
+const strappy = (c, { counts = [3, 4, 6, 8], spread = 1.1, fall = 0.3, sag = 3, width = 2, scale = 1, shaded = true, bunch = 1, ...options }) => stages(age => {
 	const image = canvas(age), reach = [7, 11, 14, 15][age] * scale
-	fan(image, counts[age], { spread, reach, fall }).forEach(([x, y, k], i) => layer(image, c.k, top => blade(top, rootOf(image), [x, y], { t: i % 2 && shaded ? darker(c) : c, sag: sag * k, width: Math.max(1, width * [0.6, 0.8, 1, 1][age]), ...options })))
+	each(fan(image, counts[age], { spread, reach, fall }), ([x, y, k], i) => layer(image, c.k, top => blade(top, rootOf(image), [x, y], { t: i % 2 && shaded ? darker(c) : c, sag: sag * k, width: Math.max(1, width * [0.6, 0.8, 1, 1][age]), ...options })), bunch)
 	return image
 })
 function trunk(image, color, dark, top, width = 1, x = image.width / 2 - 1) {
+	if (loose()) return
 	for (let y = image.height - 1; y >= top; y--) for (let i = 0; i < width; i++) image.set(x + i, y, y % 4 === 0 || i === width - 1 && width > 1 ? dark : color)
 }
 /** Tronco con cabezas de cintas: [x, y, tamano]. */
-const headed = (c, { counts, width, sag = 2, fall = 0.7, spread = 2, bark = c.s, thick = 2, heads, ...options }) => stages(age => {
-	const image = canvas(age, true), list = [[[7.5, 12, 7]], [[7.5, 10, 8]], [[7.5, 8, 8]], heads][age]
-	for (const [x, y] of list) { const mid = [image.width / 2 - 1, Math.max(y, image.height * 0.72)]; for (const o of age === 3 && thick > 1 ? [0, 1] : [0]) { line(image, [image.width / 2 - 1 + o, image.height - 1], [mid[0] + o, Math.round(mid[1])], o ? '#5f4a35' : bark); line(image, [mid[0] + o, Math.round(mid[1])], [Math.round(x) + o, Math.round(y)], o ? '#5f4a35' : bark) } }
-	for (const [x, y, reach] of list) for (const [tx, ty, k] of fan(image, counts[age], { spread, reach, fall, from: [x, y] })) blade(image, [x, y], [tx, ty], { t: c, sag: sag * k, width: age === 3 ? width : Math.max(1, width * 0.7), ...options })
+const headed = (c, { counts, width, sag = 2, fall = 0.7, spread = 2, bark = c.s, thick = 2, heads, bunch = 3, ...options }) => stages(age => {
+	const image = canvas(age, true), whole = [[[7.5, 12, 7]], [[7.5, 10, 8]], [[7.5, 8, 8]], heads][age]
+	// En el juego, un solo tronco con las cabezas a distinta altura: asi las hojas pueden girar a su alrededor.
+	const list = piece.only === null ? whole : loose() ? [whole[piece.only % whole.length]].map(([, y, reach]) => [image.width / 2 - 0.5, y, reach]) : [[image.width / 2 - 1, Math.min(...whole.map(h => h[1])), 0]]
+	if (!loose()) for (const [x, y] of list) { const mid = [image.width / 2 - 1, Math.max(y, image.height * 0.72)]; for (const o of age === 3 && thick > 1 ? [0, 1] : [0]) { line(image, [image.width / 2 - 1 + o, image.height - 1], [mid[0] + o, Math.round(mid[1])], o ? '#5f4a35' : bark); line(image, [mid[0] + o, Math.round(mid[1])], [Math.round(x) + o, Math.round(y)], o ? '#5f4a35' : bark) } }
+	for (const [x, y, reach] of list) each(fan(image, Math.max(counts[age], loose() ? bunch * 6 : 0), { spread, reach, fall, from: [x, y] }), ([tx, ty, k]) => blade(image, [x, y], [tx, ty], { t: c, sag: sag * k, width: age === 3 ? width : Math.max(1, width * 0.7), ...options }), bunch)
 	return image
 })
 /** Mata de hojas dibujadas en 16x16; flower, lo que lleva encima desde joven. */
@@ -194,10 +198,13 @@ const clump = (c, small, mid, flower) => {
 		[[mid, Math.floor((15 - w(mid)) / 2), 0], [mid, 0, 2], [mid, 16 - w(mid), 1, { flip: true }], [small, 1, 15 - h(small)], [mid, 15 - w(mid), 15 - h(mid), { flip: true }], [small, 6, 15 - h(small) - 1]],
 	]
 	return stages(age => {
-		const image = bush(lists[age], c)
-		for (const [name, x0, y, tone] of flower?.[age] ?? []) {
-			const x = Math.max(0, Math.min(16 - w(name), x0 + (variation.n ? Math.round((luck(x0, 8) - 0.5) * 4) : 0)))
-			 line(image, [7, 15], [x + Math.floor(w(name) / 2), y + h(name) - 1], tone.s); stamp(image, name, x, y, tone) }
+		const image = loose() && flower?.[age] && piece.only === Math.min(5, lists[age].length) ? canvas(age) : bush(lists[age], c), flowers = flower?.[age] ?? [], first = Math.min(5, lists[age].length)
+		// Suelta, solo una, para que no salgan mas flores que hojas.
+		flowers.forEach(([name, x0, y, tone], i) => {
+			if (piece.only !== null && (i || piece.only !== first)) return
+			const x = loose() ? 8 : x0
+			line(image, [7, 15], [x + Math.floor(w(name) / 2), y + h(name) - 1], tone.s); stamp(image, name, x, y, tone)
+		})
 		return image
 	})
 }
@@ -211,19 +218,22 @@ const tree = (c, { small, mid, big, bark = '#8b7355', dark = '#6a563f', top = 6,
 		[top, big],
 	]
 	return stages(age => {
-		const image = canvas(age, true), x0 = image.width / 2 - 1, y0 = young[age][0], list = shake(young[age][1], image.width)
+		const image = canvas(age, true), x0 = image.width / 2 - 1, [y0, whole] = young[age], drop = Math.round((luck(4) - 0.5) * image.height * 0.3)
+		const list = piece.only === null ? whole : hue(whole).slice(piece.only, piece.only < 0 ? 0 : piece.only + 1).map(([n, x, y, o]) => [n, Math.round(Math.min(image.width - w(n), image.width / 2 + Math.max(1, Math.abs(x + w(n) / 2 - image.width / 2) * (0.7 + luck(5) * 0.4) - w(n) / 2))), Math.max(0, Math.min(image.height * 0.72 - h(n), y + drop)), o].map(v => typeof v === 'number' ? Math.round(v) : v))
 		trunk(image, bark, dark, y0, age === 3 ? 2 : 1)
 		for (const [n, x, y] of list) { const cx = x + Math.floor(w(n) / 2), cy = y + h(n) - 2; line(image, [x0, Math.min(image.height - (age === 3 ? 7 : 3), cy + (age === 3 ? 4 : 2))], [cx, cy], c.d) }
-		for (const [n, x, y, o] of hue(list)) stamp(image, n, x, y, c, o)
+		for (const [n, x, y, o] of piece.only === null ? hue(list) : list) stamp(image, n, x, y, c, o)
 		return image
 	})
 }
 /** Hojas en mano: varios foliolos desde un punto. */
-function hand(image, x, y, count, reach, c, width = 2, spread = 1.7) { for (const [tx, ty, k] of fan(image, count, { spread, reach, fall: 0.35, from: [x, y] })) blade(image, [x, y], [tx, ty], { t: c, sag: k, width }) }
+function hand(image, x, y, count, reach, c, width = 2, spread = 1.7) { for (let i = 0; i < count; i++) { const k = count === 1 ? 0.15 : i / (count - 1) * 2 - 1, tx = x + Math.sin(k * spread) * reach, ty = Math.max(0, y - Math.cos(k * spread) * reach + k * k * 0.35 * reach); blade(image, [x, y], [tx, ty], { t: c, sag: Math.abs(k), width }) } }
 const handed = (c, { counts, width, bark, dark, spots, spread, braided }) => stages(age => {
-	const image = canvas(age, true), x0 = image.width / 2 - 1, list = [[[7, 11, 5]], [[5, 11, 5], [10, 7, 5]], [[3, 11, 5], [12, 10, 5], [7, 5, 6]], spots][age]
+	const image = canvas(age, true), x0 = image.width / 2 - 1, whole = [[[7, 11, 5]], [[5, 11, 5], [10, 7, 5]], [[3, 11, 5], [12, 10, 5], [7, 5, 6]], spots][age], mid = image.width / 2
+		// Suelta, a la derecha y a la altura que toque.
+		const list = piece.only === null ? whole : whole.slice(piece.only, piece.only < 0 ? 0 : piece.only + 1).map(([x, y, reach]) => [Math.round(mid + Math.max(1, Math.abs(x - mid) * (0.7 + luck(5) * 0.35))), Math.round(Math.max(3, y + (luck(4) - 0.5) * image.height * 0.2)), reach * (0.8 + luck(6) * 0.3)])
 	if (bark) trunk(image, bark, dark, [13, 11, 9, 15][age], age === 3 ? 3 : 1)
-	if (braided && age === 3) for (let y = 16; y < 32; y++) image.set(x0 + [0, 1, 2, 1][y % 4], y, dark)
+	if (braided && age === 3 && !loose()) for (let y = 16; y < 32; y++) image.set(x0 + [0, 1, 2, 1][y % 4], y, dark)
 	for (const [x, y] of list) line(image, [x0, bark ? Math.min(image.height - 1, [14, 12, 10, 17][age]) : image.height - 1], [x, y], c.s)
 	for (const [x, y, reach] of list) hand(image, x, y, counts[age], reach, c, age === 3 ? width : 1, spread)
 	return image
@@ -234,14 +244,14 @@ const mirrored = (half, c) => { const other = { h: 'l', l: 'm', m: 'd', d: 'd', 
 /** Sansevieria: espadas tiesas con rayas. */
 const swords = (c, edge) => { const t = { ...c, w: edge ?? c.m }, S = 'sword', M = 'swordMid', T = 'swordSmall'; return { free: [
 	[[T, 4, 10], [T, 9, 11, F]], [[M, 6, 5], [T, 2, 10], [T, 11, 9, F]], [[M, 9, 5, F], [M, 2, 6], [S, 6, 2]], [[S, 10, 2, F], [S, 6, 0], [M, 2, 5], [M, 7, 6, F], [T, 13, 10, F]],
-].map(list => { const image = new Image(16, 16); for (const [n, x, y, o] of list) stamp(image, n, x, y, t, o); return image }) } }
+].map(list => { const image = new Image(16, 16); each(list, ([n, x, y, o]) => stamp(image, n, loose() ? 7 + Math.floor(luck(1) * 6) : x, y + (loose() ? Math.floor(luck(2) * 4) : 0), t, o)); return image }) } }
 
 /** Culantrillo: tallos negros y abaniquitos. */
-const maidenhair = stages(age => {
+const maidenhair = () => stages(age => {
 	const image = canvas(age), n = [3, 4, 6, 8][age]
 	const tips = fan(image, n, { spread: 1.15, reach: [6, 10, 13, 14][age], fall: 0.35 })
-	for (const [x, y, k] of tips) { const at = curve(rootOf(image), [x, y], 3 * k); for (let i = 0; i <= 40; i++) put(image, ...at(i / 40), maiden.s) }
-	for (const [x, y, k] of tips) { const at = curve(rootOf(image), [x, y], 3 * k); for (const t of [0.5, 0.75, 1]) { const [a, b] = at(t); stamp(image, 'drop', Math.round(a) - (t === 0.75 ? 3 : 0), Math.round(b) - 1, maiden) } }
+	each(tips, ([x, y, k]) => { const at = curve(rootOf(image), [x, y], 3 * k); for (let i = 0; i <= 40; i++) put(image, ...at(i / 40), maiden.s) })
+	each(tips, ([x, y, k]) => { const at = curve(rootOf(image), [x, y], 3 * k); for (const t of [0.5, 0.75, 1]) { const [a, b] = at(t); stamp(image, 'drop', Math.round(a) - (t === 0.75 ? 3 : 0), Math.round(b) - 1, maiden) } })
 	return image
 })
 /** Cuerno de alce: un escudo pardo abajo y cuernos que se abren. */
@@ -251,18 +261,20 @@ const antlers = { free: [
 	['...h...h', '.h.hl..h', '.hl.h.hl', 'h.hlhlhl', 'hl.hlhl.', '.hl.hll.', '..hl.hlm', 'h..hlhlm', 'hl..hllm', '.hllhllm', '..hhllmm', '....hllm', '....ssdd', '...ssddd', '...sdddk', '....ddkk'],
 ].map(half => mirrored(half, { ...staghorn, s: '#a98a5c', d: '#7d6040' })) }
 /** Orquidea: hojas tumbadas y una vara arqueada. */
-const moth = stages(age => {
+const moth = () => stages(age => {
 	const image = canvas(age)
-	for (const [x, y] of [[[4, 12], [11, 12]], [[2, 11], [13, 10]], [[1, 11], [14, 11], [4, 9]], [[0, 11], [15, 11], [3, 9], [12, 9]]][age]) blade(image, rootOf(image), [x, y], { t: orchidLeaf, width: 3, sag: 1 })
-	if (age < 2) return image
+	each([[[4, 12], [11, 12]], [[2, 11], [13, 10]], [[1, 11], [14, 11], [4, 9]], [[0, 11], [15, 11], [3, 9], [12, 9]]][age], ([x, y]) => blade(image, rootOf(image), [x, y], { t: orchidLeaf, width: 3, sag: 1 }))
+	// La vara es la ultima pieza.
+	if (age < 2 || piece.only !== null && piece.only !== age + 1) return image
 	const at = curve([7, 14], [age === 2 ? 11 : 13, 4], 5); for (let i = 0; i <= 40; i++) put(image, ...at(i / 40), orchid.s)
 	for (const [x, y] of age === 2 ? [[7, 1]] : [[9, 4], [1, 2], [5, 0]]) stamp(image, 'orchid', x, y, orchid)
 	return image
 })
-const jadeTree = stages(age => {
+const jadeTree = () => stages(age => {
 	const image = canvas(age), tips = [[[5, 11], [9, 10]], [[4, 9], [10, 8], [7, 6]], [[3, 8], [11, 7], [7, 3], [5, 11]], [[2, 8], [12, 7], [4, 3], [10, 2], [7, 6], [7, 0]]][age]
-	for (const [x, y] of tips) { line(image, [7, 15], [7, 12], jade.s); line(image, [8, 15], [8, 12], '#6f583c'); line(image, [7, 12], [x + 1, y + 2], jade.s) }
-	for (const [x, y] of tips) { stamp(image, 'fat', x - 2, y, jade); stamp(image, 'fat', x + 1, y + 1, jade, F) }
+	if (!loose()) { line(image, [7, 15], [7, 12], jade.s); line(image, [8, 15], [8, 12], '#6f583c') }
+	each(tips, ([x, y]) => line(image, [7, 12], [x + 1, y + 2], jade.s))
+	each(tips, ([x, y]) => { stamp(image, 'fat', x - 2, y, jade); stamp(image, 'fat', x + 1, y + 1, jade, F) })
 	return image
 })
 const rosette = [
@@ -321,11 +333,11 @@ export const houseplants = {
 	phoenix_roebelenii: () => stages(age => {
 		const image = canvas(age, true), y = [13, 12, 11, 15][age], x = image.width / 2 - 0.5
 		trunk(image, '#8a6d4a', '#64492f', y, age === 3 ? 3 : 1, Math.floor(x) - (age === 3 ? 1 : 0))
-		for (const [tx, ty, k] of fan(image, [3, 5, 5, 9][age], { spread: 1.75, reach: [6, 8, 9, 15][age], fall: 0.5, from: [x, y] })) layer(image, palm.k, top => frond(top, [x, y], [tx, ty], { t: palm, leaf: age === 3 ? 3 : 1.6, gap: 1.8, lean: 1.1, sag: 3 * k, bare: 0.1 }))
+		each(fan(image, [3, 5, 5, 9][age], { spread: 1.75, reach: [6, 8, 9, 15][age], fall: 0.5, from: [x, y] }), ([tx, ty, k]) => layer(image, palm.k, top => frond(top, [x, y], [tx, ty], { t: palm, leaf: age === 3 ? 3 : 1.6, gap: 1.8, lean: 1.1, sag: 3 * k, bare: 0.1 })))
 		return image
 	}),
 	nephrolepis_exaltata: () => boston,
-	adiantum_raddianum: () => maidenhair,
+	adiantum_raddianum: maidenhair,
 	asplenium_nidus: () => strappy(nest, { counts: [3, 3, 5, 7], spread: 1.1, fall: 0.12, width: 3.4, sag: 2, shaded: false }),
 	platycerium_bifurcatum: () => antlers,
 	phlebodium_aureum: () => lobed,
@@ -334,7 +346,7 @@ export const houseplants = {
 	dracaena_laurentii: () => swords(snake, gold.l),
 	dracaena_fragrans: () => headed(corn, { counts: [4, 5, 7, 9], width: 3.2, middle: corn.l, heads: [[21, 12, 10], [10, 7, 11]] }),
 	dracaena_reflexa: () => headed(song, { counts: [4, 6, 7, 8], width: 3, middle: song.d, edge: song.l, heads: [[8, 14, 8], [23, 15, 8], [16, 6, 9]] }),
-	dracaena_marginata: () => headed(dragon, { counts: [5, 7, 9, 13], width: 1, spread: 2.2, bands: 3, heads: [[8, 12, 10], [23, 16, 9], [17, 6, 10]] }),
+	dracaena_marginata: () => headed(dragon, { counts: [5, 7, 9, 13], bunch: 5, width: 1, spread: 2.2, bands: 3, heads: [[8, 12, 10], [23, 16, 9], [17, 6, 10]] }),
 	chlorophytum_comosum: () => strappy(spider, { counts: [4, 6, 8, 10], spread: 1.6, fall: 0.6, width: 2, sag: 5, shaded: false }),
 	ficus_elastica: () => tree(rubber, { small: 'rubberSmall', mid: 'rubber', big: [['rubberHuge', 11, 0], ['rubberHuge', 2, 3], ['rubberHuge', 21, 5, F], ['rubberHuge', 4, 15], ['rubberHuge', 18, 16, F]] }),
 	ficus_tineke: () => tree(rubber, { small: 'rubberSmall', mid: 'rubber', white: () => 'rim', light: tinekeLight, big: [['rubberHuge', 11, 0], ['rubberHuge', 2, 3], ['rubberHuge', 21, 5, F], ['rubberHuge', 4, 15], ['rubberHuge', 18, 16, F]] }),
@@ -343,8 +355,9 @@ export const houseplants = {
 		const image = canvas(age, true), s = image.width / 16, spots = [[[6, 9], [9, 10], [7, 7]], [[4, 8], [10, 8], [7, 4], [6, 10], [10, 5]], [[2, 7], [11, 7], [7, 1], [4, 4], [10, 3], [4, 10], [10, 10]],
 			[[13, 0], [18, 1], [9, 3], [22, 4], [5, 7], [26, 8], [15, 5], [12, 8], [20, 8], [2, 12], [28, 13], [8, 12], [24, 12], [16, 11], [4, 17], [26, 18], [11, 16], [20, 16], [1, 18], [7, 20], [23, 21]]][age]
 		trunk(image, '#b3a184', '#8b7a5c', Math.round(6 * s), age === 3 ? 2 : 1)
-		for (const [x, y] of spots) line(image, [image.width / 2 - 1, Math.min(image.height - 3, y + 5)], [x + 1, y + 1], weeping.s)
-		for (const [x, y] of spots) { stamp(image, 'drop', x, y, weeping); stamp(image, 'drop', x + 1, y + 3, weeping, F); stamp(image, 'drop', x - 2, y + 2, weeping) }
+		const twig = piece.only === null ? spots : spots.map(([x, y]) => [Math.round(image.width / 2 + Math.abs(x - image.width / 2) * 0.9), y])
+		each(twig, ([x, y]) => line(image, [image.width / 2 - 1, Math.min(image.height - 3, y + 5)], [x + 1, y + 1], weeping.s), 3)
+		each(twig, ([x, y]) => { stamp(image, 'drop', x, y, weeping); stamp(image, 'drop', x + 1, y + 3, weeping, F); stamp(image, 'drop', x - 2, y + 2, weeping) }, 3)
 		return image
 	}),
 	strelitzia_reginae: () => ({ free: [
@@ -362,9 +375,23 @@ export const houseplants = {
 	hoya_carnosa: () => climber(hoya, { small: 'waxSmall', mid: 'wax' }),
 	hedera_helix: () => climber(ivy, { small: 'ivySmall', mid: 'ivy' }),
 	aloe_vera: () => strappy(aloe, { counts: [3, 5, 5, 7], spread: 1, fall: 0.05, width: 3.2, sag: 0, shaded: false }),
-	crassula_ovata: () => jadeTree,
+	crassula_ovata: jadeTree,
 	echeveria_elegans: () => ({ free: rosette }),
 	haworthiopsis_attenuata: () => ({ free: spiky }),
-	phalaenopsis_amabilis: () => moth,
+	phalaenopsis_amabilis: moth,
 	streptocarpus_ionanthus: () => clump(violetLeaf, 'small', 'violetLeaf', [, , [['violet', 6, 3, violet]], [['violet', 4, 3, violet], ['violet', 8, 2, violet], ['violet', 7, 6, violet]]]),
+}
+
+/** Las que en el icono son un dibujo de una pieza, hoja a hoja para el juego. */
+export const leafy = {
+	nephrolepis_exaltata: () => ferny(fern, { counts: [3, 4, 6, 6], spread: 1.35, fall: 0.45, leaf: 2.4, gap: 1.7, sag: 4, bare: 0.1 }),
+	phlebodium_aureum: () => ferny(bluestar, { counts: [2, 3, 5, 6], spread: 1.1, fall: 0.25, leaf: 2.8, gap: 2.4, sag: 3, bare: 0.3, fat: true }),
+	platycerium_bifurcatum: () => ({ free: antlers.free.map((image, age) => {
+		// Medio dibujo por pieza, mas o menos hundido.
+		const out = new Image(16, 16), down = Math.floor(luck(1) * 4)
+		if (loose() && piece.only <= age + 1) for (let y = 0; y < 16 - down; y++) for (let x = 8; x < 16; x++) { const i = (y * 16 + x) * 4; if (image.data[i + 3]) out.set(x, y + down, [...image.data.subarray(i, i + 3)]) }
+		return out
+	}) }),
+	echeveria_elegans: () => strappy(echeveria, { counts: [3, 4, 5, 6], spread: 1.45, fall: 0.15, width: 3.6, sag: 0, scale: 0.62, shaded: false }),
+	haworthiopsis_attenuata: () => strappy(haworthia, { counts: [3, 4, 5, 6], spread: 1.05, fall: 0.05, width: 2.6, sag: 0, scale: 0.75, shaded: false, edge: haworthia.h, bands: 2 }),
 }

@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/caladium_bicolor/free_0_infested",
-		"b": "araceae:block/caladium_bicolor/free_0_infested_v1"
-	}
-}

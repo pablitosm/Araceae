@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_0",
-	"textures": {
-		"a": "araceae:block/epipremnum_marble_queen/free_3_yellow",
-		"b": "araceae:block/epipremnum_marble_queen/free_3_yellow_v1"
-	}
-}

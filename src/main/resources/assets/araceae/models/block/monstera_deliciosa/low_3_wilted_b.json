@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_32_1",
-	"textures": {
-		"a": "araceae:block/monstera_deliciosa/free_3_wilted_v1",
-		"b": "araceae:block/monstera_deliciosa/free_3_wilted_v2"
-	}
-}

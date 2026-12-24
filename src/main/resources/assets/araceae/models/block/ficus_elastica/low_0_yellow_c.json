@@ -1,7 +1,0 @@
-{
-	"parent": "araceae:block/low_plant_16_2",
-	"textures": {
-		"a": "araceae:block/ficus_elastica/free_0_yellow_v2",
-		"b": "araceae:block/ficus_elastica/free_0_yellow"
-	}
-}
