@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures": {
-		"layer0": "araceae:block/anthurium_warocqueanum"
+		"layer0": "araceae:block/anthurium_warocqueanum/free_2"
 	}
 }

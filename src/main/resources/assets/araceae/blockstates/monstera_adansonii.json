@@ -5,23 +5,9 @@
 				"age": "0",
 				"support": "none"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/monstera_adansonii/free_0"
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_0",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_0",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_0",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/monstera_adansonii/free_0"
+			}
 		},
 		{
 			"when": {
@@ -67,23 +53,9 @@
 				"age": "1",
 				"support": "none"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/monstera_adansonii/free_1"
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_1",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_1",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_1",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/monstera_adansonii/free_1"
+			}
 		},
 		{
 			"when": {
@@ -129,23 +101,9 @@
 				"age": "2",
 				"support": "none"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/monstera_adansonii/free_2"
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_2",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_2",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_2",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/monstera_adansonii/free_2"
+			}
 		},
 		{
 			"when": {
@@ -191,23 +149,9 @@
 				"age": "3",
 				"support": "none"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/monstera_adansonii/free_3"
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_3",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_3",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/monstera_adansonii/free_3",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/monstera_adansonii/free_3"
+			}
 		},
 		{
 			"when": {

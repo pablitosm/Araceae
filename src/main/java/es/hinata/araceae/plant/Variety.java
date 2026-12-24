@@ -121,7 +121,10 @@ public enum Variety {
 
 	/** Suelta y adulta ocupa dos bloques de alto. */
 	public boolean tall() {
-		return this.species() == MONSTERA_DELICIOSA;
+		return switch (this.species()) {
+			case MONSTERA_DELICIOSA, PHILODENDRON_ERUBESCENS, PHILODENDRON_MELANOCHRYSUM, PHILODENDRON_VERRUCOSUM, PHILODENDRON_SPLENDID, ANTHURIUM_WAROCQUEANUM -> true;
+			default -> false;
+		};
 	}
 
 	/** Lo que llevan las semillas al polinizar esta planta con otra, o null si no son compatibles. */

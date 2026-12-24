@@ -7,6 +7,20 @@ const deep = { h: '#4d8a52', l: '#38734a', m: '#28593c', d: '#1d4230', k: '#142e
 const silver = { h: '#9dbd98', l: '#5c8f5f', m: '#3d6f48', d: '#295239', k: '#1a3a2b', s: '#5b6b35' }
 const gold = { h: '#f5e88a', l: '#ead65c', m: '#d3ba45', d: '#a9943a', k: '#7d6f33', s: '#c2ab40' }
 const cream = { h: '#f7f2cf', l: '#ebe4b4', m: '#d6cf98', d: '#b0ad78', k: '#84875a', s: '#c4bf88' }
+const lime = { h: '#7cc25c', l: '#56a548', m: '#3c8a3c', d: '#2b6b30', k: '#1d4d27', s: '#8fcb72' }
+const lace = { h: '#93d676', l: '#6fbb58', m: '#549f4a', d: '#3a7f3c', k: '#2a5f31', s: '#84c868' }
+const redback = { h: '#549447', l: '#3c7a3a', m: '#2d6034', d: '#64323a', k: '#43202a', s: '#a34f4c' }
+const burgundy = { h: '#4b6b4e', l: '#38553d', m: '#2a4232', d: '#1f2f28', k: '#151f1c', s: '#7a3346' }
+const pink = { h: '#f9b4cc', l: '#ee8bb0', m: '#d96c95', d: '#b04f76', k: '#7d3856', s: '#c25a82' }
+const velvet = { h: '#41673b', l: '#325433', m: '#25402a', d: '#192c1e', k: '#101c14', s: '#b5c46e', v: '#6f8d4a' }
+const bright = { h: '#3f7a42', l: '#306438', m: '#244e2e', d: '#183a22', k: '#102818', s: '#a6dc6c', v: '#7db757' }
+const splendid = { h: '#3f7040', l: '#305a35', m: '#23462b', d: '#17301e', k: '#0f2015', s: '#bcd673', v: '#86a953' }
+const satin = { h: '#5a9c6a', l: '#458557', m: '#356d48', d: '#255238', k: '#183a28', s: '#eef4e2', v: '#b4d0ae' }
+const glorious = { h: '#4c8450', l: '#3a6d42', m: '#2b5636', d: '#1d3f29', k: '#132b1d', s: '#dce8b8', v: '#98b87c' }
+const queen = { h: '#3f7a4c', l: '#30633e', m: '#234d32', d: '#173625', k: '#0f2519', s: '#dbe8cc', v: '#86aa80' }
+const black = { h: '#47584e', l: '#303f38', m: '#232e2a', d: '#181f1e', k: '#0d1211', s: '#66754f', w: '#dbe3d8', v: '#93a499' }
+const pothos = { h: '#8ccf4a', l: '#64b344', m: '#48963b', d: '#307532', k: '#235a2a', s: '#6da545' }
+const butter = { h: '#f6f2ac', l: '#ebe482', m: '#d6cf68', d: '#aeb052', k: '#7d8a40', s: '#c9c765' }
 const pale = { h: '#fbfbf0', l: '#eef2e0', m: '#d5e0c6', d: '#b3c5a5', k: '#8fa686', s: '#a9bf83' }
 
 // En 16x16 ninguna pasa de 7 pixeles: mas grande, el cruce de los dos planos la parte y parece un bloque.
@@ -16,6 +30,28 @@ const leaves = {
 	huge: ['..hl...mm..', '.hhll.mmmm.', 'hhhllsmmmmd', 'hhlllsmmmmd', '....lsmmmdd', 'hhhllsm....', 'hhlllsmmmdd', '....lsmmmdd', '.hhllsm....', '.hlllsmmdk.', '...llsmdk..', '.....sk....'],
 	mid: ['.hl.m..', 'hhllmd.', '..hlmmd', 'hhllm..', '.h.lmd.', '...mk..'],
 	side: ['..hhl..', 'hhllmm.', '.hl.mmd', 'hhlmm..', 'l.lm.d.', '..mdk..'],
+	// Adansonii: agujeros a los lados del nervio. Obliqua: casi todo agujero.
+	holes: ['.hl.mm.', 'hhllmmd', 'h.lsm.d', 'hhlsmmd', 'h.lsm.d', 'hhlsmmd', '.hlsmd.', '..lsd..', '...k...'],
+	holesSmall: ['.h.m.', 'hhlmd', 'h.s.d', 'hlsmd', '.lsd.', '..k..'],
+	lace: ['.hllmm.', 'h..s..d', 'hl.s.md', 'h.lsm.d', 'h..s..d', '.l.s.m.', '.hlsmd.', '..lsd..', '...k...'],
+	laceSmall: ['.hlm.', 'h.s.d', 'hlsmd', 'h.s.d', '.lsd.', '..k..'],
+	// Flecha larga, de borde rojizo.
+	arrowHuge: ['.h.....m.', 'hhl...mmd', 'hhll.mmmd', 'hhllsmmmd', 'hhllsmmmd', '.hllsmmd.', '.hllsmmd.', '.hllsmmd.', '..hlsmd..', '..hlsmd..', '..hlsmd..', '...lsd...', '....k....'],
+	arrow: ['h.....m', 'hhl.mmd', 'hhlsmmd', '.hlsmd.', '.hlsmd.', '..lsd..', '..lsd..', '...k...'],
+	arrowSmall: ['h...m', 'hlsmd', '.lsm.', '.lsd.', '..k..'],
+	// Terciopelo con nervios finos: larga la melanochrysum, ancha la verrucosum y la gloriosum.
+	longHuge: ['..h...m..', '.hhl.mmd.', 'hhllsmmmd', 'hvhlsmmvd', 'hhvlsmvmd', 'hhlvsvmmd', 'hvllsmmvd', 'hhvlsmvmd', '.hlvsvmd.', '.hllsmmd.', '.hvlsmvd.', '..hvsvd..', '..hlsmd..', '...lsd...', '....k....'],
+	long: ['.h.m.', 'hlsmd', 'hvsvd', 'hlsmd', 'hvsvd', '.lsd.', '.lsd.', '..k..'],
+	wideHuge: ['..hhl.mmd..', '.hhhl.mmmd.', 'hvhhlsmmmvd', 'hhvhlsmmvmd', 'hhhvlsmvmmd', 'hvhhvsvmmvd', 'hhvhlsmmvmd', '.hhvlsmvmd.', '.hhhvsvmmd.', '..hhlsmmd..', '...hlsmd...', '....lsd....', '.....k.....'],
+	wide: ['.hl.mm.', 'hvlsmvd', 'hhvsvmd', 'hvlsmvd', '.hvsvd.', '..lsd..', '...k...'],
+	wideSmall: ['.l.m.', 'hvsvd', 'hlsmd', '.lsd.', '..k..'],
+	// Splendid: entre sus dos padres, ancha arriba y larga.
+	splendidHuge: ['..hhl.mmd..', '.hhhl.mmmd.', 'hvhhlsmmmvd', 'hhvhlsmmvmd', 'hhhvlsmvmmd', 'hvhhvsvmmvd', 'hhvhlsmmvmd', 'hhhvlsmvmmd', '.hvhvsvmvd.', '.hhvlsmvmd.', '..hhvsvmd..', '..hhlsmmd..', '...hlsmd...', '....lsd....', '.....k.....'],
+	// Warocqueanum: cinta colgante.
+	strap: ['.hl.md.', 'hhlsmmd', ...Array(4).fill(['hvlsmvd', 'hhvsvmd', 'hhlsmmd']).flat(), '.hvsvd.', '.hlsmd.', '..lsd..', '..lsd..', '...k...'],
+	strapMid: ['.h.m.', 'hlsmd', 'hvsvd', 'hlsmd', 'hvsvd', 'hlsmd', 'hvsvd', '.lsd.', '.lsd.', '..k..'],
+	// Poto: corazon liso.
+	plain: ['.hl.m.', 'hhllmd', 'hhllmd', 'hhlmmd', '.hlmd.', '..md..', '..k...'],
 	small: ['.hl.', 'hllm', 'hlmd', '.md.'],
 	tiny: ['hl.', 'lmd', '.d.'],
 	// Clarinervium: corazon oscuro con el nervio claro insinuado.
@@ -28,7 +64,7 @@ const leaves = {
 
 /** Que pixeles de la hoja van en blanco. */
 const speck = (x, y) => (Math.imul(x * 31 + y * 17 + 5, 2654435761) >>> 0) % 100
-const whites = { stars: (x, y) => speck(x, y) < 16 || speck((x >> 1) + 7, (y >> 1) + 3) < 24, all: () => true, right: (x, y, w) => x >= w / 2 - (y % 3 === 1 ? 1 : 0), left: (x, y, w) => x < w / 2 - (y % 3 === 2 ? 1 : 0), spot: (x, y) => (x === 1 || x === 2) && y > 1 && y < 5 && x + y !== 3 || x === 5 && y === 2 }
+const whites = { streaks: (x, y) => [2, 9, 13].includes((x * 5 + y * 3) % 14) || x < 2 && y > 1 && y < 4, stars: (x, y) => speck(x, y) < 16 || speck((x >> 1) + 7, (y >> 1) + 3) < 24, all: () => true, right: (x, y, w) => x >= w / 2 - (y % 3 === 1 ? 1 : 0), left: (x, y, w) => x < w / 2 - (y % 3 === 2 ? 1 : 0), spot: (x, y) => (x === 1 || x === 2) && y > 1 && y < 5 && x + y !== 3 || x === 5 && y === 2 }
 
 function stamp(image, name, x0, y0, tones, { flip = false, white, light = pale, wrap = false } = {}) {
 	const rows = leaves[name], w = rows[0].length
@@ -88,7 +124,7 @@ const monstera = {
 const patchy = [ // Por hoja, en orden, segun lo blanca que sea la planta.
 	['spot', undefined, undefined, undefined, undefined], ['left', 'right', 'spot', 'all', 'right'], ['all', 'all', 'all', 'all', 'all'],
 ]
-const paint = (list, level, light) => level === undefined ? list : list.map(([n, x, y, o], i) => [n, x, y, { ...o, light, white: level === 'stars' ? 'stars' : patchy[level][i % 5] }])
+const paint = (list, level, light) => level === undefined ? list : list.map(([n, x, y, o], i) => [n, x, y, { ...o, light, white: typeof level === 'string' ? level : patchy[level][i % 5] }])
 
 function monsteraSprites(level, light) {
 	// La adulta va en 32x32: dos bloques de alto y de ancho si esta suelta, y uno de alto si trepa.
@@ -112,12 +148,81 @@ const scales = [
 	[16, [['scale', 1, 0], ['scale', 8, 4, F], ['scale', 1, 8], ['scale', 8, 12, F]]],
 ]
 
+/** Trepadora a partir de sus hojas. huge: si la tiene, de adulta ocupa dos bloques. */
+function climber(tones, { small, mid, huge }, level, light) {
+	const w = n => leaves[n][0].length, h = n => leaves[n].length, put = list => paint(list, level, light)
+	const full = [[mid, Math.floor((15 - w(mid)) / 2), 0], [mid, 0, 3], [mid, 16 - w(mid), 2, F], [small, 2, 15 - h(small)], [small, 14 - w(small), 14 - h(small), F]]
+	const half = [[mid, Math.floor((15 - w(mid)) / 2), 1], [mid, 0, 5], [mid, 16 - w(mid), 4, F]]
+	const pair = [[mid, 7 - w(mid), 0], [mid, 9, 8 - Math.floor(h(mid) / 4), F], [small, 7 - w(small), 16 - h(small)], [small, 9, 1, F]]
+	const sparse = [[mid, 7 - w(mid), 0], [small, 9, 4, F], [small, 7 - w(small), 10], [small, 9, 11, F]]
+	// Las hojas con agujeros necesitan aire detras para que se vean.
+	const size = age => age === 3 && huge ? 32 : 16, airy = !huge && h(mid) > 8
+	const free = [
+		[[small, 2, 7], [small, 9, 9, F]],
+		[[small, 1, 7], [small, 15 - w(small), 6, F], [small, 5, 2]],
+		huge ? full : airy ? [[mid, 5, 0], [small, 0, 7], [small, 11, 6, F]] : half,
+		huge ? [[mid, 9, 0], [huge, 2, 5], [huge, 30 - w(huge), 1, F], [huge, 0, 29 - h(huge)], [huge, 32 - w(huge), 27 - h(huge), F], [small, 17, 23, F]] : airy ? [[mid, 0, 3], [mid, 9, 0, F], [small, 6, 9]] : full,
+	]
+	const held = [
+		[6, [[small, 7 - w(small), 9]]],
+		[11, [[small, 7 - w(small), 9], [small, 9, 5, F]]],
+		[16, huge ? pair : sparse],
+		[16, huge ? [[huge, 14 - w(huge), 0], [huge, 18, 8, F], [small, 17, 2, F]] : pair],
+	]
+	const out = [null, null, [16, [[mid, 2, 1], [small, 3, 10, F]]], [16, huge ? [[huge, 3, 1, F]] : [[mid, 2, 0], [mid, 4, 7, F]]]]
+	return {
+		free: free.map((list, age) => bush(put(list), tones, size(age))),
+		held: held.map(([height, list], age) => vine(put(list), tones, height, size(age) / 2 - 1, size(age))),
+		out: out.map((v, age) => v && vine(put(v[1]), tones, v[0], 0, size(age))),
+	}
+}
+
+/** Rastrera: las adultas son anchas y bajas, con el rizoma a la vista. */
+function creeper(tones) {
+	const lists = [
+		[['wideSmall', 5, 7]],
+		[['wideSmall', 1, 7], ['wideSmall', 10, 5, F]],
+		[['wide', 0, 3], ['wide', 9, 1, F], ['wideSmall', 5, 9]],
+		[['wideHuge', 0, 15], ['wideHuge', 21, 13, F], ['wide', 12, 11], ['wideSmall', 9, 24]],
+	]
+	return { free: lists.map((list, age) => {
+		const size = age === 3 ? 32 : 16, image = bush(list, tones, size), reach = [1, 3, 5, 10][age]
+		for (let x = -reach; x <= reach; x++) image.set(size / 2 - 1 + x, size - 1, x % 3 ? '#6b4a34' : '#8a6443')
+		return image
+	}) }
+}
+
+const straps = [
+	[['long', 2, 6], ['long', 9, 7, F]],
+	[['long', 1, 6], ['long', 10, 5, F], ['long', 5, 1]],
+	[['strapMid', 1, 4], ['strapMid', 10, 3, F], ['long', 5, 0]],
+	[['strap', 1, 7], ['strap', 24, 5, F], ['strap', 7, 2], ['strap', 18, 0, F], ['strapMid', 13, 11]],
+]
+const blackVelvet = [
+	[['heartSmall', 3, 9], ['heartSmall', 9, 10, F]],
+	[['heartSmall', 1, 8], ['heartSmall', 10, 8, F], ['heartSmall', 6, 5]],
+	[['heartMid', 1, 6], ['heartMid', 9, 5, F], ['heartSmall', 6, 11]],
+	[['heartMid', 5, 2], ['heartMid', 0, 5], ['heartMid', 10, 6, F], ['heartSmall', 3, 11], ['heartSmall', 9, 12, F]],
+]
+
 /** Dibujos de cada planta: free suelta, held de frente contra el soporte, out de perfil. */
 export const sprites = {
 	monstera_deliciosa: () => monsteraSprites(undefined),
 	monstera_deliciosa_albo: level => monsteraSprites(level, pale),
 	monstera_deliciosa_aurea: level => monsteraSprites(level, gold),
 	monstera_deliciosa_thai: () => monsteraSprites('stars', cream),
+	monstera_adansonii: () => climber(lime, { small: 'holesSmall', mid: 'holes' }),
+	monstera_obliqua: () => climber(lace, { small: 'laceSmall', mid: 'lace' }),
+	philodendron_erubescens: () => climber(redback, { small: 'arrowSmall', mid: 'arrow', huge: 'arrowHuge' }),
+	philodendron_pink_princess: level => climber(burgundy, { small: 'arrowSmall', mid: 'arrow', huge: 'arrowHuge' }, level, pink),
+	philodendron_melanochrysum: () => climber(velvet, { small: 'wideSmall', mid: 'long', huge: 'longHuge' }),
+	philodendron_verrucosum: () => climber(bright, { small: 'wideSmall', mid: 'wide', huge: 'wideHuge' }),
+	philodendron_splendid: () => climber(splendid, { small: 'wideSmall', mid: 'wide', huge: 'splendidHuge' }),
+	philodendron_gloriosum: () => creeper(satin),
+	philodendron_glorious: () => creeper(glorious),
+	epipremnum_aureum: () => climber(pothos, { small: 'small', mid: 'plain' }, 'streaks', butter),
+	anthurium_warocqueanum: () => ({ free: straps.map((list, age) => bush(list, queen, age === 3 ? 32 : 16)) }),
+	alocasia_reginula: () => ({ free: blackVelvet.map(list => bush(list, black)) }),
 	anthurium_clarinervium: () => ({ free: anthurium.map(list => bush(list, deep)) }),
 	monstera_dubia: () => ({
 		free: [[['scaleSmall', 6, 10]], [['scaleSmall', 3, 9], ['scaleSmall', 9, 7, F]], [['scaleSmall', 2, 8], ['scaleSmall', 10, 7, F], ['scaleSmall', 6, 4]], [['scaleSmall', 6, 1], ['scaleSmall', 1, 4], ['scaleSmall', 11, 4, F], ['scaleSmall', 2, 10], ['scaleSmall', 10, 9, F]]].map(list => bush(list, silver)),

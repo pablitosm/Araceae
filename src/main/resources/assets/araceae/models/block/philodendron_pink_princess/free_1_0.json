@@ -1,7 +1,6 @@
 {
-	"parent": "araceae:block/philodendron_pink_princess/free_1",
+	"parent": "minecraft:block/cross",
 	"textures": {
-		"leaf": "araceae:block/philodendron_pink_princess_young_0",
-		"stem": "araceae:block/stem_5f8f45"
+		"cross": "araceae:block/philodendron_pink_princess/free_1_0"
 	}
 }

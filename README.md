@@ -21,7 +21,7 @@ Clic derecho con la mano vacía dice la etapa de la planta y qué le falta.
 - **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad.
 - **Frío**: en biomas nevados, solo bajo techo.
 - **Suelo**: tierra o la maceta grande.
-- **Sitio**: la deliciosa y sus variegadas, sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
+- **Sitio**: las de hoja grande (deliciosa, erubescens, Pink Princess, melanochrysum, verrucosum, Splendid y warocqueanum), sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
 
 ## Crecer y multiplicar
 
@@ -46,4 +46,4 @@ Hace falta un JDK 25 en `JAVA_HOME`.
 - `./gradlew runClientGameTest`: abre el juego y saca capturas.
 - `node tools/plants.mjs`: vuelve a escribir texturas, modelos, recetas y textos. No se editan a mano.
 
-Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs`. Las que aún no tienen dibujo propio usan las hojas de `tools/leaf.mjs`.
+Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs`.

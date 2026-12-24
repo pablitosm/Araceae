@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures": {
-		"layer0": "araceae:block/monstera_obliqua"
+		"layer0": "araceae:block/monstera_obliqua/free_2"
 	}
 }

@@ -4,89 +4,33 @@
 			"when": {
 				"age": "0"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/philodendron_glorious/free_0"
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_0",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_0",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_0",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/philodendron_glorious/free_0"
+			}
 		},
 		{
 			"when": {
 				"age": "1"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/philodendron_glorious/free_1"
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_1",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_1",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_1",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/philodendron_glorious/free_1"
+			}
 		},
 		{
 			"when": {
 				"age": "2"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/philodendron_glorious/free_2"
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_2",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_2",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_2",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/philodendron_glorious/free_2"
+			}
 		},
 		{
 			"when": {
 				"age": "3"
 			},
-			"apply": [
-				{
-					"model": "araceae:block/philodendron_glorious/free_3"
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_3",
-					"y": 90
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_3",
-					"y": 180
-				},
-				{
-					"model": "araceae:block/philodendron_glorious/free_3",
-					"y": 270
-				}
-			]
+			"apply": {
+				"model": "araceae:block/philodendron_glorious/free_3"
+			}
 		},
 		{
 			"when": {

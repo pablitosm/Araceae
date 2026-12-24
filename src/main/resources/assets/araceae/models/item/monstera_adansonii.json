@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures": {
-		"layer0": "araceae:block/monstera_adansonii"
+		"layer0": "araceae:block/monstera_adansonii/free_2"
 	}
 }

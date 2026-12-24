@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures": {
-		"layer0": "araceae:block/philodendron_splendid"
+		"layer0": "araceae:block/philodendron_splendid/free_2"
 	}
 }
