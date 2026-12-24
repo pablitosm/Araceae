@@ -21,6 +21,10 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("gamerule send_command_feedback false");
 			server.runCommand("gamemode creative @a");
 			var all = Variety.values();
+			if (System.getenv("ARACEAE_README") != null) {
+				readme(context, server);
+				return;
+			}
 			if (System.getenv("ARACEAE_GARDEN") != null) {
 				garden(server);
 				context.waitTicks(60);
@@ -191,6 +195,58 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]{tended:1b,water:70,vigor:100}".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
 			i++;
 		}
+	}
+
+	/** Las fotos del README, que luego recorta tools/readme.mjs: macetas en una terraza, y el panel y el libro sobre negro. */
+	private static void readme(ClientGameTestContext context, TestServerContext server) {
+		context.getInput().resizeWindow(1600, 900);
+		server.runCommand("gamerule random_tick_speed 0");
+		server.runCommand("fill -12 -61 -2 12 -61 14 moss_block");
+		server.runCommand("fill -12 -60 6 12 -52 8 jungle_leaves[persistent=true]");
+		server.runCommand("fill -5 -60 5 5 -60 5 stripped_oak_wood");
+		String[] low = {"clear_cup", "face_pot", "pink_pot", "leaf_pot", "terracotta_pot", "tile_pot", "light_blue_pot", "basket_pot", "clear_cup"};
+		String[] lowPlants = {"monstera_deliciosa_albo[age=1]", "alocasia_reginula[age=2]", "monstera_adansonii[age=2]", "anthurium_clarinervium[age=3]", "monstera_deliciosa[age=2]", "philodendron_pink_princess[age=2]", "monstera_obliqua[age=2]", "epipremnum_aureum[age=3]", "monstera_deliciosa[age=0]"};
+		for (int i = 0; i < low.length; i++) {
+			server.runCommand("setblock %d -60 4 araceae:%s".formatted(4 - i, low[i]));
+			server.runCommand("setblock %d -59 4 araceae:%s".formatted(4 - i, lowPlants[i]));
+		}
+		String[] high = {"stand_pot", "yellow_pot", "stand_pot", "white_pot", "stand_pot"};
+		String[] highPlants = {"monstera_deliciosa_albo[age=3]", "philodendron_gloriosum[age=2]", "monstera_deliciosa[age=3]", "philodendron_glorious[age=2]", "philodendron_pink_princess[age=3]"};
+		for (int i = 0; i < high.length; i++) {
+			server.runCommand("setblock %d -59 5 araceae:%s".formatted(4 - i * 2, high[i]));
+			server.runCommand("setblock %d -58 5 araceae:%s".formatted(4 - i * 2, highPlants[i]));
+		}
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		server.runCommand("tp @a 0.5 -59.6 -1.2 0 6");
+		context.waitTicks(60);
+		context.takeScreenshot("readme_pots");
+		context.getInput().pressKey(InputConstants.KEY_F1);
+
+		server.runCommand("fill -4 -60 -4 4 -54 4 black_concrete hollow");
+		server.runCommand("setblock 0 -59 2 grass_block");
+		server.runCommand("setblock 0 -58 2 araceae:monstera_deliciosa_albo[age=3]{tended:1b,water:18,vigor:64,ailment:\"thrips\"}");
+		server.runCommand("setblock 1 -58 2 light[level=13]");
+		server.runCommand("give @a araceae:plant_meter");
+		server.runCommand("tp @a 0.5 -59 0.2 0 0");
+		context.waitTicks(20);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(MeterScreen.class);
+		context.waitTicks(5);
+		context.takeScreenshot("readme_meter");
+		context.setScreen(() -> null);
+		server.runCommand("fill -3 -59 -3 3 -55 3 air");
+		server.runCommand("kill @e[type=item]");
+		server.runCommand("clear @a");
+		server.runCommand("give @a araceae:guide");
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(BookViewScreen.class);
+		for (int page : new int[] {1, 2, Guide.pageOf(Variety.PHILODENDRON_PINK_PRINCESS)}) {
+			context.runOnClient(client -> ((BookViewScreen) client.gui.screen()).setPage(page - 1));
+			context.waitTicks(2);
+			context.takeScreenshot("readme_book_" + page);
+		}
+		context.setScreen(() -> null);
 	}
 
 	private static void label(TestServerContext server, double x, double y, double z, String text) {

@@ -1,82 +1,134 @@
-# Araceae
+<p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow, breed and keep alive"></p>
 
-Mod de Fabric para Minecraft 26.4.1: aráceas de coleccionista que se cultivan, se propagan y se cruzan.
-Se instala en el servidor y en cada cliente, junto a Fabric API. No necesita nada más.
+<p align="center">
+<a href="#the-plants">The plants</a> ·
+<a href="#keeping-them-alive">Keeping them alive</a> ·
+<a href="#pots">Pots</a> ·
+<a href="#multiplying-them">Multiplying them</a> ·
+<a href="#recipes">Recipes</a> ·
+<a href="#build-it">Build it</a>
+</p>
 
-## El libro
+**The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with monsteras, philodendrons,
+anthuriums and other aroids for collectors. You find them in the jungle, take them home, and then the real work starts:
+water, light, pests, cuttings, crosses, and that one variegated leaf you have been waiting for.
 
-La **Guía de aráceas** explica todo esto dentro del juego, con índice y una ficha por planta. Se hace con un libro y cualquier esqueje, y también se puede poner en un atril.
+> **They look like they belong.** Every plant is drawn in 16x16 pixels, or 32x32 for the big ones, to sit next to the ferns and flowers of the game.
 
-## Plantas
+## The plants
 
-- **Monstera**: deliciosa, deliciosa Albo, deliciosa Aurea, deliciosa Thai Constellation, adansonii, obliqua y dubia.
-- **Philodendron**: erubescens, Pink Princess, gloriosum, melanochrysum, verrucosum y los híbridos Glorious y Splendid.
-- **Anthurium**: clarinervium y warocqueanum.
-- **Alocasia**: reginula (Black Velvet).
-- **Epipremnum**: aureum (poto).
+![The 18 plants: seven monsteras, seven philodendrons, two anthuriums, an alocasia and an epipremnum](docs/plants.png)
 
-Las silvestres salen en selvas y, menos, en pantanos y manglares. Una variegada silvestre es rarísima.
+Each one grows the way it does in real life:
 
-## Cuidados
+- **Climbers** go up trunks, walls and moss poles, up to 6 blocks, and their leaves get bigger with age.
+- **Creepers**, like *gloriosum*, crawl along the ground.
+- **Clumps**, like the anthuriums, stay where you put them.
 
-Las plantas que plantas tú dependen de ti. Las silvestres se cuidan solas, hasta que las riegas: entonces pasan a ser tuyas.
-El **medidor de plantas** (lingote de cobre, redstone y palo) abre un panel con todo: agua, vigor, luz, aire, sol y qué le pasa. Con la mano vacía, clic derecho dice solo lo más urgente. Solo pasa el tiempo si la zona está cargada.
+Wild ones grow in jungles and, less often, in swamps and mangroves. Finding a variegated one out there is a once-in-a-world thing.
 
-- **Riego**: regadera (8 usos, se llena en cualquier agua) o frasco de agua. Entre 25 y 100 está bien; por debajo tiene sed y por encima se encharca. Bien regada aguanta de día y medio (Anthurium y Alocasia) a cuatro días (poto). La lluvia riega sin encharcar, y la maceta suelta antes lo que sobra.
-- **Luz**: mínimo 7 el poto, 9 Monstera, Philodendron y Anthurium, 11 la Alocasia; las variegadas, uno más.
-- **Sol directo**: quema de día, también a través del cristal, y casi el doble a las variegadas. Unas hojas encima bastan. La deliciosa verde y el poto lo aguantan.
-- **Humedad**: bioma húmedo o agua a 4 bloques. Con aire seco crecen a la mitad y les sale araña roja.
-- **Frío**: en biomas nevados, solo bajo techo.
-- **Suelo**: tierra o cualquier maceta del mod.
-- **Sitio**: las de hoja grande (deliciosa, erubescens, Pink Princess, melanochrysum, verrucosum, Splendid y warocqueanum), sueltas, necesitan dos bloques de alto para hacerse adultas. En un tutor o una pared, no.
+## Keeping them alive
 
-Con vigor bajo se pone amarilla y deja de crecer. A cero pierde un tramo o una etapa, y si ya era un esqueje se seca del todo.
+Wild plants look after themselves. **The ones you plant, or water, depend on you.** Time only counts while the area is
+loaded, so nothing dies while you are far away.
 
-| Problema | Se ve | Por qué | Remedio |
+![The plant meter, and two pages of the guide book](docs/screens.png)
+
+The **plant meter** tells you how a plant is doing and what it needs most. The **guide book** explains everything inside the
+game, with a page for each plant. Both are in English and Spanish.
+
+| | Light, at least | Water, about every | Direct sun |
 |---|---|---|---|
-| Sed | Mustia | Sin regar | Regar |
-| Raíz podrida | Amarilla | Encharcada | Tijeras |
-| Quemadura | Bordes marrones | Sol directo | Sombra |
-| Hongos | Manchas pardas | Lluvia en las hojas o poca luz | Fungicida o poda |
-| Araña roja | Punteado blanco | Aire seco | Jabón; con humedad se va sola |
-| Trips | Punteado blanco | Mala suerte | Jabón |
-| Cochinilla | Punteado blanco | Planta débil | Jabón |
+| **Monstera** | 9 | 2 days | Burns, except the green *deliciosa* |
+| **Philodendron** | 9 | 2 days | Burns |
+| **Anthurium** | 9 | Day and a half | Burns |
+| **Alocasia** | 11 | Day and a half | Burns |
+| **Epipremnum** | 7 | 4 days | Fine |
 
-Hongos y plagas se contagian a 3 bloques. Un tratamiento protege algo más de un día.
+Variegated plants need one more level of light and burn almost twice as fast. All of them like humid air: a jungle, or water
+within 4 blocks. Where it snows, keep them under a roof.
 
-- **Regadera**: dos lingotes de cobre y un cubo.
-- **Jabón potásico**: frasco de cristal, carbón vegetal y semillas de trigo.
-- **Fungicida de cobre**: frasco de cristal, pepita de cobre y polvo de hueso.
+### When something goes wrong
 
-## Macetas
+![The same monstera healthy, thirsty, with root rot, sunburnt, with leaf spot and with pests](docs/problems.png)
 
-- **Vasito transparente**: para esquejes. Arraigan el doble de rápido y se ven crecer las raíces, pero no caben de adultas.
-- **Pequeñas**: barro, cerámica en 16 colores, con carita, con hoja, de azulejo y cesta de mimbre. La planta entra dentro; ahí ni trepa ni se extiende.
-- **Altas**: la maceta grande y la de patas. Para las trepadoras con tutor.
-- **Trasplantar**: clic en la planta con la maceta nueva. No pierde nada y devuelve la vieja.
-- Todas sueltan el agua que sobra, y pulsar la maceta vale como pulsar la planta.
+| Problem | Why | What to do |
+|---|---|---|
+| **Thirst** | You forgot | Water it |
+| **Root rot** | You watered too much | Cut the bad roots with shears, and water less |
+| **Sunburn** | Direct sun, even through glass | Some leaves overhead are enough |
+| **Leaf spot** | Rain on the leaves, or too dark | Fungicide, or prune it |
+| **Spider mites** | Dry air | Soap, and water nearby |
+| **Thrips** | Bad luck | Soap |
+| **Mealybugs** | The plant was already weak | Soap, and find out why |
 
-## Crecer y multiplicar
+Leaf spot and pests spread to your other plants within 3 blocks. A plant you neglect turns yellow, loses its leaves one by one
+and ends up as a dead bush.
 
-- **Trepadoras**: suben hasta 6 bloques por troncos, paredes o tutores de musgo.
-- **Rastreras y de hijuelos**: gloriosum, Glorious, obliqua, poto y reginula se extienden solas, con un límite.
-- **Esquejes**: tijeras en una planta joven o adulta. La planta vuelve a juvenil y rebrota.
-- **Matas adultas** (Anthurium y Alocasia): al romperlas pueden dar una planta de más.
-- **Semillas**: las adultas florecen. Cepillo en una flor para sacar polen (gasta la flor) y polen en la flor de otra planta. Cuando el fruto madura, clic derecho.
+## Pots
 
-## Variegación
+![A shelf with plants in clear cups, painted, glazed, terracotta and wicker pots, and pots on wooden stands](docs/pots.png)
 
-- Albo, Aurea y Pink Princess son inestables: cada hoja o esqueje puede salir más verde o albino. La albina no crece hasta que se poda.
-- De semilla casi nunca se conserva (5 %), y una planta verde casi nunca muta (0,5 %).
-- La Thai es estable y solo sale de laboratorio: Monstera deliciosa, frasco de cristal, azúcar y diamante.
+- **Clear nursery cups** for cuttings: they root twice as fast and you can watch the roots grow. Adults do not fit.
+- **Small pots**: terracotta, glazed in 16 colours, a sleepy face, a painted leaf, tiles and wicker.
+- **Big ones**: the planter and the pot on a stand, for climbers with a moss pole.
 
-## Compilar y probar
+To **repot**, use the new pot on the plant. It keeps its age and its health, and you get the old pot back.
 
-Hace falta un JDK 25 en `JAVA_HOME`.
+## Multiplying them
 
-- `./gradlew build -x runGameTest -x runClientGameTest`: el jar queda en `build/libs`.
-- `./gradlew runGameTest`: pruebas de servidor, sin ventana.
-- `./gradlew runClientGameTest`: abre el juego y saca capturas.
-- `node tools/plants.mjs`: vuelve a escribir texturas, modelos, recetas y textos. No se editan a mano.
+- **Cuttings.** Use shears on a young or adult plant. It sprouts again.
+- **Runners.** *Gloriosum*, Glorious, *obliqua*, *aureum* and Black Velvet spread on their own, up to a limit.
+- **Seeds.** Brush a flower for its pollen, use it on the flower of another plant, and wait for the fruit.
+- **Hybrids.** *Gloriosum* × *melanochrysum* gives **Glorious**. *Verrucosum* × *melanochrysum* gives **Splendid**.
 
-Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs` y su nota en `tools/guide.mjs`.
+**Variegation is a gamble.** With Albo, Aurea and Pink Princess, each new leaf can come out greener or paler. With no green left the
+plant cannot feed itself, and you have to prune it. Seeds keep the variegation 1 time in 20, and a plain green plant gives a
+variegated seedling 1 time in 200. The Thai Constellation is stable, but it only comes out of a lab.
+
+## Recipes
+
+They are all in the recipe book of the game.
+
+| | |
+|---|---|
+| **Guide book** | Book and any cutting |
+| **Plant meter** | Copper ingot, redstone and stick, in a column |
+| **Watering can** | 2 copper ingots and a bucket |
+| **Soap** | Glass bottle, charcoal and wheat seeds |
+| **Fungicide** | Glass bottle, copper nugget and bone meal |
+| **Moss pole** | 2 moss blocks and a stick |
+| **Planter** | 3 bricks and dirt |
+| **Clear cup** | 3 glass panes and dirt |
+| **Terracotta pot** | Flower pot and dirt. Add any dye to glaze it |
+| **Face, leaf or tile pot** | White pot and an ink sac, a vine or lapis lazuli |
+| **Wicker basket** | 5 bamboo and dirt |
+| **Pot on a stand** | White pot and 2 sticks |
+| **Thai Constellation** | *Monstera deliciosa*, glass bottle, sugar and diamond |
+
+## Install
+
+You need Minecraft 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api). Put
+the mod in the `mods` folder of the server **and of every player**. There are no downloads yet, so for now you have to build it.
+
+## Build it
+
+With a JDK 25 in `JAVA_HOME`:
+
+```
+./gradlew build -x runGameTest -x runClientGameTest
+```
+
+The mod is left in `build/libs`.
+
+| | |
+|---|---|
+| `./gradlew runGameTest` | Tests on a server, with no window |
+| `./gradlew runClientGameTest` | Opens the game, checks the guide and takes pictures |
+| `node tools/plants.mjs` | Writes every texture, model, recipe and text. They are never edited by hand |
+| `node tools/readme.mjs` | Draws the pictures of this page |
+
+To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/sprites.mjs` and its note in
+`tools/guide.mjs`.
+
+<sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>
