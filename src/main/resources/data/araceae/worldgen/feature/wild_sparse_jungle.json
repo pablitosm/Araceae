@@ -23,6 +23,10 @@
 		{
 			"plant": "platycerium_bifurcatum",
 			"weight": 2
+		},
+		{
+			"plant": "oncidium_sphacelatum",
+			"weight": 3
 		}
 	]
 }

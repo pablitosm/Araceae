@@ -3,6 +3,7 @@ package es.hinata.araceae.client;
 import static es.hinata.araceae.client.PlantBook.*;
 
 import es.hinata.araceae.item.Guide;
+import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
@@ -32,6 +33,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	private static final List<Topic> CARE = List.of(new Topic("start", "monstera_adansonii_wild"), new Topic("watering", "spathiphyllum_wallisii_home"), new Topic("drip", "nephrolepis_exaltata_home"), new Topic("light", "ficus_lyrata_home"),
+			new Topic("substrate", "paphiopedilum_insigne_home"), new Topic("moving", "cymbidium_lowianum_home"), new Topic("orchids", "cattleya_labiata_home"),
 			new Topic("place", "maranta_leuconeura_wild"), new Topic("reading", "goeppertia_orbifolia_home"), new Topic("album", "philodendron_gloriosum_home"), new Topic("pots", "guide_pots_home"), new Topic("growing", "monstera_deliciosa_wild"),
 			new Topic("cuttings", "guide_cups_home"), new Topic("seeds", "anthurium_andraeanum_home"), new Topic("hybrids", "philodendron_splendid_home"), new Topic("variegation", "monstera_deliciosa_albo_home"));
 
@@ -87,11 +89,13 @@ public final class GuideScreen extends Screen {
 				Recipe.shaped(ModItems.MOSS_POLE, 4, row(null, Items.MOSS_BLOCK, null), row(null, Items.STICK, null), row(null, Items.MOSS_BLOCK, null)),
 				Recipe.loose(ModItems.SOAP, Items.GLASS_BOTTLE, Items.CHARCOAL, Items.WHEAT_SEEDS),
 				Recipe.loose(ModItems.FUNGICIDE, Items.GLASS_BOTTLE, Items.COPPER_NUGGET, Items.BONE_MEAL),
-				Recipe.shaped(ModItems.POT, 1, row(Items.BRICK, Items.DIRT, Items.BRICK), row(null, Items.BRICK, null)),
-				Recipe.shaped(pots.get("clear_cup"), 4, row(Items.GLASS_PANE, Items.DIRT, Items.GLASS_PANE), row(null, Items.GLASS_PANE, null)),
-				Recipe.loose(pots.get("terracotta_pot"), Items.FLOWER_POT, Items.DIRT),
+				Recipe.shaped(ModItems.POTTING_TABLE, 1, row(null, Items.FLOWER_POT, null), row(Items.OAK_PLANKS, Items.OAK_PLANKS, Items.OAK_PLANKS), row(Items.STICK, null, Items.STICK)),
+				new Recipe(ModItems.BARK, 4, false, row(Items.OAK_LOG)),
+				Recipe.shaped(ModItems.POT, 1, row(Items.BRICK, null, Items.BRICK), row(Items.BRICK, Items.BRICK, Items.BRICK)),
+				Recipe.shaped(pots.get("clear_cup"), 4, row(Items.GLASS_PANE, null, Items.GLASS_PANE), row(null, Items.GLASS_PANE, null)),
+				Recipe.loose(pots.get("terracotta_pot"), Items.FLOWER_POT),
 				Recipe.loose(white, pots.get("terracotta_pot"), Items.DYE.white()),
-				Recipe.shaped(pots.get("basket_pot"), 1, row(Items.BAMBOO, Items.DIRT, Items.BAMBOO), row(Items.BAMBOO, Items.BAMBOO, Items.BAMBOO)),
+				Recipe.shaped(pots.get("basket_pot"), 1, row(Items.BAMBOO, null, Items.BAMBOO), row(Items.BAMBOO, Items.BAMBOO, Items.BAMBOO)),
 				Recipe.shaped(pots.get("stand_pot"), 1, row(null, white, null), row(Items.STICK, null, Items.STICK)),
 				Recipe.loose(pots.get("face_pot"), white, Items.INK_SAC),
 				Recipe.loose(pots.get("leaf_pot"), white, Items.VINE),
@@ -186,7 +190,7 @@ public final class GuideScreen extends Screen {
 	private void contents(GuiGraphicsExtractor graphics) {
 		int y = this.book.heading(graphics, RIGHT, text("index"));
 		for (var topic : this.topics.entrySet()) {
-			if (!PROBLEMS.containsKey(topic.getKey())) {
+			if (CARE.stream().anyMatch(each -> each.id().equals(topic.getKey()))) {
 				this.book.link(graphics, text(topic.getKey()), RIGHT, y, PAGE - 20, INDEX_LINE, RIGHT + 4, topic.getValue());
 				y += INDEX_LINE;
 			}
@@ -365,11 +369,11 @@ public final class GuideScreen extends Screen {
 
 	private static Map<Integer, Component> careRows(Variety plant) {
 		Map<Integer, Component> rows = new LinkedHashMap<>();
-		rows.put(SOIL, Component.empty().append(text("habit." + plant.habit().name().toLowerCase(Locale.ROOT))).append(plant.tall() ? text("tall") : Component.empty()));
+		rows.put(LEAF, Component.empty().append(text("habit." + plant.habit().name().toLowerCase(Locale.ROOT))).append(plant.tall() ? text("tall") : Component.empty()));
 		rows.put(WATER, text("water." + plant.thirst()));
 		rows.put(SUN, text(plant.likesSun() ? "sun.yes" : "sun.no", plant.minLight()));
 		rows.put(CLOUD, Component.translatable("gui.araceae.book.needs.air." + (plant.hardy() ? "any" : "humid")));
-		rows.put(PAW, about(plant, "pets"));
+		rows.put(SOIL, SubstrateItem.name(plant.soil().recipe()));
 		return rows;
 	}
 

@@ -2,8 +2,11 @@ package es.hinata.araceae.menu;
 
 import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.Health;
+import es.hinata.araceae.plant.Mix;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
+import es.hinata.araceae.plant.PotBlockEntity;
+import es.hinata.araceae.plant.Soil;
 import es.hinata.araceae.plant.VariegatedPlantBlock;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
@@ -33,7 +36,13 @@ public final class MeterMenu extends AbstractContainerMenu {
 	private static final int OPEN_SKY = 8;
 	private static final int FREEZING = 9;
 	private static final int CONDITION = 10;
-	private static final int COUNT = 11;
+	/** La mezcla de su maceta, o -1. Va en dos numeros porque no cabe en uno. */
+	private static final int MIX = 11;
+	private static final int MIX_HIGH = 12;
+	private static final int FIT = 13;
+	private static final int WEAR = 14;
+	private static final int COUNT = 15;
+	private static final int HALF = 1 << 12;
 	/** Ticks entre medidas. */
 	private static final int INTERVAL = 10;
 
@@ -68,6 +77,12 @@ public final class MeterMenu extends AbstractContainerMenu {
 			this.data.set(WATER, plant.care().water());
 			this.data.set(VIGOR, plant.care().vigor());
 		}
+		BlockPos base = block.base(this.level, this.pos);
+		var pot = this.level.getBlockEntity(base.below()) instanceof PotBlockEntity found && found.mix() != null ? found : null;
+		this.data.set(MIX, pot == null ? -1 : pot.mix().code() % HALF);
+		this.data.set(MIX_HIGH, pot == null ? 0 : pot.mix().code() / HALF);
+		this.data.set(WEAR, pot == null ? 0 : pot.wear());
+		this.data.set(FIT, block.fit(this.level, base).ordinal());
 		this.data.set(LIGHT, this.level.getRawBrightness(this.pos, 0));
 		this.data.set(HUMID, Health.humid(this.level, this.pos) ? 1 : 0);
 		this.data.set(OPEN_SKY, this.level.canSeeSky(this.pos) ? 1 : 0);
@@ -124,6 +139,19 @@ public final class MeterMenu extends AbstractContainerMenu {
 
 	public boolean freezing() {
 		return this.data.get(FREEZING) == 1;
+	}
+
+	/** Null si esta en el suelo o en una maceta de las de antes. */
+	public @Nullable Mix mix() {
+		return this.data.get(MIX) < 0 ? null : new Mix(this.data.get(MIX_HIGH) * HALF + this.data.get(MIX));
+	}
+
+	public int wear() {
+		return this.data.get(WEAR);
+	}
+
+	public Soil.Fit fit() {
+		return Soil.Fit.values()[this.data.get(FIT)];
 	}
 
 	public Condition condition() {

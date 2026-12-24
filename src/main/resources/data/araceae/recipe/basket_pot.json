@@ -2,12 +2,11 @@
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
 	"pattern": [
-		"BDB",
+		"B B",
 		"BBB"
 	],
 	"key": {
-		"B": "minecraft:bamboo",
-		"D": "minecraft:dirt"
+		"B": "minecraft:bamboo"
 	},
 	"result": {
 		"id": "araceae:basket_pot"

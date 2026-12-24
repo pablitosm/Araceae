@@ -1,24 +1,64 @@
 package es.hinata.araceae.plant;
 
+import es.hinata.araceae.item.PlantedItem;
+import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Prediction;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Maceta. En las pequenas la planta de encima baja hasta la tierra. */
-public class PotBlock extends Block {
+/** Maceta. Se pone vacia, luego el sustrato y luego la planta. En las pequenas la planta de encima baja hasta la tierra. */
+public class PotBlock extends Block implements EntityBlock {
+	/** Lo que se ve dentro. PLAIN es la tierra de las macetas de antes, y por eso es la de por defecto: al ponerla sale EMPTY. */
+	public enum Fill implements StringRepresentable {
+		PLAIN, EMPTY, SOIL, BARK, MOSS, GRIT;
+
+		@Override
+		public String getSerializedName() {
+			return this.name().toLowerCase(java.util.Locale.ROOT);
+		}
+
+		static Fill of(Mix mix) {
+			return switch (mix.main()) {
+				case SOIL -> SOIL;
+				case BARK, CHARCOAL -> BARK;
+				case MOSS -> MOSS;
+				case PERLITE, SAND -> GRIT;
+			};
+		}
+	}
+
+	public static final EnumProperty<Fill> FILL = EnumProperty.create("fill", Fill.class);
 	/** Lo que baja la planta en una maceta pequena, en pixeles. */
 	public static final int SINK = 7;
 	private static final VoxelShape SMALL = Block.column(10, 0, 16 - SINK);
@@ -29,6 +69,22 @@ public class PotBlock extends Block {
 	public PotBlock(boolean small, BlockBehaviour.Properties properties) {
 		super(properties);
 		this.small = small;
+		this.registerDefaultState(this.stateDefinition.any().setValue(FILL, Fill.PLAIN));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(FILL);
+	}
+
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return new PotBlockEntity(pos, state);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return this.defaultBlockState().setValue(FILL, Fill.EMPTY);
 	}
 
 	public boolean small() {
@@ -45,23 +101,104 @@ public class PotBlock extends Block {
 		return this.small ? SMALL : TALL;
 	}
 
+	/** La llena, o le cambia el sustrato aunque tenga planta. mix null es tierra de las de antes. */
+	public static void fill(ServerLevel level, BlockPos pos, @org.jspecify.annotations.Nullable Mix mix, int wear) {
+		level.setBlock(pos, level.getBlockState(pos).setValue(FILL, mix == null ? Fill.PLAIN : Fill.of(mix)), Block.UPDATE_ALL);
+		if (level.getBlockEntity(pos) instanceof PotBlockEntity pot) {
+			pot.fill(mix, wear);
+		}
+		level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1, 0.9F + level.getRandom().nextFloat() * 0.2F);
+	}
+
+	/** Lo que se recupera al vaciarla. El sustrato que ya se ha empezado a deshacer no se aprovecha. */
+	private static ItemStack contents(BlockState state, @org.jspecify.annotations.Nullable BlockEntity entity) {
+		if (state.getValue(FILL) == Fill.EMPTY) {
+			return ItemStack.EMPTY;
+		}
+		var pot = entity instanceof PotBlockEntity found ? found : null;
+		return pot == null || pot.mix() == null || pot.wear() > Mix.MAX_WEAR / 20 ? new ItemStack(Items.DIRT) : SubstrateItem.of(pot.mix(), 1);
+	}
+
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		var drops = new ArrayList<>(super.getDrops(state, params));
+		var contents = contents(state, params.getOptionalParameter(LootContextParams.BLOCK_ENTITY));
+		// La tierra de las de antes venia con la maceta.
+		if (!contents.isEmpty() && state.getValue(FILL) != Fill.PLAIN) {
+			drops.add(contents);
+		}
+		return drops;
+	}
+
 	// Regar, curar o mirar la planta tambien vale pulsando la maceta.
 
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		var above = level.getBlockState(pos.above());
-		// Plantar vale por cualquier lado de la maceta: si no, por el costado iria al suelo.
-		if (above.canBeReplaced() && hit.getDirection() != Direction.UP && (Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS))) {
-			return stack.useOn(new UseOnContext(player, hand, hit.withDirection(Direction.UP)));
+		boolean empty = state.getValue(FILL) == Fill.EMPTY;
+		boolean planted = above.getBlock() instanceof PlantBlock;
+		if (stack.is(ModItems.SUBSTRATE) || empty && stack.is(Items.DIRT)) {
+			if (level instanceof ServerLevel serverLevel) {
+				var old = planted ? ItemStack.EMPTY : contents(state, level.getBlockEntity(pos));
+				fill(serverLevel, pos, stack.is(Items.DIRT) ? Mix.of(Mix.SCOOPS, 0, 0, 0, 0, 0) : SubstrateItem.mix(stack), 0);
+				stack.consume(1, player);
+				give(player, old);
+				if (planted) {
+					tell(player, "renewed");
+				}
+			}
+			return InteractionResult.SUCCESS;
 		}
-		return above.getBlock() instanceof PlantBlock && !isPot(stack) ? above.useItemOn(stack, level, player, hand, hit.withPosition(pos.above()))
+		if (!planted && !empty && stack.is(ItemTags.SHOVELS)) {
+			if (level instanceof ServerLevel serverLevel) {
+				give(player, contents(state, level.getBlockEntity(pos)));
+				level.setBlock(pos, state.setValue(FILL, Fill.EMPTY), Block.UPDATE_ALL);
+				if (level.getBlockEntity(pos) instanceof PotBlockEntity pot) {
+					pot.fill(null, 0);
+				}
+				serverLevel.playSound(null, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1, 1);
+				stack.hurtAndBreak(1, player, hand);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		boolean uprooted = PlantedItem.isUprooted(stack);
+		if (above.canBeReplaced() && (uprooted || Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS))) {
+			if (empty) {
+				tell(player, "needs_substrate");
+				return InteractionResult.SUCCESS;
+			}
+			// Plantar vale por cualquier lado de la maceta: si no, por el costado iria al suelo.
+			if (hit.getDirection() != Direction.UP) {
+				return stack.useOn(new UseOnContext(player, hand, hit.withDirection(Direction.UP)));
+			}
+		}
+		return planted && !isPot(stack) ? above.useItemOn(stack, level, player, hand, hit.withPosition(pos.above()))
 				: super.useItemOn(stack, state, level, pos, player, hand, hit);
 	}
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		var above = level.getBlockState(pos.above());
-		return above.getBlock() instanceof PlantBlock ? above.useWithoutItem(level, player, hit.withPosition(pos.above())) : super.useWithoutItem(state, level, pos, player, hit);
+		if (above.getBlock() instanceof PlantBlock) {
+			return above.useWithoutItem(level, player, hit.withPosition(pos.above()));
+		}
+		if (state.getValue(FILL) == Fill.EMPTY && player.getMainHandItem().isEmpty()) {
+			tell(player, "needs_substrate");
+			return InteractionResult.SUCCESS;
+		}
+		return super.useWithoutItem(state, level, pos, player, hit);
+	}
+
+	private static void give(Player player, ItemStack stack) {
+		if (!stack.isEmpty() && !player.hasInfiniteMaterials()) {
+			player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
+		}
+	}
+
+	private static void tell(Player player, String message) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			serverPlayer.sendSystemMessage(Component.translatable("message.araceae." + message), true);
+		}
 	}
 
 	public static boolean isPot(ItemStack stack) {

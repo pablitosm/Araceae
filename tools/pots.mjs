@@ -39,9 +39,9 @@ function plastic() {
 	return image
 }
 /** Sustrato visto por el vaso, con mas raices cuanto mayor es la planta. */
-function rooted(level) {
+function rooted(level, below) {
 	const image = new Image(16, 16)
-	for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) image.set(x, y, soil(x, y))
+	for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) image.set(x, y, below ? [...below.data.subarray((y * 16 + x) * 4, (y * 16 + x) * 4 + 3)] : soil(x, y))
 	const paths = [[[8, 7], [8, 8], [7, 9], [7, 10]], [[9, 8], [10, 9], [10, 10], [9, 11], [9, 12], [7, 11], [6, 12]], [[6, 9], [5, 10], [5, 11], [5, 13], [6, 14], [7, 14], [8, 14], [9, 14], [10, 13], [10, 12], [8, 12], [8, 11]]]
 	for (const path of paths.slice(0, level)) path.forEach(([x, y], i) => image.set(x, y, i % 3 ? '#fbf5e4' : '#e2d6b4'))
 	return image
@@ -67,7 +67,7 @@ pots.stand_pot = { en: 'Pot on a Stand', es: 'Maceta con patas', side: side('#ec
 	...[[2, 2], [13, 2], [2, 13], [13, 13]].map(([x, z]) => leg(x, z)), box([2, 5, 7.5], [14, 6, 8.5], '#wood', [2, 7, 14, 8]), box([7.5, 5, 2], [8.5, 6, 14], '#wood', [2, 7, 14, 8]),
 	box([4, 6, 4], [12, 7, 12], '#side', [4, 15, 12, 16]), box([3, 7, 3], [13, 16, 13], '#side', [3, 7, 13, 16], '#top')] }
 
-export const cup = { plastic: plastic(), roots: [0, 1, 2, 3].map(rooted), elements: [
+export const cup = { plastic: plastic(), rooted, roots: [0, 1, 2, 3].map(level => rooted(level)), elements: [
 	box([4.5, 0.5, 4.5], [11.5, 9, 11.5], '#roots', [4.5, 7, 11.5, 15.5]),
 	{ from: [4, 0, 4], to: [12, 10, 12], faces: Object.fromEntries(['north', 'south', 'east', 'west', 'down'].map(f => [f, { uv: f === 'down' ? [5, 10, 6, 11] : [4, 6, 12, 16], texture: '#plastic' }])) },
 ] }

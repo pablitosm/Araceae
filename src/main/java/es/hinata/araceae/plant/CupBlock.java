@@ -23,6 +23,7 @@ public final class CupBlock extends PotBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder);
 		builder.add(ROOTS);
 	}
 

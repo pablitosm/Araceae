@@ -179,7 +179,10 @@ if (shots && existsSync(shots + '/cover.png')) {
 		const words = lang['guide.araceae.name.' + id].split(' '), cuts = words.map((_, i) => [words.slice(0, i).join(' '), words.slice(i).join(' ')])
 		return cuts.sort((a, b) => Math.max(...a.map(t => t.length)) - Math.max(...b.map(t => t.length)))[0].filter(Boolean)
 	})
-	for (let page = 1; (page - 1) * 18 < others.length; page++) shelves('houseplants-' + page, shot('readme_plants_' + page), -54.38, 3, -47.6, -60.6, others.slice((page - 1) * 18, page * 18))
+	for (let page = 1; (page - 1) * 18 < others.length; page++) {
+		const names = others.slice((page - 1) * 18, page * 18), rows = Math.ceil(names.length / 6)
+		shelves('houseplants-' + page, shot('readme_plants_' + page), rows === 1 ? -58.38 : -54.38, rows, rows === 1 ? -55.7 : -47.6, rows === 1 ? -60.5 : -60.6, names)
+	}
 	shelves('plants', shot('readme_plants_0'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
 	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Root rot', 'Sunburnt', 'Leaf spot', 'Pests'].map(name => [name]))
 	dissolve(crop(shot('readme_pots'), 200, 96, 1200, 520), K).save(DOCS + 'pots.png')
@@ -192,6 +195,7 @@ if (shots && existsSync(shots + '/cover.png')) {
 		board.save(DOCS + name + '.png')
 	}
 	books('meter', ['readme_meter_0', 'readme_meter_1', 'readme_meter_2'])
+	crop(shot('readme_table'), 320, 150, 960, 600).save(DOCS + 'table.png')
 	books('album', ['readme_album_0', 'readme_album_1'])
 	books('screens', ['readme_guide_leaf_spot', 'readme_guide_plants'])
 }

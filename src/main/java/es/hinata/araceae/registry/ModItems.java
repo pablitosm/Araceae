@@ -5,9 +5,14 @@ import es.hinata.araceae.item.AlbumItem;
 import es.hinata.araceae.item.CuttingItem;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.item.GuideItem;
+import es.hinata.araceae.item.PlantedItem;
 import es.hinata.araceae.item.SeedItem;
+import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
+import es.hinata.araceae.plant.Mix;
+import es.hinata.araceae.plant.Planted;
+import es.hinata.araceae.plant.Soil;
 import es.hinata.araceae.plant.Variety;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -29,6 +34,13 @@ public final class ModItems {
 	public static final DataComponentType<Variety> VARIETY = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Araceae.id("variety"),
 			DataComponentType.<Variety>builder().persistent(Variety.CODEC).networkSynchronized(ByteBufCodecs.STRING_UTF8.map(Variety::byId, Variety::id)).build());
 
+	/** De que esta hecho un sustrato. */
+	public static final DataComponentType<Mix> MIX = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Araceae.id("mix"),
+			DataComponentType.<Mix>builder().persistent(Mix.CODEC).networkSynchronized(ByteBufCodecs.VAR_INT.map(Mix::new, Mix::code)).build());
+	/** La planta que se lleva en la mano. */
+	public static final DataComponentType<Planted> CONTENTS = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Araceae.id("planted"),
+			DataComponentType.<Planted>builder().persistent(Planted.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Planted.CODEC)).build());
+
 	static {
 		ModBlocks.POTS.forEach((name, block) -> register(name, properties -> new BlockItem(block, properties.useBlockDescriptionPrefix())));
 		ModBlocks.PLANTS.forEach((variety, block) -> register(variety.id(),
@@ -38,6 +50,12 @@ public final class ModItems {
 	public static final Item MOSS_POLE = register("moss_pole", properties -> new BlockItem(ModBlocks.MOSS_POLE, properties.useBlockDescriptionPrefix()));
 	public static final Item POT = register("planter", properties -> new BlockItem(ModBlocks.POT, properties.useBlockDescriptionPrefix()));
 	public static final Item DRIP_TANK = register("drip_tank", properties -> new BlockItem(ModBlocks.DRIP_TANK, properties.useBlockDescriptionPrefix()));
+	public static final Item POTTING_TABLE = register("potting_table", properties -> new BlockItem(ModBlocks.POTTING_TABLE, properties.useBlockDescriptionPrefix()));
+	public static final Item BARK = register("bark", Item::new);
+	public static final Item PERLITE = register("perlite", Item::new);
+	public static final Item SUBSTRATE = register("substrate", SubstrateItem::new);
+	/** No esta en el creativo: solo sale de recoger una planta. */
+	public static final Item PLANTED = register("planted", properties -> new PlantedItem(properties.stacksTo(1)));
 	/** Usado en una planta abre su lectura. */
 	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
@@ -74,6 +92,12 @@ public final class ModItems {
 					output.accept(MOSS_POLE);
 					output.accept(POT);
 					ModBlocks.POTS.values().forEach(output::accept);
+					output.accept(POTTING_TABLE);
+					output.accept(BARK);
+					output.accept(PERLITE);
+					for (Soil soil : Soil.values()) {
+						output.accept(SubstrateItem.of(soil.recipe(), 1));
+					}
 					output.accept(METER);
 					output.accept(WATERING_CAN);
 					output.accept(DRIP_TANK);

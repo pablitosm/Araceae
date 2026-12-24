@@ -207,7 +207,7 @@ public final class VideoTests implements FabricClientGameTest {
 			case FERN -> 7;
 			case LEAFY, TRAILING -> 8;
 			case SUCCULENT -> 9;
-			case FLOWER -> 10;
+			case FLOWER, ORCHID -> 10;
 		};
 	}
 

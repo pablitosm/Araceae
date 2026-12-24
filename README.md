@@ -3,13 +3,14 @@
 <p align="center">
 <img src="https://img.shields.io/badge/Minecraft-26.4.1-46904a?style=flat-square&labelColor=0a0a0a" alt="Minecraft 26.4.1">
 <img src="https://img.shields.io/badge/Loader-Fabric-205a38?style=flat-square&labelColor=0a0a0a" alt="Loader Fabric">
-<img src="https://img.shields.io/badge/Plants-70-46904a?style=flat-square&labelColor=0a0a0a" alt="Plants 70">
+<img src="https://img.shields.io/badge/Plants-78-46904a?style=flat-square&labelColor=0a0a0a" alt="Plants 78">
 <img src="https://img.shields.io/badge/Languages-English_·_Español-205a38?style=flat-square&labelColor=0a0a0a" alt="In English and Spanish">
 </p>
 
 <p align="center">
 <a href="#the-plants">The plants</a> ·
 <a href="#keeping-them-alive">Keeping them alive</a> ·
+<a href="#substrates">Substrates</a> ·
 <a href="#pots">Pots</a> ·
 <a href="#multiplying-them">Multiplying them</a> ·
 <a href="#the-collectors-album">Album</a> ·
@@ -17,8 +18,8 @@
 <a href="#install">Install</a>
 </p>
 
-**The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with 70 of them: rare monsteras and
-philodendrons for collectors, and the ones everybody has at home, from pothos and palms to ferns and succulents. You find them
+**The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with 78 of them: rare monsteras and
+philodendrons for collectors, nine orchids, and the ones everybody has at home, from pothos and palms to ferns and succulents. You find them
 in the wild, take them home, and then the real work starts: water, light, pests, cuttings, crosses, and that one variegated
 leaf you have been waiting for.
 
@@ -48,7 +49,15 @@ leaf you have been waiting for.
 
 ![Shelves with ferns, snake plants, dracaenas, a spider plant, figs, a bird of paradise and a money tree](docs/houseplants-2.png)
 
-![Shelves with an umbrella tree, calatheas, a begonia, a pilea, trailing plants, succulents, an orchid and an African violet](docs/houseplants-3.png)
+![Shelves with an umbrella tree, calatheas, a begonia, a pilea, trailing plants, succulents, orchids and an African violet](docs/houseplants-3.png)
+
+![A shelf with six orchids in bloom: Vanda, Dendrobium, dancing lady, Cymbidium, slipper orchid and jewel orchid](docs/houseplants-4.png)
+
+### Orchids
+
+They are not like the rest. Most live on trees, with their roots in the air, so **soil kills them: they want bark**. They drown sooner, above 80
+of water instead of 100. And they bloom once they have rested: let the water drop below 35 between flowerings. *Cattleya*, *Vanda* and
+*Dendrobium* want the most light, the slipper orchid the least. The jewel orchid is grown for its leaves, and it is the only one that wants soil.
 
 ### How they grow
 
@@ -68,11 +77,11 @@ Each one grows wild in the biome that looks most like its real home, in patches 
 
 | Biome | What grows there |
 |---|---|
-| **Jungle** | Monsteras, *erubescens*, *melanochrysum*, *warocqueanum*, flamingo flower, calatheas, blue star fern |
-| **Sparse jungle** | Heartleaf philodendron, arrowhead vine, inch plant, parlour palm, staghorn fern |
-| **Bamboo jungle** | Pothos, satin pothos, Chinese evergreen, Black Velvet, rubber plant, weeping fig |
+| **Jungle** | Monsteras, *erubescens*, *melanochrysum*, *warocqueanum*, flamingo flower, calatheas, blue star fern, *Cattleya* |
+| **Sparse jungle** | Heartleaf philodendron, arrowhead vine, inch plant, parlour palm, staghorn fern, dancing lady orchid |
+| **Bamboo jungle** | Pothos, satin pothos, Chinese evergreen, Black Velvet, rubber plant, weeping fig, blue *Vanda*, *Dendrobium* |
 | **Swamp** | Peace lily, caladium, Boston fern |
-| **Mangrove swamp** | Money tree, dumb cane, pygmy date palm, bird's nest fern |
+| **Mangrove swamp** | Money tree, dumb cane, pygmy date palm, bird's nest fern, silver moth orchid |
 | **Beach** | Kentia and areca palms |
 | **Savanna** | Snake plant, ZZ plant, spider plant, bird of paradise, asparagus fern |
 | **Savanna plateau** | Corn plant, dragon tree, song of India, fiddle leaf fig |
@@ -80,9 +89,9 @@ Each one grows wild in the biome that looks most like its real home, in patches 
 | **Badlands** | Echeveria, jade plant |
 | **Flower forest** | Polka dot begonia, watermelon peperomia |
 | **Forest** | English ivy |
-| **Dark forest** | Prayer plant, maidenhair fern |
-| **Cherry grove** | Moth orchid, wax plant, Chinese money plant, umbrella tree, lady palm |
-| **Lush caves** | *Clarinervium*, *gloriosum*, *verrucosum*, African violet |
+| **Dark forest** | Prayer plant, maidenhair fern, slipper orchid |
+| **Cherry grove** | Moth orchid, *Cymbidium*, wax plant, Chinese money plant, umbrella tree, lady palm |
+| **Lush caves** | *Clarinervium*, *gloriosum*, *verrucosum*, African violet, jewel orchid |
 
 One patch in 40 hides a rare one among its own kind: an Albo among the *deliciosas*, a Pink Princess among the *erubescens*.
 
@@ -97,7 +106,7 @@ loaded, so nothing dies while you are far away.
 ![The guide book: what leaf spot looks like and how to fix it, and the list of plants](docs/screens.png)
 
 The **guide book** explains everything inside the game: care, problems, recipes and every plant. The **plant meter** opens a book about the
-plant you point it at: how it is doing right now and what it needs most, what the real plant likes, and its story. All 70 have
+plant you point it at: how it is doing right now and what it needs most, what the real plant likes, and its story. All 78 have
 their own photos, taken at home and in the wild. All of it is in English and Spanish. The stories come from the articles on
 [Wikipedia](https://en.wikipedia.org), put in our own words.
 
@@ -113,7 +122,8 @@ their own photos, taken at home and in the wild. All of it is in English and Spa
 | **Palms** | 9 | 2 days | Slows them down |
 | **Ferns** | 7 | Day and a half | Slows them down |
 | **Calatheas, begonias, pileas** | 8 | Day and a half | Slows them down |
-| **Orchids and African violets** | 9 | 2 days | Slows them down |
+| **African violets** | 9 | 2 days | Slows them down |
+| **Orchids** | 7 to 13 | 4 days | Slows them down |
 | **Snake plants, dracaenas, ZZ, spider plant** | 7 | 4 days | Fine |
 | **Figs and other small trees** | 10 | 2 days | Fine |
 | **Ivy, hoya, tradescantia** | 8 | 2 days | Fine |
@@ -141,10 +151,33 @@ holds 32. Outdoors, the rain fills it too, and a comparator reads how much is le
 | **Leaf spot** | Rain on the leaves, or too dark | Fungicide, or prune it |
 | **Spider mites** | Dry air | Soap, and water nearby |
 | **Thrips** | Bad luck | Soap |
+| **Choked roots** | The wrong substrate, or an old one | Give it a new one |
 | **Mealybugs** | The plant was already weak | Soap, and find out why |
 
 Leaf spot and pests spread to your other plants within 3 blocks. A plant you neglect turns yellow, loses its leaves one by one
 and ends up as a dead bush.
+
+## Substrates
+
+First the pot, then the substrate, then the plant. You mix the substrate yourself at the **potting table**: take five scoops from the
+jars and stir the bowl with the mouse, in circles. The recipe card shows what each mix is for, and the slate tells you which plants
+would like the one in the bowl, so you can also make up your own.
+
+![The potting table: a recipe card for the aroid mix, six jars of ingredients and a bowl half stirred](docs/table.png)
+
+| Mix | Five scoops | For |
+|---|---|---|
+| **Houseplant** | 3 soil, 1 bark, 1 perlite | Palms, figs, dracaenas, peace lilies, begonias, vines |
+| **Aroid** | 1 soil, 2 bark, 1 perlite, 1 charcoal | Monsteras, philodendrons, anthuriums, pothos, hoyas |
+| **Orchid** | 4 bark, 1 charcoal | Moth orchids, *Cattleya*, *Vanda*, *Dendrobium* |
+| **Mossy orchid** | 3 bark, 2 moss | Dancing lady, *Cymbidium*, slipper orchid, staghorn fern |
+| **Fern** | 2 soil, 2 moss, 1 perlite | Ferns, calatheas, jewel orchid |
+| **Succulent** | 1 soil, 2 perlite, 2 sand | Aloe, echeveria, jade, haworthia, snake plants, ZZ |
+| **Rooting** | 3 moss, 2 perlite | Cuttings of any plant |
+
+Every ingredient holds some water and leaves some air, as in real life. **Too much water or too little air** and the roots choke: the plant stops
+growing, turns yellow and can rot. **Too little water** and it is thirsty sooner. Soil and moss break down and pack with time, so a mix wears out;
+use a fresh bag on the pot to renew it. The plant meter tells you how it is doing. Plants in the ground do not need any of this.
 
 ## Pots
 
@@ -154,7 +187,9 @@ and ends up as a dead bush.
 - **Small pots**: terracotta, glazed in 16 colours, a sleepy face, a painted leaf, tiles and wicker.
 - **Big ones**: the planter and the pot on a stand, for climbers with a moss pole.
 
-To **repot**, use the new pot on the plant. It keeps its age and its health, and you get the old pot back.
+To **move a plant**, crouch and click it with empty hands: you pick it up with its pot and all, even a climber several blocks tall. Handy when
+a corner turns out too dark or too dry. To **repot**, lift it out with a shovel and put it in the new pot, once it has substrate. Either way it
+keeps its leaves, its age and its health.
 
 ## Multiplying them
 
@@ -172,7 +207,7 @@ variegated seedling 1 time in 200. The Thai Constellation is stable, but it only
 
 ![The album: how many plants you have, and the page of monsteras and philodendrons with photos and empty slots](docs/album.png)
 
-There is a slot for each of the 70 plants. Use the album on one of yours, adult and healthy, and its photo goes in; wild ones do not
+There is a slot for each of the 78 plants. Use the album on one of yours, adult and healthy, and its photo goes in; wild ones do not
 count. Click a photo to read the story of the plant. The collection is saved with each player, so if you lose the album you can make
 another one and nothing is missing.
 
@@ -190,11 +225,14 @@ They are all in the recipe book of the game.
 | **Soap** | Glass bottle, charcoal and wheat seeds |
 | **Fungicide** | Glass bottle, copper nugget and bone meal |
 | **Moss pole** | 2 moss blocks and a stick |
-| **Planter** | 3 bricks and dirt |
-| **Clear cup** | 3 glass panes and dirt |
-| **Terracotta pot** | Flower pot and dirt. Add any dye to glaze it |
+| **Potting table** | Flower pot, 3 planks and 2 sticks |
+| **Bark** | Any log gives 4 |
+| **Perlite** | Smelt gravel |
+| **Planter** | 5 bricks |
+| **Clear cup** | 3 glass panes |
+| **Terracotta pot** | A flower pot. Add any dye to glaze it |
 | **Face, leaf or tile pot** | White pot and an ink sac, a vine or lapis lazuli |
-| **Wicker basket** | 5 bamboo and dirt |
+| **Wicker basket** | 5 bamboo |
 | **Pot on a stand** | White pot and 2 sticks |
 | **Thai Constellation** | *Monstera deliciosa*, glass bottle, sugar and diamond |
 

@@ -60,13 +60,6 @@
 							9,
 							12,
 							16
-						],
-						[
-							16,
-							7,
-							1,
-							14,
-							15
 						]
 					],
 					[
@@ -97,13 +90,6 @@
 							9,
 							13,
 							16
-						],
-						[
-							16,
-							1,
-							0,
-							16,
-							15
 						]
 					]
 				]
@@ -116,18 +102,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/flower_flower"
+					"model": "araceae:block/phalaenopsis_amabilis_flower"
 				},
 				{
-					"model": "araceae:block/flower_flower",
+					"model": "araceae:block/phalaenopsis_amabilis_flower",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/flower_flower",
+					"model": "araceae:block/phalaenopsis_amabilis_flower",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/flower_flower",
+					"model": "araceae:block/phalaenopsis_amabilis_flower",
 					"y": 270
 				}
 			]
@@ -139,18 +125,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/low_flower_flower"
+					"model": "araceae:block/low_phalaenopsis_amabilis_flower"
 				},
 				{
-					"model": "araceae:block/low_flower_flower",
+					"model": "araceae:block/low_phalaenopsis_amabilis_flower",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/low_flower_flower",
+					"model": "araceae:block/low_phalaenopsis_amabilis_flower",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/low_flower_flower",
+					"model": "araceae:block/low_phalaenopsis_amabilis_flower",
 					"y": 270
 				}
 			]
@@ -162,18 +148,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/flower_pollinated"
+					"model": "araceae:block/phalaenopsis_amabilis_pollinated"
 				},
 				{
-					"model": "araceae:block/flower_pollinated",
+					"model": "araceae:block/phalaenopsis_amabilis_pollinated",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/flower_pollinated",
+					"model": "araceae:block/phalaenopsis_amabilis_pollinated",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/flower_pollinated",
+					"model": "araceae:block/phalaenopsis_amabilis_pollinated",
 					"y": 270
 				}
 			]
@@ -185,18 +171,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/low_flower_pollinated"
+					"model": "araceae:block/low_phalaenopsis_amabilis_pollinated"
 				},
 				{
-					"model": "araceae:block/low_flower_pollinated",
+					"model": "araceae:block/low_phalaenopsis_amabilis_pollinated",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/low_flower_pollinated",
+					"model": "araceae:block/low_phalaenopsis_amabilis_pollinated",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/low_flower_pollinated",
+					"model": "araceae:block/low_phalaenopsis_amabilis_pollinated",
 					"y": 270
 				}
 			]
@@ -208,18 +194,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/flower_fruit"
+					"model": "araceae:block/phalaenopsis_amabilis_fruit"
 				},
 				{
-					"model": "araceae:block/flower_fruit",
+					"model": "araceae:block/phalaenopsis_amabilis_fruit",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/flower_fruit",
+					"model": "araceae:block/phalaenopsis_amabilis_fruit",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/flower_fruit",
+					"model": "araceae:block/phalaenopsis_amabilis_fruit",
 					"y": 270
 				}
 			]
@@ -231,18 +217,18 @@
 			},
 			"apply": [
 				{
-					"model": "araceae:block/low_flower_fruit"
+					"model": "araceae:block/low_phalaenopsis_amabilis_fruit"
 				},
 				{
-					"model": "araceae:block/low_flower_fruit",
+					"model": "araceae:block/low_phalaenopsis_amabilis_fruit",
 					"y": 90
 				},
 				{
-					"model": "araceae:block/low_flower_fruit",
+					"model": "araceae:block/low_phalaenopsis_amabilis_fruit",
 					"y": 180
 				},
 				{
-					"model": "araceae:block/low_flower_fruit",
+					"model": "araceae:block/low_phalaenopsis_amabilis_fruit",
 					"y": 270
 				}
 			]

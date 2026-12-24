@@ -15,6 +15,7 @@ export const care = {
 		moist: ['Keep the soil lightly moist.', 'Tierra siempre algo húmeda.'],
 		inch: ['When the top of the soil is dry.', 'Cuando se seque lo de arriba.'],
 		half: ['Let half the pot dry first.', 'Deja secar media maceta antes.'],
+		roots: ['When its roots turn silver.', 'Cuando las raíces se ven plateadas.'],
 		dry: ['Only once the soil is bone dry.', 'Solo con la tierra seca del todo.'],
 	},
 	air: {
@@ -28,6 +29,7 @@ export const care = {
 		rich: ['Rich, soft and well drained.', 'Rica, esponjosa y con drenaje.'],
 		gritty: ['Cactus mix, with grit or sand.', 'De cactus, con grava o arena.'],
 		bark: ['Orchid bark, never plain soil.', 'Corteza de orquídea, no tierra.'],
+		damp: ['Bark with some moss.', 'Corteza con algo de musgo.'],
 		moss: ['Moss or bark; it can hang on a board.', 'Musgo o corteza; vale una tabla.'],
 	},
 	pets: {
@@ -53,7 +55,9 @@ const hederaceum = aroid({ name: 'Philodendron hederaceum', origin: ['Central Am
 const trifasciata = dracaena({ name: 'Dracaena trifasciata', origin: ['West Africa: Nigeria to Congo', 'África: de Nigeria al Congo'], size: '70-90 cm', light: 'low', water: 'dry', soil: 'gritty', min: 10 })
 const elastica = fig({ name: 'Ficus elastica', origin: ['South and Southeast Asia', 'Sur y sudeste de Asia'], size: '2-3 m', light: 'morning' })
 
+import { orchids } from './orchids.mjs'
 export const book = {
+	...Object.fromEntries(Object.entries(orchids).map(([name, { book }]) => [name, book])),
 	monstera_deliciosa: { ...deliciosa,
 		about: ['It starts on the dark forest floor, creeps to a trunk and climbs towards the light. The leaves come out whole when young; the splits and holes arrive with age.', 'Nace en el suelo oscuro de la selva, busca un tronco y trepa hacia la luz. De joven saca las hojas enteras; los cortes y agujeros llegan con la edad.'],
 		fact: ['Its ripe fruit can be eaten: that is why it is called "deliciosa".', 'Su fruto maduro se come: por eso se llama «deliciosa».'] },
@@ -258,7 +262,7 @@ export const book = {
 	haworthiopsis_attenuata: succulent({ name: 'Haworthiopsis attenuata', family: ['Asphodelaceae', 'Asfodeláceas (Asphodelaceae)'], origin: ['Eastern Cape, South Africa', 'Cabo Oriental, Sudáfrica'], size: '10-15 cm', light: 'bright',
 		about: ['Small pointed leaves with white bumps that form stripes. It is a succulent for less sunny windows: too much sun turns it yellow.', 'Hojitas en punta con bultitos blancos que forman rayas. Es una suculenta para ventanas con menos sol: si le da mucho, amarillea.'],
 		fact: ['It was called Haworthia until not long ago.', 'Hasta hace poco se llamaba Haworthia.'] }),
-	phalaenopsis_amabilis: { name: 'Phalaenopsis amabilis', family: ['Orchids (Orchidaceae)', 'Orquídeas (Orchidaceae)'], origin: ['Southeast Asia to Australia', 'Del sudeste asiático a Australia'], size: '30-60 cm', light: 'bright', water: 'inch', air: 'medium', soil: 'bark', pets: 'safe', min: 16,
+	phalaenopsis_amabilis: { name: 'Phalaenopsis amabilis', family: ['Orchids (Orchidaceae)', 'Orquídeas (Orchidaceae)'], origin: ['Southeast Asia to Australia', 'Del sudeste asiático a Australia'], size: '30-60 cm', light: 'bright', water: 'roots', air: 'medium', soil: 'bark', pets: 'safe', min: 16,
 		about: ['It lives on trees, not in soil: its thick roots need air and light. Water it when they go from green to silver. Its flowers last for months.', 'Vive en los árboles, no en la tierra: sus raíces gordas piden aire y luz. Riégala cuando pasen de verdes a plateadas. Sus flores duran meses.'],
 		fact: ['It is one of the three national flowers of Indonesia.', 'Es una de las tres flores nacionales de Indonesia.'] },
 	streptocarpus_ionanthus: { name: 'Streptocarpus ionanthus', family: ['Gesneriaceae', 'Gesneriáceas (Gesneriaceae)'], origin: ['Tanzania', 'Tanzania'], size: '15 cm', light: 'bright', water: 'inch', air: 'medium', soil: 'rich', pets: 'safe', min: 15,

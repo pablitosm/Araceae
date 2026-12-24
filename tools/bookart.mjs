@@ -90,7 +90,7 @@ round(0, 220, 126, 8, 1, '#8a6d45'); rect(1, 221, 124, 6, '#d6c294'); rect(1, 22
 	for (let k = 0; k < 9; k++) for (let i = 0; i <= 8 - k; i++) sheet.set(125 - k, y + 39 - i, i === 8 - k ? line : low)
 })
 // --- Ficha de cartulina, 126x66, para lo que pide en el juego.
-for (let j = 2; j < 68; j++) for (let i = 2; i < 126; i++) sheet.set(i + 1, 326 + j, [70, 48, 24, 60])
-rect(0, 326, 126, 66, '#c6b083'); rect(0, 326, 125, 65, '#fffaea'); rect(0, 339, 125, 1, '#e08a68'); for (const y of [352, 364, 376]) rect(0, y, 125, 1, '#cfdde0')
+for (let j = 2; j < 73; j++) for (let i = 2; i < 126; i++) sheet.set(i + 1, 326 + j, [70, 48, 24, 60])
+rect(0, 326, 126, 71, '#c6b083'); rect(0, 326, 125, 70, '#fffaea'); rect(0, 338, 125, 1, '#e08a68'); for (const y of [350, 361, 372, 383]) rect(0, y, 125, 1, '#cfdde0')
 
 export const bookArt = sheet

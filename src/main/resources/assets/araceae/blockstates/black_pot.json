@@ -1,7 +1,49 @@
 {
-	"variants": {
-		"": {
-			"model": "araceae:block/black_pot"
+	"multipart": [
+		{
+			"apply": {
+				"model": "araceae:block/black_pot"
+			}
+		},
+		{
+			"when": {
+				"fill": "empty"
+			},
+			"apply": {
+				"model": "araceae:block/fill_small_empty"
+			}
+		},
+		{
+			"when": {
+				"fill": "soil"
+			},
+			"apply": {
+				"model": "araceae:block/fill_small_soil"
+			}
+		},
+		{
+			"when": {
+				"fill": "bark"
+			},
+			"apply": {
+				"model": "araceae:block/fill_small_bark"
+			}
+		},
+		{
+			"when": {
+				"fill": "moss"
+			},
+			"apply": {
+				"model": "araceae:block/fill_small_moss"
+			}
+		},
+		{
+			"when": {
+				"fill": "grit"
+			},
+			"apply": {
+				"model": "araceae:block/fill_small_grit"
+			}
 		}
-	}
+	]
 }

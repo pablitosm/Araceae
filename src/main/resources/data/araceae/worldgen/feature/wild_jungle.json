@@ -51,6 +51,10 @@
 		{
 			"plant": "phlebodium_aureum",
 			"weight": 3
+		},
+		{
+			"plant": "cattleya_labiata",
+			"weight": 2
 		}
 	]
 }

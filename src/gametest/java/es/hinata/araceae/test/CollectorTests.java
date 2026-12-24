@@ -119,8 +119,10 @@ public final class CollectorTests {
 		plant(helper, PLANT, Variety.EPIPREMNUM_AUREUM, 1, true);
 		tank(helper, 1);
 		int waterings = 0;
-		for (int i = 0; i < 200 && care(helper, PLANT).water() > 5; i++) {
+		for (int i = 0; i < 200 && care(helper, PLANT).water() > 15; i++) {
 			int before = care(helper, PLANT).water();
+			// Sin plagas: aqui solo se cuenta el agua.
+			care(helper, PLANT).treat(care(helper, PLANT).ailment().remedy());
 			tick(helper, PLANT);
 			waterings += care(helper, PLANT).water() > before ? 1 : 0;
 		}

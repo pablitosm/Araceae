@@ -8,6 +8,10 @@
 		{
 			"plant": "adiantum_raddianum",
 			"weight": 2
+		},
+		{
+			"plant": "paphiopedilum_insigne",
+			"weight": 1
 		}
 	]
 }

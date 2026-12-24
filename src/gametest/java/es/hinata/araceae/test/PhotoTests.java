@@ -20,7 +20,7 @@ import net.minecraft.server.level.ParticleStatus;
 public final class PhotoTests implements FabricClientGameTest {
 	private static final Set<Variety> DRY = Set.of(Variety.ZAMIOCULCAS_ZAMIIFOLIA, Variety.DRACAENA_TRIFASCIATA, Variety.DRACAENA_LAURENTII, Variety.STRELITZIA_REGINAE, Variety.CHLOROPHYTUM_COMOSUM,
 			Variety.ASPARAGUS_SETACEUS, Variety.ALOE_VERA, Variety.CRASSULA_OVATA, Variety.ECHEVERIA_ELEGANS, Variety.HAWORTHIOPSIS_ATTENUATA);
-	private static final Set<Variety.Group> SHOWY = Set.of(Variety.Group.ANTHURIUM, Variety.Group.FLOWER, Variety.Group.SUCCULENT);
+	private static final Set<Variety.Group> SHOWY = Set.of(Variety.Group.ANTHURIUM, Variety.Group.FLOWER, Variety.Group.ORCHID, Variety.Group.SUCCULENT);
 	private static final String[] POTS = {"terracotta_pot", "white_pot", "tile_pot", "light_blue_pot", "basket_pot", "yellow_pot", "leaf_pot", "pink_pot", "green_pot", "gray_pot"};
 
 	/** Las de la guia: nombre y lo que se pone encima de la mesa. */
@@ -191,7 +191,7 @@ public final class PhotoTests implements FabricClientGameTest {
 		if (scene == SHELF || scene == FLOOR) {
 			String pot = scene == FLOOR ? plant.ordinal() % 2 == 0 ? "planter" : "stand_pot" : POTS[plant.ordinal() % POTS.length];
 			server.runCommand("setblock %d %d %d araceae:%s".formatted(scene.x, scene.y - 1, scene.z, pot));
-			server.runCommand("setblock %d %d %d %s[age=3]".formatted(scene.x, scene.y, scene.z, id));
+			server.runCommand("setblock %d %d %d %s[age=3%s]".formatted(scene.x, scene.y, scene.z, id, plant.group() == Variety.Group.ORCHID ? ",bloom=flower" : ""));
 		} else if (scene == TRUNK || scene == FOREST) {
 			for (int i = 0; i < 3; i++) {
 				server.runCommand("setblock %d %d %d %s[age=%d,support=south]".formatted(scene.x, scene.y - 1 + i, scene.z, id, i == 2 ? 2 : 3));

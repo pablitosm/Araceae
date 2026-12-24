@@ -12,6 +12,7 @@ import es.hinata.araceae.plant.Leaves;
 import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
+import es.hinata.araceae.plant.Planted;
 import es.hinata.araceae.plant.PotBlock;
 import es.hinata.araceae.plant.Support;
 import es.hinata.araceae.plant.Variety;
@@ -351,16 +352,18 @@ public final class CareTests {
 		var hit = new BlockHitResult(Vec3.atCenterOf(pos.below()), Direction.NORTH, pos.below(), false);
 		level.getBlockState(pos.below()).useItemOn(can, level, player, InteractionHand.MAIN_HAND, hit);
 		helper.assertValueEqual(care(helper, POS).water(), 85, "water through the pot");
-		var pots = new ItemStack(pot("face_pot"), 2);
-		use(helper, player, pots);
-		helper.assertBlockPresent(pot("face_pot"), POS.below());
-		helper.assertValueEqual(pots.getCount(), 1, "pots left");
-		helper.assertTrue(player.getInventory().contains(new ItemStack(pot("clear_cup"))), "cup back");
+		var planted = Planted.lift(level, pos, false);
+		helper.setBlock(POS.below(), pot("face_pot"));
+		planted.place(level, pos);
 		helper.assertValueEqual(care(helper, POS).water(), 85, "water after repotting");
 		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age after repotting");
-		helper.assertTrue(!block.repot(level, pos, pot("clear_cup")), "an adult fits in a cup");
-		helper.assertTrue(block.repot(level, pos, (PotBlock) ModBlocks.POT), "it does not fit in the planter");
+		planted = Planted.lift(level, pos, false);
+		helper.setBlock(POS.below(), pot("clear_cup"));
+		helper.assertValueEqual(planted.obstacle(level, pos), "pot_too_small", "an adult in a cup");
+		helper.setBlock(POS.below(), ModBlocks.POT);
+		helper.assertTrue(planted.obstacle(level, pos) == null, "an adult does not fit in the planter");
+		planted.place(level, pos);
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.SUNK), false, "sunk in the planter");
 		player.discard();
 		helper.succeed();
@@ -380,11 +383,15 @@ public final class CareTests {
 		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		helper.assertBlockPresent(Blocks.AIR, POS.above());
 		// En la grande se agarra y sube, y ya no vuelve a una pequena.
-		helper.assertTrue(block.repot(level, pos, (PotBlock) ModBlocks.POT), "not repotted");
+		var planted = Planted.lift(level, pos, false);
+		helper.setBlock(POS.below(), ModBlocks.POT);
+		planted.place(level, pos);
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(ClimbingPlantBlock.SUPPORT), Support.NORTH, "support in the planter");
 		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		helper.assertBlockPresent(block, POS.above());
-		helper.assertTrue(!block.repot(level, pos, pot("white_pot")), "a climbing plant fits in a small pot");
+		planted = Planted.lift(level, pos, false);
+		helper.setBlock(POS.below(), pot("white_pot"));
+		helper.assertValueEqual(planted.obstacle(level, pos), "pot_too_small", "a climbing plant in a small pot");
 		helper.succeed();
 	}
 

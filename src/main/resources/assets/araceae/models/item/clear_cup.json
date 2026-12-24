@@ -1,5 +1,5 @@
 {
-	"parent": "araceae:block/clear_cup_0",
+	"parent": "araceae:block/clear_cup_empty",
 	"display": {
 		"gui": {
 			"rotation": [

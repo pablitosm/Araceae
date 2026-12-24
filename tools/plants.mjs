@@ -4,10 +4,12 @@ import { dirname } from 'node:path'
 import { book, care } from './book.mjs'
 import { bookArt } from './bookart.mjs'
 import { guide, notes } from './guide.mjs'
+import { orchids } from './orchids.mjs'
+import { fills, hollow, items as pottingItems, pottingArt, table, texts as pottingTexts } from './potting.mjs'
 import { homes, places, trader } from './wild.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
-import { houseplants, leafy, paradise } from './houseplants.mjs'
+import { houseplants, leafy, orchidBloom, paradise } from './houseplants.mjs'
 import { vanilla } from './vanilla.mjs'
 import { bloom, looks, piece, sprites as aroids, withLook } from './sprites.mjs'
 
@@ -93,8 +95,9 @@ const plants = {
 	crassula_ovata: { en: 'Jade Plant', group: 'succulent', habit: 'rosette' },
 	echeveria_elegans: { en: 'Echeveria', group: 'succulent', habit: 'rosette' },
 	haworthiopsis_attenuata: { en: 'Zebra Haworthia', group: 'succulent', habit: 'rosette' },
-	phalaenopsis_amabilis: { en: 'Moth Orchid', group: 'flower', habit: 'rosette' },
+	phalaenopsis_amabilis: { en: 'Moth Orchid', group: 'orchid', habit: 'rosette' },
 	streptocarpus_ionanthus: { en: 'African Violet', group: 'flower', habit: 'rosette' },
+	...Object.fromEntries(Object.entries(orchids).map(([name, { en }]) => [name, { en, group: 'orchid', habit: 'rosette' }])),
 }
 const es = {
 	monstera_deliciosa: 'Costilla de Adán (Monstera deliciosa)', epipremnum_aureum: 'Poto (Epipremnum aureum)',
@@ -150,6 +153,7 @@ const es = {
 	haworthiopsis_attenuata: 'Haworthia cebra',
 	phalaenopsis_amabilis: 'Orquídea',
 	streptocarpus_ionanthus: 'Violeta africana',
+	...Object.fromEntries(Object.entries(orchids).map(([name, { es }]) => [name, es])),
 }
 
 // --- Texturas
@@ -175,12 +179,17 @@ for (const [kind, [spathe, spadix, unripe, ripe, shape = 'flower']] of Object.en
 	texture(`block/${kind}_flower`, vanilla(bloom(shape, { a, b, y }), { petals: true }))
 	texture(`block/${kind}_pollinated`, vanilla(bloom('fruit', berry(unripe)), { petals: true })); texture(`block/${kind}_fruit`, vanilla(bloom('fruit', berry(ripe)), { petals: true }))
 }
+// Las orquideas llevan cada una su vara, que sale de la tierra.
+const sprays = Object.keys(plants).filter(name => plants[name].group === 'orchid')
+for (const name of sprays) { plants[name].bloom = name; for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/${name}/${state}`, vanilla(orchidBloom(name, state), { petals: true })) }
 for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/paradise_${state}`, vanilla(paradise(state), { petals: true }))
 const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
 texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwwwcm', '...kcwwrwgcm', '...kcwrwwgcm', '...kcwwkwwcm', '...kcccccccm', '....mmmmmmm', '......ks', '......ks', '......ks', '......ks', '......ks', '.......k'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', w: '#efe6cc', r: '#b8332c', g: '#5c9a3a', s: '#b9bcc0' }))
+texture('gui/potting_table', pottingArt)
+for (const [name, image] of Object.entries(pottingItems)) texture(`item/${name}`, image)
 // El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
 texture('gui/plant_book', bookArt)
 mkdirSync(`${ROOT}assets/${ID}/textures/gui/photo`, { recursive: true })
@@ -208,10 +217,14 @@ asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle:
 // En una trepadora agarrada sale del tallo, que va pegado al soporte.
 asset('models/block/held_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 1, 3.6], [16, 17, 3.6], ['north', 'south']), { ...sheet([8, 1, 0.6], [8, 17, 11.6], []), faces: { east: { uv: [16, 0, 5, 16], texture: '#bloom' }, west: { uv: [5, 0, 16, 16], texture: '#bloom' } } }] })
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/held_${kind}_${state}`, { parent: own('block/held_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
+for (const [prefix, y] of [['', 0], ['low_', -SINK]]) {
+	asset(`models/block/${prefix}spray`, { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, y, 8], [16, y + 16, 8], ['north', 'south']), sheet([8, y, 0], [8, y + 16, 16], ['east', 'west'])] })
+	for (const name of sprays) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/${prefix}${name}_${state}`, { parent: own(`block/${prefix}spray`), textures: { bloom: own(`block/${name}/${state}`) } })
+}
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${kind}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 
 /** El dibujo sano con los colores de vanilla. En estas, lo blanco son flores. */
-const PETALS = ['spathiphyllum_wallisii', 'anthurium_andraeanum', 'phalaenopsis_amabilis', 'streptocarpus_ionanthus']
+const PETALS = ['spathiphyllum_wallisii', 'anthurium_andraeanum', 'phalaenopsis_amabilis', 'streptocarpus_ionanthus', ...Object.keys(orchids)]
 const colored = (name, image, light) => vanilla(image, { petals: PETALS.includes(name), light })
 const opaque = (image, x, y) => image.data[(y * image.width + x) * 4 + 3] > 0
 /** Lo que ocupa el dibujo: [x0, y0, x1, y1], o nada si esta vacio. */
@@ -316,14 +329,21 @@ function loot(name, p) {
 const cube = (from, to, tex, top = tex) => ({ from, to, faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { texture: f === 'up' ? top : tex }])) })
 asset('models/block/moss_pole', { textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('models/block/planter', { parent: 'minecraft:block/block', textures: { pot: 'minecraft:block/terracotta', soil: 'minecraft:block/rooted_dirt', particle: '#pot' }, elements: [cube([2, 0, 2], [14, 12, 14], '#pot'), cube([1, 12, 1], [15, 15.9, 15], '#pot'), cube([2, 15, 2], [14, 16, 14], '#soil')] })
+/** Lo de dentro de una maceta, un pelo por encima de la tierra que lleva dibujada; PLAIN deja ver esa. */
+for (const [name, image] of [['empty', hollow], ...Object.entries(fills)]) {
+	texture(`block/pot/fill_${name}`, image)
+	for (const [size, from, to, y] of [['small', 4, 12, 9.02], ['tall', 4, 12, 16.02], ['large', 2, 14, 16.02]]) asset(`models/block/fill_${size}_${name}`, { textures: { fill: own(`block/pot/fill_${name}`), particle: '#fill' }, elements: [{ from: [from, y, from], to: [to, y, to], faces: { up: { uv: [from, from, to, to], texture: '#fill' } } }] })
+}
+const filled = (name, size) => asset(`blockstates/${name}`, { multipart: [{ apply: { model: own(`block/${name}`) } }, ...['empty', ...Object.keys(fills)].map(fill => ({ when: { fill }, apply: { model: own(`block/fill_${size}_${fill}`) } }))] })
 for (const name of ['moss_pole', 'planter']) {
-	asset(`blockstates/${name}`, { variants: { '': { model: own(`block/${name}`) } } })
+	if (name === 'planter') filled(name, 'large')
+	else asset(`blockstates/${name}`, { variants: { '': { model: own(`block/${name}`) } } })
 	data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own(name))] }] })
 }
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
 const tank = new Image(16, 16), tankWater = new Image(16, 16)
@@ -358,29 +378,54 @@ for (const [name, pot] of Object.entries(pots)) {
 	texture(`block/pot/${name}_side`, pot.side); texture(`block/pot/${name}_top`, pot.top)
 	asset(`models/block/${name}`, { parent: 'minecraft:block/block', textures: { side: own(`block/pot/${name}_side`), top: own(`block/pot/${name}_top`), particle: '#side', ...(pot.wood && { wood: pot.wood }) }, elements: pot.elements })
 	asset(`models/item/${name}`, { parent: own(`block/${name}`), ...(!pot.wood && { display: shown }) })
-	asset(`blockstates/${name}`, { variants: { '': { model: own(`block/${name}`) } } }); itself(name)
+	filled(name, pot.wood ? 'tall' : 'small'); itself(name)
 }
 texture('block/pot/clear_cup', cup.plastic)
+for (const [fill, image] of Object.entries(fills)) [0, 1, 2, 3].forEach(i => {
+	const rooted = cup.rooted(i, image); texture(`block/pot/roots_${fill}_${i}`, rooted)
+	asset(`models/block/clear_cup_${fill}_${i}`, { parent: own('block/clear_cup_0'), textures: { roots: own(`block/pot/roots_${fill}_${i}`) } })
+})
+asset('models/block/clear_cup_empty', { parent: 'minecraft:block/block', textures: { plastic: own('block/pot/clear_cup'), particle: '#plastic' }, elements: cup.elements.slice(1) })
 cup.roots.forEach((image, i) => { texture(`block/pot/roots_${i}`, image); asset(`models/block/clear_cup_${i}`, { parent: 'minecraft:block/block', textures: { roots: own(`block/pot/roots_${i}`), plastic: own('block/pot/clear_cup'), particle: '#roots' }, elements: cup.elements }) })
-asset('models/item/clear_cup', { parent: own('block/clear_cup_0'), display: shown })
-asset('blockstates/clear_cup', { variants: Object.fromEntries(cup.roots.map((_, i) => [`roots=${i}`, { model: own(`block/clear_cup_${i}`) }])) }); itself('clear_cup')
+asset('models/item/clear_cup', { parent: own('block/clear_cup_empty'), display: shown })
+asset('blockstates/clear_cup', { variants: Object.fromEntries(['plain', 'empty', ...Object.keys(fills)].flatMap(fill => cup.roots.map((_, i) => [`fill=${fill},roots=${i}`, { model: own(`block/clear_cup_${fill === 'plain' ? i : fill === 'empty' ? 'empty' : `${fill}_${i}`}`) }]))) }); itself('clear_cup')
 const allPots = ['clear_cup', ...Object.keys(pots)]
+
+// La mesa, el saquito de sustrato y la planta que se lleva en la mano: la maceta debajo y la planta encima.
+asset('models/block/potting_table', table)
+asset('blockstates/potting_table', { variants: Object.fromEntries(Object.entries(TURNS).map(([side, y]) => [`facing=${side}`, turned(own('block/potting_table'), y)])) })
+asset('models/item/potting_table', { parent: own('block/potting_table'), display: { gui: { rotation: [30, 225, 0], translation: [0, -1, 0], scale: [0.55, 0.55, 0.55] } } })
+itself('potting_table')
+asset('models/item/substrate', { parent: 'minecraft:item/generated', textures: { layer0: own('item/substrate_bag'), layer1: own('item/substrate_fill') } })
+asset('items/substrate', { model: { type: 'minecraft:model', model: own('item/substrate'), tints: [{ type: 'minecraft:constant', value: -1 }, { type: 'minecraft:custom_model_data', index: 0, default: 0x523828 }] } })
+/** En la mano las dos piezas llevan la misma escala, para que encajen. */
+const hand = (lift, scale) => ({ firstperson_righthand: { rotation: [0, 25, 0], translation: [0, 1 + lift, 0], scale: [scale, scale, scale] }, thirdperson_righthand: { rotation: [0, 0, 0], translation: [0, 3 + lift, 1], scale: [scale, scale, scale] } })
+const low = { ...hand(0, 0.4), gui: { rotation: [30, 225, 0], translation: [0, -2.5, 0], scale: [0.62, 0.62, 0.62] }, ground: { translation: [0, 1, 0], scale: [0.35, 0.35, 0.35] }, fixed: { translation: [0, -2, 0], scale: [0.6, 0.6, 0.6] } }
+const high = { ...hand(4.5, 0.55), gui: { translation: [0, 3, 0], scale: [0.8, 0.8, 0.8] }, ground: { translation: [0, 5, 0], scale: [0.4, 0.4, 0.4] }, fixed: { translation: [0, 4, 0], scale: [0.7, 0.7, 0.7] } }
+for (const name of ['planter', ...allPots]) asset(`models/item/held/${name}`, { parent: own(`block/${name === 'clear_cup' ? 'clear_cup_1' : name}`), display: low })
+asset('models/item/held/roots', { parent: 'minecraft:item/generated', textures: { layer0: own('item/roots') }, display: { firstperson_righthand: { rotation: [0, 25, 0], translation: [0, 4.5, 0], scale: [0.55, 0.55, 0.55] }, thirdperson_righthand: { translation: [0, 7.5, 1], scale: [0.55, 0.55, 0.55] } } })
+for (const [name, p] of Object.entries(plants)) asset(`models/item/held/${name}`, { parent: own(`item/${name}${p.unstable ? '_1' : ''}`), display: high })
+const picked = (index, names, fallback) => ({ type: 'minecraft:select', property: 'minecraft:custom_model_data', index, cases: names.map(name => ({ when: name, model: { type: 'minecraft:model', model: own(`item/held/${name}`) } })), fallback: { type: 'minecraft:model', model: own(`item/held/${fallback}`) } })
+asset('items/planted', { model: { type: 'minecraft:composite', models: [picked(0, ['planter', ...allPots], 'roots'), picked(1, Object.keys(plants), 'monstera_deliciosa')] } })
 
 function recipe(name, unlock, json) {
 	data(`recipe/${name}`, json)
 	data(`advancement/recipes/${name}`, { parent: 'minecraft:recipes/root', criteria: { has_ingredient: { trigger: 'minecraft:inventory_changed', conditions: { items: [{ items: unlock }] } }, has_the_recipe: { trigger: 'minecraft:recipe_unlocked', conditions: { recipes: own(name) } } }, requirements: [['has_the_recipe', 'has_ingredient']], rewards: { recipes: [own(name)] } })
 }
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
-recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', ' B '], key: { B: 'minecraft:brick', D: 'minecraft:dirt' }, result: { id: own('planter') } })
+recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['B B', 'BBB'], key: { B: 'minecraft:brick' }, result: { id: own('planter') } })
 recipe('plant_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['C', 'R', 'S'], key: { C: 'minecraft:copper_ingot', R: 'minecraft:redstone', S: 'minecraft:stick' }, result: { id: own('plant_meter') } })
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
 const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
-recipe('clear_cup', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['GDG', ' G '], key: { G: 'minecraft:glass_pane', D: 'minecraft:dirt' }, result: { id: own('clear_cup'), count: 4 } })
-shapeless('terracotta_pot', ['minecraft:flower_pot', 'minecraft:dirt'])
+recipe('clear_cup', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['G G', ' G '], key: { G: 'minecraft:glass_pane' }, result: { id: own('clear_cup'), count: 4 } })
+shapeless('terracotta_pot', ['minecraft:flower_pot'])
 for (const [name, pot] of Object.entries(pots)) if (pot.dye) shapeless(name, ['#araceae:dyeable_pots', `minecraft:${pot.dye}_dye`])
 shapeless('face_pot', [own('white_pot'), 'minecraft:ink_sac']); shapeless('leaf_pot', [own('white_pot'), 'minecraft:vine']); shapeless('tile_pot', [own('white_pot'), 'minecraft:lapis_lazuli'])
-recipe('basket_pot', 'minecraft:bamboo', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', 'BBB'], key: { B: 'minecraft:bamboo', D: 'minecraft:dirt' }, result: { id: own('basket_pot') } })
+recipe('basket_pot', 'minecraft:bamboo', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['B B', 'BBB'], key: { B: 'minecraft:bamboo' }, result: { id: own('basket_pot') } })
 recipe('stand_pot', own('white_pot'), { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' P ', 'S S'], key: { P: own('white_pot'), S: 'minecraft:stick' }, result: { id: own('stand_pot') } })
+recipe('potting_table', 'minecraft:flower_pot', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' F ', 'PPP', 'S S'], key: { F: 'minecraft:flower_pot', P: '#minecraft:planks', S: 'minecraft:stick' }, result: { id: own('potting_table') } })
+recipe('bark', '#minecraft:logs', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['#minecraft:logs'], result: { id: own('bark'), count: 4 } })
+recipe('perlite', 'minecraft:gravel', { type: 'minecraft:smelting', category: 'misc', cookingtime: 200, experience: 0.1, ingredient: 'minecraft:gravel', result: { id: own('perlite') } })
 // Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
 recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
 recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
@@ -408,6 +453,8 @@ for (const [kind, { uses, plants: sold }] of Object.entries(trader)) {
 }
 for (const name of Object.keys(plants)) if (!homes[name]) throw new Error('No se sabe donde sale ' + name)
 tag('worldgen/biome/humid', ['#minecraft:is_jungle', '#minecraft:is_river', '#minecraft:is_beach', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:lush_caves', 'minecraft:mushroom_fields'])
+for (const [kind, values] of Object.entries({ soil: ['#minecraft:dirt'], bark: [own('bark')], moss: ['#minecraft:moss_blocks', 'minecraft:moss_carpet', 'minecraft:pale_moss_carpet', 'minecraft:vine'], perlite: [own('perlite')], charcoal: ['minecraft:charcoal'], sand: ['#minecraft:sand'] })) tag(`item/mix/${kind}`, values)
+write('data/minecraft/tags/block/mineable/axe.json', { values: [own('potting_table')] })
 tag('item/cuttings', Object.keys(plants).map(own))
 tag('item/dyeable_pots', ['terracotta_pot', ...Object.keys(pots).filter(name => pots[name].dye)].map(own))
 for (const name of ['lectern_books', 'bookshelf_books']) write(`data/minecraft/tags/item/${name}.json`, { values: [own('guide')] })
@@ -428,6 +475,7 @@ asset('font/guide', { providers: [
 
 // --- Textos
 const texts = {
+	...pottingTexts,
 	'itemGroup.araceae': ['Araceae', 'Araceae'],
 	'block.araceae.moss_pole': ['Moss Pole', 'Tutor de musgo'], 'block.araceae.planter': ['Planter', 'Maceta grande'],
 	'item.araceae.pollen': ['Pollen', 'Polen'], 'item.araceae.pollen.of': ['Pollen: %s', 'Polen: %s'], 'item.araceae.seeds': ['Seeds', 'Semillas'], 'item.araceae.seeds.of': ['Seeds: %s', 'Semillas: %s'],

@@ -1,16 +1,76 @@
 {
 	"variants": {
-		"roots=0": {
+		"fill=plain,roots=0": {
 			"model": "araceae:block/clear_cup_0"
 		},
-		"roots=1": {
+		"fill=plain,roots=1": {
 			"model": "araceae:block/clear_cup_1"
 		},
-		"roots=2": {
+		"fill=plain,roots=2": {
 			"model": "araceae:block/clear_cup_2"
 		},
-		"roots=3": {
+		"fill=plain,roots=3": {
 			"model": "araceae:block/clear_cup_3"
+		},
+		"fill=empty,roots=0": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=1": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=2": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=empty,roots=3": {
+			"model": "araceae:block/clear_cup_empty"
+		},
+		"fill=soil,roots=0": {
+			"model": "araceae:block/clear_cup_soil_0"
+		},
+		"fill=soil,roots=1": {
+			"model": "araceae:block/clear_cup_soil_1"
+		},
+		"fill=soil,roots=2": {
+			"model": "araceae:block/clear_cup_soil_2"
+		},
+		"fill=soil,roots=3": {
+			"model": "araceae:block/clear_cup_soil_3"
+		},
+		"fill=bark,roots=0": {
+			"model": "araceae:block/clear_cup_bark_0"
+		},
+		"fill=bark,roots=1": {
+			"model": "araceae:block/clear_cup_bark_1"
+		},
+		"fill=bark,roots=2": {
+			"model": "araceae:block/clear_cup_bark_2"
+		},
+		"fill=bark,roots=3": {
+			"model": "araceae:block/clear_cup_bark_3"
+		},
+		"fill=moss,roots=0": {
+			"model": "araceae:block/clear_cup_moss_0"
+		},
+		"fill=moss,roots=1": {
+			"model": "araceae:block/clear_cup_moss_1"
+		},
+		"fill=moss,roots=2": {
+			"model": "araceae:block/clear_cup_moss_2"
+		},
+		"fill=moss,roots=3": {
+			"model": "araceae:block/clear_cup_moss_3"
+		},
+		"fill=grit,roots=0": {
+			"model": "araceae:block/clear_cup_grit_0"
+		},
+		"fill=grit,roots=1": {
+			"model": "araceae:block/clear_cup_grit_1"
+		},
+		"fill=grit,roots=2": {
+			"model": "araceae:block/clear_cup_grit_2"
+		},
+		"fill=grit,roots=3": {
+			"model": "araceae:block/clear_cup_grit_3"
 		}
 	}
 }

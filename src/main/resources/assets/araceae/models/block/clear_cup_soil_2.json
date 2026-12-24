@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/clear_cup_0",
+	"textures": {
+		"roots": "araceae:block/pot/roots_soil_2"
+	}
+}

@@ -1,0 +1,237 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"fabric:type": "araceae:leaves",
+				"plant": "araceae:cattleya_labiata",
+				"variegated": false,
+				"flat": false,
+				"free": [
+					[
+						[
+							16,
+							7,
+							12,
+							11,
+							16
+						],
+						[
+							16,
+							7,
+							12,
+							11,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							11,
+							12,
+							16
+						],
+						[
+							16,
+							7,
+							12,
+							12,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							10,
+							13,
+							16
+						],
+						[
+							16,
+							7,
+							10,
+							13,
+							16
+						],
+						[
+							16,
+							7,
+							9,
+							10,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							10,
+							14,
+							16
+						],
+						[
+							16,
+							7,
+							10,
+							14,
+							16
+						],
+						[
+							16,
+							7,
+							8,
+							11,
+							16
+						],
+						[
+							16,
+							7,
+							8,
+							12,
+							16
+						]
+					]
+				]
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/cattleya_labiata_flower"
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_cattleya_labiata_flower"
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/cattleya_labiata_pollinated"
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_cattleya_labiata_pollinated"
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/cattleya_labiata_fruit"
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/cattleya_labiata_fruit",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_cattleya_labiata_fruit"
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_cattleya_labiata_fruit",
+					"y": 270
+				}
+			]
+		}
+	]
+}

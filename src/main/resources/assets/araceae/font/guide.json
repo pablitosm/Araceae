@@ -632,6 +632,78 @@
 		},
 		{
 			"type": "bitmap",
+			"file": "araceae:block/phalaenopsis_schilleriana/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/cattleya_labiata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/vanda_coerulea/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dendrobium_nobile/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/oncidium_sphacelatum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/cymbidium_lowianum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/paphiopedilum_insigne/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/ludisia_discolor/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
 			"file": "araceae:block/monstera_deliciosa/free_3.png",
 			"height": 32,
 			"ascent": 7,

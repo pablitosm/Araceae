@@ -19,5 +19,6 @@ public final class AraceaeClient implements ClientModInitializer {
 		GuideItem.opener = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
 		AlbumItem.opener = () -> Minecraft.getInstance().gui.setScreen(new AlbumScreen(Album.of(Minecraft.getInstance().player)));
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.METER, MeterScreen::new);
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.POTTING, PottingScreen::new);
 	}
 }

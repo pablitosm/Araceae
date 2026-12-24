@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/spray",
+	"textures": {
+		"bloom": "araceae:block/cymbidium_lowianum/fruit"
+	}
+}

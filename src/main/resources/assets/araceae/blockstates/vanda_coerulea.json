@@ -1,0 +1,237 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"fabric:type": "araceae:leaves",
+				"plant": "araceae:vanda_coerulea",
+				"variegated": false,
+				"flat": false,
+				"free": [
+					[
+						[
+							16,
+							7,
+							10,
+							12,
+							16
+						],
+						[
+							16,
+							7,
+							10,
+							12,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							8,
+							14,
+							16
+						],
+						[
+							16,
+							7,
+							8,
+							14,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							8,
+							15,
+							16
+						],
+						[
+							16,
+							7,
+							8,
+							15,
+							16
+						],
+						[
+							16,
+							7,
+							7,
+							11,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							8,
+							16,
+							16
+						],
+						[
+							16,
+							7,
+							8,
+							16,
+							16
+						],
+						[
+							16,
+							7,
+							6,
+							12,
+							16
+						],
+						[
+							16,
+							7,
+							6,
+							12,
+							16
+						]
+					]
+				]
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/vanda_coerulea_flower"
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_vanda_coerulea_flower"
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/vanda_coerulea_pollinated"
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_vanda_coerulea_pollinated"
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/vanda_coerulea_fruit"
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/vanda_coerulea_fruit",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_vanda_coerulea_fruit"
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_vanda_coerulea_fruit",
+					"y": 270
+				}
+			]
+		}
+	]
+}

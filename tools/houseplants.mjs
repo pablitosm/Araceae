@@ -98,6 +98,16 @@ Object.assign(leaves, {
 	violetLeaf: ['.hll.', 'hhlmm', 'hlsmd', 'llsmd', '.lmd.', '..k..'],
 	spathe: ['..h..', '.hlm.', 'hhlmd', 'hllmd', '.lmd.'],
 	flamingo: ['.hl.l.', 'hhllmd', 'hlgmmd', '.lgmd.', '..md..'],
+	cattleya: ['.hh.hh.', 'hlhhhlh', 'hllkllh', '.hkwkh.', '..kkk..', '..mkm..'],
+	vandaTiny: ['.h.', 'hl.', '.lh', 'hl.', '.s.'],
+	vanda: ['.hhh.', 'hhlhh', '.lkl.', 'hhkhh', 'hl.lh'],
+	pod: ['.h.', 'hlm', 'hlm', 'lmd', '.k.'],
+	jewel: ['..lhl..', '.vlvlv.', 'lvlvlvl', 'mvlvlvm', 'mvlvlvm', '.vmvmv.', '..mvm..', '...k...'],
+	jewelSmall: ['.lvl.', 'lvlvl', 'mvlvm', '.mvm.', '..k..'],
+	nobile: ['.hhh.', 'hhlhh', '.lkl.', 'hh.hh'],
+	dancer: ['.d.', 'dkd', 'hlh', 'lll'],
+	cymbidium: ['.h.h.', 'hhhhh', '.hwh.', 'hwkwh', '..k..'],
+	slipper: ['..hhh..', '.hhwhh.', '.hlwlh.', 'mllmllm', 'm.mhm.m', '..mmd..', '..ddk..'],
 	orchid: ['.hh.hh.', 'hhl.lhh', 'hllwllh', '.mmwmm.', '..mdm..'],
 	violet: ['.hl.', 'hlwm', 'lwmd', '.md.'],
 })
@@ -264,12 +274,50 @@ const antlers = { free: [
 const moth = () => stages(age => {
 	const image = canvas(age)
 	each([[[4, 12], [11, 12]], [[2, 11], [13, 10]], [[1, 11], [14, 11], [4, 9]], [[0, 11], [15, 11], [3, 9], [12, 9]]][age], ([x, y]) => blade(image, rootOf(image), [x, y], { t: orchidLeaf, width: 3, sag: 1 }))
-	// La vara es la ultima pieza.
-	if (age < 2 || piece.only !== null && piece.only !== age + 1) return image
-	const at = curve([7, 14], [age === 2 ? 11 : 13, 4], 5); for (let i = 0; i <= 40; i++) put(image, ...at(i / 40), orchid.s)
-	for (const [x, y] of age === 2 ? [[7, 1]] : [[9, 4], [1, 2], [5, 0]]) stamp(image, 'orchid', x, y, orchid)
+	if (age > 1 && piece.only === null) spray(image, spikes.phalaenopsis_amabilis, age)
 	return image
 })
+/** La vara de una orquidea con sus flores o sus frutos. En el icono sale siempre; en el juego, solo cuando florece. */
+function spray(image, { to, spots, flower, petals, stem, sag = 4 }, age = 3, state = 'flower') {
+	const at = curve([7, 15], to[age - 2], sag)
+	for (let i = 0; i <= 40; i++) put(image, ...at(i / 40), stem)
+	for (const [x, y] of spots[age - 2]) state === 'flower' ? stamp(image, flower, x, y, petals) : stamp(image, 'pod', x + 1, y, pods[state])
+	return image
+}
+export const orchidBloom = (name, state) => spray(new Image(16, 16), spikes[name], 3, state)
+/** Las demas orquideas: hojas en cintas, o cañas. */
+const orchidOf = (t, tips, { width = 2, sag = 2, name, cane }) => () => stages(age => {
+	const image = canvas(age)
+	each(tips[age], ([x, y]) => { if (cane) line(image, rootOf(image), [x, y], cane); blade(image, cane ? [x, y + 3] : rootOf(image), [x, y], { t, width, sag }); if (cane) for (let k = 1; k < 3; k++) { put(image, x + k, y + 2 * k, t.l); put(image, x - k, y + 2 * k + 1, t.m) } })
+	if (age > 1 && piece.only === null) spray(image, spikes[name], age)
+	return image
+})
+const fan4 = [[[4, 11], [11, 11]], [[2, 9], [13, 9]], [[1, 9], [14, 8], [5, 7]], [[0, 9], [15, 8], [4, 6], [11, 6]]]
+/** Las mismas hojas, mas bajas, para que asomen las flores. */
+const lower = (tips, by) => tips.map(list => list.map(([x, y]) => [x, Math.min(13, y + by)]))
+const grassy = [[[5, 9], [10, 9]], [[3, 6], [12, 6]], [[1, 6], [13, 5], [5, 3]], [[0, 7], [15, 7], [4, 2], [11, 2]]]
+const silverLeaf = tones('#c4d6c4', '#5f8a68', '#9ab8a0', '#3f6a50', '#5c3a4c', '#7a5a68')
+const schilleriana = tones('#fbe0ee', '#f2b4d2', '#e59abf', '#cc78a4', '#9a4f78', '#7a5a68', { w: '#fff3b0' })
+const ruffled = tones('#f9d4f0', '#e79ad8', '#d678c4', '#b4509e', '#7d2f6c', '#6d8a4a', { w: '#f7c93a' })
+const vandaBlue = tones('#b9bcfb', '#9ea2f2', '#8488e4', '#6a6cd0', '#3d3a8c', '#6d8a4a', { w: '#f3efff' })
+const nobile = tones('#fbe3f3', '#f4bfe0', '#e693cb', '#c46aa8', '#6b1f4e', '#8a8a4a', { w: '#fff0c0' })
+const dancer = tones('#fff27a', '#fbd92e', '#e6b820', '#a8701e', '#7a4a1c', '#7a8f4a', { w: '#fff8b8' })
+const lowianum = tones('#d2e07c', '#bcd070', '#9ab850', '#76943c', '#b0302a', '#6d8a4a', { w: '#f7efc8' })
+const slipper = tones('#fbfbe8', '#c8d47a', '#b98a48', '#8f5f30', '#64401f', '#5c4a38', { w: '#6b3a2a' })
+const jewel = tones('#5a3540', '#48293a', '#3b202e', '#2b1720', '#1d0f16', '#8a4a50', { v: '#84454a' })
+const pods = { pollinated: tones('#b4cc7a', '#8aa860', '#6f9048', '#567238', '#3f5528', '#6d8a4a'), fruit: tones('#cfa866', '#a8834a', '#8a683a', '#6b4e2b', '#4a351d', '#7a5a34') }
+/** Las varas de cada una, de joven y de adulta: donde acaban y donde van las flores. */
+const spikes = {
+	phalaenopsis_amabilis: { flower: 'orchid', petals: orchid, stem: orchid.s, sag: 5, to: [[11, 4], [13, 4]], spots: [[[7, 1]], [[9, 4], [1, 2], [5, 0]]] },
+	phalaenopsis_schilleriana: { flower: 'orchid', petals: schilleriana, stem: '#7a4a58', to: [[12, 4], [14, 5]], spots: [[[8, 2]], [[9, 5], [5, 0], [0, 3]]] },
+	cattleya_labiata: { flower: 'cattleya', petals: ruffled, stem: '#6d8a4a', to: [[8, 4], [9, 4]], spots: [[[5, 0]], [[2, 4], [7, 0]]] },
+	vanda_coerulea: { flower: 'vanda', petals: vandaBlue, stem: '#6d8a4a', to: [[12, 3], [13, 3]], spots: [[[9, 1]], [[11, 1], [6, 0], [8, 6]]] },
+	dendrobium_nobile: { flower: 'nobile', petals: nobile, stem: '#a8a85a', sag: 1, to: [[11, 3], [12, 1]], spots: [[[8, 3]], [[10, 0], [5, 3], [9, 6]]] },
+	oncidium_sphacelatum: { flower: 'dancer', petals: dancer, stem: '#7a8f4a', to: [[13, 2], [15, 2]], spots: [[[11, 1], [9, 4]], [[13, 0], [9, 0], [13, 5], [6, 3], [9, 6], [2, 5]]] },
+	cymbidium_lowianum: { flower: 'cymbidium', petals: lowianum, stem: '#6d8a4a', to: [[12, 4], [14, 6]], spots: [[[9, 2]], [[11, 4], [5, 1], [6, 7]]] },
+	paphiopedilum_insigne: { flower: 'slipper', petals: slipper, stem: '#7a4a48', to: [[8, 5], [8, 4]], spots: [[[5, 1]], [[5, 0]]] },
+	ludisia_discolor: { flower: 'vandaTiny', petals: spathe, stem: '#8a4a50', sag: 1, to: [[9, 2], [9, 1]], spots: [[[8, 0]], [[8, 0], [6, 3], [9, 5]]] },
+}
 const jadeTree = () => stages(age => {
 	const image = canvas(age), tips = [[[5, 11], [9, 10]], [[4, 9], [10, 8], [7, 6]], [[3, 8], [11, 7], [7, 3], [5, 11]], [[2, 8], [12, 7], [4, 3], [10, 2], [7, 6], [7, 0]]][age]
 	if (!loose()) { line(image, [7, 15], [7, 12], jade.s); line(image, [8, 15], [8, 12], '#6f583c') }
@@ -380,6 +428,14 @@ export const houseplants = {
 	echeveria_elegans: () => ({ free: rosette }),
 	haworthiopsis_attenuata: () => ({ free: spiky }),
 	phalaenopsis_amabilis: moth,
+	phalaenopsis_schilleriana: orchidOf(silverLeaf, [[[4, 12], [11, 12]], [[2, 11], [13, 10]], [[1, 11], [14, 11], [4, 9]], [[0, 11], [15, 11], [3, 9], [12, 9]]], { width: 3, sag: 1, name: 'phalaenopsis_schilleriana' }),
+	cattleya_labiata: orchidOf(orchidLeaf, lower([[[5, 10], [10, 10]], [[4, 7], [11, 8]], [[3, 6], [12, 6], [8, 5]], [[2, 6], [13, 6], [5, 4], [11, 4]]], 4), { width: 3, sag: 0, name: 'cattleya_labiata' }),
+	vanda_coerulea: orchidOf(palm, fan4, { width: 2, sag: 2, name: 'vanda_coerulea' }),
+	dendrobium_nobile: orchidOf(orchidLeaf, lower([[[6, 9], [9, 10]], [[4, 6], [11, 7]], [[3, 4], [12, 5], [8, 2]], [[2, 3], [13, 4], [6, 1], [10, 0]]], 6), { width: 2, sag: 0, cane: '#a8a85a', name: 'dendrobium_nobile' }),
+	oncidium_sphacelatum: orchidOf(kentia, lower(grassy, 5), { name: 'oncidium_sphacelatum' }),
+	cymbidium_lowianum: orchidOf(palm, lower(grassy, 5), { name: 'cymbidium_lowianum' }),
+	paphiopedilum_insigne: orchidOf(orchidLeaf, fan4.map(tips => tips.map(([x, y]) => [x, y + 2])), { width: 2.6, sag: 1, name: 'paphiopedilum_insigne' }),
+	ludisia_discolor: () => clump(jewel, 'jewelSmall', 'jewel', loose() || piece.only !== null ? undefined : [, , [['vandaTiny', 8, 0, spathe]], [['vandaTiny', 8, 0, spathe], ['vandaTiny', 5, 2, spathe]]]),
 	streptocarpus_ionanthus: () => clump(violetLeaf, 'small', 'violetLeaf', [, , [['violet', 6, 3, violet]], [['violet', 4, 3, violet], ['violet', 8, 2, violet], ['violet', 7, 6, violet]]]),
 }
 

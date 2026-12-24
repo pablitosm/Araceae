@@ -1,0 +1,34 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:paphiopedilum_insigne"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "araceae:paphiopedilum_insigne",
+				"state": {
+					"age": "3"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:paphiopedilum_insigne",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
+}

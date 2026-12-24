@@ -22,6 +22,15 @@ export const guide = {
 	album: ['Your album', 'Tu álbum'], 'album.text': [
 		'Use the album on a plant of yours, adult and healthy, to keep its photo. There are %s.\n\nIf you lose it, make another: the photos stay.\n\nBook, paper and a cutting.',
 		'Usa el álbum en una planta tuya, adulta y sana, y guarda su foto. Hay %s.\n\nSi lo pierdes, haz otro: las fotos siguen.\n\nLibro, papel y esqueje.'],
+	substrate: ['Substrate', 'Sustratos'], 'substrate.text': [
+		'First the pot, then the substrate, then the plant.\n\nMix it at a potting table: 5 scoops, then stir. Each plant wants its own.\n\nSoil packs down over time and the roots choke: renew it when the meter says so.',
+		'Primero la maceta, luego el sustrato y luego la planta.\n\nSe mezcla en la mesa de sustratos: 5 paladas y remover. Cada planta pide el suyo.\n\nCon el tiempo se apelmaza y ahoga las raíces: renuévalo.'],
+	moving: ['Moving a plant', 'Mover plantas'], 'moving.text': [
+		'Crouch with empty hands and click it: you take it with its pot.\n\nTo repot, lift it out with a shovel and put it in the new pot, already filled.\n\nIt keeps its leaves, its water and its pests.',
+		'Agáchate con las manos vacías y púlsala: te la llevas con la maceta.\n\nPara trasplantar, sácala con una pala y ponla en la maceta nueva, ya llena.\n\nConserva hojas, agua y plagas.'],
+	orchids: ['Orchids', 'Orquídeas'], 'orchids.text': [
+		'Most live on trees. In soil their roots rot: give them bark.\n\nMore than %s water drowns them.\n\nLet the water fall below %s or they will not bloom again. A drip tank never lets it.',
+		'Casi todas viven en árboles. En tierra se pudren: dales corteza.\n\nCon más de %s de agua se ahogan.\n\nDeja que baje de %s o no vuelven a dar flor. Con depósito nunca baja.'],
 	problems: ['Problems', 'Problemas'], 'problems.text': [
 		'The next pages show what each problem looks like and how to fix it.\n\nLeaf spot and pests spread to plants within 3 blocks: keep sick ones apart.\n\nA treatment protects for about a day.',
 		'En las páginas siguientes: cómo se ve cada problema y su remedio.\n\nHongos y plagas pasan a las plantas a 3 bloques: aparta las enfermas.\n\nTratarla la protege un día, más o menos.'],
@@ -33,16 +42,16 @@ export const guide = {
 	thrips: ['Thrips', 'Trips'], 'thrips.text': ['Pale speckles.\n\nWhy: bad luck. They can turn up on any plant.\nFix: soap.', 'Punteado pálido.\n\nCausa: mala suerte. Le puede tocar a cualquiera.\nRemedio: jabón.'],
 	mealybugs: ['Mealybugs', 'Cochinilla'], 'mealybugs.text': ['White fluff.\n\nWhy: the plant is weak.\nFix: soap, and find out what weakened it.', 'Borra blanca.\n\nCausa: planta débil.\nRemedio: jabón, y mira qué la debilitó.'],
 	tools: ['Tools', 'Utensilios'], 'tools.text': [
-		'Watering can: 2 copper ingots and a bucket.\n\nPlanter: 3 bricks and dirt.\n\nMoss pole: 2 moss blocks and a stick.\n\nShears and a brush are useful too.',
-		'Regadera: 2 lingotes de cobre y un cubo.\n\nMaceta grande: 3 ladrillos y tierra.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
+		'Watering can: 2 copper ingots and a bucket.\n\nPlanter: 5 bricks.\n\nMoss pole: 2 moss blocks and a stick.\n\nShears and a brush are useful too.',
+		'Regadera: 2 lingotes de cobre y un cubo.\n\nMaceta grande: 5 ladrillos.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
 	remedies: ['Remedies', 'Remedios'], 'remedies.text': [
 		'Soap: glass bottle, charcoal and wheat seeds.\n\nFungicide: glass bottle, copper nugget and bone meal.', 'Jabón: frasco, carbón vegetal y semillas de trigo.\n\nFungicida: frasco, pepita de cobre y polvo de hueso.'],
 	pots: ['Pots', 'Macetas'], 'pots.text': [
-		'Cuttings root twice as fast in a clear cup, and you can see the roots. Adults do not fit.\n\nTo repot, use the new pot on the plant.\n\nIn small pots they do not climb or spread.',
-		'En un vasito arraigan el doble de rápido y se ven las raíces. Adultas no caben.\n\nPara trasplantar, usa la maceta nueva en la planta.\n\nEn las pequeñas ni trepan ni se extienden.'],
+		'Cuttings root twice as fast in a clear cup, and you can see the roots. Adults do not fit.\n\nPots start empty: fill them with substrate.\n\nIn small pots they do not climb or spread.',
+		'En un vasito arraigan el doble de rápido y se ven las raíces. Adultas no caben.\n\nLas macetas vienen vacías: llénalas de sustrato.\n\nEn las pequeñas ni trepan ni se extienden.'],
 	pot_recipes: ['Making pots', 'Hacer macetas'], 'pot_recipes.text': [
-		'Cup: 3 glass panes and dirt.\nTerracotta: flower pot and dirt. Dye it any colour.\nBasket: 5 bamboo and dirt.\n\nWhite pot plus...\nface: ink sac\nleaf: vine\ntile: lapis lazuli\nstand: 2 sticks',
-		'Vasito: 3 paneles de cristal y tierra.\nBarro: maceta y tierra. Se tiñe.\nCesta: 5 bambúes y tierra.\n\nMaceta blanca y...\ncarita: saco de tinta\nhoja: enredadera\nazulejo: lapislázuli\npatas: 2 palos'],
+		'Cup: 3 glass panes.\nTerracotta: a flower pot. Dye it any colour.\nBasket: 5 bamboo.\n\nWhite pot plus...\nface: ink sac\nleaf: vine\ntile: lapis lazuli\nstand: 2 sticks',
+		'Vasito: 3 paneles de cristal.\nBarro: una maceta. Se tiñe.\nCesta: 5 bambúes.\n\nMaceta blanca y...\ncarita: saco de tinta\nhoja: enredadera\nazulejo: lapislázuli\npatas: 2 palos'],
 	growing: ['Growing', 'Crecer'], 'growing.text': [
 		'Climbers go up trunks, walls and moss poles, up to %s blocks. Water any part: they share roots.\n\nCreepers spread on their own.\n\nBig ones without support need two free blocks.',
 		'Las trepadoras suben por troncos, paredes y tutores, hasta %s bloques. Riega cualquier tramo: comparten raíz.\n\nLas rastreras se extienden solas.\n\nLas grandes, sueltas, piden dos bloques libres.'],
@@ -61,6 +70,9 @@ export const guide = {
 	'start.tip': ['The wandering trader brings cuttings, now and then a rare one.', 'El vendedor ambulante a veces trae esquejes.'],
 	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
 	'drip.tip': ['It only waters. Pests and leaf spot are still up to you.', 'Solo riega. De las plagas y los hongos te encargas tú.'],
+	'substrate.tip': ['For perlite, smelt gravel. For bark, craft a log.', 'Perlita: funde grava. Corteza: de un tronco.'],
+	'moving.tip': ['Too dark or too sunny? Carry it somewhere better.', '¿Poca luz o mucho sol? Llévatela a otro sitio.'],
+	'orchids.tip': ['Cattleya, Vanda and Dendrobium want the most light.', 'Cattleya, Vanda y Dendrobium son las que más luz piden.'],
 	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],
 	'light.tip': ['A lamp next to it does the job in a dark room.', 'En un cuarto oscuro, basta una lámpara al lado.'],
 	'place.tip': ['Put a water block nearby: a small pond looks nice.', 'Pon agua cerca: un estanque queda bonito.'],
@@ -72,7 +84,7 @@ export const guide = {
 	'hybrids.tip': ['This is Splendid. It does not exist in the wild.', 'Esta es la Splendid. No existe en la naturaleza.'],
 	'variegation.tip': ['The white part makes no food. Give it more light.', 'Lo blanco no la alimenta. Dale más luz.'],
 	'habit.climber': ['Climber', 'Trepadora'], 'habit.shingle': ['Flat climber', 'Trepadora pegada'], 'habit.creeper': ['Creeper', 'Rastrera'], 'habit.rosette': ['Clump', 'Mata'], 'habit.upright': ['Upright', 'Erguida'],
-	'group.monstera': ['Monstera', 'Monstera'], 'group.philodendron': ['Philodendron', 'Philodendron'], 'group.anthurium': ['Anthurium', 'Anthurium'], 'group.alocasia': ['Alocasia', 'Alocasia'], 'group.epipremnum': ['Pothos', 'Potos'], 'group.aroid': ['Other aroids', 'Otras aráceas'], 'group.palm': ['Palms', 'Palmeras'], 'group.fern': ['Ferns', 'Helechos'], 'group.dracaena': ['Tough ones', 'Las duras'], 'group.tree': ['Small trees', 'Arbolitos'], 'group.leafy': ['Patterned leaves', 'Hojas con dibujo'], 'group.trailing': ['Trailing', 'Colgantes'], 'group.succulent': ['Succulents', 'Suculentas'], 'group.flower': ['Flowers', 'De flor'], tall: [', 2 blocks', ', 2 bloques'],
+	'group.monstera': ['Monstera', 'Monstera'], 'group.philodendron': ['Philodendron', 'Philodendron'], 'group.anthurium': ['Anthurium', 'Anthurium'], 'group.alocasia': ['Alocasia', 'Alocasia'], 'group.epipremnum': ['Pothos', 'Potos'], 'group.aroid': ['Other aroids', 'Otras aráceas'], 'group.palm': ['Palms', 'Palmeras'], 'group.fern': ['Ferns', 'Helechos'], 'group.dracaena': ['Tough ones', 'Las duras'], 'group.tree': ['Small trees', 'Arbolitos'], 'group.leafy': ['Patterned leaves', 'Hojas con dibujo'], 'group.trailing': ['Trailing', 'Colgantes'], 'group.succulent': ['Succulents', 'Suculentas'], 'group.orchid': ['Orchids', 'Orquídeas'], 'group.flower': ['Flowers', 'De flor'], tall: [', 2 blocks', ', 2 bloques'],
 	'water.1': ['Water: every 4 days', 'Riego: cada 4 días'], 'water.2': ['Water: every 2 days', 'Riego: cada 2 días'], 'water.3': ['Water: daily', 'Riego: a diario'],
 	'sun.yes': ['Light %s+, likes sun', 'Luz %s+, aguanta sol'], 'sun.no': ['Light %s+, no sun', 'Luz %s+, sin sol'],
 }
@@ -81,7 +93,9 @@ for (const id of ['thirst', 'root_rot', 'sunburn', 'leaf_spot', 'spider_mites', 
 	const parts = guide[id + '.text'].map(text => /^(.*)\n\n(?:Why|Causa): (.*)\n(?:Fix|Remedio): (.*)$/s.exec(text).slice(1).map(part => part[0].toUpperCase() + part.slice(1)))
 	;['looks', 'why', 'fix'].forEach((name, i) => { guide[`${id}.${name}`] = parts.map(part => part[i]) })
 }
+import { orchids } from './orchids.mjs'
 export const notes = {
+	...Object.fromEntries(Object.entries(orchids).map(([name, { note }]) => [name, note])),
 	monstera_deliciosa: ['The classic: big split leaves. Good to start with.', 'La clásica: hojas enormes y cortadas. Buena para empezar.'],
 	monstera_deliciosa_albo: ['White halves. Very rare in the wild.', 'Mitades blancas. Rarísima en la selva.'],
 	monstera_deliciosa_aurea: ['Yellow patches. Very rare in the wild.', 'Manchas amarillas. Rarísima en la selva.'],

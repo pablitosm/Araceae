@@ -16,6 +16,10 @@
 		{
 			"plant": "asplenium_nidus",
 			"weight": 4
+		},
+		{
+			"plant": "phalaenopsis_schilleriana",
+			"weight": 3
 		}
 	]
 }

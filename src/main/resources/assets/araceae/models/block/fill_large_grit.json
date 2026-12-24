@@ -1,0 +1,31 @@
+{
+	"textures": {
+		"fill": "araceae:block/pot/fill_grit",
+		"particle": "#fill"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				16.02,
+				2
+			],
+			"to": [
+				14,
+				16.02,
+				14
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#fill"
+				}
+			}
+		}
+	]
+}

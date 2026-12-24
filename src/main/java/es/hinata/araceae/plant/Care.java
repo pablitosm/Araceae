@@ -23,15 +23,50 @@ public final class Care {
 	private static final int SHIELD = 20;
 
 	/** Lo que le llega de fuera. */
-	public record Site(Health health, boolean rain, boolean day, boolean drains) {
+	public record Site(Health health, boolean rain, boolean day, boolean drains, Soil.Fit soil) {
+		public Site(Health health, boolean rain, boolean day, boolean drains) {
+			this(health, rain, day, drains, Soil.Fit.GOOD);
+		}
 	}
 
+	/** Hasta donde llega el vigor con las raices ahogadas: amarillea y no crece, pero no se muere solo de eso. */
+	private static final int STIFLED = 55;
+	/** Con menos agua que esta, una orquidea nota la sequia y se prepara para florecer. */
+	public static final int REST = 35;
+
+	/** Sin aire, las raices se pudren aunque no este encharcada. */
+	private static final int ROTS = 60;
+
+	private final int soggy;
+	private boolean rested;
 	private boolean tended;
 	private int water = 50;
 	private int vigor = 80;
 	private int shield;
 	private boolean burnt;
 	private Ailment ailment = Ailment.NONE;
+
+	public Care() {
+		this(Variety.MONSTERA_DELICIOSA);
+	}
+
+	public Care(Variety variety) {
+		this.soggy = variety.soggy();
+	}
+
+	/** El agua con la que se encharca. */
+	public int soggy() {
+		return this.soggy;
+	}
+
+	/** Cierto si ha pasado algo de sed desde la ultima flor. */
+	public boolean rested() {
+		return this.rested;
+	}
+
+	public void bloomed() {
+		this.rested = false;
+	}
 
 	public boolean tended() {
 		return this.tended;
@@ -66,11 +101,15 @@ public final class Care {
 			this.ailment = this.fallIll(site, random);
 		}
 		int harm = this.ailment.harm();
-		harm += this.water == 0 ? 10 : this.water < DRY ? 5 : this.water > SOGGY ? 2 : 0;
+		harm += this.water == 0 ? 10 : this.water < DRY ? 5 : this.water > this.soggy ? 2 : 0;
 		// Lo blanco y lo rosa no tienen con que defenderse del sol.
 		harm += burning ? variety.species() == variety ? 5 : 9 : 0;
 		harm += site.health() == Health.DARK ? 4 : site.health() == Health.COLD ? 10 : 0;
+		int before = this.vigor;
 		this.vigor = Math.clamp(harm > 0 ? this.vigor - harm : this.vigor + (site.health() == Health.GOOD ? 6 : 3), 0, MAX_VIGOR);
+		if (site.soil().stifles() && harm == 0) {
+			this.vigor = before > STIFLED ? before - 1 : Math.min(STIFLED, this.vigor);
+		}
 		this.burnt = burning || this.burnt && this.vigor < UNSCARRED;
 		if (this.vigor > 0) {
 			return true;
@@ -81,18 +120,22 @@ public final class Care {
 
 	private void drink(Site site, Variety variety, boolean burning) {
 		if (site.rain()) {
-			this.water = Math.max(this.water, Math.min(RAIN_LIMIT, this.water + 15));
+			this.water = Math.max(this.water, Math.min(Math.min(RAIN_LIMIT, this.soggy), this.water + 15));
 			return;
 		}
-		int used = variety.thirst() + (site.health() == Health.DRY || burning ? 1 : 0);
+		int used = variety.thirst() + (site.health() == Health.DRY || burning ? 1 : 0) + (site.soil() == Soil.Fit.DRY ? 2 : 0);
 		// La maceta suelta lo que sobra; la tierra tarda.
-		this.water = Math.max(0, this.water - (this.water > SOGGY && site.drains() ? used + 12 : used));
+		this.water = Math.max(0, this.water - (this.water > this.soggy && site.drains() && !site.soil().stifles() ? used + 12 : used));
+		this.rested |= this.water < REST;
 	}
 
 	private Ailment fallIll(Site site, RandomSource random) {
 		float luck = random.nextFloat();
-		if (this.water > SOGGY) {
+		if (this.water > this.soggy) {
 			return luck < 0.12F ? Ailment.ROOT_ROT : Ailment.NONE;
+		}
+		if (site.soil().stifles() && this.water > ROTS) {
+			return luck < 0.02F ? Ailment.ROOT_ROT : Ailment.NONE;
 		}
 		if (luck < 0.002F) {
 			return Ailment.THRIPS;
@@ -144,7 +187,7 @@ public final class Care {
 
 	/** Cierto si le quedan fuerzas para crecer y florecer. */
 	public boolean thrives() {
-		return this.ailment == Ailment.NONE && this.water >= DRY && this.water <= SOGGY && this.vigor >= WEAK;
+		return this.ailment == Ailment.NONE && this.water >= DRY && this.water <= this.soggy && this.vigor >= WEAK;
 	}
 
 	public Look look() {
@@ -156,7 +199,7 @@ public final class Care {
 
 	/** Lo mas urgente de la propia planta, o null si solo depende del sitio. */
 	public @Nullable Condition problem() {
-		return this.ailment != Ailment.NONE ? Condition.valueOf(this.ailment.name()) : this.water > SOGGY ? Condition.SOGGY : this.water < DRY ? Condition.THIRSTY : null;
+		return this.ailment != Ailment.NONE ? Condition.valueOf(this.ailment.name()) : this.water > this.soggy ? Condition.SOGGY : this.water < DRY ? Condition.THIRSTY : null;
 	}
 
 	public void save(ValueOutput output) {
@@ -167,6 +210,7 @@ public final class Care {
 		output.putInt("water", this.water);
 		output.putInt("vigor", this.vigor);
 		output.putInt("shield", this.shield);
+		output.putBoolean("rested", this.rested);
 		output.putBoolean("burnt", this.burnt);
 		output.store("ailment", Ailment.CODEC, this.ailment);
 	}
@@ -176,6 +220,7 @@ public final class Care {
 		this.water = input.getIntOr("water", 50);
 		this.vigor = input.getIntOr("vigor", 80);
 		this.shield = input.getIntOr("shield", 0);
+		this.rested = input.getBooleanOr("rested", false);
 		this.burnt = input.getBooleanOr("burnt", false);
 		this.ailment = input.read("ailment", Ailment.CODEC).orElse(Ailment.NONE);
 	}

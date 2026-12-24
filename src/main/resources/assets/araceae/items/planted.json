@@ -1,0 +1,743 @@
+{
+	"model": {
+		"type": "minecraft:composite",
+		"models": [
+			{
+				"type": "minecraft:select",
+				"property": "minecraft:custom_model_data",
+				"index": 0,
+				"cases": [
+					{
+						"when": "planter",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/planter"
+						}
+					},
+					{
+						"when": "clear_cup",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/clear_cup"
+						}
+					},
+					{
+						"when": "terracotta_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/terracotta_pot"
+						}
+					},
+					{
+						"when": "white_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/white_pot"
+						}
+					},
+					{
+						"when": "orange_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/orange_pot"
+						}
+					},
+					{
+						"when": "magenta_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/magenta_pot"
+						}
+					},
+					{
+						"when": "light_blue_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/light_blue_pot"
+						}
+					},
+					{
+						"when": "yellow_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/yellow_pot"
+						}
+					},
+					{
+						"when": "lime_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/lime_pot"
+						}
+					},
+					{
+						"when": "pink_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/pink_pot"
+						}
+					},
+					{
+						"when": "gray_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/gray_pot"
+						}
+					},
+					{
+						"when": "light_gray_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/light_gray_pot"
+						}
+					},
+					{
+						"when": "cyan_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/cyan_pot"
+						}
+					},
+					{
+						"when": "purple_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/purple_pot"
+						}
+					},
+					{
+						"when": "blue_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/blue_pot"
+						}
+					},
+					{
+						"when": "brown_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/brown_pot"
+						}
+					},
+					{
+						"when": "green_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/green_pot"
+						}
+					},
+					{
+						"when": "red_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/red_pot"
+						}
+					},
+					{
+						"when": "black_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/black_pot"
+						}
+					},
+					{
+						"when": "face_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/face_pot"
+						}
+					},
+					{
+						"when": "leaf_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/leaf_pot"
+						}
+					},
+					{
+						"when": "tile_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/tile_pot"
+						}
+					},
+					{
+						"when": "basket_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/basket_pot"
+						}
+					},
+					{
+						"when": "stand_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/stand_pot"
+						}
+					}
+				],
+				"fallback": {
+					"type": "minecraft:model",
+					"model": "araceae:item/held/roots"
+				}
+			},
+			{
+				"type": "minecraft:select",
+				"property": "minecraft:custom_model_data",
+				"index": 1,
+				"cases": [
+					{
+						"when": "monstera_deliciosa",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_deliciosa"
+						}
+					},
+					{
+						"when": "monstera_deliciosa_albo",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_deliciosa_albo"
+						}
+					},
+					{
+						"when": "monstera_deliciosa_aurea",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_deliciosa_aurea"
+						}
+					},
+					{
+						"when": "monstera_deliciosa_thai",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_deliciosa_thai"
+						}
+					},
+					{
+						"when": "monstera_adansonii",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_adansonii"
+						}
+					},
+					{
+						"when": "monstera_obliqua",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_obliqua"
+						}
+					},
+					{
+						"when": "monstera_dubia",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/monstera_dubia"
+						}
+					},
+					{
+						"when": "philodendron_erubescens",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_erubescens"
+						}
+					},
+					{
+						"when": "philodendron_pink_princess",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_pink_princess"
+						}
+					},
+					{
+						"when": "philodendron_gloriosum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_gloriosum"
+						}
+					},
+					{
+						"when": "philodendron_melanochrysum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_melanochrysum"
+						}
+					},
+					{
+						"when": "philodendron_verrucosum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_verrucosum"
+						}
+					},
+					{
+						"when": "philodendron_glorious",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_glorious"
+						}
+					},
+					{
+						"when": "philodendron_splendid",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_splendid"
+						}
+					},
+					{
+						"when": "anthurium_clarinervium",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/anthurium_clarinervium"
+						}
+					},
+					{
+						"when": "anthurium_warocqueanum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/anthurium_warocqueanum"
+						}
+					},
+					{
+						"when": "alocasia_reginula",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/alocasia_reginula"
+						}
+					},
+					{
+						"when": "epipremnum_aureum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/epipremnum_aureum"
+						}
+					},
+					{
+						"when": "epipremnum_marble_queen",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/epipremnum_marble_queen"
+						}
+					},
+					{
+						"when": "epipremnum_neon",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/epipremnum_neon"
+						}
+					},
+					{
+						"when": "epipremnum_pinnatum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/epipremnum_pinnatum"
+						}
+					},
+					{
+						"when": "scindapsus_pictus",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/scindapsus_pictus"
+						}
+					},
+					{
+						"when": "syngonium_podophyllum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/syngonium_podophyllum"
+						}
+					},
+					{
+						"when": "philodendron_hederaceum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_hederaceum"
+						}
+					},
+					{
+						"when": "philodendron_brasil",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/philodendron_brasil"
+						}
+					},
+					{
+						"when": "zamioculcas_zamiifolia",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/zamioculcas_zamiifolia"
+						}
+					},
+					{
+						"when": "spathiphyllum_wallisii",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/spathiphyllum_wallisii"
+						}
+					},
+					{
+						"when": "aglaonema_commutatum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/aglaonema_commutatum"
+						}
+					},
+					{
+						"when": "dieffenbachia_seguine",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dieffenbachia_seguine"
+						}
+					},
+					{
+						"when": "caladium_bicolor",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/caladium_bicolor"
+						}
+					},
+					{
+						"when": "anthurium_andraeanum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/anthurium_andraeanum"
+						}
+					},
+					{
+						"when": "chamaedorea_elegans",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/chamaedorea_elegans"
+						}
+					},
+					{
+						"when": "howea_forsteriana",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/howea_forsteriana"
+						}
+					},
+					{
+						"when": "dypsis_lutescens",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dypsis_lutescens"
+						}
+					},
+					{
+						"when": "rhapis_excelsa",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/rhapis_excelsa"
+						}
+					},
+					{
+						"when": "phoenix_roebelenii",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/phoenix_roebelenii"
+						}
+					},
+					{
+						"when": "nephrolepis_exaltata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/nephrolepis_exaltata"
+						}
+					},
+					{
+						"when": "adiantum_raddianum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/adiantum_raddianum"
+						}
+					},
+					{
+						"when": "asplenium_nidus",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/asplenium_nidus"
+						}
+					},
+					{
+						"when": "platycerium_bifurcatum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/platycerium_bifurcatum"
+						}
+					},
+					{
+						"when": "phlebodium_aureum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/phlebodium_aureum"
+						}
+					},
+					{
+						"when": "asparagus_setaceus",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/asparagus_setaceus"
+						}
+					},
+					{
+						"when": "dracaena_trifasciata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dracaena_trifasciata"
+						}
+					},
+					{
+						"when": "dracaena_laurentii",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dracaena_laurentii"
+						}
+					},
+					{
+						"when": "dracaena_fragrans",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dracaena_fragrans"
+						}
+					},
+					{
+						"when": "dracaena_reflexa",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dracaena_reflexa"
+						}
+					},
+					{
+						"when": "dracaena_marginata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dracaena_marginata"
+						}
+					},
+					{
+						"when": "chlorophytum_comosum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/chlorophytum_comosum"
+						}
+					},
+					{
+						"when": "ficus_elastica",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/ficus_elastica"
+						}
+					},
+					{
+						"when": "ficus_tineke",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/ficus_tineke"
+						}
+					},
+					{
+						"when": "ficus_lyrata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/ficus_lyrata"
+						}
+					},
+					{
+						"when": "ficus_benjamina",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/ficus_benjamina"
+						}
+					},
+					{
+						"when": "strelitzia_reginae",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/strelitzia_reginae"
+						}
+					},
+					{
+						"when": "pachira_aquatica",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/pachira_aquatica"
+						}
+					},
+					{
+						"when": "heptapleurum_arboricola",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/heptapleurum_arboricola"
+						}
+					},
+					{
+						"when": "goeppertia_orbifolia",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/goeppertia_orbifolia"
+						}
+					},
+					{
+						"when": "goeppertia_insignis",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/goeppertia_insignis"
+						}
+					},
+					{
+						"when": "maranta_leuconeura",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/maranta_leuconeura"
+						}
+					},
+					{
+						"when": "begonia_maculata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/begonia_maculata"
+						}
+					},
+					{
+						"when": "pilea_peperomioides",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/pilea_peperomioides"
+						}
+					},
+					{
+						"when": "peperomia_argyreia",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/peperomia_argyreia"
+						}
+					},
+					{
+						"when": "tradescantia_zebrina",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/tradescantia_zebrina"
+						}
+					},
+					{
+						"when": "hoya_carnosa",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/hoya_carnosa"
+						}
+					},
+					{
+						"when": "hedera_helix",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/hedera_helix"
+						}
+					},
+					{
+						"when": "aloe_vera",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/aloe_vera"
+						}
+					},
+					{
+						"when": "crassula_ovata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/crassula_ovata"
+						}
+					},
+					{
+						"when": "echeveria_elegans",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/echeveria_elegans"
+						}
+					},
+					{
+						"when": "haworthiopsis_attenuata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/haworthiopsis_attenuata"
+						}
+					},
+					{
+						"when": "phalaenopsis_amabilis",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/phalaenopsis_amabilis"
+						}
+					},
+					{
+						"when": "streptocarpus_ionanthus",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/streptocarpus_ionanthus"
+						}
+					},
+					{
+						"when": "phalaenopsis_schilleriana",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/phalaenopsis_schilleriana"
+						}
+					},
+					{
+						"when": "cattleya_labiata",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/cattleya_labiata"
+						}
+					},
+					{
+						"when": "vanda_coerulea",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/vanda_coerulea"
+						}
+					},
+					{
+						"when": "dendrobium_nobile",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/dendrobium_nobile"
+						}
+					},
+					{
+						"when": "oncidium_sphacelatum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/oncidium_sphacelatum"
+						}
+					},
+					{
+						"when": "cymbidium_lowianum",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/cymbidium_lowianum"
+						}
+					},
+					{
+						"when": "paphiopedilum_insigne",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/paphiopedilum_insigne"
+						}
+					},
+					{
+						"when": "ludisia_discolor",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/ludisia_discolor"
+						}
+					}
+				],
+				"fallback": {
+					"type": "minecraft:model",
+					"model": "araceae:item/held/monstera_deliciosa"
+				}
+			}
+		]
+	}
+}

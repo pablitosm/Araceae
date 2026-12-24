@@ -379,16 +379,20 @@ public final class GardenTests {
 						var before = helper.getBlockState(POS);
 						int[] leaves = plant(variety).leaves(before, level, pos);
 						player.getInventory().clearContent();
-						var stack = new ItemStack(to);
-						click(helper, player, stack, POS);
+						click(helper, player, new ItemStack(Items.IRON_SHOVEL), POS);
+						var stack = player.getInventory().getNonEquipmentItems().stream().filter(s -> s.is(ModItems.PLANTED)).findFirst().orElseThrow().copy();
+						helper.setBlock(POS.below(), to);
+						click(helper, player, stack, POS.below());
 						String name = variety + " aged " + age + " from " + from + " to " + to;
 						boolean fits = age <= to.maxAge();
-						helper.assertBlockPresent(fits ? to : from, POS.below());
-						helper.assertValueEqual(stack.getCount(), fits ? 0 : 1, "pots left: " + name);
-						helper.assertValueEqual(player.getInventory().countItem(from.asItem()), fits ? 1 : 0, "old pot: " + name);
+						helper.assertValueEqual(stack.getCount(), fits ? 0 : 1, "plants left: " + name);
+						if (!fits) {
+							helper.assertBlockPresent(Blocks.AIR, POS);
+							continue;
+						}
 						var now = helper.getBlockState(POS);
 						helper.assertValueEqual(now.getValue(PlantBlock.AGE), age, "age: " + name);
-						helper.assertValueEqual(now.getValue(PlantBlock.SUNK), (fits ? to : from).small(), "sunk: " + name);
+						helper.assertValueEqual(now.getValue(PlantBlock.SUNK), to.small(), "sunk: " + name);
 						helper.assertValueEqual(entity(helper, POS).care().water(), water, "water: " + name);
 						helper.assertTrue(Arrays.equals(leaves, plant(variety).leaves(now, level, pos)), "leaves: " + name);
 					}

@@ -1,6 +1,7 @@
 package es.hinata.araceae.plant;
 
 import es.hinata.araceae.item.Album;
+import es.hinata.araceae.item.PlantedItem;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
@@ -19,6 +20,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -173,7 +175,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 				this.age(plant, health, level, pos, random);
 				state = level.getBlockState(pos);
 			}
-			if (!plant.care().thrives() || !state.is(this)) {
+			if (!plant.care().thrives() || !state.is(this) || this.fit(level, base).stifles()) {
 				return;
 			}
 		}
@@ -182,10 +184,19 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 	}
 
+	/** Como le va el sustrato de su maceta. En el suelo, y en las macetas de antes, bien. */
+	public Soil.Fit fit(BlockGetter level, BlockPos base) {
+		var state = level.getBlockState(base);
+		return state.is(this) && level.getBlockEntity(base.below()) instanceof PotBlockEntity pot ? pot.fit(this.variety, state.getValue(AGE)) : Soil.Fit.GOOD;
+	}
+
 	/** Pasa el tiempo para una planta cultivada: bebe, enferma, contagia y, si no puede mas, se va secando. */
 	private void age(PlantBlockEntity plant, Health health, ServerLevel level, BlockPos pos, RandomSource random) {
 		Care care = plant.care();
-		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), level.getBlockState(pos.below()).getBlock() instanceof PotBlock);
+		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), level.getBlockState(pos.below()).getBlock() instanceof PotBlock, this.fit(level, pos));
+		if (level.getBlockEntity(pos.below()) instanceof PotBlockEntity pot) {
+			pot.age();
+		}
 		boolean alive = care.step(site, this.variety, random);
 		if (alive && care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {
 			care.water(WATERING);
@@ -233,7 +244,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	}
 
 	/** El tramo mas alto de la planta que nace en esa base. */
-	private BlockPos top(BlockGetter level, BlockPos base) {
+	BlockPos top(BlockGetter level, BlockPos base) {
 		BlockPos top = base;
 		while (level.getBlockState(top.above()).is(this) && this.base(level, top.above()).equals(base)) {
 			top = top.above();
@@ -280,9 +291,22 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 		} else if (random.nextFloat() * this.slowness(state, level, pos) < this.leavesToCome(state)) {
 			this.grow(state, level, pos, random);
-		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0) {
+		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0 && this.isRested(level, pos)) {
 			this.change(state.setValue(BLOOM, Bloom.FLOWER), level, pos);
 		}
+	}
+
+	/** Una orquidea cultivada no vuelve a florecer hasta que la dejan secarse un poco. Al decir que si, empieza a contar otra vez. */
+	private boolean isRested(ServerLevel level, BlockPos pos) {
+		if (this.variety.group() != Variety.Group.ORCHID || !(level.getBlockEntity(pos) instanceof PlantBlockEntity plant) || !plant.care().tended()) {
+			return true;
+		}
+		boolean rested = plant.care().rested();
+		if (rested) {
+			plant.care().bloomed();
+			plant.setChanged();
+		}
+		return rested;
 	}
 
 	/** Las hojas que separan esta edad de la siguiente: salen mas seguidas para que hacerse adulta cueste lo mismo que antes. */
@@ -374,6 +398,9 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	/** Las palmeras y las suculentas viven tambien en la arena. */
 	@Override
 	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+		if (state.getValueOrElse(PotBlock.FILL, PotBlock.Fill.PLAIN) == PotBlock.Fill.EMPTY) {
+			return false;
+		}
 		return super.mayPlaceOn(state, level, pos) || state.is(BlockTags.SAND) && (this.variety.group() == Variety.Group.PALM || this.variety.group() == Variety.Group.SUCCULENT);
 	}
 
@@ -402,13 +429,20 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (Block.byItem(stack.getItem()) instanceof PotBlock pot && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock old && old != pot) {
+		if (PotBlock.isPot(stack) && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
+			tell(player, Component.translatable("message.araceae.how_to_repot"));
+			return InteractionResult.SUCCESS;
+		}
+		if (stack.is(ModItems.SUBSTRATE) && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
+			return level.getBlockState(this.base(level, pos).below()).useItemOn(stack, level, player, hand, hit.withPosition(this.base(level, pos).below()));
+		}
+		if (stack.is(ItemTags.SHOVELS)) {
 			if (level instanceof ServerLevel serverLevel) {
-				if (!this.repot(serverLevel, pos, pot)) {
-					tell(player, Component.translatable("message.araceae.pot_too_small"));
-				} else if (!player.hasInfiniteMaterials()) {
-					stack.shrink(1);
-					player.getInventory().placeItemBackInInventory(new ItemStack(old), Prediction.SERVER_ONLY);
+				if (this.isTended(level, pos)) {
+					stack.hurtAndBreak(1, player, hand);
+					player.getInventory().placeItemBackInInventory(PlantedItem.of(Planted.lift(serverLevel, this.base(level, pos), false)), Prediction.SERVER_ONLY);
+				} else {
+					tell(player, Component.translatable("message.araceae.wild_stays"));
 				}
 			}
 			return InteractionResult.SUCCESS;
@@ -464,8 +498,19 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return super.useItemOn(stack, state, level, pos, player, hand, hit);
 	}
 
+	private boolean isTended(BlockGetter level, BlockPos pos) {
+		return level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant && plant.care().tended();
+	}
+
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		// Agachado y con las manos vacias se levanta con maceta y todo.
+		if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty() && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
+			if (level instanceof ServerLevel serverLevel) {
+				player.setItemInHand(InteractionHand.MAIN_HAND, PlantedItem.of(Planted.lift(serverLevel, this.base(level, pos), true)));
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (state.getValue(BLOOM) == Bloom.FRUIT) {
 			if (level instanceof ServerLevel serverLevel) {
 				this.harvest(state, serverLevel, pos);
@@ -503,18 +548,6 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		level.sendParticles(complete ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, complete ? 80 : 12, 0.4, 0.4, 0.4, 0.3);
 		play(level, pos, complete ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value() : SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT);
 		return complete ? Component.translatable("message.araceae.album.complete", total) : Component.translatable("message.araceae.album.added", this.variety.displayName(), photos.size() + 1, total);
-	}
-
-	/** Cambia la maceta sin tocar la planta. Falso si no cabe en la nueva. */
-	public boolean repot(ServerLevel level, BlockPos pos, PotBlock pot) {
-		BlockPos base = this.base(level, pos);
-		boolean climbing = level.getBlockState(base.above()).is(this) && this.base(level, base.above()).equals(base);
-		if (level.getBlockState(base).getValue(AGE) > pot.maxAge() || climbing && pot.small()) {
-			return false;
-		}
-		level.setBlock(base.below(), Block.updateFromNeighbourShapes(pot.defaultBlockState(), level, base.below()), Block.UPDATE_ALL);
-		play(level, base, SoundEvents.CROP_PLANTED.value());
-		return true;
 	}
 
 	/** Regar una silvestre es hacerse cargo de ella. */
@@ -559,6 +592,10 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 		if (!this.hasChlorophyll(state)) {
 			return Condition.ALBINO;
+		}
+		Soil.Fit fit = care == null ? Soil.Fit.GOOD : this.fit(level, this.base(level, pos));
+		if (fit != Soil.Fit.GOOD) {
+			return Condition.valueOf("SOIL_" + fit.name());
 		}
 		Condition place = Condition.valueOf(Health.of(level, pos, this.variety).name());
 		return place == Condition.GOOD && care != null && !care.thrives() ? Condition.WEAK : place;

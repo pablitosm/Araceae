@@ -16,6 +16,10 @@
 		{
 			"plant": "streptocarpus_ionanthus",
 			"weight": 3
+		},
+		{
+			"plant": "ludisia_discolor",
+			"weight": 3
 		}
 	]
 }

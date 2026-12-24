@@ -1,0 +1,31 @@
+{
+	"textures": {
+		"fill": "araceae:block/pot/fill_soil",
+		"particle": "#fill"
+	},
+	"elements": [
+		{
+			"from": [
+				4,
+				16.02,
+				4
+			],
+			"to": [
+				12,
+				16.02,
+				12
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#fill"
+				}
+			}
+		}
+	]
+}

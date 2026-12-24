@@ -63,6 +63,8 @@ public final class LookTests implements FabricClientGameTest {
 				}
 				guide(context, server);
 				server.runCommand("clear @a");
+				potting(context, server);
+				server.runCommand("clear @a");
 				meter(context, server);
 				album(context, server);
 				cutting(context, server);
@@ -279,8 +281,8 @@ public final class LookTests implements FabricClientGameTest {
 		if (riego != 2 || plantas <= riego || antes != plantas - 1) {
 			throw new AssertionError("guide clicks opened %d, %d and %d".formatted(riego, plantas, antes));
 		}
-		for (String page : new String[] {"start", "watering", "drip", "album", "light", "place", "reading", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
-				"monstera_deliciosa_thai", "epipremnum_pinnatum", "ficus_lyrata", "hedera_helix"}) {
+		for (String page : new String[] {"start", "watering", "drip", "album", "light", "place", "reading", "substrate", "moving", "orchids", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
+				"monstera_deliciosa_thai", "epipremnum_pinnatum", "cattleya_labiata", "ficus_lyrata", "hedera_helix"}) {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(8);
 			context.takeScreenshot("guide_" + page);
@@ -479,6 +481,118 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("clear @a");
 	}
 
+	private static double[] onTable(ClientGameTestContext context, double x, double y) {
+		return context.computeOnClient(client -> {
+			var window = client.getWindow();
+			double scale = window.getGuiScale();
+			return new double[] {((window.getGuiScaledWidth() - 320) / 2 + x) * scale, ((window.getGuiScaledHeight() - 200) / 2 + y) * scale};
+		});
+	}
+
+	/** La mesa de sustratos con el raton de verdad: elegir receta, echar las paladas y remover en circulos. */
+	private static void potting(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("setblock 0 -60 2 araceae:potting_table[facing=north]");
+		server.runCommand("tp @a 0.5 -60 0.5 0 40");
+		for (String item : new String[] {"dirt 9", "araceae:bark 24", "moss_block 6", "araceae:perlite 11", "charcoal 5", "sand 8"}) {
+			server.runCommand("give @a " + item);
+		}
+		context.waitTicks(20);
+		context.takeScreenshot("table_block");
+		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(8));
+		int made = 0;
+		for (String language : new String[] {"en_us", "es_es"}) {
+			context.runOnClient(client -> {
+				client.getLanguageManager().setSelected(language);
+				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+				String wrong = es.hinata.araceae.client.PottingScreen.overflow(client.font);
+				if (!wrong.isEmpty()) {
+					throw new AssertionError("potting table in " + language + ": " + wrong);
+				}
+			});
+			context.getInput().pressKey(options -> options.keyUse);
+			context.waitForScreen(es.hinata.araceae.client.PottingScreen.class);
+			for (int soil = 0; soil < es.hinata.araceae.plant.Soil.values().length; soil++) {
+				double[] tab = onTable(context, 24 + soil * 16, 26);
+				context.getInput().setCursorPos(tab[0], tab[1]);
+				context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+				double[] away = onTable(context, 226, 195);
+				context.getInput().setCursorPos(away[0], away[1]);
+				context.waitTicks(3);
+				context.takeScreenshot("table_" + language + "_" + soil);
+			}
+			var recipe = language.equals("en_us") ? es.hinata.araceae.plant.Soil.AROID : es.hinata.araceae.plant.Soil.ORCHID;
+			double[] tab = onTable(context, 24 + recipe.ordinal() * 16, 26);
+			context.getInput().setCursorPos(tab[0], tab[1]);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			int added = 0;
+			for (var each : es.hinata.araceae.plant.Ingredient.values()) {
+				for (int i = 0; i < recipe.recipe().count(each); i++) {
+					double[] jar = onTable(context, 156 + each.ordinal() * 28, 30);
+					context.getInput().setCursorPos(jar[0], jar[1]);
+					context.waitTicks(2);
+					context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+					context.waitTicks(3);
+					if (++added == 3) {
+						context.takeScreenshot("table_" + language + "_adding");
+					}
+				}
+			}
+			double[] start = onTable(context, 226 + 36, 102);
+			context.getInput().setCursorPos(start[0], start[1]);
+			context.waitTicks(2);
+			context.takeScreenshot("table_" + language + "_full");
+			context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			for (int i = 1; i <= 36; i++) {
+				double[] at = onTable(context, 226 + Math.cos(i * 0.4) * 36, 102 + Math.sin(i * 0.4) * 19);
+				context.getInput().setCursorPos(at[0], at[1]);
+				context.waitTick();
+				if (i == 16) {
+					context.takeScreenshot("table_" + language + "_stirring");
+				}
+			}
+			context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(4);
+			context.takeScreenshot("table_" + language + "_done");
+			made += 4;
+			int bags = context.computeOnClient(client -> client.player.getInventory().countItem(es.hinata.araceae.registry.ModItems.SUBSTRATE));
+			if (bags != made) {
+				throw new AssertionError("bags after stirring in " + language + ": " + bags);
+			}
+			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+			context.waitForScreen(null);
+			context.waitTicks(5);
+		}
+		// Las macetas con cada sustrato, y lo que se lleva en la mano.
+		server.runCommand("setblock 0 -60 2 air");
+		String[] fills = {"plain", "empty", "soil", "bark", "moss", "grit"};
+		for (int i = 0; i < fills.length; i++) {
+			server.runCommand("setblock %d -60 3 araceae:white_pot[fill=%s]".formatted(3 - i, fills[i]));
+			server.runCommand("setblock %d -60 4 araceae:clear_cup[fill=%s,roots=3]".formatted(3 - i, fills[i]));
+			server.runCommand("setblock %d -60 5 araceae:planter[fill=%s]".formatted(3 - i, fills[i]));
+			server.runCommand("setblock %d -60 6 araceae:stand_pot[fill=%s]".formatted(3 - i, fills[i]));
+		}
+		server.runCommand("tp @a 0.5 -58.5 0.5 0 42");
+		context.waitTicks(20);
+		context.takeScreenshot("pots_filled");
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("clear @a");
+		String[] moved = {"cattleya_labiata terracotta_pot", "monstera_deliciosa planter", "ficus_lyrata stand_pot", "aloe_vera face_pot", "ludisia_discolor roots", "epipremnum_aureum clear_cup"};
+		for (String each : moved) {
+			String[] parts = each.split(" ");
+			server.runCommand("give @a araceae:planted[custom_model_data={strings:[\"%s\",\"%s\"]}]".formatted(parts[1], parts[0]));
+		}
+		server.runCommand("tp @a 0.5 -60 0.5 0 0");
+		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(0));
+		context.waitTicks(20);
+		context.takeScreenshot("planted_hand");
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitTicks(10);
+		context.takeScreenshot("planted_inventory");
+		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		context.waitForScreen(null);
+	}
+
 	private static void meter(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
 		server.runCommand("give @a araceae:plant_meter");
@@ -599,7 +713,41 @@ public final class LookTests implements FabricClientGameTest {
 		}
 		context.setScreen(() -> null);
 		server.runCommand("clear @a");
+		server.runCommand("gamemode survival @a");
+		for (String item : new String[] {"dirt 12", "araceae:bark 24", "moss_block 9", "araceae:perlite 16", "charcoal 7", "sand 10"}) {
+			server.runCommand("give @a " + item);
+		}
+		server.runCommand("setblock 0 -58 2 araceae:potting_table[facing=north]");
+		context.runOnClient(client -> {
+			client.player.getInventory().setSelectedSlot(8);
+			client.gui.toastManager().clear();
+		});
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(es.hinata.araceae.client.PottingScreen.class);
+		context.runOnClient(client -> ((es.hinata.araceae.client.PottingScreen) client.gui.screen()).choose(es.hinata.araceae.plant.Soil.AROID));
+		for (int button : new int[] {0, 1, 1, 3, 4}) {
+			context.runOnClient(client -> client.gameMode.handleInventoryButtonClick(client.player.containerMenu.containerId, button));
+			context.waitTicks(3);
+		}
+		double[] start = onTable(context, 226 + 36, 102);
+		context.getInput().setCursorPos(start[0], start[1]);
+		context.waitTicks(2);
+		context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		for (int i = 1; i <= 21; i++) {
+			double[] at = onTable(context, 226 + Math.cos(i * 0.4) * 36, 102 + Math.sin(i * 0.4) * 19);
+			context.getInput().setCursorPos(at[0], at[1]);
+			context.waitTick();
+		}
+		context.runOnClient(client -> client.gui.toastManager().clear());
+		context.takeScreenshot("readme_table");
+		context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		context.waitForScreen(null);
+		server.runCommand("setblock 0 -58 2 air");
+		server.runCommand("clear @a");
 		server.runCommand("give @a araceae:album");
+		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(0));
 		server.runOnServer(running -> {
 			var player = running.getPlayerList().getPlayers().getFirst();
 			for (int i = 0; Album.of(player).size() < 28; i++) {
@@ -631,7 +779,7 @@ public final class LookTests implements FabricClientGameTest {
 		int pages = (all.length + 17) / 18;
 		for (int page = 0; page <= pages; page++) {
 			boolean sick = page == pages;
-			int rows = sick ? 1 : 3;
+			int rows = sick || all.length - page * 18 <= 6 ? 1 : 3;
 			server.runCommand("fill -16 -61 -22 18 -61 9 moss_block");
 			server.runCommand("fill -16 -60 7 18 -42 8 jungle_leaves[persistent=true]");
 			server.runCommand("fill -16 -60 9 18 -42 9 black_concrete");
@@ -643,12 +791,12 @@ public final class LookTests implements FabricClientGameTest {
 					if (!sick && page * 18 + n >= all.length) {
 						break;
 					}
-					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + (all[page * 18 + n] == Variety.STRELITZIA_REGINAE ? "[age=3,bloom=flower]" : "[age=3]");
+					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + (all[page * 18 + n] == Variety.STRELITZIA_REGINAE || all[page * 18 + n].group() == Variety.Group.ORCHID ? "[age=3,bloom=flower]" : "[age=3]");
 					server.runCommand("setblock %d %d 5 araceae:%s_pot".formatted(8 - i * 3, y + 1, sick ? "terracotta" : pots[n]));
 					server.runCommand("setblock %d %d 5 araceae:%s".formatted(8 - i * 3, y + 2, plant));
 				}
 			}
-			int stand = sick ? -61 : -57;
+			int stand = rows == 1 ? -61 : -57;
 			server.runCommand("setblock 1 %d -20 barrier".formatted(stand));
 			server.runCommand("setblock 0 %d -20 barrier".formatted(stand));
 			server.runCommand("tp @a 1.0 %d -19.0 0 0".formatted(stand + 1));

@@ -42,6 +42,9 @@ public final class Guide {
 			new Section("place", true, 0),
 			new Section("reading", true, TOOL_PICTURES + 3),
 			new Section("album", false, 0, Variety.values().length),
+			new Section("substrate", false, 0),
+			new Section("moving", false, 0),
+			new Section("orchids", false, 0, Variety.PHALAENOPSIS_AMABILIS.soggy(), Care.REST),
 			new Section("problems", true, 0),
 			new Section("thirst", false, look(Look.WILTED)),
 			new Section("root_rot", false, look(Look.YELLOW)),
@@ -65,7 +68,7 @@ public final class Guide {
 	private static final List<List<Variety.Group>> LISTS = List.of(
 			List.of(Variety.Group.MONSTERA, Variety.Group.ALOCASIA, Variety.Group.FLOWER), List.of(Variety.Group.PHILODENDRON),
 			List.of(Variety.Group.EPIPREMNUM, Variety.Group.AROID), List.of(Variety.Group.PALM, Variety.Group.FERN),
-			List.of(Variety.Group.DRACAENA, Variety.Group.SUCCULENT), List.of(Variety.Group.TREE, Variety.Group.TRAILING), List.of(Variety.Group.LEAFY, Variety.Group.ANTHURIUM));
+			List.of(Variety.Group.DRACAENA, Variety.Group.SUCCULENT), List.of(Variety.Group.TREE, Variety.Group.TRAILING), List.of(Variety.Group.LEAFY, Variety.Group.ANTHURIUM), List.of(Variety.Group.ORCHID));
 
 	private Guide() {
 	}

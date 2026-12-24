@@ -147,7 +147,9 @@ public final class CutTests {
 			helper.assertValueEqual(age(helper, POS), 0, "age of a new " + variety);
 			grow(helper, POS, 30);
 			helper.assertValueEqual(age(helper, POS), 2, "age in the cup of " + variety);
-			click(helper, player, new ItemStack(ModBlocks.POT), POS);
+			var planted = es.hinata.araceae.plant.Planted.lift(helper.getLevel(), helper.absolutePos(POS), false);
+			helper.setBlock(POS.below(), ModBlocks.POT);
+			planted.place(helper.getLevel(), helper.absolutePos(POS));
 			helper.assertBlockPresent(ModBlocks.POT, POS.below());
 			grow(helper, POS, 30);
 			helper.assertValueEqual(age(helper, POS), 3, "age in the planter of " + variety);

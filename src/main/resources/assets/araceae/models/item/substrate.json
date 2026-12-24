@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:item/substrate_bag",
+		"layer1": "araceae:item/substrate_fill"
+	}
+}

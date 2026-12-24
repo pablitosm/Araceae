@@ -5,7 +5,7 @@
 	"name": "Araceae tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-gametest": ["es.hinata.araceae.test.PlantTests", "es.hinata.araceae.test.CareTests", "es.hinata.araceae.test.CutTests", "es.hinata.araceae.test.GardenTests", "es.hinata.araceae.test.CollectorTests"],
+		"fabric-gametest": ["es.hinata.araceae.test.PlantTests", "es.hinata.araceae.test.CareTests", "es.hinata.araceae.test.CutTests", "es.hinata.araceae.test.GardenTests", "es.hinata.araceae.test.CollectorTests", "es.hinata.araceae.test.SoilTests"],
 		"fabric-client-gametest": ["es.hinata.araceae.test.LookTests", "es.hinata.araceae.test.PhotoTests", "es.hinata.araceae.test.VideoTests", "es.hinata.araceae.test.WildTests"]
 	},
 	"depends": {"araceae": "*"}

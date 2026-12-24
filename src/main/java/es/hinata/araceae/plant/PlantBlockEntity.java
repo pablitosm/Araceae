@@ -15,13 +15,14 @@ import org.jspecify.annotations.Nullable;
 
 /** Guarda las hojas que le han ido saliendo, de que cruce son las semillas del fruto y, en la base de la planta, como la cuidan. */
 public final class PlantBlockEntity extends BlockEntity {
-	private final Care care = new Care();
+	private final Care care;
 	private @Nullable Variety seeds;
 	/** No se modifica: se cambia entera, porque el dibujo la lee desde otros hilos. */
 	private volatile int[] leaves = {};
 
 	public PlantBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.PLANT_ENTITY, pos, state);
+		this.care = new Care(state.getBlock() instanceof PlantBlock block ? block.variety() : Variety.MONSTERA_DELICIOSA);
 	}
 
 	/** Quien lo cambie tiene que llamar a setChanged. */

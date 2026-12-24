@@ -9,9 +9,12 @@ import es.hinata.araceae.plant.MossPoleBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
 import es.hinata.araceae.plant.PotBlock;
+import es.hinata.araceae.plant.PotBlockEntity;
+import es.hinata.araceae.plant.PottingTableBlock;
 import es.hinata.araceae.plant.VariegatedPlantBlock;
 import es.hinata.araceae.plant.Variety;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -36,9 +39,11 @@ public final class ModBlocks {
 	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final Block DRIP_TANK = register("drip_tank", Blocks.GLASS, DripTankBlock::new);
+	public static final Block POTTING_TABLE = register("potting_table", Blocks.CRAFTING_TABLE, properties -> new PottingTableBlock(properties.noOcclusion()));
 	/** Sin objeto: solo sale cuando se seca una planta en maceta. */
 	public static final DeadPlantBlock DEAD_PLANT = register("dead_plant", Blocks.DEAD_BUSH, properties -> new DeadPlantBlock(properties.offsetType(BlockBehaviour.OffsetType.NONE)));
 	public static final BlockEntityType<PlantBlockEntity> PLANT_ENTITY;
+	public static final BlockEntityType<PotBlockEntity> POT_ENTITY;
 
 	static {
 		POTS.put("clear_cup", register("clear_cup", Blocks.FLOWER_POT, properties -> new CupBlock(properties.sound(BlockSoundSets.GLASS))));
@@ -61,6 +66,9 @@ public final class ModBlocks {
 		}
 		PLANT_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Araceae.id("plant"),
 				new BlockEntityType<>(PlantBlockEntity::new, Set.copyOf(PLANTS.values())));
+		Set<Block> pots = new HashSet<>(POTS.values());
+		pots.add(POT);
+		POT_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Araceae.id("pot"), new BlockEntityType<>(PotBlockEntity::new, pots));
 	}
 
 	private ModBlocks() {

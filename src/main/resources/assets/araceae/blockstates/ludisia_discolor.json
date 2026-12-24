@@ -1,0 +1,258 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"fabric:type": "araceae:leaves",
+				"plant": "araceae:ludisia_discolor",
+				"variegated": false,
+				"flat": false,
+				"free": [
+					[
+						[
+							16,
+							7,
+							9,
+							13,
+							16
+						],
+						[
+							16,
+							7,
+							9,
+							14,
+							16
+						]
+					],
+					[
+						[
+							16,
+							7,
+							9,
+							14,
+							16
+						],
+						[
+							16,
+							7,
+							9,
+							15,
+							16
+						],
+						[
+							16,
+							7,
+							2,
+							12,
+							16
+						]
+					],
+					[
+						[
+							16,
+							6,
+							3,
+							13,
+							16
+						],
+						[
+							16,
+							7,
+							6,
+							16,
+							16
+						],
+						[
+							16,
+							7,
+							3,
+							16,
+							16
+						]
+					],
+					[
+						[
+							16,
+							6,
+							2,
+							13,
+							16
+						],
+						[
+							16,
+							7,
+							5,
+							16,
+							16
+						],
+						[
+							16,
+							7,
+							0,
+							16,
+							16
+						],
+						[
+							16,
+							7,
+							9,
+							14,
+							16
+						],
+						[
+							16,
+							7,
+							6,
+							15,
+							16
+						],
+						[
+							16,
+							7,
+							9,
+							12,
+							16
+						]
+					]
+				]
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/ludisia_discolor_flower"
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_ludisia_discolor_flower"
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_flower",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/ludisia_discolor_pollinated"
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_ludisia_discolor_pollinated"
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_pollinated",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/ludisia_discolor_fruit"
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/ludisia_discolor_fruit",
+					"y": 270
+				}
+			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": [
+				{
+					"model": "araceae:block/low_ludisia_discolor_fruit"
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_ludisia_discolor_fruit",
+					"y": 270
+				}
+			]
+		}
+	]
+}

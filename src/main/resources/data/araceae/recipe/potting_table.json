@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" F ",
+		"PPP",
+		"S S"
+	],
+	"key": {
+		"F": "minecraft:flower_pot",
+		"P": "#minecraft:planks",
+		"S": "minecraft:stick"
+	},
+	"result": {
+		"id": "araceae:potting_table"
+	}
+}

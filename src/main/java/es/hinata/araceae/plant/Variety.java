@@ -83,14 +83,22 @@ public enum Variety {
 	CRASSULA_OVATA(Group.SUCCULENT, Habit.ROSETTE, 7, 0, true, false),
 	ECHEVERIA_ELEGANS(Group.SUCCULENT, Habit.ROSETTE, 5, 4, true, false),
 	HAWORTHIOPSIS_ATTENUATA(Group.SUCCULENT, Habit.ROSETTE, 6, 4, false, false),
-	PHALAENOPSIS_AMABILIS(Group.FLOWER, Habit.ROSETTE, 8, 0, false, false),
-	STREPTOCARPUS_IONANTHUS(Group.FLOWER, Habit.ROSETTE, 4, 0, false, false);
+	PHALAENOPSIS_AMABILIS(Group.ORCHID, Habit.ROSETTE, 8, 0, false, false),
+	STREPTOCARPUS_IONANTHUS(Group.FLOWER, Habit.ROSETTE, 4, 0, false, false),
+	PHALAENOPSIS_SCHILLERIANA(Group.ORCHID, Habit.ROSETTE, 8, 0, false, false),
+	CATTLEYA_LABIATA(Group.ORCHID, Habit.ROSETTE, 9, 0, false, false),
+	VANDA_COERULEA(Group.ORCHID, Habit.ROSETTE, 10, 0, false, false),
+	DENDROBIUM_NOBILE(Group.ORCHID, Habit.ROSETTE, 7, 0, false, false),
+	ONCIDIUM_SPHACELATUM(Group.ORCHID, Habit.ROSETTE, 6, 0, false, false),
+	CYMBIDIUM_LOWIANUM(Group.ORCHID, Habit.ROSETTE, 8, 0, false, false),
+	PAPHIOPEDILUM_INSIGNE(Group.ORCHID, Habit.ROSETTE, 9, 0, false, false),
+	LUDISIA_DISCOLOR(Group.ORCHID, Habit.ROSETTE, 5, 3, false, false);
 
 	/** Plantas que se cuidan igual: un genero, o varios parecidos. */
 	public enum Group {
 		MONSTERA(9, 2, false), PHILODENDRON(9, 2, false), ANTHURIUM(9, 3, false), ALOCASIA(11, 3, false), EPIPREMNUM(7, 1, false),
 		AROID(8, 2, false), PALM(9, 2, false), FERN(7, 3, false), DRACAENA(7, 1, true), TREE(10, 2, true), LEAFY(8, 3, false),
-		TRAILING(8, 2, true), SUCCULENT(11, 1, true), FLOWER(9, 2, false);
+		TRAILING(8, 2, true), SUCCULENT(11, 1, true), FLOWER(9, 2, false), ORCHID(9, 1, false);
 
 		private final int minLight;
 		private final int thirst;
@@ -120,6 +128,10 @@ public enum Variety {
 	/** Una semilla de madre variegada casi nunca lo conserva; una de madre verde casi nunca muta. */
 	private static final float KEEPS_VARIEGATION = 0.05F;
 	private static final float MUTATES = 0.005F;
+
+	private static final int ORCHID_SOGGY = 80;
+	/** Las que piden mucha mas luz, o algo menos, que una Phalaenopsis. */
+	private static final Map<Variety, Integer> ORCHID_LIGHT = Map.of(CATTLEYA_LABIATA, 12, VANDA_COERULEA, 13, DENDROBIUM_NOBILE, 12, CYMBIDIUM_LOWIANUM, 12, ONCIDIUM_SPHACELATUM, 11, PAPHIOPEDILUM_INSIGNE, 8, LUDISIA_DISCOLOR, 7);
 
 	private final Group group;
 	private final Habit habit;
@@ -190,7 +202,33 @@ public enum Variety {
 
 	/** Luz con la que ya vive. Los cultivares variegados piden algo mas: tienen menos verde. */
 	public int minLight() {
+		if (this.group == Group.ORCHID) {
+			return ORCHID_LIGHT.getOrDefault(this, this.group.minLight);
+		}
 		return this.group.minLight + (this.species == null ? 0 : 1);
+	}
+
+	/** El sustrato que piden sus raices. */
+	public Soil soil() {
+		return switch (this) {
+			case ZAMIOCULCAS_ZAMIIFOLIA, DRACAENA_TRIFASCIATA, DRACAENA_LAURENTII -> Soil.GRITTY;
+			case SPATHIPHYLLUM_WALLISII, AGLAONEMA_COMMUTATUM, DIEFFENBACHIA_SEGUINE, CALADIUM_BICOLOR, ASPARAGUS_SETACEUS, BEGONIA_MACULATA, PILEA_PEPEROMIOIDES, PEPEROMIA_ARGYREIA -> Soil.HOUSE;
+			case HOYA_CARNOSA -> Soil.AROID;
+			case PLATYCERIUM_BIFURCATUM, ONCIDIUM_SPHACELATUM, CYMBIDIUM_LOWIANUM, PAPHIOPEDILUM_INSIGNE -> Soil.DAMP_ORCHID;
+			case LUDISIA_DISCOLOR -> Soil.MOIST;
+			default -> switch (this.group) {
+				case MONSTERA, PHILODENDRON, ANTHURIUM, ALOCASIA, EPIPREMNUM, AROID -> Soil.AROID;
+				case PALM, TREE, DRACAENA, TRAILING, FLOWER -> Soil.HOUSE;
+				case FERN, LEAFY -> Soil.MOIST;
+				case SUCCULENT -> Soil.GRITTY;
+				case ORCHID -> Soil.ORCHID;
+			};
+		};
+	}
+
+	/** El agua con la que se encharca. Las orquideas se ahogan antes. */
+	public int soggy() {
+		return this.group == Group.ORCHID ? ORCHID_SOGGY : Care.SOGGY;
 	}
 
 	/** Agua que gasta cada vez. */

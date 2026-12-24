@@ -35,6 +35,14 @@
 		{
 			"plant": "ficus_benjamina",
 			"weight": 3
+		},
+		{
+			"plant": "vanda_coerulea",
+			"weight": 2
+		},
+		{
+			"plant": "dendrobium_nobile",
+			"weight": 2
 		}
 	]
 }

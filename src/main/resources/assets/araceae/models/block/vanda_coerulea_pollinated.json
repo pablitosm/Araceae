@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/spray",
+	"textures": {
+		"bloom": "araceae:block/vanda_coerulea/pollinated"
+	}
+}

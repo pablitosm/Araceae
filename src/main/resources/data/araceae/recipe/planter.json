@@ -2,12 +2,11 @@
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
 	"pattern": [
-		"BDB",
-		" B "
+		"B B",
+		"BBB"
 	],
 	"key": {
-		"B": "minecraft:brick",
-		"D": "minecraft:dirt"
+		"B": "minecraft:brick"
 	},
 	"result": {
 		"id": "araceae:planter"
