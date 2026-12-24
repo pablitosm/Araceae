@@ -33,7 +33,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	private static final List<Topic> CARE = List.of(new Topic("start", "monstera_adansonii_wild"), new Topic("watering", "spathiphyllum_wallisii_home"), new Topic("drip", "nephrolepis_exaltata_home"), new Topic("light", "ficus_lyrata_home"),
-			new Topic("substrate", "paphiopedilum_insigne_home"), new Topic("moving", "cymbidium_lowianum_home"), new Topic("orchids", "cattleya_labiata_home"),
+			new Topic("cozy", "streptocarpus_ionanthus_home"), new Topic("substrate", "paphiopedilum_insigne_home"), new Topic("moving", "cymbidium_lowianum_home"), new Topic("orchids", "cattleya_labiata_home"),
 			new Topic("place", "maranta_leuconeura_wild"), new Topic("reading", "goeppertia_orbifolia_home"), new Topic("album", "philodendron_gloriosum_home"), new Topic("pots", "guide_pots_home"), new Topic("growing", "monstera_deliciosa_wild"),
 			new Topic("cuttings", "guide_cups_home"), new Topic("seeds", "anthurium_andraeanum_home"), new Topic("hybrids", "philodendron_splendid_home"), new Topic("variegation", "monstera_deliciosa_albo_home"));
 
@@ -70,12 +70,9 @@ public final class GuideScreen extends Screen {
 
 	static {
 		PROBLEMS.put("thirst", List.of(ModItems.WATERING_CAN));
-		PROBLEMS.put("root_rot", List.of(Items.SHEARS));
 		PROBLEMS.put("sunburn", List.of(Items.OAK_LEAVES));
-		PROBLEMS.put("leaf_spot", List.of(ModItems.FUNGICIDE, Items.SHEARS));
-		PROBLEMS.put("spider_mites", List.of(ModItems.SOAP, Items.WATER_BUCKET));
-		PROBLEMS.put("thrips", List.of(ModItems.SOAP));
-		PROBLEMS.put("mealybugs", List.of(ModItems.SOAP));
+		PROBLEMS.put("pale", List.of(Items.LANTERN));
+		PROBLEMS.put("bugs", List.of(ModItems.SOAP));
 
 		var pots = ModBlocks.POTS;
 		var white = pots.get("white_pot");
@@ -89,7 +86,6 @@ public final class GuideScreen extends Screen {
 				Recipe.shaped(ModItems.DRIP_TANK, 1, row(null, Items.COPPER_INGOT, null), row(Items.GLASS, Items.BUCKET, Items.GLASS), row(null, Items.COPPER_INGOT, null)),
 				Recipe.shaped(ModItems.MOSS_POLE, 4, row(null, Items.MOSS_BLOCK, null), row(null, Items.STICK, null), row(null, Items.MOSS_BLOCK, null)),
 				Recipe.loose(ModItems.SOAP, Items.GLASS_BOTTLE, Items.CHARCOAL, Items.WHEAT_SEEDS),
-				Recipe.loose(ModItems.FUNGICIDE, Items.GLASS_BOTTLE, Items.COPPER_NUGGET, Items.BONE_MEAL),
 				Recipe.shaped(ModItems.POTTING_TABLE, 1, row(null, Items.FLOWER_POT, null), row(Items.OAK_PLANKS, Items.OAK_PLANKS, Items.OAK_PLANKS), row(Items.STICK, null, Items.STICK)),
 				new Recipe(ModItems.BARK, 4, false, row(Items.OAK_LOG)),
 				Recipe.shaped(ModItems.POT, 1, row(Items.BRICK, null, Items.BRICK), row(Items.BRICK, Items.BRICK, Items.BRICK)),
@@ -374,7 +370,7 @@ public final class GuideScreen extends Screen {
 	private static Map<Integer, Component> careRows(Variety plant) {
 		Map<Integer, Component> rows = new LinkedHashMap<>();
 		rows.put(LEAF, Component.empty().append(text("habit." + plant.habit().name().toLowerCase(Locale.ROOT))).append(plant.tall() ? text("tall") : Component.empty()));
-		rows.put(WATER, text("water." + plant.thirst()));
+		rows.put(WATER, text("water"));
 		rows.put(SUN, text(plant.likesSun() ? "sun.yes" : "sun.no", plant.minLight()));
 		rows.put(CLOUD, Component.translatable("gui.araceae.book.needs.air." + (plant.hardy() ? "any" : "humid")));
 		rows.put(SOIL, SubstrateItem.name(plant.soil().recipe()));

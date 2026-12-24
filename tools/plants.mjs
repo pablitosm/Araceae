@@ -183,7 +183,7 @@ for (const [kind, [spathe, spadix, unripe, ripe, shape = 'flower']] of Object.en
 const sprays = Object.keys(plants).filter(name => plants[name].group === 'orchid')
 for (const name of sprays) { plants[name].bloom = name; for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/${name}/${state}`, vanilla(orchidBloom(name, state), { petals: true })) }
 for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/paradise_${state}`, vanilla(paradise(state), { petals: true }))
-const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
+const draw = (rows, colors, size = 16) => { const i = new Image(size, size); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
@@ -194,14 +194,16 @@ for (const [name, image] of Object.entries(pottingItems)) texture(`item/${name}`
 // El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
 texture('gui/plant_book', bookArt)
 mkdirSync(`${ROOT}assets/${ID}/textures/gui/photo`, { recursive: true })
-for (const name of [...Object.keys(plants).flatMap(name => [name + '_home', name + '_wild']), ...['thirst', 'root_rot', 'sunburn', 'leaf_spot', 'spider_mites', 'thrips', 'mealybugs', 'cups', 'pots'].map(name => `guide_${name}_home`)]) {
+for (const name of [...Object.keys(plants).flatMap(name => [name + '_home', name + '_wild']), ...['thirst', 'sunburn', 'pale', 'bugs', 'cups', 'pots'].map(name => `guide_${name}_home`)]) {
 	const photo = `${ROOT}assets/${ID}/textures/gui/photo/${name}.png`
 	copyFileSync(new URL(`./photos/${name}.png`, import.meta.url), photo)
 	writeFileSync(photo + '.mcmeta', '{"texture": {"blur": true, "clamp": true}}\n')
 }
 texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
 texture('item/album', draw(['', '...kkkkkkkkk', '..kddbbbbbbbk', '..kdbbbbbbbbk', '..kdbwwwwwwbk', '..kdbwssssgbk', '..kdbwsgsggbk', '..kdbwggGggbk', '..kdbwgGgGgbk', '..kdbwwwwwwbk', '..kdbbbbbbbbk', '..kdbbyyyybbk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#4a2416', b: '#a4552f', d: '#7d3d22', w: '#fffdf5', s: '#9fd0e0', g: '#357a3c', G: '#8fc95c', y: '#e3b94e', p: '#efe6cc' }))
-texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
+texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c'))
+// El icono del rincon acogedor: un corazon con dos hojitas.
+texture('mob_effect/cozy', draw(['', '......gg...gg', '.....gLLg.gLLg', '.....gLLLgLLLg', '......gggggggg', '...rrrr..g.rrrr', '..rppppr.grppppr', '..rpwpppprpppppr', '..rpppppppppppdr', '..rpppppppppppdr', '...rppppppppddr', '....rppppppddr', '.....rppppddr', '......rppddr', '.......rddr', '........rr'].map(row => row.padEnd(18, '.')), { g: '#3f6b2a', L: '#7fae4a', r: '#7a2630', p: '#e0596b', w: '#ffd3d8', d: '#b23c50' }, 18))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
 // --- Modelos
@@ -344,7 +346,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter', 'light_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'guide', 'album', 'plant_meter', 'light_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
 const tank = new Image(16, 16), tankWater = new Image(16, 16)
@@ -438,9 +440,8 @@ recipe('stand_pot', own('white_pot'), { type: 'minecraft:crafting_shaped', categ
 recipe('potting_table', 'minecraft:flower_pot', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' F ', 'PPP', 'S S'], key: { F: 'minecraft:flower_pot', P: '#minecraft:planks', S: 'minecraft:stick' }, result: { id: own('potting_table') } })
 recipe('bark', '#minecraft:logs', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['#minecraft:logs'], result: { id: own('bark'), count: 4 } })
 recipe('perlite', 'minecraft:gravel', { type: 'minecraft:smelting', category: 'misc', cookingtime: 200, experience: 0.1, ingredient: 'minecraft:gravel', result: { id: own('perlite') } })
-// Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
+// Jabon potasico: potasa y aceite.
 recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
-recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
 recipe('drip_tank', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' C ', 'GBG', ' C '], key: { C: 'minecraft:copper_ingot', G: 'minecraft:glass', B: 'minecraft:bucket' }, result: { id: own('drip_tank') } })
 recipe('album', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', 'minecraft:paper', '#araceae:cuttings'], result: { id: own('album') } })
 recipe('guide', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', '#araceae:cuttings'], result: { id: own('guide') } })
@@ -492,11 +493,10 @@ const texts = {
 	'block.araceae.moss_pole': ['Moss Pole', 'Tutor de musgo'], 'block.araceae.planter': ['Planter', 'Maceta grande'],
 	'item.araceae.pollen': ['Pollen', 'Polen'], 'item.araceae.pollen.of': ['Pollen: %s', 'Polen: %s'], 'item.araceae.seeds': ['Seeds', 'Semillas'], 'item.araceae.seeds.of': ['Seeds: %s', 'Semillas: %s'],
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
-	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['dry air: put water nearby', 'aire seco: pon agua cerca'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
+	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['healthy: with water nearby it grows faster', 'está sana: con agua cerca crece más rápido'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
 	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
-	'message.araceae.health.soggy': ['waterlogged: let it dry', 'encharcada: deja que se seque'], 'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
-	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
-	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
+	'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
+	'message.araceae.health.bugs': ['little bugs: use soap', 'tiene bichitos: échale jabón'], 'effect.araceae.cozy': ['Cozy Corner', 'Rincón acogedor'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
 	'block.araceae.dead_plant': ['Dead Plant', 'Planta seca'],
 	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.too_small_to_cut': ['Too small to cut: let it grow first', 'Aún es pequeña para cortarla: deja que crezca'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
@@ -514,17 +514,17 @@ const texts = {
 	'gui.araceae.book.photo.home': ['At home', 'En casa'], 'gui.araceae.book.photo.wild': ['In the wild', 'En la naturaleza'],
 	'gui.araceae.book.family': ['Family: ', 'Familia: '], 'gui.araceae.book.origin': ['From: ', 'Origen: '], 'gui.araceae.book.size': ['Height: ', 'Altura: '],
 	'gui.araceae.book.light': ['Light', 'Luz'], 'gui.araceae.book.water': ['Watering', 'Riego'], 'gui.araceae.book.air': ['Humidity', 'Humedad'], 'gui.araceae.book.warmth': ['Temperature', 'Temperatura'], 'gui.araceae.book.soil': ['Soil', 'Tierra'], 'gui.araceae.book.pets': ['Pets and children', 'Mascotas y niños'],
-	'gui.araceae.book.needs': ['In your world', 'En tu mundo'], 'gui.araceae.book.needs.light': ['Light %s or more', 'Luz %s o más'], 'gui.araceae.book.needs.water': ['Water %s to %s', 'Agua entre %s y %s'],
+	'gui.araceae.book.needs': ['In your world', 'En tu mundo'], 'gui.araceae.book.needs.light': ['Light %s or more', 'Luz %s o más'], 'gui.araceae.book.needs.water': ['Water %s or more', 'Agua %s o más'],
 	'gui.araceae.book.needs.air.humid': ['Water nearby', 'Agua cerca'], 'gui.araceae.book.needs.air.any': ['Any air, no frost', 'Cualquier aire, sin helar'], 'gui.araceae.book.needs.sun.shade': ['Out of direct sun', 'Sin sol directo'], 'gui.araceae.book.needs.sun.any': ['Direct sun is fine', 'Aguanta sol directo'],
 	'gui.araceae.book.fact': ['Did you know?', '¿Sabías que...?'], 'gui.araceae.book.source': ['Source: Wikipedia', 'Fuente: Wikipedia'],
-	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
+	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'],
 	'tag.item.araceae.cuttings': ['Plant Cuttings', 'Esquejes'], 'item.araceae.guide': ['Plant Guide', 'Guía de plantas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
 	'item.araceae.album': ["Collector's Album", 'Álbum de coleccionista'], 'block.araceae.drip_tank': ['Drip Tank', 'Depósito de riego'],
 	'message.araceae.tank': ['Waterings left: %s of %s', 'Riegos que quedan: %s de %s'],
 	'message.araceae.album.added': ['%s is in your album: %s of %s', '%s, al álbum: %s de %s'], 'message.araceae.album.already': ['You already have this one: %s of %s', 'Esta ya la tienes: %s de %s'],
 	'message.araceae.album.wild': ['It is wild: grow one of your own', 'Es silvestre: cultiva una tuya'], 'message.araceae.album.small': ['Not an adult yet', 'Aún no es adulta'],
-	'message.araceae.album.sick': ['It does not look its best: cure it first', 'No está en su mejor momento: cúrala antes'], 'message.araceae.album.complete': ['Your album is complete: all %s plants!', '¡Álbum completo: las %s plantas!'],
+	'message.araceae.album.sick': ['It does not look its best: help it first', 'No está en su mejor momento: cuídala antes'], 'message.araceae.album.complete': ['Your album is complete: all %s plants!', '¡Álbum completo: las %s plantas!'],
 	'gui.araceae.album.empty': ['Your first photo', 'Tu primera foto'], 'gui.araceae.album.last': ['The latest one', 'La última'], 'gui.araceae.album.count': ['%s of %s plants', '%s de %s plantas'], 'gui.araceae.album.complete': ['Complete!', '¡Completo!'],
 	'gui.araceae.album.missing': ['%s. %s', '%s. %s'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],

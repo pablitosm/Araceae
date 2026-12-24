@@ -126,7 +126,7 @@ function cut(image) {
 /** The name over a photo with the background out of focus, darker on that side so that it reads well. */
 function banner(name, photo, x0, width, left, k) {
 	const image = crop(photo, x0, 0, width, photo.height), small = Math.round(k * 0.36), top = Math.round(photo.height / 2 - k * 7.2), below = top + k * 7 + small * 7
-	const lines = [['Araceae', top, k, '#ffffff'], ['Rare plants to grow,', below, small, '#e4f2c4'], ['breed and keep alive', below + small * 11, small, '#e4f2c4']]
+	const lines = [['Araceae', top, k, '#ffffff'], ['Rare plants to grow,', below, small, '#e4f2c4'], ['breed and collect', below + small * 11, small, '#e4f2c4']]
 	// The shadow of the letters, soft.
 	const letters = new Image(width, image.height), shadow = new Float32Array(width * image.height)
 	for (const [text, y, size, color] of lines) write(letters, text, left, y, color, size)
@@ -161,7 +161,7 @@ function shelves(name, image, eye, rows, top, bottom, labels) {
 			write(image, line, x0 + 3, y0 + 3, '#150d06', 3); write(image, line, x0, y0, j === lines.length - 1 ? '#ffffff' : '#b5dc7c', 3)
 		})
 	})
-	const x0 = Math.round(across(10.9)), y0 = Math.max(0, Math.round(down(top))), x1 = Math.round(across(-8.9)), y1 = Math.min(image.height, Math.round(down(bottom)))
+	const x0 = Math.round(across(10.9)), y0 = Math.max(0, Math.round(down(top))), x1 = Math.round(across(-8.9 + 3 * Math.max(0, 6 - labels.length))), y1 = Math.min(image.height, Math.round(down(bottom)))
 	dissolve(crop(image, x0, y0, x1 - x0, y1 - y0)).save(DOCS + name + '.png')
 }
 
@@ -184,7 +184,7 @@ if (shots && existsSync(shots + '/cover.png')) {
 		shelves('houseplants-' + page, shot('readme_plants_' + page), rows === 1 ? -58.38 : -54.38, rows, rows === 1 ? -55.7 : -47.6, rows === 1 ? -60.5 : -60.6, names)
 	}
 	shelves('plants', shot('readme_plants_0'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
-	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Root rot', 'Sunburnt', 'Leaf spot', 'Pests'].map(name => [name]))
+	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Pale', 'Sunburnt', 'Little bugs'].map(name => [name]))
 	dissolve(crop(shot('readme_pots'), 200, 96, 1200, 520), K).save(DOCS + 'pots.png')
 	// The two books: a few double pages, one after another, on a dark board.
 	const books = (name, pages) => {
@@ -197,5 +197,5 @@ if (shots && existsSync(shots + '/cover.png')) {
 	books('meter', ['readme_meter_0', 'readme_meter_1', 'readme_meter_2'])
 	crop(shot('readme_table'), 320, 150, 960, 600).save(DOCS + 'table.png')
 	books('album', ['readme_album_0', 'readme_album_1'])
-	books('screens', ['readme_guide_leaf_spot', 'readme_guide_plants'])
+	books('screens', ['readme_guide_thirst', 'readme_guide_plants'])
 }

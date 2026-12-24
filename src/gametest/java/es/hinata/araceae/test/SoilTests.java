@@ -4,13 +4,13 @@ import es.hinata.araceae.item.PlantedItem;
 import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.menu.PottingMenu;
-import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.Health;
 import es.hinata.araceae.plant.Ingredient;
+import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.LightReading;
 import es.hinata.araceae.plant.Mix;
 import es.hinata.araceae.plant.PlantBlock;
@@ -140,176 +140,106 @@ public final class SoilTests {
 		helper.succeed();
 	}
 
-	/** Cada receta le va bien a sus plantas; la tierra sola, a ninguna; y ninguna planta se queda sin receta. */
+	/** Cada receta le gusta a sus plantas; la tierra sola, a ninguna; y ninguna planta se queda sin receta. */
 	@GameTest
 	public void everyPlantHasItsMix(GameTestHelper helper) {
 		for (Soil soil : Soil.values()) {
 			int scoops = Arrays.stream(Ingredient.values()).mapToInt(soil.recipe()::count).sum();
 			helper.assertValueEqual(scoops, Mix.SCOOPS, "scoops of " + soil);
-			helper.assertValueEqual(soil.fit(soil.recipe(), 0), Soil.Fit.GOOD, "its own recipe for " + soil);
+			helper.assertTrue(soil.suits(soil.recipe()), "its own recipe for " + soil);
 			helper.assertValueEqual(soil.recipe().recipe(), soil, "recipe of " + soil);
-			helper.assertValueEqual(soil.fit(DIRT, 0), Soil.Fit.PACKED, "plain dirt for " + soil);
-			helper.assertTrue(soil.recipe().days(soil.minAir()) >= 15, soil + " lasts " + soil.recipe().days(soil.minAir()));
+			helper.assertTrue(!soil.suits(DIRT), "plain dirt for " + soil);
 		}
 		for (Variety variety : Variety.values()) {
 			helper.assertTrue(variety.soil() != Soil.ROOTING, variety + " lives in the rooting mix");
-			helper.assertValueEqual(Soil.fit(variety, 0, Soil.ROOTING.recipe(), 0), Soil.Fit.GOOD, "cutting of " + variety);
-			helper.assertValueEqual(Soil.fit(variety, 3, variety.soil().recipe(), 0), Soil.Fit.GOOD, "adult " + variety);
+			helper.assertTrue(Soil.suits(variety, 0, Soil.ROOTING.recipe(), false), "cutting of " + variety);
+			helper.assertTrue(Soil.suits(variety, 3, variety.soil().recipe(), false), "adult " + variety);
 		}
 		helper.assertValueEqual(Variety.values().length, 78, "plants");
-		helper.assertValueEqual(Soil.GRITTY.fit(Soil.MOIST.recipe(), 0).stifles(), true, "a succulent in fern mix");
-		helper.assertValueEqual(Soil.ORCHID.fit(Soil.HOUSE.recipe(), 0), Soil.Fit.PACKED, "an orchid in soil");
-		helper.assertValueEqual(Soil.MOIST.fit(Soil.ORCHID.recipe(), 0), Soil.Fit.DRY, "a fern in bark");
+		helper.assertTrue(!Soil.GRITTY.suits(Soil.MOIST.recipe()) && !Soil.ORCHID.suits(Soil.HOUSE.recipe()) && !Soil.MOIST.suits(Soil.ORCHID.recipe()), "every mix is the same");
 		helper.succeed();
 	}
 
-	/** Con el tiempo se apelmaza; uno nuevo encima lo arregla sin tocar la planta. */
-	@GameTest
-	public void substrateWearsOutAndIsRenewed(GameTestHelper helper) {
+	/** En cualquier sustrato crece y esta sana; en el suyo, mas deprisa. Cambiarlo no toca la planta y devuelve el de antes. */
+	@GameTest(maxTicks = 400)
+	public void theFavouriteMixIsABonus(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
 		var player = player(helper);
-		var block = plant(Variety.NEPHROLEPIS_EXALTATA);
-		helper.setBlock(POT, ModBlocks.POT);
-		PotBlock.fill(level, pos.below(), Soil.HOUSE.recipe(), 0);
-		click(helper, player, new ItemStack(plant(Variety.FICUS_LYRATA)), POT);
-		level.getBlockState(pos).randomTick(level, pos, level.getRandom());
-		helper.assertValueEqual(pot(helper).wear(), 1, "wear after a tick");
-		pot(helper).fill(Soil.HOUSE.recipe(), Mix.MAX_WEAR);
-		helper.assertValueEqual(plant(Variety.FICUS_LYRATA).fit(level, pos), Soil.Fit.PACKED, "worn out");
+		helper.setBlock(POS.above(3), Blocks.GLOWSTONE);
+		helper.setBlock(new BlockPos(0, 1, 0), Blocks.WATER);
+		GardenTests.settleLight(level, pos);
+		int[] ticks = new int[2];
+		for (int mix = 0; mix < 2; mix++) {
+			for (int i = 0; i < 300; i++) {
+				clear(helper);
+				helper.setBlock(POT, ModBlocks.POTS.get("white_pot"));
+				PotBlock.fill(level, pos.below(), mix == 0 ? DIRT : Soil.AROID.recipe());
+				click(helper, player, new ItemStack(plant(Variety.ANTHURIUM_WAROCQUEANUM)), POT);
+				helper.assertValueEqual(plant(Variety.ANTHURIUM_WAROCQUEANUM).likesSoil(level, pos), mix == 1, "liked");
+				while (helper.getBlockState(POS).getValue(PlantBlock.AGE) < 3) {
+					care(helper, POS).water(Care.MAX_WATER);
+					care(helper, POS).clean();
+					level.getBlockState(pos).randomTick(level, pos, level.getRandom());
+					ticks[mix]++;
+				}
+				helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.LOOK), Look.HEALTHY, "look");
+			}
+		}
+		float faster = (float) ticks[0] / ticks[1];
+		helper.assertTrue(faster > 1.2F && faster < 1.8F, "faster in its favourite mix: " + faster);
 		var state = helper.getBlockState(POS);
 		var bag = SubstrateItem.of(Soil.HOUSE.recipe(), 1);
 		// Vale pulsar la planta o la maceta.
 		click(helper, player, bag, POS);
-		helper.assertTrue(bag.isEmpty(), "bag not used");
-		helper.assertValueEqual(pot(helper).wear(), 0, "wear after renewing");
+		helper.assertTrue(bag.isEmpty() && pot(helper).mix().equals(Soil.HOUSE.recipe()), "bag not used");
+		helper.assertTrue(player.getInventory().contains(SubstrateItem.of(Soil.AROID.recipe(), 1)), "the old substrate is lost");
 		helper.assertValueEqual(helper.getBlockState(POS), state, "the plant changed");
-		helper.assertValueEqual(plant(Variety.FICUS_LYRATA).fit(level, pos), Soil.Fit.GOOD, "renewed");
-		// Un poste de musgo no es una maceta: ni falla ni se desgasta.
-		helper.setBlock(POS, Blocks.AIR);
-		helper.setBlock(POT, Blocks.GRASS_BLOCK);
-		click(helper, player, new ItemStack(block), POT);
-		helper.assertValueEqual(block.fit(level, pos), Soil.Fit.GOOD, "in the ground");
 		player.discard();
 		helper.succeed();
 	}
 
-	/** Una pala vacia la maceta; el sustrato por estrenar se recupera, el gastado se queda en tierra. */
+	/** Una pala vacia la maceta; el sustrato se recupera siempre. */
 	@GameTest
 	public void shovelsEmptyThePot(GameTestHelper helper) {
 		var player = player(helper);
 		var level = helper.getLevel();
 		helper.setBlock(POT, ModBlocks.POT);
-		PotBlock.fill(level, helper.absolutePos(POT), Soil.AROID.recipe(), 0);
+		PotBlock.fill(level, helper.absolutePos(POT), Soil.AROID.recipe());
 		click(helper, player, new ItemStack(Items.IRON_SHOVEL), POT);
 		helper.assertValueEqual(fill(helper), PotBlock.Fill.EMPTY, "after the shovel");
 		helper.assertTrue(player.getInventory().contains(SubstrateItem.of(Soil.AROID.recipe(), 1)), "substrate back");
-		PotBlock.fill(level, helper.absolutePos(POT), Soil.AROID.recipe(), Mix.MAX_WEAR / 2);
-		click(helper, player, new ItemStack(Items.IRON_SHOVEL), POT);
-		helper.assertValueEqual(player.getInventory().countItem(Items.DIRT), 1, "dirt from a worn one");
 		// La tierra a pelo tambien llena, aunque no le guste a nadie.
 		click(helper, player, new ItemStack(Items.DIRT), POT);
 		helper.assertValueEqual(pot(helper).mix(), DIRT, "dirt in the pot");
 		// Al romperla suelta la maceta y lo de dentro.
-		PotBlock.fill(level, helper.absolutePos(POT), Soil.ORCHID.recipe(), 0);
+		PotBlock.fill(level, helper.absolutePos(POT), Soil.ORCHID.recipe());
 		var drops = Block.getDrops(helper.getBlockState(POT), level, helper.absolutePos(POT), pot(helper), null, ItemStack.EMPTY);
 		helper.assertTrue(drops.size() == 2 && drops.stream().anyMatch(s -> s.is(ModItems.SUBSTRATE) && SubstrateItem.mix(s).equals(Soil.ORCHID.recipe())), "drops: " + drops);
 		player.discard();
 		helper.succeed();
 	}
 
-	/** Meses de cuidados: en su sustrato va bien; ahogada no crece pero no se muere de eso; en uno muy suelto bebe mas. */
-	@GameTest
-	public void theWrongMixHurts(GameTestHelper helper) {
-		var random = RandomSource.create(5);
-		for (Variety variety : Variety.values()) {
-			for (Soil.Fit fit : Soil.Fit.values()) {
-				var care = new Care(variety);
-				care.tend();
-				var site = new Care.Site(Health.GOOD, false, true, true, fit);
-				for (int i = 0; i < 700; i++) {
-					if (care.water() < 32) {
-						care.water(24);
-					}
-					if (care.ailment() != Ailment.NONE) {
-						care.treat(care.ailment().remedy());
-					}
-					helper.assertTrue(care.step(site, variety, random), variety + " lost a leaf in " + fit);
-				}
-				helper.assertTrue(fit.stifles() ? care.vigor() <= 60 : care.vigor() > 80, variety + " in " + fit + ": vigor " + care.vigor());
-			}
-			var good = new Care(variety);
-			var dry = new Care(variety);
-			good.step(new Care.Site(Health.GOOD, false, true, true), variety, random);
-			dry.step(new Care.Site(Health.GOOD, false, true, true, Soil.Fit.DRY), variety, random);
-			helper.assertTrue(dry.water() < good.water(), variety + " drinks the same in a loose mix");
-		}
-		helper.succeed();
-	}
-
-	/** El medidor dice que le pasa al sustrato. */
+	/** El medidor dice que sustrato tiene y si es su favorito, y nunca lo cuenta como un problema. */
 	@GameTest
 	public void theMeterReadsTheSubstrate(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
 		var player = player(helper);
 		helper.setBlock(POT, ModBlocks.POT);
-		PotBlock.fill(level, pos.below(), Soil.ORCHID.recipe(), 0);
+		PotBlock.fill(level, pos.below(), Soil.ORCHID.recipe());
 		click(helper, player, new ItemStack(plant(Variety.CATTLEYA_LABIATA)), POT);
 		level.setBlock(pos, helper.getBlockState(POS).setValue(PlantBlock.AGE, 3), Block.UPDATE_ALL);
-		for (Object[] each : new Object[][] {{Soil.ORCHID.recipe(), Soil.Fit.GOOD, null}, {DIRT, Soil.Fit.PACKED, Condition.SOIL_PACKED}, {Soil.DAMP_ORCHID.recipe(), Soil.DAMP_ORCHID.recipe().air() < Soil.ORCHID.minAir() ? Soil.Fit.PACKED : Soil.Fit.WET, null},
-				{new Mix(46655), null, null}}) {
-			var mix = (Mix) each[0];
-			PotBlock.fill(level, pos.below(), mix, 7);
+		for (Mix mix : new Mix[] {Soil.ORCHID.recipe(), DIRT, new Mix(46655)}) {
+			PotBlock.fill(level, pos.below(), mix);
 			click(helper, player, new ItemStack(ModItems.METER), POS);
 			var menu = (MeterMenu) player.containerMenu;
 			helper.assertValueEqual(menu.mix(), mix, "mix in the meter");
-			helper.assertValueEqual(menu.wear(), 7, "wear in the meter");
-			if (each[1] != null) {
-				helper.assertValueEqual(menu.fit(), each[1], "fit of " + mix);
-			}
-			if (each[2] != null) {
-				helper.assertValueEqual(menu.condition(), each[2], "condition in " + mix);
-			}
+			helper.assertValueEqual(menu.soilLiked(), mix.equals(Soil.ORCHID.recipe()), "liked: " + mix);
+			helper.assertTrue(menu.condition() != Condition.WEAK, "condition in " + mix);
 			player.closeContainer();
 		}
 		player.discard();
-		helper.succeed();
-	}
-
-	/** Las orquideas florecen, pero no repiten hasta secarse un poco; y se encharcan antes que las demas. */
-	@GameTest
-	public void orchidsRestBeforeTheyBloomAgain(GameTestHelper helper) {
-		var level = helper.getLevel();
-		var pos = helper.absolutePos(POS);
-		int orchids = 0;
-		for (Variety variety : Variety.values()) {
-			if (variety.group() != Variety.Group.ORCHID) {
-				helper.assertValueEqual(new Care(variety).soggy(), Care.SOGGY, "soggy " + variety);
-				continue;
-			}
-			orchids++;
-			helper.assertTrue(variety.soggy() < Care.SOGGY, "soggy " + variety);
-			helper.setBlock(POS, Blocks.AIR);
-			helper.setBlock(POT, ModBlocks.POT);
-			PotBlock.fill(level, pos.below(), variety.soil().recipe(), 0);
-			var block = plant(variety);
-			helper.setBlock(POS, block.defaultBlockState().setValue(PlantBlock.AGE, 3));
-			block.tend(level, pos);
-			for (int i = 0; i < 60; i++) {
-				block.grow(level.getBlockState(pos), level, pos, level.getRandom());
-			}
-			helper.assertTrue(!care(helper, POS).rested(), variety + " starts rested");
-			for (int i = 0; i < 60 && !care(helper, POS).rested(); i++) {
-				care(helper, POS).step(new Care.Site(Health.GOOD, false, true, true), variety, RandomSource.create(i));
-			}
-			helper.assertTrue(care(helper, POS).rested(), variety + " never rests");
-			care(helper, POS).bloomed();
-			helper.assertTrue(!care(helper, POS).rested(), variety + " rests for ever");
-			var flower = block.defaultBlockState().setValue(PlantBlock.AGE, 3).setValue(PlantBlock.BLOOM, Bloom.FLOWER);
-			helper.assertTrue(variety.flowers() && flower.is(block), variety + " has no flower");
-		}
-		helper.assertValueEqual(orchids, 9, "orchids");
 		helper.succeed();
 	}
 
@@ -327,13 +257,13 @@ public final class SoilTests {
 				helper.setBlock(there, Blocks.AIR);
 				helper.setBlock(there.above(), Blocks.AIR);
 				helper.setBlock(POT, pot);
-				PotBlock.fill(level, pos.below(), variety.soil().recipe(), 33);
+				PotBlock.fill(level, pos.below(), variety.soil().recipe());
 				click(helper, player, new ItemStack(plant(variety)), POT);
 				for (int i = 0; i < 60 && helper.getBlockState(POS).getValue(PlantBlock.AGE) < age; i++) {
 					plant(variety).grow(helper.getBlockState(POS), level, pos, level.getRandom());
 				}
-				care(helper, POS).water(13);
-				care(helper, POS).infect(Ailment.THRIPS);
+				CareTests.dry(care(helper, POS), 63);
+				care(helper, POS).infest();
 				int water = care(helper, POS).water();
 				var state = helper.getBlockState(POS);
 				int[] leaves = plant(variety).leaves(state, level, pos);
@@ -353,12 +283,12 @@ public final class SoilTests {
 				helper.assertTrue(held.isEmpty(), "still in the hand: " + name);
 				helper.assertBlockPresent(pot, there);
 				var soil = (PotBlockEntity) level.getBlockEntity(helper.absolutePos(there));
-				helper.assertTrue(variety.soil().recipe().equals(soil.mix()) && soil.wear() == 33, "substrate: " + name);
+				helper.assertTrue(variety.soil().recipe().equals(soil.mix()), "substrate: " + name);
 				var now = helper.getBlockState(there.above());
 				helper.assertValueEqual(now.getValue(PlantBlock.AGE), age, "age: " + name);
 				helper.assertValueEqual(now.getValue(PlantBlock.LOOK), state.getValue(PlantBlock.LOOK), "look: " + name);
 				helper.assertValueEqual(now.getValue(PlantBlock.SUNK), pot.small(), "sunk: " + name);
-				helper.assertTrue(care(helper, there.above()).water() == water && care(helper, there.above()).ailment() == Ailment.THRIPS && care(helper, there.above()).tended(), "care: " + name);
+				helper.assertTrue(care(helper, there.above()).water() == water && care(helper, there.above()).bugs() && care(helper, there.above()).tended(), "care: " + name);
 				helper.assertTrue(Arrays.equals(leaves, plant(variety).leaves(now, level, helper.absolutePos(there.above()))), "leaves: " + name);
 			}
 		}
@@ -378,7 +308,7 @@ public final class SoilTests {
 			helper.setBlock(POS.north().above(y), ModBlocks.MOSS_POLE);
 		}
 		helper.setBlock(POT, ModBlocks.POT);
-		PotBlock.fill(level, pos.below(), Soil.AROID.recipe(), 0);
+		PotBlock.fill(level, pos.below(), Soil.AROID.recipe());
 		click(helper, player, new ItemStack(block), POT);
 		for (int i = 0; i < 80 && !helper.getBlockState(POS.above(2)).is(block); i++) {
 			for (int y = 0; y < 3; y++) {
@@ -512,7 +442,7 @@ public final class SoilTests {
 		helper.succeed();
 	}
 
-	/** Las macetas de orquidea dan aire y escurren antes; a las demas plantas se les secan. */
+	/** Las macetas de orquidea dan aire: con ellas a una orquidea le gustan mezclas que en otra maceta no. */
 	@GameTest
 	public void orchidPotsBreathe(GameTestHelper helper) {
 		var level = helper.getLevel();
@@ -525,35 +455,15 @@ public final class SoilTests {
 				helper.setBlock(POT, pot);
 				helper.setBlock(POS, plant(variety).defaultBlockState().setValue(PlantBlock.AGE, pot.maxAge()));
 				// Con su propio sustrato van bien en todas, y si solo le falta un poco de aire, solo en estas.
-				PotBlock.fill(level, pos.below(), variety.soil().recipe(), 0);
-				helper.assertValueEqual(plant(variety).fit(level, pos), Soil.Fit.GOOD, variety + " in " + pot);
+				PotBlock.fill(level, pos.below(), variety.soil().recipe());
+				helper.assertTrue(plant(variety).likesSoil(level, pos), variety + " in " + pot);
 			}
-			var bark = Soil.ORCHID.recipe();
-			int packed = 0;
-			while (packed < Mix.MAX_WEAR && Soil.fit(Variety.CATTLEYA_LABIATA, 3, bark, packed) == Soil.Fit.GOOD) {
-				packed++;
-			}
+			// Corteza y arena: poco aire para una orquidea en una maceta cerrada.
 			helper.setBlock(POS, plant(Variety.CATTLEYA_LABIATA).defaultBlockState().setValue(PlantBlock.AGE, pot.maxAge()));
-			PotBlock.fill(level, pos.below(), bark, packed);
-			helper.assertValueEqual(plant(Variety.CATTLEYA_LABIATA).fit(level, pos), pot.slotted() ? Soil.Fit.GOOD : Soil.Fit.PACKED, "old bark in " + pot);
+			PotBlock.fill(level, pos.below(), Mix.of(0, 3, 0, 0, 0, 2));
+			helper.assertValueEqual(plant(Variety.CATTLEYA_LABIATA).likesSoil(level, pos), pot.slotted(), "bark and sand in " + pot);
 		}
 		helper.assertValueEqual(slotted, 3, "orchid pots");
-		var random = RandomSource.create(5);
-		for (Variety variety : Variety.values()) {
-			int[] left = new int[2];
-			int[] spilled = new int[2];
-			for (int i = 0; i < 2; i++) {
-				var site = new Care.Site(Health.GOOD, false, true, true, Soil.Fit.GOOD, i == 1);
-				var care = new Care(variety);
-				care.step(site, variety, random);
-				left[i] = care.water();
-				care.water(Care.MAX_WATER);
-				care.step(site, variety, random);
-				spilled[i] = care.water();
-			}
-			helper.assertTrue(variety.group() == Variety.Group.ORCHID ? left[1] == left[0] : left[1] < left[0], variety + " drinks " + left[0] + " and " + left[1]);
-			helper.assertTrue(spilled[1] < spilled[0], variety + " drains " + spilled[0] + " and " + spilled[1]);
-		}
 		// El vasito es mas pequeno y la planta baja con el, tambien seca.
 		var cup = ModBlocks.POTS.get("clear_cup");
 		var orchidPot = ModBlocks.POTS.get("orchid_pot");
@@ -720,7 +630,7 @@ public final class SoilTests {
 			helper.setBlock(POT, pot);
 			helper.assertValueEqual(fill(helper), PotBlock.Fill.PLAIN, "old " + pot);
 			click(helper, player, new ItemStack(plant(Variety.ECHEVERIA_ELEGANS)), POT);
-			helper.assertValueEqual(plant(Variety.ECHEVERIA_ELEGANS).fit(level, pos), Soil.Fit.GOOD, "fit in " + pot);
+			helper.assertTrue(!plant(Variety.ECHEVERIA_ELEGANS).likesSoil(level, pos) && care(helper, POS).problem() == null, "plain soil in " + pot);
 			var planted = Planted.lift(level, pos, true);
 			helper.assertTrue(planted.obstacle(level, pos.below()) == null, "obstacle in " + pot);
 			planted.place(level, pos.below());

@@ -85,7 +85,7 @@ public final class VideoTests implements FabricClientGameTest {
 					case "grow" -> this.grow();
 					case "water" -> this.water();
 					case "light" -> this.table(90, "dracaena_marginata[age=3,look=yellow]", "goeppertia_orbifolia[age=3]", "philodendron_gloriosum[age=3,look=burnt]");
-					case "ill" -> this.table(110, "epipremnum_aureum[age=3,look=yellow]", "anthurium_clarinervium[age=3,look=spotted]", "goeppertia_insignis[age=3,look=infested]", "crassula_ovata[age=3,look=mealy]");
+					case "ill" -> this.table(110, "epipremnum_aureum[age=3,look=yellow]", "crassula_ovata[age=3,look=mealy]");
 					case "cure" -> this.cure();
 					case "cut" -> this.cut();
 					case "cross" -> this.cross();
@@ -324,13 +324,12 @@ public final class VideoTests implements FabricClientGameTest {
 	}
 
 	private void cure() {
-		this.pot(2, "yellow_pot", "anthurium_clarinervium[age=3,look=spotted]{tended:1b,water:60,vigor:80,ailment:\"leaf_spot\"}");
-		this.pot(0, "pink_pot", "crassula_ovata[age=3,look=mealy]{tended:1b,water:60,vigor:80,ailment:\"mealybugs\"}");
-		this.pot(-2, "terracotta_pot", "epipremnum_aureum[age=3,look=yellow]{tended:1b,water:60,vigor:80,ailment:\"root_rot\"}");
+		this.pot(2, "pink_pot", "crassula_ovata[age=3,look=mealy]{tended:1b,water:60,vigor:80,bugs:1b}");
+		this.pot(0, "yellow_pot", "anthurium_clarinervium[age=3,look=burnt]{tended:1b,water:60,vigor:80,burnt:1b}");
 		this.ready(true, "creative", 50, new Eye(1.9, -58.2, 1.3, 2.5, -57.7, 4.5));
-		this.hotbar("araceae:fungicide", "araceae:soap", "shears");
+		this.hotbar("araceae:soap", "shears");
 		this.context.waitTicks(50);
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < 2; i++) {
 			if (i > 0) {
 				this.pick(i);
 				this.go(16, new Eye(1.9 - i * 1.4, -58.2, 1.3, 2.5 - i * 2, -57.7, 4.5));

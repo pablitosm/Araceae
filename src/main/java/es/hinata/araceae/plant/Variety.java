@@ -96,17 +96,15 @@ public enum Variety {
 
 	/** Plantas que se cuidan igual: un genero, o varios parecidos. */
 	public enum Group {
-		MONSTERA(9, 2, false), PHILODENDRON(9, 2, false), ANTHURIUM(9, 3, false), ALOCASIA(11, 3, false), EPIPREMNUM(7, 1, false),
-		AROID(8, 2, false), PALM(9, 2, false), FERN(7, 3, false), DRACAENA(7, 1, true), TREE(10, 2, true), LEAFY(8, 3, false),
-		TRAILING(8, 2, true), SUCCULENT(11, 1, true), FLOWER(9, 2, false), ORCHID(9, 1, false);
+		MONSTERA(9, false), PHILODENDRON(9, false), ANTHURIUM(9, false), ALOCASIA(11, false), EPIPREMNUM(7, false),
+		AROID(8, false), PALM(9, false), FERN(7, false), DRACAENA(7, true), TREE(10, true), LEAFY(8, false),
+		TRAILING(8, true), SUCCULENT(11, true), FLOWER(9, false), ORCHID(9, false);
 
 		private final int minLight;
-		private final int thirst;
 		private final boolean hardy;
 
-		Group(int minLight, int thirst, boolean hardy) {
+		Group(int minLight, boolean hardy) {
 			this.minLight = minLight;
-			this.thirst = thirst;
 			this.hardy = hardy;
 		}
 	}
@@ -129,7 +127,6 @@ public enum Variety {
 	private static final float KEEPS_VARIEGATION = 0.05F;
 	private static final float MUTATES = 0.005F;
 
-	private static final int ORCHID_SOGGY = 80;
 	/** Las que piden mucha mas luz, o algo menos, que una Phalaenopsis. */
 	private static final Map<Variety, Integer> ORCHID_LIGHT = Map.of(CATTLEYA_LABIATA, 12, VANDA_COERULEA, 13, DENDROBIUM_NOBILE, 12, CYMBIDIUM_LOWIANUM, 12, ONCIDIUM_SPHACELATUM, 11, PAPHIOPEDILUM_INSIGNE, 8, LUDISIA_DISCOLOR, 7);
 
@@ -208,7 +205,7 @@ public enum Variety {
 		return this.group.minLight + (this.species == null ? 0 : 1);
 	}
 
-	/** El sustrato que piden sus raices. */
+	/** El sustrato que les gusta a sus raices. */
 	public Soil soil() {
 		return switch (this) {
 			case ZAMIOCULCAS_ZAMIIFOLIA, DRACAENA_TRIFASCIATA, DRACAENA_LAURENTII -> Soil.GRITTY;
@@ -224,16 +221,6 @@ public enum Variety {
 				case ORCHID -> Soil.ORCHID;
 			};
 		};
-	}
-
-	/** El agua con la que se encharca. Las orquideas se ahogan antes. */
-	public int soggy() {
-		return this.group == Group.ORCHID ? ORCHID_SOGGY : Care.SOGGY;
-	}
-
-	/** Agua que gasta cada vez. */
-	public int thirst() {
-		return this.group.thirst;
 	}
 
 	/** No le importa el aire seco. */

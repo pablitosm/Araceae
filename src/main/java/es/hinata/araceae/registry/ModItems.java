@@ -61,10 +61,8 @@ public final class ModItems {
 	public static final Item LIGHT_METER = register("light_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
-	/** Contra las plagas. */
+	/** Contra los bichitos. */
 	public static final Item SOAP = register("soap", Item::new);
-	/** Contra los hongos. */
-	public static final Item FUNGICIDE = register("fungicide", Item::new);
 	public static final Item GUIDE = register("guide", properties -> new GuideItem(properties.stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, Guide.content())));
 	public static final Item ALBUM = register("album", properties -> new AlbumItem(properties.stacksTo(1)));
 	public static final Item POLLEN = register("pollen", VarietyItem::new);
@@ -105,7 +103,6 @@ public final class ModItems {
 					output.accept(WATERING_CAN);
 					output.accept(DRIP_TANK);
 					output.accept(SOAP);
-					output.accept(FUNGICIDE);
 					for (Variety variety : Variety.values()) {
 						if (variety.flowers()) {
 							output.accept(VarietyItem.of(SEEDS, variety, 1));

@@ -6,7 +6,6 @@ import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.Condition;
-import es.hinata.araceae.plant.Soil;
 import es.hinata.araceae.plant.Variety;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -67,16 +66,16 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 		int y = this.book.heading(graphics, RIGHT, label("today"));
 		var variety = this.menu.variety();
 		boolean tended = this.menu.tended();
-		this.bar(graphics, y, WATER, "water", tended, this.menu.water(), Care.MAX_WATER, this.waterIsGood(), WATER_COLOR, Care.DRY, variety.soggy());
+		this.bar(graphics, y, WATER, "water", tended, this.menu.water(), Care.MAX_WATER, this.waterIsGood(), WATER_COLOR, Care.DRY);
 		this.bar(graphics, y + 23, HEART, "vigour", tended, this.menu.vigor(), Care.MAX_VIGOR, this.menu.vigor() >= WEAK, VIGOR_COLOR);
 		this.bar(graphics, y + 46, SUN, "light", true, this.menu.light(), MAX_LIGHT, this.menu.light() >= variety.minLight(), LIGHT_COLOR, variety.minLight());
-		this.row(graphics, y + 70, CLOUD, "air", this.menu.freezing() ? "freezing" : this.menu.humid() ? "humid" : "dry", !this.airIsGood());
+		this.row(graphics, y + 70, CLOUD, "air", this.menu.freezing() ? "freezing" : this.menu.humid() ? "humid" : "dry", this.menu.freezing());
 		this.row(graphics, y + 83, WINDOW, "sun", !this.menu.openSky() ? "shade" : variety.likesSun() ? "direct" : "burns", !this.sunIsGood());
-		this.book.note(graphics, RIGHT, y + 101, this.menu.condition().text(), this.menu.condition() == Condition.GOOD);
+		this.book.note(graphics, RIGHT, y + 101, this.menu.condition().text(), this.menu.condition() == Condition.GOOD || this.menu.condition() == Condition.DRY);
 	}
 
 	private boolean waterIsGood() {
-		return !this.menu.tended() || this.menu.water() >= Care.DRY && this.menu.water() <= this.menu.variety().soggy();
+		return !this.menu.tended() || this.menu.water() >= Care.DRY;
 	}
 
 	private boolean airIsGood() {
@@ -137,20 +136,27 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 		art(graphics, RIGHT, y, 0, 326, 128, 73);
 		graphics.text(this.font, label("needs").copy().withStyle(ChatFormatting.BOLD), RIGHT + 5, y + 3, INK, false);
 		this.check(graphics, y + 13, this.menu.light() >= variety.minLight(), Component.translatable("gui.araceae.book.needs.light", variety.minLight()));
-		this.check(graphics, y + 24, this.waterIsGood(), Component.translatable("gui.araceae.book.needs.water", Care.DRY, variety.soggy()));
-		this.check(graphics, y + 35, this.airIsGood(), label("needs.air." + (variety.hardy() ? "any" : "humid")));
+		this.check(graphics, y + 24, this.waterIsGood(), Component.translatable("gui.araceae.book.needs.water", Care.DRY));
+		// Ni el aire humedo ni el sustrato hacen falta, solo ayudan: si no los tiene, no salen en rojo.
+		this.bonus(graphics, y + 35, CLOUD, this.airIsGood(), label("needs.air." + (variety.hardy() ? "any" : "humid")));
 		this.check(graphics, y + 46, this.sunIsGood(), label("needs.sun." + (variety.likesSun() ? "any" : "shade")));
 		// Lo que pide, y si pasas el raton, lo que tiene.
-		this.check(graphics, y + 57, this.menu.fit() == Soil.Fit.GOOD, SubstrateItem.name(variety.soil().recipe()));
+		this.bonus(graphics, y + 57, SOIL, this.menu.soilLiked(), SubstrateItem.name(variety.soil().recipe()));
 		if (this.book.hovered(RIGHT, y + 56, PAGE, 12)) {
 			var mix = this.menu.mix();
-			this.book.tooltip(graphics, mix == null ? label("needs.soil.ground") : SubstrateItem.name(mix).copy().append(". ").append(Component.translatable("gui.araceae.potting.numbers", mix.water(), mix.air(this.menu.wear()))));
+			var now = mix == null ? label("needs.soil.ground") : SubstrateItem.name(mix);
+			this.book.tooltip(graphics, Component.translatable("gui.araceae.book.needs.soil." + (this.menu.soilLiked() ? "liked" : "faster"), now));
 		}
 	}
 
 	private void check(GuiGraphicsExtractor graphics, int y, boolean met, Component text) {
 		icon(graphics, RIGHT + 4, y - 1, met ? YES : NO);
 		graphics.text(this.font, text, RIGHT + 18, y + 1, met ? INK : BAD, false);
+	}
+
+	private void bonus(GuiGraphicsExtractor graphics, int y, int icon, boolean met, Component text) {
+		icon(graphics, RIGHT + 4, y - 1, met ? YES : icon);
+		graphics.text(this.font, text, RIGHT + 18, y + 1, met ? INK : FADED, false);
 	}
 
 	private int need(GuiGraphicsExtractor graphics, int x, int y, int icon, String part) {

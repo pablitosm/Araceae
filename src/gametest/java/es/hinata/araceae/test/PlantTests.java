@@ -2,7 +2,6 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.VarietyItem;
-import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Health;
@@ -279,13 +278,10 @@ public final class PlantTests {
 		climber(helper, Variety.MONSTERA_DELICIOSA);
 		// Un tramo recien salido tambien se corta.
 		helper.setBlock(POS.above(2), helper.getBlockState(POS.above(2)).setValue(PlantBlock.AGE, 0));
-		var care = ((PlantBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS))).care();
-		care.infect(Ailment.LEAF_SPOT);
 		shear(helper, POS.above(2));
 		helper.assertBlockPresent(Blocks.AIR, POS.above(2));
 		helper.assertBlockPresent(plant(Variety.MONSTERA_DELICIOSA), POS.above());
 		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA)), 1, "cuttings from the top");
-		helper.assertValueEqual(care.ailment(), Ailment.NONE, "leaf spot after pruning");
 		shear(helper, POS.above());
 		helper.assertBlockPresent(Blocks.AIR, POS.above());
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age at the bottom");
@@ -504,7 +500,7 @@ public final class PlantTests {
 		for (String name : ModBlocks.POTS.keySet()) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
-		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "fungicide", "guide", "plant_meter", "light_meter")) {
+		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "guide", "plant_meter", "light_meter")) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
 		var features = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);

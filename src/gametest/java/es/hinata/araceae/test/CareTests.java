@@ -2,7 +2,6 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
-import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Condition;
@@ -41,8 +40,8 @@ import net.minecraft.world.phys.Vec3;
 /** Riego, luz y enfermedades. */
 public final class CareTests {
 	private static final BlockPos POS = new BlockPos(3, 2, 3);
-	private static final Care.Site GOOD = new Care.Site(Health.GOOD, false, true, false);
-	private static final Care.Site SUN = new Care.Site(Health.SUNBURNT, false, true, false);
+	private static final Care.Site GOOD = new Care.Site(Health.GOOD, false, true);
+	private static final Care.Site SUN = new Care.Site(Health.SUNBURNT, false, true);
 
 	private static BlockState state(Variety variety, int age) {
 		return ModBlocks.PLANTS.get(variety).defaultBlockState().setValue(PlantBlock.AGE, age);
@@ -57,6 +56,13 @@ public final class CareTests {
 		helper.setBlock(pos, state);
 		if (tended) {
 			((PlantBlock) state.getBlock()).tend(helper.getLevel(), helper.absolutePos(pos));
+		}
+	}
+
+	/** Deja pasar los dias hasta que tenga esa agua. */
+	static void dry(Care care, int water) {
+		while (care.water() > water) {
+			care.step(GOOD, Variety.MONSTERA_DELICIOSA, RandomSource.create(1));
 		}
 	}
 
@@ -79,31 +85,24 @@ public final class CareTests {
 		level.getBlockState(pos).useItemOn(stack, level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
 	}
 
-	/** Sin regar. Las plagas se le quitan, porque taparian lo mustio y aqui se mira la sed. */
+	/** Dos meses sin mirarla, a oscuras y sin agua: se pone fea, pero ni se muere ni pierde una hoja. */
 	@GameTest
-	public void neglectKillsLeafByLeaf(GameTestHelper helper) {
-		for (int plant = 0; plant < 25; plant++) {
-			plant(helper, POS, state(Variety.MONSTERA_ADANSONII, 3), true);
-			boolean wilted = false;
-			int ticks = 0;
-			int leaves = 0;
-			int grown = 0;
-			while (!helper.getBlockState(POS).is(Blocks.DEAD_BUSH) && ticks < 400) {
-				int before = leaves(helper);
-				wilted |= helper.getBlockState(POS).getValue(PlantBlock.LOOK) == Look.WILTED;
-				care(helper, POS).treat(care(helper, POS).ailment().remedy());
-				tick(helper, POS, 1);
-				ticks++;
-				var now = helper.getBlockState(POS);
-				int left = now.is(Blocks.DEAD_BUSH) ? 0 : leaves(helper);
-				helper.assertTrue(before - left <= 1, "it lost " + (before - left) + " leaves at once");
-				leaves += Math.max(0, before - left);
-				grown += Math.max(0, left - before);
+	public void neglectNeverKills(GameTestHelper helper) {
+		for (Variety variety : Variety.values()) {
+			plant(helper, POS, state(variety, 3), true);
+			int before = leaves(helper);
+			tick(helper, POS, 76);
+			// Con bichitos saldrian ellos en vez de la sed.
+			care(helper, POS).clean();
+			tick(helper, POS, 1);
+			if (!care(helper, POS).bugs()) {
+				helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.LOOK), Look.WILTED, "look of " + variety);
 			}
-			helper.assertBlockPresent(Blocks.DEAD_BUSH, POS);
-			helper.assertTrue(leaves == Leaves.least(PlantBlock.ADULT, false) + grown, "leaves lost one by one: " + leaves);
-			helper.assertTrue(wilted, "it never looked thirsty");
-			helper.assertTrue(ticks > 18, "it died in less than a day: " + ticks);
+			care(helper, POS).infest();
+			tick(helper, POS, 1000);
+			helper.assertBlockPresent(ModBlocks.PLANTS.get(variety), POS);
+			helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age of " + variety);
+			helper.assertTrue(leaves(helper) >= before, variety + " lost leaves");
 			helper.setBlock(POS, Blocks.AIR);
 		}
 		helper.succeed();
@@ -118,45 +117,59 @@ public final class CareTests {
 		helper.succeed();
 	}
 
-	/** Regando cuando toca, cien dias sin perder una hoja; lo unico que llega es algun trip suelto. */
+	/** Regando solo cuando se pone mustia, toca cada 4 o 5 dias, y los bichitos son una rareza. */
 	@GameTest
-	public void goodCareIsEnough(GameTestHelper helper) {
+	public void wateringIsNowAndThen(GameTestHelper helper) {
+		int bugs = 0;
 		for (Variety variety : Variety.values()) {
 			var care = new Care();
-			var random = RandomSource.create(7);
-			int visits = 0;
-			int pests = 0;
-			for (int i = 0; i < 1800; i++) {
-				if (care.water() < 35) {
-					care.water(35);
-					visits++;
+			var random = RandomSource.create(variety.ordinal());
+			int waterings = 0;
+			for (int i = 0; i < 18 * 100; i++) {
+				if (care.look() == Look.WILTED) {
+					care.water(Care.MAX_WATER);
+					helper.assertValueEqual(care.look(), Look.HEALTHY, "it does not perk up at once: " + variety);
+					waterings++;
 				}
-				if (care.treat(Ailment.Remedy.SOAP)) {
-					pests++;
-				}
-				helper.assertTrue(care.step(GOOD, variety, random), variety + " lost a leaf");
+				care.step(GOOD, variety, random);
+				bugs += care.clean() ? 1 : 0;
 			}
-			helper.assertTrue(care.vigor() > 80 && visits < 180 && pests < 15, variety + ": vigour " + care.vigor() + ", watered " + visits + ", pests " + pests);
+			float days = 100F / waterings;
+			helper.assertTrue(days >= 4 && days <= 5, variety + " is thirsty every " + days + " days");
+			helper.assertTrue(care.vigor() > 80, variety + ": vigour " + care.vigor());
+		}
+		// 78 plantas durante 100 dias: de media, 28.
+		helper.assertTrue(bugs > 8 && bugs < 55, "bugs in 7800 days: " + bugs);
+		helper.succeed();
+	}
+
+	/** A oscuras o con frio amarillea y no crece; en un buen sitio se recupera en menos de un dia. */
+	@GameTest
+	public void badPlacesOnlyMakeItPale(GameTestHelper helper) {
+		for (Health place : new Health[] {Health.DARK, Health.COLD}) {
+			var care = new Care();
+			for (int i = 0; i < 18 * 100; i++) {
+				care.step(new Care.Site(place, false, true), Variety.CALADIUM_BICOLOR, RandomSource.create(1));
+				care.water(Care.MAX_WATER);
+			}
+			helper.assertTrue(care.look() == Look.YELLOW && !care.thrives(), "look in a " + place + " place: " + care.look());
+			for (int i = 0; i < 18; i++) {
+				care.step(GOOD, Variety.CALADIUM_BICOLOR, RandomSource.create(1));
+			}
+			helper.assertTrue(care.look() == Look.HEALTHY && care.thrives(), "it does not recover from a " + place + " place");
 		}
 		helper.succeed();
 	}
 
 	@GameTest
-	public void tooMuchWaterRotsTheRoots(GameTestHelper helper) {
-		int[] rotten = new int[2];
-		for (int pot = 0; pot < 2; pot++) {
-			for (int i = 0; i < 300; i++) {
-				var care = new Care();
-				var random = RandomSource.create(i);
-				care.water(100);
-				helper.assertTrue(!care.thrives(), "grows waterlogged");
-				for (int j = 0; j < 20; j++) {
-					care.step(new Care.Site(Health.GOOD, false, true, pot == 1), Variety.MONSTERA_DELICIOSA, random);
-				}
-				rotten[pot] += care.ailment() == Ailment.ROOT_ROT ? 1 : 0;
-			}
+	public void youCannotWaterTooMuch(GameTestHelper helper) {
+		plant(helper, POS, state(Variety.ALOE_VERA, 3), true);
+		var block = ModBlocks.PLANTS.get(Variety.ALOE_VERA);
+		for (int i = 0; i < 200; i++) {
+			block.water(helper.getLevel(), helper.absolutePos(POS));
 		}
-		helper.assertTrue(rotten[0] > 230 && rotten[1] > 60 && rotten[1] < 200, "rotten in soil " + rotten[0] + ", in a planter " + rotten[1]);
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water");
+		helper.assertTrue(care(helper, POS).thrives() && care(helper, POS).problem() == null, "it suffers from too much water");
 		helper.succeed();
 	}
 
@@ -172,7 +185,7 @@ public final class CareTests {
 		helper.assertTrue(pink.vigor() < green.vigor() && green.vigor() < 80, "vigour " + pink.vigor() + " and " + green.vigor());
 		// De noche no quema.
 		var night = new Care();
-		night.step(new Care.Site(Health.SUNBURNT, false, false, false), Variety.PHILODENDRON_PINK_PRINCESS, RandomSource.create(3));
+		night.step(new Care.Site(Health.SUNBURNT, false, false), Variety.PHILODENDRON_PINK_PRINCESS, RandomSource.create(3));
 		helper.assertValueEqual(night.look(), Look.HEALTHY, "look at night");
 		// A la sombra se recupera.
 		pink.water(40);
@@ -184,39 +197,19 @@ public final class CareTests {
 	}
 
 	@GameTest
-	public void everyAilmentHasItsRemedy(GameTestHelper helper) {
+	public void soapIsForBugs(GameTestHelper helper) {
 		var player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
-		for (Ailment ailment : Ailment.values()) {
-			if (ailment == Ailment.NONE) {
-				continue;
-			}
-			plant(helper, POS, state(Variety.ANTHURIUM_CLARINERVIUM, 0), true);
-			var care = care(helper, POS);
-			care.infect(ailment);
-			var soap = new ItemStack(ModItems.SOAP);
-			var fungicide = new ItemStack(ModItems.FUNGICIDE);
-			var wrong = ailment.remedy() == Ailment.Remedy.SOAP ? fungicide : soap;
-			use(helper, player, wrong);
-			helper.assertValueEqual(care.ailment(), ailment, "after the wrong remedy");
-			helper.assertValueEqual(wrong.getCount(), 1, "wrong remedy spent");
-			tick(helper, POS, 1);
-			// La arana puede irse sola; el aspecto se mira en las demas.
-			if (care.ailment() == ailment) {
-				helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.LOOK), ailment.look(), "look of " + ailment);
-			}
-			switch (ailment.remedy()) {
-				case SOAP -> use(helper, player, soap);
-				case FUNGICIDE -> use(helper, player, fungicide);
-				default -> use(helper, player, new ItemStack(Items.SHEARS));
-			}
-			helper.assertValueEqual(care.ailment(), Ailment.NONE, "after treating " + ailment);
-			if (ailment.remedy() != Ailment.Remedy.SHEARS) {
-				helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "bottle back");
-			}
-			helper.assertTrue(!care.infect(ailment), "no protection after treating");
-			helper.setBlock(POS, Blocks.AIR);
-		}
+		plant(helper, POS, state(Variety.ANTHURIUM_CLARINERVIUM, 0), true);
+		var soap = new ItemStack(ModItems.SOAP);
+		use(helper, player, soap);
+		helper.assertValueEqual(soap.getCount(), 1, "soap spent on a clean plant");
+		care(helper, POS).infest();
+		tick(helper, POS, 1);
+		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.LOOK), Look.MEALY, "look with bugs");
+		helper.assertTrue(!care(helper, POS).thrives(), "it grows with bugs");
+		use(helper, player, soap);
+		helper.assertTrue(!care(helper, POS).bugs() && player.getMainHandItem().is(Items.GLASS_BOTTLE), "after the soap");
 		player.discard();
 		helper.succeed();
 	}
@@ -226,17 +219,19 @@ public final class CareTests {
 		var player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
 		plant(helper, POS, state(Variety.ANTHURIUM_CLARINERVIUM, 1), true);
-		int before = care(helper, POS).water();
+		dry(care(helper, POS), 20);
 		var can = new ItemStack(ModItems.WATERING_CAN);
 		use(helper, player, can);
-		helper.assertValueEqual(care(helper, POS).water(), before + 35, "water from the can");
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water from the can");
 		helper.assertValueEqual(can.getDamageValue(), 1, "can used");
+		dry(care(helper, POS), 20);
 		use(helper, player, PotionContents.createItemStack(Items.POTION, Potions.WATER));
-		helper.assertValueEqual(care(helper, POS).water(), before + 70, "water from a bottle");
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water from a bottle");
 		helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "bottle back");
+		dry(care(helper, POS), 20);
 		can.setDamageValue(WateringCanItem.USES);
 		use(helper, player, can);
-		helper.assertValueEqual(care(helper, POS).water(), before + 70, "an empty can waters");
+		helper.assertValueEqual(care(helper, POS).water(), 20, "an empty can waters");
 		// Rellenar mirando a un charco.
 		helper.setBlock(new BlockPos(1, 1, 1), Blocks.WATER);
 		var pond = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
@@ -248,28 +243,16 @@ public final class CareTests {
 	}
 
 	@GameTest
-	public void pestsSpreadToNeighbours(GameTestHelper helper) {
-		var other = POS.east(2);
-		var wild = POS.west(2);
+	public void bugsStayWhereTheyAre(GameTestHelper helper) {
 		plant(helper, POS, state(Variety.ANTHURIUM_CLARINERVIUM, 3), true);
-		plant(helper, other, state(Variety.ALOCASIA_REGINULA, 3), true);
-		plant(helper, wild, state(Variety.ALOCASIA_REGINULA, 3), false);
-		for (int i = 0; i < 600 && care(helper, other).ailment() == Ailment.NONE; i++) {
-			if (i % 5 == 0) {
-				// Siempre viva y con trips.
-				helper.setBlock(POS, Blocks.AIR);
-				plant(helper, POS, state(Variety.ANTHURIUM_CLARINERVIUM, 3), true);
-				care(helper, POS).infect(Ailment.THRIPS);
-			}
-			tick(helper, POS, 1);
-		}
-		helper.assertValueEqual(care(helper, other).ailment(), Ailment.THRIPS, "neighbour");
-		helper.assertValueEqual(helper.getBlockState(other).getValue(PlantBlock.LOOK), Look.INFESTED, "look of the neighbour");
-		helper.assertValueEqual(care(helper, wild).ailment(), Ailment.NONE, "wild neighbour");
+		plant(helper, POS.east(), state(Variety.ALOCASIA_REGINULA, 3), true);
+		care(helper, POS).infest();
+		tick(helper, POS, 500);
+		helper.assertTrue(care(helper, POS).bugs() && !care(helper, POS.east()).bugs(), "bugs spread");
 		helper.succeed();
 	}
 
-	/** Una trepadora entera es una planta: se riega por cualquier tramo y se seca de arriba abajo. */
+	/** Una trepadora entera es una planta: se riega por cualquier tramo y se le nota en todos. */
 	@GameTest
 	public void climbersShareTheirRoots(GameTestHelper helper) {
 		var level = helper.getLevel();
@@ -281,15 +264,14 @@ public final class CareTests {
 		plant(helper, POS, climbing, true);
 		helper.setBlock(POS.above(), climbing);
 		helper.setBlock(POS.above(2), climbing);
+		dry(care(helper, POS), 20);
 		block.water(level, helper.absolutePos(POS.above(2)));
-		helper.assertValueEqual(care(helper, POS).water(), 85, "water at the roots");
-		care(helper, POS).infect(Ailment.ROOT_ROT);
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water at the roots");
+		care(helper, POS).infest();
 		tick(helper, POS, 1);
-		helper.assertValueEqual(helper.getBlockState(POS.above(2)).getValue(PlantBlock.LOOK), Look.YELLOW, "look at the top");
-		for (int i = 0; i < 100 && helper.getBlockState(POS.above(2)).is(block); i++) {
-			tick(helper, POS, 1);
-		}
-		helper.assertBlockPresent(Blocks.AIR, POS.above(2));
+		helper.assertValueEqual(helper.getBlockState(POS.above(2)).getValue(PlantBlock.LOOK), Look.MEALY, "look at the top");
+		tick(helper, POS, 300);
+		helper.assertBlockPresent(block, POS.above(2));
 		helper.assertBlockPresent(block, POS.above());
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age at the bottom");
 		helper.succeed();
@@ -300,11 +282,21 @@ public final class CareTests {
 		plant(helper, POS, state(Variety.ALOCASIA_REGINULA, 2), true);
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
-		care(helper, POS).water(13);
-		care(helper, POS).infect(Ailment.MEALYBUGS);
+		dry(care(helper, POS), 63);
+		care(helper, POS).infest();
 		var saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
 		var loaded = ((PlantBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess())).care();
-		helper.assertTrue(loaded.tended() && loaded.water() == 63 && loaded.vigor() == 80 && loaded.ailment() == Ailment.MEALYBUGS, "care after loading");
+		helper.assertTrue(loaded.tended() && loaded.water() == 63 && loaded.vigor() == care(helper, POS).vigor() && loaded.bugs(), "care after loading");
+		// De un mundo de antes: encharcada y con hongos. Se lee la planta, ya curada.
+		saved.putInt("water", 140);
+		saved.putString("ailment", "leaf_spot");
+		saved.remove("bugs");
+		var old = ((PlantBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess())).care();
+		helper.assertTrue(old.tended() && old.water() == Care.MAX_WATER && old.problem() == null, "an old plant after loading");
+		var before = (net.minecraft.nbt.CompoundTag) BlockState.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, level.getBlockState(pos)).getOrThrow();
+		before.getCompoundOrEmpty("Properties").putString("look", "spotted");
+		var now = BlockState.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, before).resultOrPartial().orElseThrow();
+		helper.assertTrue(now.is(level.getBlockState(pos).getBlock()) && now.getValue(PlantBlock.AGE) == 2 && now.getValue(PlantBlock.LOOK) == Look.HEALTHY, "an old state: " + now);
 		helper.succeed();
 	}
 
@@ -348,14 +340,15 @@ public final class CareTests {
 		helper.assertValueEqual(leaves(helper), Leaves.most(2, false), "leaves in a cup");
 		helper.assertValueEqual(helper.getBlockState(POS.below()).getValue(CupBlock.ROOTS), 3, "roots of a young plant");
 		// Regar pulsando el vaso.
+		dry(care(helper, POS), 20);
 		var can = new ItemStack(ModItems.WATERING_CAN);
 		var hit = new BlockHitResult(Vec3.atCenterOf(pos.below()), Direction.NORTH, pos.below(), false);
 		level.getBlockState(pos.below()).useItemOn(can, level, player, InteractionHand.MAIN_HAND, hit);
-		helper.assertValueEqual(care(helper, POS).water(), 85, "water through the pot");
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water through the pot");
 		var planted = Planted.lift(level, pos, false);
 		helper.setBlock(POS.below(), pot("face_pot"));
 		planted.place(level, pos);
-		helper.assertValueEqual(care(helper, POS).water(), 85, "water after repotting");
+		helper.assertValueEqual(care(helper, POS).water(), Care.MAX_WATER, "water after repotting");
 		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.AGE), 3, "age after repotting");
 		planted = Planted.lift(level, pos, false);
@@ -402,22 +395,24 @@ public final class CareTests {
 		var pos = helper.absolutePos(POS);
 		player.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 2.5, 180, 0);
 		plant(helper, POS, state(Variety.ALOCASIA_REGINULA, 2), true);
-		care(helper, POS).infect(Ailment.THRIPS);
+		dry(care(helper, POS), 15);
+		care(helper, POS).infest();
+		int vigor = care(helper, POS).vigor();
 		use(helper, player, new ItemStack(ModItems.METER));
 		helper.assertTrue(player.containerMenu instanceof MeterMenu, "the meter opens nothing");
 		var menu = (MeterMenu) player.containerMenu;
-		helper.assertTrue(menu.tended() && menu.water() == 50 && menu.vigor() == 80 && menu.age() == 2, "reading: " + menu.water() + " " + menu.vigor() + " " + menu.age());
+		helper.assertTrue(menu.tended() && menu.water() == 15 && menu.vigor() == vigor && menu.age() == 2, "reading: " + menu.water() + " " + menu.vigor() + " " + menu.age());
 		helper.assertValueEqual(menu.variety(), Variety.ALOCASIA_REGINULA, "variety");
-		helper.assertValueEqual(menu.condition(), Condition.THRIPS, "condition");
+		helper.assertValueEqual(menu.condition(), Condition.BUGS, "condition");
 		helper.assertTrue(!menu.humid(), "humid without water");
-		care(helper, POS).treat(Ailment.Remedy.SOAP);
-		care(helper, POS).water(60);
+		care(helper, POS).clean();
+		care(helper, POS).water(5);
 		helper.setBlock(new BlockPos(1, 1, 3), Blocks.WATER);
 		for (int i = 0; i < 10; i++) {
 			menu.broadcastChanges();
 		}
-		helper.assertTrue(menu.water() == 110 && menu.humid(), "it does not update: " + menu.water());
-		helper.assertValueEqual(menu.condition(), Condition.SOGGY, "condition after watering");
+		helper.assertTrue(menu.water() == 20 && menu.humid(), "it does not update: " + menu.water());
+		helper.assertValueEqual(menu.condition(), Condition.THIRSTY, "condition without bugs");
 		helper.assertTrue(menu.stillValid(player), "closed too soon");
 		helper.setBlock(POS, Blocks.AIR);
 		helper.assertTrue(!menu.stillValid(player), "still open without a plant");

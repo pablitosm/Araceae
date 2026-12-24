@@ -11,11 +11,6 @@ public record Mix(int code) {
 	private static final int BASE = SCOOPS + 1;
 	private static final int CODES = (int) Math.pow(BASE, Ingredient.values().length);
 	public static final Codec<Mix> CODEC = Codec.intRange(0, CODES - 1).xmap(Mix::new, Mix::code);
-	/** Dias que tarda en deshacerse del todo, a unos 18 ticks aleatorios por dia. */
-	public static final int LIFE_DAYS = 60;
-	public static final int MAX_WEAR = LIFE_DAYS * 18;
-	/** Lo que pierde de aire uno que se deshiciera entero. */
-	private static final float SLUMP = 0.4F;
 
 	/** En el orden de Ingredient. */
 	public static Mix of(int... scoops) {
@@ -51,24 +46,9 @@ public record Mix(int code) {
 		return this.average(Ingredient::water);
 	}
 
-	/** El aire que deja a las raices recien hecho. */
+	/** El aire que deja a las raices. */
 	public int air() {
-		return this.air(0);
-	}
-
-	/** Lo organico se deshace y se apelmaza: cada vez deja menos. */
-	public int air(int wear) {
-		return Math.max(0, this.average(Ingredient::air) - Math.round(this.average(Ingredient::decay) * SLUMP * wear / MAX_WEAR));
-	}
-
-	/** Dias que aguanta por encima de ese aire, o LIFE_DAYS si no baja nunca. */
-	public int days(int air) {
-		for (int day = 0; day < LIFE_DAYS; day++) {
-			if (this.air(day * MAX_WEAR / LIFE_DAYS) < air) {
-				return day;
-			}
-		}
-		return LIFE_DAYS;
+		return this.average(Ingredient::air);
 	}
 
 	/** De lo que mas lleva, que es lo que se ve en la maceta. */

@@ -42,7 +42,7 @@ public final class ModBlocks {
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final Block DRIP_TANK = register("drip_tank", Blocks.GLASS, DripTankBlock::new);
 	public static final Block POTTING_TABLE = register("potting_table", Blocks.CRAFTING_TABLE, properties -> new PottingTableBlock(properties.noOcclusion().pushReaction(PushReaction.POPPED)));
-	/** Sin objeto: solo sale cuando se seca una planta en maceta. */
+	/** Sin objeto y sin forma de conseguirla: las plantas ya no se mueren, pero quedan en mundos de antes. */
 	public static final DeadPlantBlock DEAD_PLANT = register("dead_plant", Blocks.DEAD_BUSH, properties -> new DeadPlantBlock(properties.offsetType(BlockBehaviour.OffsetType.NONE)));
 	public static final BlockEntityType<PlantBlockEntity> PLANT_ENTITY;
 	public static final BlockEntityType<PotBlockEntity> POT_ENTITY;

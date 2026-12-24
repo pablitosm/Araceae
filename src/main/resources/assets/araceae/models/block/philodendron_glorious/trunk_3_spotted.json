@@ -1,6 +1,0 @@
-{
-	"parent": "araceae:block/trunk_32",
-	"textures": {
-		"trunk": "araceae:block/philodendron_glorious/trunk_3_spotted"
-	}
-}

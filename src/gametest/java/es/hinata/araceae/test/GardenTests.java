@@ -2,7 +2,6 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
-import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
@@ -140,10 +139,10 @@ public final class GardenTests {
 			int flower = 0;
 			for (int i = 1; i < DAY * 400 && (adult == 0 || flower == 0 && variety.flowers()); i++) {
 				var care = entity(helper, POS).care();
-				if (care.water() < 35) {
+				if (care.water() < Care.DRY) {
 					click(helper, player, PotionContents.createItemStack(Items.POTION, Potions.WATER), POS);
 				}
-				care.treat(care.ailment().remedy());
+				care.clean();
 				// Lo blanco de una variegada se poda; aqui interesa el tiempo, asi que se vuelve verde sin mas.
 				if (!plant(variety).hasChlorophyll(helper.getBlockState(POS))) {
 					click(helper, player, new ItemStack(Items.SHEARS), POS);
@@ -160,8 +159,8 @@ public final class GardenTests {
 				click(helper, player, VarietyItem.of(ModItems.POLLEN, variety, 1), POS);
 				helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.BLOOM), Bloom.POLLINATED, variety + " with pollen");
 				for (int i = 0; i < DAY * 60 && helper.getBlockState(POS).getValue(PlantBlock.BLOOM) == Bloom.POLLINATED; i++) {
-					entity(helper, POS).care().water(entity(helper, POS).care().water() < 35 ? 35 : 0);
-					entity(helper, POS).care().treat(entity(helper, POS).care().ailment().remedy());
+					entity(helper, POS).care().water(Care.MAX_WATER);
+					entity(helper, POS).care().clean();
 					tick(helper, POS);
 				}
 				helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.BLOOM), Bloom.FRUIT, variety + " ripe");
@@ -204,68 +203,45 @@ public final class GardenTests {
 		helper.succeed();
 	}
 
-	/** Todas las plantas con todos los males: se le nota, lo que no es su remedio no la cura, y el suyo si. En el suelo, en maceta y trepando. */
+	/** Todas las plantas con bichitos: se les nota y el jabon se los quita. En el suelo, en maceta y trepando. */
 	@GameTest(maxTicks = 400)
-	public void everyPlantIsCuredOfEverything(GameTestHelper helper) {
+	public void everyPlantIsCleanedOfBugs(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var player = player(helper);
-		int cured = 0;
 		for (Variety variety : Variety.values()) {
 			for (int where = 0; where < (plant(variety) instanceof ClimbingPlantBlock ? 3 : 2); where++) {
 				int height = where == 2 ? 3 : 1;
-				for (Ailment ailment : Ailment.values()) {
-					for (int y = 5; y >= 0; y--) {
-						helper.setBlock(POS.above(y), Blocks.AIR);
-						helper.setBlock(POS.north().above(y), Blocks.AIR);
+				for (int y = 5; y >= 0; y--) {
+					helper.setBlock(POS.above(y), Blocks.AIR);
+					helper.setBlock(POS.north().above(y), Blocks.AIR);
+				}
+				helper.setBlock(POS.below(), where == 1 ? ModBlocks.POTS.get("face_pot") : Blocks.GRASS_BLOCK);
+				helper.setBlock(POS.north().below(), Blocks.GRASS_BLOCK);
+				for (int y = 0; y < height; y++) {
+					if (where == 2) {
+						helper.setBlock(POS.north().above(y), ModBlocks.MOSS_POLE);
 					}
-					if (ailment == Ailment.NONE) {
-						continue;
-					}
-					helper.setBlock(POS.below(), where == 1 ? ModBlocks.POTS.get("face_pot") : Blocks.GRASS_BLOCK);
-					helper.setBlock(POS.north().below(), Blocks.GRASS_BLOCK);
+					var pos = helper.absolutePos(POS.above(y));
+					level.setBlock(pos, Block.updateFromNeighbourShapes(plant(variety).defaultBlockState().setValue(PlantBlock.AGE, 3), level, pos), Block.UPDATE_ALL);
+				}
+				plant(variety).tend(level, helper.absolutePos(POS));
+				String name = variety + (where == 1 ? " in a pot" : where == 2 ? " on a pole" : "");
+				entity(helper, POS).care().infest();
+				// Tocarla por arriba es tocar la planta entera, y regar tambien le pone el aspecto que le toca.
+				var touched = POS.above(height - 1);
+				plant(variety).water(level, helper.absolutePos(touched));
+				for (Look look : new Look[] {Look.MEALY, Look.HEALTHY}) {
 					for (int y = 0; y < height; y++) {
-						if (where == 2) {
-							helper.setBlock(POS.north().above(y), ModBlocks.MOSS_POLE);
-						}
-						var pos = helper.absolutePos(POS.above(y));
-						level.setBlock(pos, Block.updateFromNeighbourShapes(plant(variety).defaultBlockState().setValue(PlantBlock.AGE, 3), level, pos), Block.UPDATE_ALL);
+						helper.assertValueEqual(helper.getBlockState(POS.above(y)).getValue(PlantBlock.LOOK), look, "look of " + name);
+						helper.assertValueEqual(helper.getBlockState(POS.above(y)).getValue(PlantBlock.AGE), 3, "age of " + name);
 					}
-					plant(variety).tend(level, helper.absolutePos(POS));
-					var care = entity(helper, POS).care();
-					String name = ailment + " on " + variety + (where == 1 ? " in a pot" : where == 2 ? " on a pole" : "");
-					helper.assertTrue(care.infect(ailment), "not infected: " + name);
-					// Tocarla por arriba es tocar la planta entera.
-					var touched = POS.above(height - 1);
-					for (var wrong : List.of(new ItemStack(ModItems.SOAP), new ItemStack(ModItems.FUNGICIDE))) {
-						if (wrong.is(ModItems.SOAP) && ailment.remedy() == Ailment.Remedy.SOAP || wrong.is(ModItems.FUNGICIDE) && ailment.remedy() == Ailment.Remedy.FUNGICIDE) {
-							continue;
-						}
-						click(helper, player, wrong, touched);
-						helper.assertValueEqual(wrong.getCount(), 1, "wrong remedy spent: " + name);
-						helper.assertValueEqual(care.ailment(), ailment, "cured by the wrong remedy: " + name);
+					if (look == Look.MEALY) {
+						click(helper, player, new ItemStack(ModItems.SOAP), touched);
+						helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "soap not spent: " + name);
 					}
-					// Regar tambien le pone el aspecto que le toca.
-					plant(variety).water(level, helper.absolutePos(touched));
-					for (int y = 0; y < height; y++) {
-						helper.assertValueEqual(helper.getBlockState(POS.above(y)).getValue(PlantBlock.LOOK), ailment.look(), "look of " + name);
-					}
-					var remedy = new ItemStack(switch (ailment.remedy()) {
-						case SOAP -> ModItems.SOAP;
-						case FUNGICIDE -> ModItems.FUNGICIDE;
-						default -> Items.SHEARS;
-					});
-					click(helper, player, remedy, touched);
-					helper.assertValueEqual(care.ailment(), Ailment.NONE, "not cured: " + name);
-					helper.assertTrue(remedy.is(Items.SHEARS) ? remedy.getDamageValue() == 1 : player.getMainHandItem().is(Items.GLASS_BOTTLE), "remedy not spent: " + name);
-					for (int y = 0; y < height; y++) {
-						helper.assertValueEqual(helper.getBlockState(POS.above(y)).getValue(PlantBlock.LOOK), Look.HEALTHY, "look after curing " + name);
-						helper.assertValueEqual(helper.getBlockState(POS.above(y)).getValue(PlantBlock.AGE), 3, "it lost leaves curing " + name);
-					}
-					cured++;
 				}
 			}
 		}
-		System.out.println("CURADAS " + cured);
 		collect(helper);
 		player.discard();
 		helper.succeed();
@@ -284,20 +260,17 @@ public final class GardenTests {
 					helper.setBlock(POS, plant(variety).defaultBlockState().setValue(PlantBlock.AGE, 3));
 					plant(variety).tend(helper.getLevel(), helper.absolutePos(POS));
 					var care = entity(helper, POS).care();
-					var site = new Care.Site(look == Look.BURNT ? Health.SUNBURNT : Health.GOOD, false, true, false);
+					var site = new Care.Site(look == Look.BURNT ? Health.SUNBURNT : Health.GOOD, false, true);
 					for (int i = 0; i < 100 && care.look() != look; i++) {
-						if (look == Look.BURNT && care.water() < 40) {
-							care.water(40);
-						}
-						care.treat(care.ailment().remedy());
+						care.clean();
 						care.step(site, variety, random);
 					}
 					helper.assertValueEqual(care.look(), look, "never " + look + ": " + variety);
 					tick(helper, POS);
-					if (care.ailment() == Ailment.NONE && care.vigor() > 0) {
+					if (!care.bugs()) {
 						helper.assertValueEqual(helper.getBlockState(POS).getValue(PlantBlock.LOOK), look, "look of " + variety);
 					}
-					care.treat(care.ailment().remedy());
+					care.clean();
 					if (look == Look.WILTED) {
 						click(helper, player, new ItemStack(ModItems.WATERING_CAN), POS);
 						helper.assertTrue(helper.getBlockState(POS).getValue(PlantBlock.LOOK) != Look.WILTED, "still limp after watering: " + variety);
@@ -306,11 +279,11 @@ public final class GardenTests {
 						helper.assertTrue(helper.getBlockState(POS).getValue(PlantBlock.LOOK) != Look.BURNT, "burnt leaves left after pruning: " + variety);
 					}
 					for (int i = 0; i < 40; i++) {
-						care.water(care.water() < 40 ? 35 : 0);
-						care.treat(care.ailment().remedy());
+						care.water(Care.MAX_WATER);
+						care.clean();
 						tick(helper, POS);
 					}
-					care.treat(care.ailment().remedy());
+					care.clean();
 					helper.assertValueEqual(care.look(), Look.HEALTHY, "it does not recover from " + look + ": " + variety);
 				}
 			}
@@ -326,9 +299,9 @@ public final class GardenTests {
 		return pots;
 	}
 
-	/** Una planta que se seca se queda en su maceta, a la altura de la tierra, y se puede plantar otra encima. */
+	/** Las plantas secas de los mundos de antes siguen en su maceta, a la altura de la tierra, y se puede plantar otra encima. */
 	@GameTest
-	public void deadPlantsStayInTheirPot(GameTestHelper helper) {
+	public void oldDeadPlantsStayInTheirPot(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
 		var player = player(helper);
@@ -337,10 +310,7 @@ public final class GardenTests {
 			for (Direction side : new Direction[] {Direction.UP, Direction.NORTH}) {
 				helper.setBlock(POS, Blocks.AIR);
 				helper.setBlock(POS.below(), pot);
-				click(helper, player, new ItemStack(block), POS.below());
-				for (int i = 0; i < 400 && helper.getBlockState(POS).is(block); i++) {
-					tick(helper, POS);
-				}
+				helper.setBlock(POS, ModBlocks.DEAD_PLANT.in(pot));
 				helper.assertBlockPresent(ModBlocks.DEAD_PLANT, POS);
 				helper.assertValueEqual(helper.getBlockState(POS).getValue(DeadPlantBlock.SUNK), pot.small(), "sunk in " + pot);
 				// Algo cambia al lado: sigue ahi.
@@ -374,7 +344,7 @@ public final class GardenTests {
 						for (int i = 0; i < 40 && helper.getBlockState(POS).getValue(PlantBlock.AGE) < age; i++) {
 							plant(variety).grow(helper.getBlockState(POS), level, pos, level.getRandom());
 						}
-						entity(helper, POS).care().water(11);
+						CareTests.dry(entity(helper, POS).care(), 61);
 						int water = entity(helper, POS).care().water();
 						var before = helper.getBlockState(POS);
 						int[] leaves = plant(variety).leaves(before, level, pos);
@@ -519,14 +489,19 @@ public final class GardenTests {
 				what = "breaking " + here;
 			} else if (does < 53 && here.getBlock() instanceof PlantBlock block) {
 				var base = block.base(level, helper.absolutePos(at));
-				((PlantBlockEntity) level.getBlockEntity(base)).care().infect(Ailment.values()[random.nextInt(Ailment.values().length)]);
+				((PlantBlockEntity) level.getBlockEntity(base)).care().infest();
 				// Se nota la siguiente vez que pasa el tiempo.
 				level.getBlockState(base).randomTick(level, base, level.getRandom());
-				what = "illness";
+				what = "bugs";
+			} else if (does < 55 && here.getBlock() instanceof PlantBlock block) {
+				var base = block.base(level, helper.absolutePos(at));
+				CareTests.dry(((PlantBlockEntity) level.getBlockEntity(base)).care(), 10);
+				level.getBlockState(base).randomTick(level, base, level.getRandom());
+				what = "a week without water";
 			} else {
 				var variety = Variety.values()[random.nextInt(Variety.values().length)];
 				ItemStack[] stacks = {new ItemStack(plant(variety)), new ItemStack(plant(variety)), VarietyItem.of(ModItems.SEEDS, variety, 1), VarietyItem.of(ModItems.POLLEN, variety, 1), new ItemStack(Items.SHEARS), new ItemStack(Items.BRUSH),
-						new ItemStack(ModItems.WATERING_CAN), new ItemStack(ModItems.WATERING_CAN), PotionContents.createItemStack(Items.POTION, Potions.WATER), new ItemStack(ModItems.SOAP), new ItemStack(ModItems.FUNGICIDE), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL),
+						new ItemStack(ModItems.WATERING_CAN), new ItemStack(ModItems.WATERING_CAN), PotionContents.createItemStack(Items.POTION, Potions.WATER), new ItemStack(ModItems.SOAP), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL),
 						new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.POT), new ItemStack(ModBlocks.POTS.get("clear_cup")), new ItemStack(ModBlocks.POTS.get("tile_pot")), new ItemStack(ModItems.METER), ItemStack.EMPTY};
 				var stack = stacks[random.nextInt(stacks.length)];
 				what = "using " + stack + " on " + here + " at " + at;
@@ -553,7 +528,8 @@ public final class GardenTests {
 			}
 		}
 		System.out.println("JARDIN aspectos vistos: " + Arrays.toString(seen) + ", secas " + dead);
-		helper.assertTrue(Arrays.stream(seen).allMatch(n -> n > 0) && dead > 0, "not everything happened: " + Arrays.toString(seen) + " " + dead);
+		// Amarilla solo se pone a oscuras, y aqui hay luz: eso lo mira CareTests.
+		helper.assertTrue(Arrays.stream(Look.values()).allMatch(look -> look == Look.YELLOW || seen[look.ordinal()] > 0) && dead == 0, "not everything happened: " + Arrays.toString(seen) + " " + dead);
 		collect(helper);
 		player.discard();
 		helper.succeed();

@@ -178,8 +178,7 @@ public final class PottingScreen extends AbstractContainerScreen<PottingMenu> {
 		var recipe = this.chosen.recipe();
 		this.bar(graphics, PAPER, 98, PAPER_WIDTH, text("water"), recipe.water(), WATER_COLOR, INK);
 		this.bar(graphics, PAPER, 110, PAPER_WIDTH, text("air"), recipe.air(), 0xFFB99A58, INK);
-		int days = recipe.days(this.chosen.minAir());
-		graphics.text(this.font, days == Mix.LIFE_DAYS ? text("lasts.always") : text("lasts", days), PAPER, 123, FADED, false);
+		graphics.text(this.font, text("faster"), PAPER, 123, FADED, false);
 		graphics.text(this.font, text("for"), PAPER, 137, GREEN, false);
 		if (this.chosen == Soil.ROOTING) {
 			y = 149;
@@ -304,15 +303,15 @@ public final class PottingScreen extends AbstractContainerScreen<PottingMenu> {
 		int missing = Mix.SCOOPS - scoops.size();
 		Component line = this.made > 0 && Util.getMillis() - this.doneAt < DONE_MILLIS ? text("done", PottingMenu.BATCH) : missing == 1 ? text("add.one") : missing > 0 ? text("add", missing)
 				: this.stirring && this.menu.stirred() > 0 || !this.overBowl(this.mouseX, this.mouseY) && Util.getMillis() / 2500 % 2 == 0 ? suits(Mix.of(scoops), false) : text("stir");
-		boolean bad = missing == 0 && suitable(Mix.of(scoops)).isEmpty();
-		graphics.text(this.font, line, BOARD, 176, bad ? CHALK_BAD : missing == 0 ? CHALK_GOOD : CHALK, false);
+		boolean favourite = missing == 0 && !suitable(Mix.of(scoops)).isEmpty();
+		graphics.text(this.font, line, BOARD, 176, favourite ? CHALK_GOOD : CHALK, false);
 		if (missing == 0 && this.over(BOARD, 174, BOARD_WIDTH, 12)) {
 			this.tooltip(graphics, suits(Mix.of(scoops), true));
 		}
 	}
 
 	private static List<Soil> suitable(Mix mix) {
-		return Arrays.stream(Soil.values()).filter(soil -> soil.fit(mix, 0) == Soil.Fit.GOOD).toList();
+		return Arrays.stream(Soil.values()).filter(soil -> soil.suits(mix)).toList();
 	}
 
 	/** Para quien vale; si es una receta, primero la suya. En la pizarra cabe una y cuantas mas hay; al pasar el raton salen todas. */
@@ -412,6 +411,9 @@ public final class PottingScreen extends AbstractContainerScreen<PottingMenu> {
 			if (font.width(each) > 65) {
 				wrong.append("%s: %d of 65; ".formatted(each.getString(), font.width(each)));
 			}
+		}
+		if (font.width(text("faster")) > PAPER_WIDTH + 2) {
+			wrong.append("faster: %d of %d; ".formatted(font.width(text("faster")), PAPER_WIDTH));
 		}
 		for (Component each : List.of(text("stir"), text("suits.none"), text("done", 4), text("add", 5))) {
 			if (font.width(each) > BOARD_WIDTH + 2) {

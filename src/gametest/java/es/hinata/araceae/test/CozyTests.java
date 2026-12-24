@@ -1,0 +1,53 @@
+package es.hinata.araceae.test;
+
+import es.hinata.araceae.plant.Look;
+import es.hinata.araceae.plant.PlantBlock;
+import es.hinata.araceae.plant.Variety;
+import es.hinata.araceae.registry.ModBlocks;
+import es.hinata.araceae.world.CozyCorner;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+
+/** El rincon acogedor: hacen falta varias distintas, tuyas y con buena cara. */
+public final class CozyTests {
+	private static void plant(GameTestHelper helper, int x, Variety variety, boolean tended) {
+		var pos = new BlockPos(x, 2, 1);
+		helper.setBlock(pos.below(), Blocks.GRASS_BLOCK);
+		helper.setBlock(pos, ModBlocks.PLANTS.get(variety));
+		if (tended) {
+			ModBlocks.PLANTS.get(variety).tend(helper.getLevel(), helper.absolutePos(pos));
+		}
+	}
+
+	@GameTest
+	public void plantsMakeACozyCorner(GameTestHelper helper) {
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		var at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3)));
+		player.snapTo(at.x, at.y, at.z);
+		player.setHealth(10);
+		for (int x = 1; x <= 5; x++) {
+			plant(helper, x, Variety.ALOE_VERA, true);
+		}
+		CozyCorner.rest(player);
+		helper.assertTrue(player.getHealth() == 10 && !player.hasEffect(CozyCorner.COZY), "five of the same are enough");
+		for (int x = 1; x <= 5; x++) {
+			plant(helper, x, Variety.values()[x], x < 5);
+		}
+		CozyCorner.rest(player);
+		helper.assertTrue(player.getHealth() == 10, "a wild one counts");
+		plant(helper, 5, Variety.values()[5], true);
+		CozyCorner.rest(player);
+		helper.assertTrue(player.getHealth() == 11 && player.hasEffect(CozyCorner.COZY), "no cozy corner: " + player.getHealth());
+		var first = new BlockPos(1, 2, 1);
+		helper.setBlock(first, helper.getBlockState(first).setValue(PlantBlock.LOOK, Look.WILTED));
+		CozyCorner.rest(player);
+		helper.assertTrue(player.getHealth() == 11, "a limp one counts");
+		player.discard();
+		helper.succeed();
+	}
+}

@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.TagValueInput;
 import org.jspecify.annotations.Nullable;
 
 /** Una planta entera en la mano, con sus hojas y sus cuidados: con su maceta, o solo con las raices. */
-public record Planted(Optional<Block> pot, Optional<Mix> mix, int wear, List<Piece> pieces) {
+public record Planted(Optional<Block> pot, Optional<Mix> mix, List<Piece> pieces) {
 	/** Un tramo; los demas, menos en las trepadoras, tienen solo uno. */
 	public record Piece(BlockState state, CompoundTag data) {
 		private static final Codec<Piece> CODEC = RecordCodecBuilder.create(each -> each.group(
@@ -29,7 +29,7 @@ public record Planted(Optional<Block> pot, Optional<Mix> mix, int wear, List<Pie
 
 	public static final Codec<Planted> CODEC = RecordCodecBuilder.create(each -> each.group(
 			BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("pot").forGetter(Planted::pot), Mix.CODEC.optionalFieldOf("mix").forGetter(Planted::mix),
-			Codec.INT.optionalFieldOf("wear", 0).forGetter(Planted::wear), Piece.CODEC.listOf().fieldOf("pieces").forGetter(Planted::pieces)).apply(each, Planted::new));
+			Piece.CODEC.listOf().fieldOf("pieces").forGetter(Planted::pieces)).apply(each, Planted::new));
 
 	public PlantBlock plant() {
 		return !this.pieces.isEmpty() && this.pieces.getFirst().state().getBlock() instanceof PlantBlock plant ? plant : ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA);
@@ -56,10 +56,10 @@ public record Planted(Optional<Block> pot, Optional<Mix> mix, int wear, List<Pie
 		var pot = level.getBlockState(below).getBlock();
 		if (!withPot || !(pot instanceof PotBlock)) {
 			play(level, base);
-			return new Planted(Optional.empty(), Optional.empty(), 0, pieces);
+			return new Planted(Optional.empty(), Optional.empty(), pieces);
 		}
 		var soil = level.getBlockEntity(below) instanceof PotBlockEntity found ? found : null;
-		var planted = new Planted(Optional.of(pot), Optional.ofNullable(soil == null ? null : soil.mix()), soil == null ? 0 : soil.wear(), pieces);
+		var planted = new Planted(Optional.of(pot), Optional.ofNullable(soil == null ? null : soil.mix()), pieces);
 		level.setBlock(below, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
 		play(level, base);
 		return planted;
@@ -97,7 +97,7 @@ public record Planted(Optional<Block> pot, Optional<Mix> mix, int wear, List<Pie
 		BlockPos base = pos;
 		if (this.pot.isPresent()) {
 			level.setBlock(pos, this.pot.get().defaultBlockState(), Block.UPDATE_ALL);
-			PotBlock.fill(level, pos, this.mix.orElse(null), this.wear);
+			PotBlock.fill(level, pos, this.mix.orElse(null));
 			base = pos.above();
 		}
 		for (int i = 0; i < this.pieces.size(); i++) {

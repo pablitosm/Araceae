@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow, breed and keep alive: four potted plants on a table in a sunny room"></p>
+<p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow and breed: four potted plants on a table in a sunny room"></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Minecraft-26.4.1-46904a?style=flat-square&labelColor=0a0a0a" alt="Minecraft 26.4.1">
@@ -9,7 +9,7 @@
 
 <p align="center">
 <a href="#the-plants">The plants</a> ·
-<a href="#keeping-them-alive">Keeping them alive</a> ·
+<a href="#looking-after-them">Looking after them</a> ·
 <a href="#substrates">Substrates</a> ·
 <a href="#pots">Pots</a> ·
 <a href="#multiplying-them">Multiplying them</a> ·
@@ -20,8 +20,8 @@
 
 **The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with 78 of them: rare monsteras and
 philodendrons for collectors, nine orchids, and the ones everybody has at home, from pothos and palms to ferns and succulents. You find them
-in the wild, take them home, and then the real work starts: water, light, pests, cuttings, crosses, and that one variegated
-leaf you have been waiting for.
+in the wild, take them home and fill it with green: a little water now and then, cuttings, crosses, and that one variegated
+leaf you have been waiting for. **It is a cozy mod: your plants never die.**
 
 > **They look like they belong.** Every plant is drawn in 16x16 pixels, or 32x32 for the big ones, to sit next to the ferns and flowers of the game.
 
@@ -55,9 +55,9 @@ leaf you have been waiting for.
 
 ### Orchids
 
-They are not like the rest. Most live on trees, with their roots in the air, so **soil kills them: they want bark**. They drown sooner, above 80
-of water instead of 100. And they bloom once they have rested: let the water drop below 35 between flowerings. *Cattleya*, *Vanda* and
-*Dendrobium* want the most light, the slipper orchid the least. The jewel orchid is grown for its leaves, and it is the only one that wants soil.
+In the wild most live on trees, with their roots in the air, so bark is their favourite substrate. You water them like the rest, and healthy adults
+bloom again and again. *Cattleya*, *Vanda* and
+*Dendrobium* want the most light, the slipper orchid the least. The jewel orchid is grown for its leaves, and it is the only one that prefers soil.
 
 ### How they grow
 
@@ -98,36 +98,39 @@ One patch in 40 hides a rare one among its own kind: an Albo among the *delicios
 The **wandering trader** helps too. Sometimes it sells cuttings from faraway biomes for 3 to 5 emeralds, and sometimes a rare variety: just
 one, and not cheap. An Albo costs 48.
 
-## Keeping them alive
+## Looking after them
 
-Wild plants look after themselves. **The ones you plant, or water, depend on you.** Time only counts while the area is
-loaded, so nothing dies while you are far away.
+Wild plants look after themselves. Yours want some water **every 4 or 5 days**, and that is about it. You can never water too much, and
+**nothing kills them**: a plant that misses something looks poorly and stops growing until you help it, and it never loses a leaf. Time only
+counts while the area is loaded.
 
-![The guide book: what leaf spot looks like and how to fix it, and the list of plants](docs/screens.png)
+Touch a plant with empty hands, or water it, and it sways and lets out a few hearts.
 
-The **guide book** explains everything inside the game: care, problems, recipes and every plant. The **plant meter** opens a book about the
+![The guide book: what a thirsty plant looks like and how to fix it, and the list of plants](docs/screens.png)
+
+The **guide book** explains everything inside the game: care, recipes and every plant. The **plant meter** opens a book about the
 plant you point it at: how it is doing right now and what it needs most, what the real plant likes, and its story. All 78 have
 their own photos, taken at home and in the wild. All of it is in English and Spanish. The stories come from the articles on
 [Wikipedia](https://en.wikipedia.org), put in our own words.
 
 ![The plant meter's book: how the plant is today, what it likes, and its story](docs/meter.png)
 
-| | Light, at least | Water, about every | Dry air |
-|---|---|---|---|
-| **Monstera, Philodendron** | 9 | 2 days | Slows them down |
-| **Anthurium** | 9 | Day and a half | Slows it down |
-| **Alocasia** | 11 | Day and a half | Slows it down |
-| **Pothos** | 7 | 4 days | Slows it down |
-| **Peace lily, syngonium and other aroids** | 8 | 2 days | Slows them down |
-| **Palms** | 9 | 2 days | Slows them down |
-| **Ferns** | 7 | Day and a half | Slows them down |
-| **Calatheas, begonias, pileas** | 8 | Day and a half | Slows them down |
-| **African violets** | 9 | 2 days | Slows them down |
-| **Orchids** | 7 to 13 | 4 days | Slows them down |
-| **Snake plants, dracaenas, ZZ, spider plant** | 7 | 4 days | Fine |
-| **Figs and other small trees** | 10 | 2 days | Fine |
-| **Ivy, hoya, tradescantia** | 8 | 2 days | Fine |
-| **Succulents** | 11 | 4 days | Fine |
+| | Light, at least | Dry air |
+|---|---|---|
+| **Monstera, Philodendron** | 9 | Slows them down |
+| **Anthurium** | 9 | Slows it down |
+| **Alocasia** | 11 | Slows it down |
+| **Pothos** | 7 | Slows it down |
+| **Peace lily, syngonium and other aroids** | 8 | Slows them down |
+| **Palms** | 9 | Slows them down |
+| **Ferns** | 7 | Slows them down |
+| **Calatheas, begonias, pileas** | 8 | Slows them down |
+| **African violets** | 9 | Slows them down |
+| **Orchids** | 7 to 13 | Slows them down |
+| **Snake plants, dracaenas, ZZ, spider plant** | 7 | Fine |
+| **Figs and other small trees** | 10 | Fine |
+| **Ivy, hoya, tradescantia** | 8 | Fine |
+| **Succulents** | 11 | Fine |
 
 Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
 pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
@@ -135,40 +138,38 @@ pygmy date palm, the bird of paradise and two of the figs can take it. Variegate
 Not sure? Hold the **light meter** and look at a plant: it tells you at once if the light is too little, fine or too much. It works on empty
 spots too, before you put anything there.
 
-For humid air, pick a jungle or keep water within 4 blocks. Where it snows, keep them under a roof.
+Humid air is a bonus: in a jungle, or with water within 4 blocks, they grow twice as fast. Where it snows, keep them under a roof.
+
+### A cozy corner
+
+Put **5 different plants** of your own together, all looking good, and rest within 5 blocks of them: you slowly heal, half a heart every 5 seconds.
 
 ### A house full of plants
 
-The **drip tank** waters your plants within 4 blocks when they start to dry out, and never too much. One bucket is 8 waterings and it
-holds 32. Outdoors, the rain fills it too, and a comparator reads how much is left. It only waters: light and pests are still up to you.
+The **drip tank** waters your plants within 4 blocks when they start to dry out, so you can forget about it. One bucket is 8 waterings and it
+holds 32. Outdoors, the rain fills it too, and a comparator reads how much is left.
 
-### When something goes wrong
+### When one looks poorly
 
-![The same monstera healthy, thirsty, with root rot, sunburnt, with leaf spot and with pests](docs/problems.png)
+![The same monstera healthy, thirsty, pale, sunburnt and with little bugs](docs/problems.png)
 
-| Problem | Why | What to do |
+| What you see | Why | What to do |
 |---|---|---|
-| **Thirst** | You forgot | Water it |
-| **Root rot** | You watered too much | Cut the bad roots with shears, and water less |
-| **Sunburn** | Direct sun, even through glass | Some leaves overhead are enough |
-| **Leaf spot** | Rain on the leaves, or too dark | Fungicide, or prune it |
-| **Spider mites** | Dry air | Soap, and water nearby |
-| **Thrips** | Bad luck | Soap |
-| **Choked roots** | The wrong substrate, or an old one | Give it a new one |
-| **Mealybugs** | The plant was already weak | Soap, and find out why |
-
-Leaf spot and pests spread to your other plants within 3 blocks. A plant you neglect turns yellow, loses its leaves one by one
-and ends up as a dead bush.
+| **Droopy** | It is thirsty | Water it: it perks up at once |
+| **Pale yellow** | Too dark, or too cold | A lamp nearby, or a roof where it snows |
+| **Brown edges** | Direct sun, even through glass | Some leaves overhead are enough |
+| **White fluff** | Little bugs, once in a blue moon | Soap. They do no harm and do not spread |
 
 ## Substrates
 
-First the pot, then the substrate, then the plant. You mix the substrate yourself at the **potting table**, two blocks long: take five scoops from the
+First the pot, then the substrate, then the plant. **Any substrate will do, even plain dirt, and it lasts for ever.** In its favourite one a plant
+grows up to 50% faster. You mix the substrate yourself at the **potting table**, two blocks long: take five scoops from the
 jars and stir the bowl with the mouse, in circles. The recipe card shows what each mix is for, and the slate tells you which plants
 would like the one in the bowl, so you can also make up your own.
 
 ![The potting table: a recipe card for the aroid mix, six jars of ingredients and a bowl half stirred](docs/table.png)
 
-| Mix | Five scoops | For |
+| Mix | Five scoops | Favourite of |
 |---|---|---|
 | **Houseplant** | 3 soil, 1 bark, 1 perlite | Palms, figs, dracaenas, peace lilies, begonias, vines |
 | **Aroid** | 1 soil, 2 bark, 1 perlite, 1 charcoal | Monsteras, philodendrons, anthuriums, pothos, hoyas |
@@ -178,23 +179,22 @@ would like the one in the bowl, so you can also make up your own.
 | **Succulent** | 1 soil, 2 perlite, 2 sand | Aloe, echeveria, jade, haworthia, snake plants, ZZ |
 | **Rooting** | 3 moss, 2 perlite | Cuttings of any plant |
 
-Every ingredient holds some water and leaves some air, as in real life. **Too much water or too little air** and the roots choke: the plant stops
-growing, turns yellow and can rot. **Too little water** and it is thirsty sooner. Soil and moss break down and pack with time, so a mix wears out;
-use a fresh bag on the pot to renew it. The plant meter tells you how it is doing. Plants in the ground do not need any of this.
+Every ingredient holds some water and leaves some air, and each plant has its taste. Change the substrate whenever you like by using a new bag on
+the pot: you get the old one back.
 
 ## Pots
 
 ![A shelf with plants in clear cups, painted, glazed, terracotta and wicker pots, and pots on wooden stands](docs/pots.png)
 
 - **Clear nursery cups** for cuttings: they root twice as fast and you can watch the roots grow. Adults do not fit.
-- **Orchid pots**, with slots: clear plastic, glazed ceramic or a basket of wooden slats. You see the roots, more air gets in and extra water
-  drains twice as fast, so orchids rot less and their bark lasts longer. Other plants dry out in them.
+- **Orchid pots**, with slots: clear plastic, glazed ceramic or a basket of wooden slats. You see the roots, and more air gets in, so orchids like more
+  substrates in them.
 - **Small pots**: terracotta, glazed in 16 colours, a sleepy face, a painted leaf, tiles and wicker.
 - **Big ones**: the planter and the pot on a stand, for climbers with a moss pole.
 
 To **move a plant**, crouch and click it with empty hands: you pick it up with its pot and all, even a climber several blocks tall. Handy when
-a corner turns out too dark or too dry. To **repot**, lift it out with a shovel and put it in the new pot, once it has substrate. Either way it
-keeps its leaves, its age and its health.
+a corner turns out too dark. To **repot**, lift it out with a shovel and put it in the new pot, once it has substrate. Either way it
+keeps its leaves and its age.
 
 ## Multiplying them
 
@@ -229,7 +229,6 @@ They are all in the recipe book of the game.
 | **Watering can** | 2 copper ingots and a bucket |
 | **Drip tank** | 2 copper ingots, 2 glass and a bucket |
 | **Soap** | Glass bottle, charcoal and wheat seeds |
-| **Fungicide** | Glass bottle, copper nugget and bone meal |
 | **Moss pole** | 2 moss blocks and a stick |
 | **Potting table** | Flower pot, 3 planks and 2 sticks |
 | **Bark** | Any log gives 4 |

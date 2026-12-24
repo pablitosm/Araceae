@@ -289,17 +289,12 @@ const paintLook = {
 		const n = noise(x >> 1, y >> 1)
 		return thin ? (n < 24 || tip && n < 70 ? [112, 70, 36] : c) : edge ? [112, 70, 36] : n < 30 ? [206, 178, 120] : c
 	},
-	// Manchas pardas con cerco amarillo.
-	spotted: (c, light, x, y, { mark }) => mark ? [[62, 36, 22], [92, 56, 30], [214, 186, 62]][mark - 1] : c,
-	// Punteado palido, muy menudo. Sobre lo blanco, bronceado.
-	infested: (c, light, x, y) => noise(x, y) % 3 ? mix(c, [168, 166, 112], 0.3) : light > 0.62 ? mix(c, [150, 122, 74], 0.6) : mix(c, [230, 222, 172], 0.7),
 	// Borra blanca, con su sombra para que se vea tambien sobre lo blanco.
 	mealy: (c, light, x, y, { mark }) => mark ? [[250, 250, 246], [226, 226, 222], [150, 148, 142]][mark - 1] : mix(c, [150, 150, 130], 0.15),
 }
 export const looks = ['healthy', ...Object.keys(paintLook)]
 /** Lo que se pinta en cada mancha: [x, y, tono]. Los tonos bajos tapan a los altos. */
 const marks = {
-	spotted: { every: 17, shape: [[0, 0, 1], [1, 0, 1], [0, 1, 2], [1, 1, 1], [-1, 0, 3], [0, -1, 3], [2, 1, 3]] },
 	mealy: { every: 15, shape: [[0, 0, 1], [1, 0, 1], [0, 1, 2], [1, 1, 3], [0, 2, 3]] },
 }
 
@@ -321,7 +316,7 @@ function blotches(image, look, solid, thin) {
 
 /** droop: las hojas de fuera cuelgan. Solo sirve con la planta suelta; agarrada se descolocaria del tallo. stem: es un tallo, que ni se quema ni se mancha. */
 export function withLook(image, look, Image, droop, stem) {
-	if (look === 'healthy' || stem && (look === 'burnt' || look === 'spotted')) return image
+	if (look === 'healthy' || stem && look === 'burnt') return image
 	const out = new Image(image.width, image.height), at = (x, y) => x < 0 || y < 0 || x >= image.width || y >= image.height ? 0 : image.data[(y * image.width + x) * 4 + 3]
 	const inside = (x, y) => at(x, y) && at(x - 1, y) && at(x + 1, y) && at(x, y - 1) && at(x, y + 1)
 	const thin = (x, y) => ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([dx, dy]) => inside(x + dx, y + dy))

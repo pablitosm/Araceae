@@ -73,9 +73,8 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	private static final int BLOOM_CHANCE = 10;
 	private static final int RIPEN_CHANCE = 5;
 	private static final int RUNNER_RANGE = 3;
-	private static final int CONTAGION_RANGE = 3;
-	private static final float CONTAGION = 0.03F;
-	private static final int WATERING = 35;
+	/** Lo que se acelera en el sustrato que le gusta. */
+	private static final float FAVOURITE = 1.5F;
 	private static final int DAY = 24000;
 	private static final VoxelShape[] SHAPES = {Block.column(8, 0, 7), Block.column(12, 0, 11), Block.column(14, 0, 15), Block.column(16, 0, 16)};
 
@@ -178,7 +177,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 				this.age(plant, health, level, pos, random);
 				state = level.getBlockState(pos);
 			}
-			if (!plant.care().thrives() || !state.is(this) || this.fit(level, base).stifles()) {
+			if (!plant.care().thrives()) {
 				return;
 			}
 		}
@@ -187,59 +186,20 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 	}
 
-	/** Como le va el sustrato de su maceta. En el suelo, y en las macetas de antes, bien. */
-	public Soil.Fit fit(BlockGetter level, BlockPos base) {
+	/** Cierto si su maceta lleva el sustrato que le gusta. En cualquier otro, y en el suelo, tambien crece bien. */
+	public boolean likesSoil(BlockGetter level, BlockPos base) {
 		var state = level.getBlockState(base);
-		return state.is(this) && level.getBlockEntity(base.below()) instanceof PotBlockEntity pot ? pot.fit(this.variety, state.getValue(AGE)) : Soil.Fit.GOOD;
+		return state.is(this) && level.getBlockEntity(base.below()) instanceof PotBlockEntity pot && pot.suits(this.variety, state.getValue(AGE));
 	}
 
-	/** Pasa el tiempo para una planta cultivada: bebe, enferma, contagia y, si no puede mas, se va secando. */
+	/** Pasa el tiempo para una planta cultivada: bebe y se le nota lo que le falta. */
 	private void age(PlantBlockEntity plant, Health health, ServerLevel level, BlockPos pos, RandomSource random) {
 		Care care = plant.care();
-		var pot = level.getBlockState(pos.below()).getBlock() instanceof PotBlock found ? found : null;
-		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), pot != null, this.fit(level, pos), pot != null && pot.slotted());
-		if (level.getBlockEntity(pos.below()) instanceof PotBlockEntity substrate) {
-			substrate.age();
+		care.step(new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside()), this.variety, random);
+		if (care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {
+			care.water(Care.MAX_WATER);
 		}
-		boolean alive = care.step(site, this.variety, random);
-		if (alive && care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {
-			care.water(WATERING);
-		}
-		if (care.ailment().contagious()) {
-			spread(care.ailment(), level, pos, random);
-		}
-		if (alive || this.wither(level, pos)) {
-			this.refresh(plant, level, pos);
-		}
-	}
-
-	private static void spread(Ailment ailment, ServerLevel level, BlockPos pos, RandomSource random) {
-		for (BlockPos near : BlockPos.betweenClosed(pos.offset(-CONTAGION_RANGE, -1, -CONTAGION_RANGE), pos.offset(CONTAGION_RANGE, 1, CONTAGION_RANGE))) {
-			if (level.hasChunkAt(near) && level.getBlockState(near).getBlock() instanceof PlantBlock block && level.getBlockEntity(near) instanceof PlantBlockEntity plant
-					&& plant.care().tended() && random.nextFloat() < CONTAGION && plant.care().infect(ailment)) {
-				block.refresh(plant, level, near.immutable());
-			}
-		}
-	}
-
-	/** Pierde el tramo de arriba, luego las hojas de una en una, las viejas primero, y al final se seca. Falso si ha muerto. */
-	private boolean wither(ServerLevel level, BlockPos base) {
-		BlockPos top = this.top(level, base);
-		var state = level.getBlockState(base);
-		if (!top.equals(base)) {
-			level.destroyBlock(top, false);
-			return true;
-		}
-		int[] leaves = this.leaves(state, level, base);
-		if (leaves.length > 1) {
-			int age = state.getValue(AGE);
-			boolean younger = leaves.length <= Leaves.least(age, this.isHeld(state));
-			this.change(state.setValue(AGE, younger ? age - 1 : age).setValue(BLOOM, Bloom.NONE), Leaves.shed(leaves), level, base);
-		} else {
-			this.change(level.getBlockState(base.below()).getBlock() instanceof PotBlock pot ? ModBlocks.DEAD_PLANT.in(pot) : Blocks.DEAD_BUSH.defaultBlockState(), level, base);
-			return false;
-		}
-		return true;
+		this.refresh(plant, level, pos);
 	}
 
 	/** Donde estan las raices, que es donde se guardan los cuidados. */
@@ -295,22 +255,9 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 		} else if (random.nextFloat() * this.slowness(state, level, pos) < this.leavesToCome(state)) {
 			this.grow(state, level, pos, random);
-		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0 && this.isRested(level, pos)) {
+		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0) {
 			this.change(state.setValue(BLOOM, Bloom.FLOWER), level, pos);
 		}
-	}
-
-	/** Una orquidea cultivada no vuelve a florecer hasta que la dejan secarse un poco. Al decir que si, empieza a contar otra vez. */
-	private boolean isRested(ServerLevel level, BlockPos pos) {
-		if (this.variety.group() != Variety.Group.ORCHID || !(level.getBlockEntity(pos) instanceof PlantBlockEntity plant) || !plant.care().tended()) {
-			return true;
-		}
-		boolean rested = plant.care().rested();
-		if (rested) {
-			plant.care().bloomed();
-			plant.setChanged();
-		}
-		return rested;
 	}
 
 	/** Las hojas que separan esta edad de la siguiente: salen mas seguidas para que hacerse adulta cueste lo mismo que antes. */
@@ -324,10 +271,11 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return state.getValue(AGE) < ADULT && leaves >= Leaves.most(state.getValue(AGE), this.isHeld(state)) && (this.isCramped(state, level, pos) || isRootbound(state, level, pos));
 	}
 
-	/** En un vasito los esquejes arraigan el doble de rapido. */
-	private int slowness(BlockState state, LevelReader level, BlockPos pos) {
+	/** En un vasito los esquejes arraigan el doble de rapido, y en su sustrato favorito todo va mas deprisa. */
+	private float slowness(BlockState state, LevelReader level, BlockPos pos) {
 		boolean rooting = state.getValue(AGE) < 2 && level.getBlockState(pos.below()).getBlock() instanceof CupBlock;
-		return rooting ? Math.max(1, this.variety.slowness() / 2) : this.variety.slowness();
+		int slowness = rooting ? Math.max(1, this.variety.slowness() / 2) : this.variety.slowness();
+		return this.likesSoil(level, this.base(level, pos)) ? slowness / FAVOURITE : slowness;
 	}
 
 	/** Cierto si la maceta se le ha quedado pequena. */
@@ -423,6 +371,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 					return InteractionResult.SUCCESS;
 				}
 				this.water(serverLevel, pos);
+				this.cheer(serverLevel, pos);
 				tell(player, this.condition(level.getBlockState(pos), serverLevel, pos).text());
 			}
 			return InteractionResult.SUCCESS;
@@ -451,11 +400,12 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (stack.is(ModItems.SOAP) || stack.is(ModItems.FUNGICIDE)) {
+		if (stack.is(ModItems.SOAP)) {
 			if (level instanceof ServerLevel serverLevel) {
-				if (this.treat(serverLevel, pos, stack.is(ModItems.SOAP) ? Ailment.Remedy.SOAP : Ailment.Remedy.FUNGICIDE)) {
+				if (this.clean(serverLevel, pos)) {
 					player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
 					play(serverLevel, pos, SoundEvents.BOTTLE_EMPTY);
+					this.cheer(serverLevel, pos);
 				} else {
 					tell(player, Component.translatable("message.araceae.wrong_remedy"));
 				}
@@ -470,9 +420,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 		if (stack.is(Items.SHEARS)) {
 			if (level instanceof ServerLevel serverLevel) {
-				if (this.treat(serverLevel, pos, Ailment.Remedy.SHEARS)) {
-					play(serverLevel, pos, SoundEvents.SHEEP_SHEAR);
-				} else if (this.canPrune(state, level, pos)) {
+				if (this.canPrune(state, level, pos)) {
 					this.prune(serverLevel, pos);
 				} else {
 					tell(player, Component.translatable("message.araceae.too_small_to_cut"));
@@ -502,7 +450,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		return super.useItemOn(stack, state, level, pos, player, hand, hit);
 	}
 
-	private boolean isTended(BlockGetter level, BlockPos pos) {
+	public boolean isTended(BlockGetter level, BlockPos pos) {
 		return level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant && plant.care().tended();
 	}
 
@@ -527,8 +475,28 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 		if (level instanceof ServerLevel serverLevel) {
 			tell(player, this.condition(state, serverLevel, pos).text());
+			this.cheer(serverLevel, pos);
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** Un mimo: se balancea entera y, si tiene buena cara, suelta corazones. */
+	private void cheer(ServerLevel level, BlockPos pos) {
+		BlockPos base = this.base(level, pos);
+		for (BlockPos piece = this.top(level, base); piece.getY() >= base.getY(); piece = piece.below()) {
+			level.blockEvent(piece, this, 0, 0);
+		}
+		play(level, pos, SoundEvents.BIG_DRIPLEAF_TILT_UP);
+		if (level.getBlockState(pos).getValue(LOOK) == Look.HEALTHY) {
+			level.sendParticles(ParticleTypes.HEART, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 3, 0.3, 0.2, 0.3, 0);
+			play(level, pos, SoundEvents.AMETHYST_BLOCK_CHIME);
+		}
+	}
+
+	/** Llega a los clientes que la ven, que son quienes la mueven. */
+	@Override
+	protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int event, int value) {
+		return level.getBlockEntity(pos) instanceof PlantBlockEntity plant && plant.triggerEvent(event, value);
 	}
 
 	/** Pega su foto en el album si es cultivada, adulta y sana. Devuelve lo que hay que decirle al jugador. */
@@ -559,17 +527,17 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		this.tend(level, pos);
 		BlockPos base = this.base(level, pos);
 		if (level.getBlockEntity(base) instanceof PlantBlockEntity plant) {
-			plant.care().water(WATERING);
+			plant.care().water(Care.MAX_WATER);
 			this.refresh(plant, level, base);
 		}
 		level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0);
 		play(level, pos, SoundEvents.BOTTLE_EMPTY);
 	}
 
-	/** Falso si ese remedio no le hace falta. */
-	public boolean treat(ServerLevel level, BlockPos pos, Ailment.Remedy remedy) {
+	/** Le quita los bichitos. Falso si no tenia. */
+	public boolean clean(ServerLevel level, BlockPos pos) {
 		BlockPos base = this.base(level, pos);
-		if (!(level.getBlockEntity(base) instanceof PlantBlockEntity plant) || !plant.care().treat(remedy)) {
+		if (!(level.getBlockEntity(base) instanceof PlantBlockEntity plant) || !plant.care().clean()) {
 			return false;
 		}
 		this.refresh(plant, level, base);
@@ -596,10 +564,6 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 		if (!this.hasChlorophyll(state)) {
 			return Condition.ALBINO;
-		}
-		Soil.Fit fit = care == null ? Soil.Fit.GOOD : this.fit(level, this.base(level, pos));
-		if (fit != Soil.Fit.GOOD) {
-			return Condition.valueOf("SOIL_" + fit.name());
 		}
 		Condition place = Condition.valueOf(Health.of(level, pos, this.variety).name());
 		return place == Condition.GOOD && care != null && !care.thrives() ? Condition.WEAK : place;

@@ -1,11 +1,11 @@
 package es.hinata.araceae.item;
 
 import es.hinata.araceae.Araceae;
-import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.DripTankBlock;
 import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.Variety;
+import es.hinata.araceae.world.CozyCorner;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -36,23 +36,21 @@ public final class Guide {
 
 	private static final List<Section> SECTIONS = List.of(
 			new Section("start", true, 0),
-			new Section("watering", true, TOOL_PICTURES, WateringCanItem.USES, Care.DRY, Care.SOGGY),
+			new Section("watering", true, TOOL_PICTURES, WateringCanItem.USES),
 			new Section("drip", false, 0, DripTankBlock.RANGE, DripTankBlock.BUCKET, DripTankBlock.CAPACITY),
 			new Section("light", true, 0),
 			new Section("place", true, 0),
 			new Section("reading", true, TOOL_PICTURES + 3),
 			new Section("album", false, 0, Variety.values().length),
+			new Section("cozy", false, 0, CozyCorner.PLANTS, CozyCorner.RANGE),
 			new Section("substrate", false, 0),
 			new Section("moving", false, 0),
-			new Section("orchids", false, 0, Variety.PHALAENOPSIS_AMABILIS.soggy(), Care.REST),
+			new Section("orchids", false, 0),
 			new Section("problems", true, 0),
 			new Section("thirst", false, look(Look.WILTED)),
-			new Section("root_rot", false, look(Look.YELLOW)),
 			new Section("sunburn", false, look(Look.BURNT)),
-			new Section("leaf_spot", false, look(Look.SPOTTED)),
-			new Section("spider_mites", false, look(Look.INFESTED)),
-			new Section("thrips", false, look(Look.INFESTED)),
-			new Section("mealybugs", false, look(Look.MEALY)),
+			new Section("pale", false, look(Look.YELLOW)),
+			new Section("bugs", false, look(Look.MEALY)),
 			new Section("tools", true, 0),
 			new Section("remedies", false, TOOL_PICTURES + 1),
 			new Section("pots", true, 0),
@@ -141,7 +139,7 @@ public final class Guide {
 		}
 		return Component.empty().append(back(title(text("name." + variety.id())), list)).append("\n").append(picture(PLANT_PICTURES + variety.ordinal()))
 				.append(text("habit." + variety.habit().name().toLowerCase(Locale.ROOT))).append(variety.tall() ? text("tall") : Component.empty()).append("\n")
-				.append(text("water." + variety.thirst())).append("\n")
+				.append(text("water")).append("\n")
 				.append(text(variety.likesSun() ? "sun.yes" : "sun.no", variety.minLight())).append("\n")
 				.append(text("note." + variety.id()).withStyle(ChatFormatting.DARK_GRAY));
 	}

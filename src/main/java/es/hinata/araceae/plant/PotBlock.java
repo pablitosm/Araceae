@@ -117,21 +117,21 @@ public class PotBlock extends Block implements EntityBlock {
 	}
 
 	/** La llena, o le cambia el sustrato aunque tenga planta. mix null es tierra de las de antes. */
-	public static void fill(ServerLevel level, BlockPos pos, @org.jspecify.annotations.Nullable Mix mix, int wear) {
+	public static void fill(ServerLevel level, BlockPos pos, @org.jspecify.annotations.Nullable Mix mix) {
 		level.setBlock(pos, level.getBlockState(pos).setValue(FILL, mix == null ? Fill.PLAIN : Fill.of(mix)), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof PotBlockEntity pot) {
-			pot.fill(mix, wear);
+			pot.fill(mix);
 		}
 		level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1, 0.9F + level.getRandom().nextFloat() * 0.2F);
 	}
 
-	/** Lo que se recupera al vaciarla. El sustrato que ya se ha empezado a deshacer no se aprovecha. */
+	/** Lo que se recupera al vaciarla. */
 	private static ItemStack contents(BlockState state, @org.jspecify.annotations.Nullable BlockEntity entity) {
 		if (state.getValue(FILL) == Fill.EMPTY) {
 			return ItemStack.EMPTY;
 		}
 		var pot = entity instanceof PotBlockEntity found ? found : null;
-		return pot == null || pot.mix() == null || pot.wear() > Mix.MAX_WEAR / 20 ? new ItemStack(Items.DIRT) : SubstrateItem.of(pot.mix(), 1);
+		return pot == null || pot.mix() == null ? new ItemStack(Items.DIRT) : SubstrateItem.of(pot.mix(), 1);
 	}
 
 	@Override
@@ -154,8 +154,8 @@ public class PotBlock extends Block implements EntityBlock {
 		boolean planted = above.getBlock() instanceof PlantBlock;
 		if (stack.is(ModItems.SUBSTRATE) || empty && stack.is(Items.DIRT)) {
 			if (level instanceof ServerLevel serverLevel) {
-				var old = planted ? ItemStack.EMPTY : contents(state, level.getBlockEntity(pos));
-				fill(serverLevel, pos, stack.is(Items.DIRT) ? Mix.of(Mix.SCOOPS, 0, 0, 0, 0, 0) : SubstrateItem.mix(stack), 0);
+				var old = contents(state, level.getBlockEntity(pos));
+				fill(serverLevel, pos, stack.is(Items.DIRT) ? Mix.of(Mix.SCOOPS, 0, 0, 0, 0, 0) : SubstrateItem.mix(stack));
 				stack.consume(1, player);
 				give(player, old);
 				if (planted) {
@@ -169,7 +169,7 @@ public class PotBlock extends Block implements EntityBlock {
 				give(player, contents(state, level.getBlockEntity(pos)));
 				level.setBlock(pos, state.setValue(FILL, Fill.EMPTY), Block.UPDATE_ALL);
 				if (level.getBlockEntity(pos) instanceof PotBlockEntity pot) {
-					pot.fill(null, 0);
+					pot.fill(null);
 				}
 				serverLevel.playSound(null, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1, 1);
 				stack.hurtAndBreak(1, player, hand);

@@ -88,6 +88,7 @@ public final class LookTests implements FabricClientGameTest {
 				context.waitTicks(5);
 				return;
 			}
+			sway(context, server);
 			// La misma planta echando hojas: las viejas no se mueven.
 			server.runCommand("fill -3 -60 9 3 -57 9 oak_planks");
 			server.runCommand("tp @a 0.5 -60 3.5 0 0");
@@ -206,7 +207,7 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"2\"}]");
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"0\"}]");
 			server.runCommand("give @a araceae:moss_pole");
-			for (String tool : new String[] {"planter", "watering_can", "soap", "fungicide"}) {
+			for (String tool : new String[] {"planter", "watering_can", "soap"}) {
 				server.runCommand("give @a araceae:" + tool);
 			}
 			server.runCommand("give @a araceae:seeds[araceae:variety=\"philodendron_glorious\"]");
@@ -283,7 +284,7 @@ public final class LookTests implements FabricClientGameTest {
 		if (riego != 2 || plantas <= riego || antes != plantas - 1) {
 			throw new AssertionError("guide clicks opened %d, %d and %d".formatted(riego, plantas, antes));
 		}
-		for (String page : new String[] {"start", "watering", "drip", "album", "light", "place", "reading", "substrate", "moving", "orchids", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
+		for (String page : new String[] {"start", "watering", "drip", "album", "light", "place", "reading", "cozy", "substrate", "moving", "orchids", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "sunburn", "pale", "bugs", "recipes", "plants",
 				"monstera_deliciosa_thai", "epipremnum_pinnatum", "cattleya_labiata", "ficus_lyrata", "hedera_helix"}) {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(8);
@@ -682,7 +683,7 @@ public final class LookTests implements FabricClientGameTest {
 		}
 		String[][] scenes = {
 				{"healthy", "monstera_deliciosa[age=2]", "{tended:1b,water:70,vigor:100}"},
-				{"sick", "philodendron_pink_princess[age=1,look=infested]", "{tended:1b,water:12,vigor:35,ailment:\"spider_mites\"}"},
+				{"sick", "philodendron_pink_princess[age=1,look=mealy]", "{tended:1b,water:12,vigor:35,bugs:1b}"},
 				{"wild", "monstera_deliciosa_thai[age=3]", "{}"}};
 		for (String[] scene : scenes) {
 			server.runCommand("setblock 0 -60 2 air");
@@ -748,7 +749,7 @@ public final class LookTests implements FabricClientGameTest {
 
 		server.runCommand("fill -4 -60 -4 4 -54 4 black_concrete hollow");
 		server.runCommand("setblock 0 -59 2 grass_block");
-		server.runCommand("setblock 0 -58 2 araceae:monstera_deliciosa_albo[age=3]{tended:1b,water:18,vigor:64,ailment:\"thrips\"}");
+		server.runCommand("setblock 0 -58 2 araceae:monstera_deliciosa_albo[age=3]{tended:1b,water:18,vigor:64,bugs:1b}");
 		server.runCommand("setblock 1 -58 2 light[level=13]");
 		server.runCommand("give @a araceae:plant_meter");
 		server.runCommand("tp @a 0.5 -59 0.2 0 0");
@@ -770,7 +771,7 @@ public final class LookTests implements FabricClientGameTest {
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(GuideScreen.class);
 		context.waitTicks(5);
-		for (String page : new String[] {"leaf_spot", "plants"}) {
+		for (String page : new String[] {"thirst", "plants"}) {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(12);
 			context.takeScreenshot("readme_guide_" + page);
@@ -830,6 +831,35 @@ public final class LookTests implements FabricClientGameTest {
 		context.setScreen(() -> null);
 	}
 
+	private static float lean(ClientGameTestContext context, int y) {
+		return context.computeOnClient(client -> client.level.getBlockEntity(new net.minecraft.core.BlockPos(0, y, 2)) instanceof es.hinata.araceae.plant.PlantBlockEntity plant
+				&& plant.getRenderData() instanceof es.hinata.araceae.plant.PlantBlockEntity.Drawing drawing ? drawing.lean() : Float.NaN);
+	}
+
+	/** Al tocarla se balancea entera, y se para sola. */
+	private static void sway(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill 0 -60 3 0 -59 3 jungle_log");
+		server.runCommand("setblock 0 -60 2 araceae:monstera_deliciosa[age=3,support=south]{tended:1b,water:90,vigor:100}");
+		server.runCommand("setblock 0 -59 2 araceae:monstera_deliciosa[age=3,support=south]");
+		server.runCommand("tp @a 0.5 -60 -0.5 0 20");
+		context.waitTicks(20);
+		context.takeScreenshot("sway_0");
+		context.getInput().pressKey(options -> options.keyUse);
+		float most = 0;
+		for (int i = 1; i <= 8; i++) {
+			context.waitTicks(1);
+			most = Math.max(most, Math.min(Math.abs(lean(context, -60)), Math.abs(lean(context, -59))));
+			if (i == 4) {
+				context.takeScreenshot("sway_1");
+			}
+		}
+		context.waitTicks(30);
+		if (!(most > 0.05F) || lean(context, -60) != 0 || lean(context, -59) != 0) {
+			throw new AssertionError("sway: " + most + ", then " + lean(context, -60) + " and " + lean(context, -59));
+		}
+		server.runCommand("fill 0 -60 2 0 -59 3 air");
+	}
+
 	/** Estanterias vistas de frente y de lejos, para que tools/readme.mjs sepa donde cae cada planta y escriba su nombre en la madera. */
 	private static void shelves(ClientGameTestContext context, TestServerContext server) {
 		context.getInput().resizeWindow(1920, 1080);
@@ -837,7 +867,7 @@ public final class LookTests implements FabricClientGameTest {
 		context.runOnClient(client -> client.options.fov().set(30));
 		context.getInput().pressKey(InputConstants.KEY_F1);
 		String[] pots = {"terracotta", "white", "face", "basket", "light_blue", "leaf", "yellow", "tile", "white", "terracotta", "pink", "basket", "leaf", "terracotta", "face", "cyan", "white", "tile"};
-		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
+		String[] looks = {"healthy", "wilted", "yellow", "burnt", "mealy"};
 		var all = Variety.values();
 		// De 18 en 18 y, al final, la balda de las enfermas.
 		int pages = (all.length + 17) / 18;
@@ -852,7 +882,7 @@ public final class LookTests implements FabricClientGameTest {
 				server.runCommand("fill -9 %d 5 10 %d 5 dark_oak_planks".formatted(y, y));
 				for (int i = 0; i < 6; i++) {
 					int n = row * 6 + i;
-					if (!sick && page * 18 + n >= all.length) {
+					if (sick ? i >= looks.length : page * 18 + n >= all.length) {
 						break;
 					}
 					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + (all[page * 18 + n] == Variety.STRELITZIA_REGINAE || all[page * 18 + n].group() == Variety.Group.ORCHID ? "[age=3,bloom=flower]" : "[age=3]");
@@ -918,7 +948,7 @@ public final class LookTests implements FabricClientGameTest {
 		sick(server, -28);
 		pots(server, 3, 4);
 		server.runCommand("setblock 8 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
-		String[] tools = {"araceae:plant_meter", "araceae:watering_can", "araceae:soap", "araceae:fungicide", "shears", "brush", "araceae:guide"};
+		String[] tools = {"araceae:plant_meter", "araceae:watering_can", "araceae:soap", "shears", "brush", "araceae:guide"};
 		server.runCommand("setblock 9 -60 3 barrel[facing=up]");
 		for (int i = 0; i < tools.length; i++) {
 			server.runCommand("item replace block 9 -60 3 container.%d with %s".formatted(i, tools[i]));
@@ -928,9 +958,9 @@ public final class LookTests implements FabricClientGameTest {
 
 	/** Lo que se ve cuando algo va mal, con su nombre. */
 	private static void sick(TestServerContext server, int z) {
-		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
-		String[] care = {"water:70,vigor:100", "water:8,vigor:55", "water:125,vigor:45,ailment:\"root_rot\"", "water:60,vigor:50,burnt:1b", "water:65,vigor:60,ailment:\"leaf_spot\"", "water:60,vigor:55,ailment:\"thrips\""};
-		String[] names = {"Sana", "Con sed", "Raiz podrida", "Quemada", "Hongos", "Plagas"};
+		String[] looks = {"healthy", "wilted", "yellow", "burnt", "mealy"};
+		String[] care = {"water:70,vigor:100", "water:8,vigor:55", "water:80,vigor:45", "water:60,vigor:50,burnt:1b", "water:60,vigor:80,bugs:1b"};
+		String[] names = {"Sana", "Con sed", "Sin luz", "Quemada", "Bichitos"};
 		String[] plants = {"anthurium_clarinervium", "philodendron_pink_princess", "monstera_deliciosa"};
 		for (int i = 0; i < looks.length; i++) {
 			int x = i * 3 - 7;

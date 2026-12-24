@@ -18,6 +18,7 @@ public final class AraceaeClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		CustomUnbakedBlockStateModel.register(Araceae.id("leaves"), LeavesModel.Unbaked.CODEC);
+		Sway.register();
 		GuideItem.opener = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
 		AlbumItem.opener = () -> Minecraft.getInstance().gui.setScreen(new AlbumScreen(Album.of(Minecraft.getInstance().player)));
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.METER, MeterScreen::new);

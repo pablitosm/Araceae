@@ -1,6 +1,7 @@
 package es.hinata.araceae.plant;
 
 import es.hinata.araceae.registry.ModBlocks;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
@@ -15,14 +16,21 @@ import org.jspecify.annotations.Nullable;
 
 /** Guarda las hojas que le han ido saliendo, de que cruce son las semillas del fruto y, en la base de la planta, como la cuidan. */
 public final class PlantBlockEntity extends BlockEntity {
-	private final Care care;
+	/** Lo que necesita el modelo para dibujarla: sus hojas y lo que se inclina ahora mismo. */
+	public record Drawing(int[] leaves, float lean) {
+	}
+
+	/** Lo pone el cliente: empieza a mover la planta. */
+	public static Consumer<PlantBlockEntity> swayer = plant -> {
+	};
+	private final Care care = new Care();
 	private @Nullable Variety seeds;
 	/** No se modifica: se cambia entera, porque el dibujo la lee desde otros hilos. */
 	private volatile int[] leaves = {};
+	private volatile float lean;
 
 	public PlantBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.PLANT_ENTITY, pos, state);
-		this.care = new Care(state.getBlock() instanceof PlantBlock block ? block.variety() : Variety.MONSTERA_DELICIOSA);
 	}
 
 	/** Quien lo cambie tiene que llamar a setChanged. */
@@ -49,10 +57,28 @@ public final class PlantBlockEntity extends BlockEntity {
 		this.setChanged();
 	}
 
-	/** Lo que necesita el modelo para dibujarla. */
 	@Override
 	public Object getRenderData() {
-		return this.leaves;
+		return new Drawing(this.leaves, this.lean);
+	}
+
+	@Override
+	public boolean triggerEvent(int event, int value) {
+		if (this.level != null && this.level.isClientSide()) {
+			swayer.accept(this);
+		}
+		return true;
+	}
+
+	/** Solo en el cliente. */
+	public void lean(float lean) {
+		this.lean = lean;
+		this.redraw();
+	}
+
+	/** Ni las hojas ni lo que se inclina estan en el estado del bloque: hay que pedir que se redibuje. */
+	private void redraw() {
+		this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 0);
 	}
 
 	// Al cliente solo le hacen falta las hojas.
@@ -86,8 +112,7 @@ public final class PlantBlockEntity extends BlockEntity {
 		this.care.load(input);
 		this.leaves = input.getIntArray("leaves").orElseGet(() -> new int[0]);
 		if (this.level != null && this.level.isClientSide()) {
-			// Las hojas no estan en el estado del bloque: hay que pedir que se redibuje.
-			this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 0);
+			this.redraw();
 		}
 	}
 }

@@ -1,6 +1,0 @@
-{
-	"parent": "araceae:block/trunk_32",
-	"textures": {
-		"trunk": "araceae:block/ficus_tineke/trunk_3_infested"
-	}
-}

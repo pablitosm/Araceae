@@ -1,54 +1,55 @@
 // Textos del libro: [ingles, espanol]. Una pagina son 14 lineas de unas 20 letras; LookTests comprueba que quepan.
 export const guide = {
-	cover: ["The Plant Collector's Guide", 'Guía del coleccionista de plantas'], 'cover.text': ['How to grow them and keep them alive.', 'Cómo cultivarlas y que no se mueran.'],
+	cover: ["The Plant Collector's Guide", 'Guía del coleccionista de plantas'], 'cover.text': ['How to grow them and fill your home with green.', 'Para llenar la casa de verde.'],
 	index: ['Contents', 'Índice'], 'cover.hint': ['Click a title to go back.', 'Pulsa un título para volver.'], back: ['Go back', 'Volver'],
 	start: ['Getting started', 'Empezar'], 'start.text': [
-		'Each plant has its biome: jungles, swamps, deserts, even caves. Its page says which.\n\nPlant them in soil or in a planter.\n\nWild ones look after themselves. The ones you plant, or water, depend on you.',
-		'Cada planta sale en su bioma: selvas, pantanos, desiertos, hasta cuevas. En su página pone dónde.\n\nPlántalas en tierra o en una maceta.\n\nLas silvestres se cuidan solas. Las que plantas o riegas dependen de ti.'],
+		'Each plant has its biome: jungles, swamps, deserts, even caves. Its page says which.\n\nPlant them in soil or in a planter.\n\nWild ones look after themselves. Yours need some water now and then.',
+		'Cada planta sale en su bioma: selvas, pantanos, desiertos, hasta cuevas. En su página pone dónde.\n\nPlántalas en tierra o en una maceta.\n\nLas silvestres se cuidan solas. Las tuyas piden agua de vez en cuando.'],
 	watering: ['Watering', 'Riego'], 'watering.text': [
-		'Use a can (%s uses, fill it at any water) or a water bottle.\n\nKeep it between %s and %s. Above that, the roots rot.', 'Con regadera (%s usos, se llena en el agua) o frasco de agua.\n\nMantenla entre %s y %s. Si te pasas, se pudre.'],
+		'Use a can (%s uses, fill it at any water) or a water bottle.\n\nEvery 4 or 5 days is enough, and never too much.\n\nThirsty plants droop.',
+		'Con regadera (%s usos, se llena en el agua) o frasco de agua.\n\nBasta cada 4 o 5 días, y nunca te pasas.\n\nCon sed se pone mustia.'],
 	drip: ['Drip tank', 'Riego por goteo'], 'drip.text': [
-		'The tank waters your plants within %s blocks when they start to dry. Never too much.\n\nA bucket gives %s waterings and it holds %s. Rain fills it too.\n\n2 copper, 2 glass and a bucket.',
-		'El depósito riega tus plantas a %s bloques cuando empiezan a secarse. Nunca se pasa.\n\nUn cubo son %s riegos y caben %s. La lluvia también lo llena.\n\n2 cobres, 2 cristales y un cubo.'],
+		'The tank waters your plants within %s blocks when they start to dry.\n\nA bucket gives %s waterings and it holds %s. Rain fills it too.\n\n2 copper, 2 glass and a bucket.',
+		'El depósito riega tus plantas a %s bloques cuando empiezan a secarse.\n\nUn cubo son %s riegos y caben %s. La lluvia también lo llena.\n\n2 cobres, 2 cristales y un cubo.'],
 	light: ['Light', 'Luz'], 'light.text': [
-		'Each plant has a minimum. Below it, it stops growing and weakens. Lamps count.\n\nDirect sun burns most of them, even through glass. Leaves overhead are enough shade.\n\nVariegated ones burn faster.',
-		'Cada planta pide un mínimo. Con menos, se para y se debilita. Las lámparas valen.\n\nEl sol directo quema a casi todas, incluso tras un cristal. Unas hojas encima bastan.\n\nLas variegadas se queman antes.'],
+		'Each plant has a minimum. Below it, it turns yellow. Lamps count.\n\nDirect sun burns most of them, even through glass. Leaves overhead are enough shade.\n\nVariegated ones burn faster.',
+		'Cada planta pide un mínimo. Con menos, amarillea. Las lámparas valen.\n\nEl sol directo quema a casi todas, incluso tras un cristal. Unas hojas encima bastan.\n\nLas variegadas se queman antes.'],
 	place: ['Air and place', 'Aire y sitio'], 'place.text': [
-		'Most like humid air: a jungle, or water within 4 blocks. In dry air they grow at half speed.\n\nIn snowy places, keep them under a roof.\n\nA planter drains extra water sooner than soil.',
-		'A casi todas les gusta el aire húmedo: selva, o agua a 4 bloques. Con aire seco crecen a la mitad.\n\nDonde nieva, ponlas bajo techo.\n\nLa maceta suelta el agua que sobra antes que la tierra.'],
+		'Most like humid air: a jungle, or water within 4 blocks. In dry air they grow at half speed.\n\nIn snowy places, keep them under a roof.',
+		'A casi todas les gusta el aire húmedo: selva, o agua a 4 bloques. Con aire seco crecen a la mitad.\n\nDonde nieva, ponlas bajo techo.'],
 	reading: ['How is it doing?', '¿Cómo está?'], 'reading.text': [
-		'Use the plant meter on it. The marks on the bars are the limits. With no vigour it loses leaves, then dies.\n\nMeter: copper ingot, redstone and stick.',
-		'Usa el medidor en ella. Las rayas de las barras son los límites. Sin vigor pierde hojas y muere.\n\nMedidor: lingote de cobre, redstone y palo.'],
+		'Use the plant meter on it. The marks on the bars are the least it needs. In red, what it is missing.\n\nMeter: copper ingot, redstone and stick.',
+		'Usa el medidor en ella. Las rayas de las barras son lo mínimo que pide. En rojo, lo que le falta.\n\nMedidor: lingote de cobre, redstone y palo.'],
 	album: ['Your album', 'Tu álbum'], 'album.text': [
 		'Use the album on a plant of yours, adult and healthy, to keep its photo. There are %s.\n\nIf you lose it, make another: the photos stay.\n\nBook, paper and a cutting.',
 		'Usa el álbum en una planta tuya, adulta y sana, y guarda su foto. Hay %s.\n\nSi lo pierdes, haz otro: las fotos siguen.\n\nLibro, papel y esqueje.'],
+	cozy: ['A cozy corner', 'Rincón acogedor'], 'cozy.text': [
+		'Put %s different plants together, all looking good, and rest within %s blocks: you slowly heal.\n\nTouch a plant with empty hands. It likes it!',
+		'Junta %s plantas distintas y con buena cara y descansa a %s bloques: te curas poco a poco.\n\nToca una planta con las manos vacías. ¡Le gusta!'],
 	substrate: ['Substrate', 'Sustratos'], 'substrate.text': [
-		'First the pot, then the substrate, then the plant.\n\nMix it at a potting table: 5 scoops, then stir. Each plant wants its own.\n\nSoil packs down over time and the roots choke: renew it when the meter says so.',
-		'Primero la maceta, luego el sustrato y luego la planta.\n\nSe mezcla en la mesa de sustratos: 5 paladas y remover. Cada planta pide el suyo.\n\nCon el tiempo se apelmaza y ahoga las raíces: renuévalo.'],
+		'First the pot, then the substrate, then the plant.\n\nAny substrate will do, even dirt, and it lasts for ever. In its favourite one a plant grows faster.\n\nMix them at a potting table: 5 scoops, then stir.',
+		'Primero la maceta, luego el sustrato y luego la planta.\n\nVale cualquiera, hasta tierra, y no se gasta. En su favorito crece más rápido.\n\nSe mezclan en la mesa de sustratos: 5 paladas y remover.'],
 	moving: ['Moving a plant', 'Mover plantas'], 'moving.text': [
-		'Crouch with empty hands and click it: you take it with its pot.\n\nTo repot, lift it out with a shovel and put it in the new pot, already filled.\n\nIt keeps its leaves, its water and its pests.',
-		'Agáchate con las manos vacías y púlsala: te la llevas con la maceta.\n\nPara trasplantar, sácala con una pala y ponla en la maceta nueva, ya llena.\n\nConserva hojas, agua y plagas.'],
+		'Crouch with empty hands and click it: you take it with its pot.\n\nTo repot, lift it out with a shovel and put it in the new pot, already filled.\n\nIt keeps all its leaves.',
+		'Agáchate con las manos vacías y púlsala: te la llevas con la maceta.\n\nPara trasplantar, sácala con una pala y ponla en la maceta nueva, ya llena.\n\nConserva todas sus hojas.'],
 	orchids: ['Orchids', 'Orquídeas'], 'orchids.text': [
-		'Most live on trees. In soil their roots rot: give them bark.\n\nMore than %s water drowns them.\n\nLet the water fall below %s or they will not bloom again. A drip tank never lets it.',
-		'Casi todas viven en árboles. En tierra se pudren: dales corteza.\n\nCon más de %s de agua se ahogan.\n\nDeja que baje de %s o no vuelven a dar flor. Con depósito nunca baja.'],
-	problems: ['Problems', 'Problemas'], 'problems.text': [
-		'The next pages show what each problem looks like and how to fix it.\n\nLeaf spot and pests spread to plants within 3 blocks: keep sick ones apart.\n\nA treatment protects for about a day.',
-		'En las páginas siguientes: cómo se ve cada problema y su remedio.\n\nHongos y plagas pasan a las plantas a 3 bloques: aparta las enfermas.\n\nTratarla la protege un día, más o menos.'],
-	thirst: ['Thirst', 'Sed'], 'thirst.text': ['Limp and dull.\n\nWhy: no water.\nFix: water it. It recovers in a while.', 'Mustia y apagada.\n\nCausa: falta de riego.\nRemedio: regarla. Se recupera en un rato.'],
-	root_rot: ['Root rot', 'Raíz podrida'], 'root_rot.text': ['All yellow.\n\nWhy: waterlogged.\nFix: cut the bad roots with shears, and water less.', 'Toda amarilla.\n\nCausa: encharcada.\nRemedio: corta las raíces con tijeras y riega menos.'],
+		'In the wild most live on trees, so bark is their favourite.\n\nWater them like the rest. Healthy adults bloom again and again.\n\nThe jewel orchid is grown for its leaves, and it prefers soil.',
+		'En la naturaleza casi todas viven en árboles: su favorito es la corteza.\n\nSe riegan como las demás. Las adultas sanas florecen una y otra vez.\n\nLa orquídea joya se cultiva por sus hojas y prefiere tierra.'],
+	problems: ['Not at its best', 'Si se pone fea'], 'problems.text': [
+		'Nothing kills your plants. If something is missing they look poorly and stop growing, and they recover once you fix it.\n\nThe next pages show how each problem looks.',
+		'Nada mata a tus plantas. Si les falta algo se ponen feas y no crecen, y al arreglarlo se recuperan.\n\nEn las páginas siguientes: cómo se ve cada problema.'],
+	thirst: ['Thirst', 'Sed'], 'thirst.text': ['Limp and dull.\n\nWhy: no water.\nFix: water it. It perks up at once.', 'Mustia y apagada.\n\nCausa: falta de riego.\nRemedio: regarla. Revive al momento.'],
 	sunburn: ['Sunburn', 'Quemadura'], 'sunburn.text': ['Brown, dry edges.\n\nWhy: direct sun.\nFix: give it shade. The marks fade as it recovers.', 'Bordes secos y marrones.\n\nCausa: sol directo.\nRemedio: sombra. Se va al recuperarse.'],
-	leaf_spot: ['Leaf spot', 'Hongos'], 'leaf_spot.text': ['Dark spots with a yellow rim.\n\nWhy: rain on the leaves, or too dark.\nFix: fungicide, or prune it.', 'Manchas pardas con cerco amarillo.\n\nCausa: lluvia en las hojas o poca luz.\nRemedio: fungicida o poda.'],
-	spider_mites: ['Spider mites', 'Araña roja'], 'spider_mites.text': ['Pale speckles.\n\nWhy: dry air.\nFix: soap. With water nearby they may leave on their own.', 'Punteado pálido.\n\nCausa: aire seco.\nRemedio: jabón. Con agua cerca puede irse sola.'],
-	thrips: ['Thrips', 'Trips'], 'thrips.text': ['Pale speckles.\n\nWhy: bad luck. They can turn up on any plant.\nFix: soap.', 'Punteado pálido.\n\nCausa: mala suerte. Le puede tocar a cualquiera.\nRemedio: jabón.'],
-	mealybugs: ['Mealybugs', 'Cochinilla'], 'mealybugs.text': ['White fluff.\n\nWhy: the plant is weak.\nFix: soap, and find out what weakened it.', 'Borra blanca.\n\nCausa: planta débil.\nRemedio: jabón, y mira qué la debilitó.'],
+	pale: ['Pale leaves', 'Amarilla'], 'pale.text': ['All yellow.\n\nWhy: too dark, or too cold.\nFix: a lamp nearby, or a roof where it snows.', 'Toda amarilla.\n\nCausa: poca luz o mucho frío.\nRemedio: una lámpara cerca, o un techo donde nieva.'],
+	bugs: ['Little bugs', 'Bichitos'], 'bugs.text': ['White fluff.\n\nWhy: just chance, once in a blue moon. They do no harm and do not spread.\nFix: soap.', 'Borra blanca.\n\nCausa: casualidad, muy de vez en cuando. No hacen daño ni se contagian.\nRemedio: jabón.'],
 	tools: ['Tools', 'Utensilios'], 'tools.text': [
 		'Watering can: 2 copper ingots and a bucket.\n\nPlanter: 5 bricks.\n\nMoss pole: 2 moss blocks and a stick.\n\nShears and a brush are useful too.',
 		'Regadera: 2 lingotes de cobre y un cubo.\n\nMaceta grande: 5 ladrillos.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
-	remedies: ['Remedies', 'Remedios'], 'remedies.text': [
-		'Soap: glass bottle, charcoal and wheat seeds.\n\nFungicide: glass bottle, copper nugget and bone meal.', 'Jabón: frasco, carbón vegetal y semillas de trigo.\n\nFungicida: frasco, pepita de cobre y polvo de hueso.'],
+	remedies: ['Soap', 'Jabón'], 'remedies.text': [
+		'For the little bugs: glass bottle, charcoal and wheat seeds.', 'Para los bichitos: frasco, carbón vegetal y semillas de trigo.'],
 	pots: ['Pots', 'Macetas'], 'pots.text': [
-		'Cuttings root twice as fast in a clear cup. Adults do not fit.\n\nOrchid pots have slots: more air and less rot. Other plants dry out in them.\n\nIn small pots they do not climb or spread.',
-		'En un vasito arraigan el doble de rápido. Adultas no caben.\n\nLas de orquídea tienen ranuras: más aire y menos pudrición. A las demás se les secan.\n\nEn las pequeñas ni trepan ni se extienden.'],
+		'Cuttings root twice as fast in a clear cup. Adults do not fit.\n\nOrchid pots have slots: with more air, orchids like more substrates.\n\nIn small pots they do not climb or spread.',
+		'En un vasito arraigan el doble de rápido. Adultas no caben.\n\nLas de orquídea tienen ranuras: con más aire, les gustan más sustratos.\n\nEn las pequeñas ni trepan ni se extienden.'],
 	pot_recipes: ['Making pots', 'Hacer macetas'], 'pot_recipes.text': [
 		'Cup: 3 glass panes.\nTerracotta: a flower pot. Dye it any colour.\nBasket: 5 bamboo.\n\nWhite pot plus...\nface: ink sac\nleaf: vine\ntile: lapis lazuli\nstand: 2 sticks',
 		'Vasito: 3 paneles de cristal.\nBarro: una maceta. Se tiñe.\nCesta: 5 bambúes.\n\nMaceta blanca y...\ncarita: saco de tinta\nhoja: enredadera\nazulejo: lapislázuli\npatas: 2 palos'],
@@ -68,15 +69,16 @@ export const guide = {
 	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], thai: ['Thai Constellation', 'Thai Constellation'], loose: ['Any order', 'Sin orden'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
 	// Las notas pegadas bajo la foto de cada tema.
 	'start.tip': ['The wandering trader brings cuttings, now and then a rare one.', 'El vendedor ambulante a veces trae esquejes.'],
-	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
-	'drip.tip': ['It only waters. Pests and leaf spot are still up to you.', 'Solo riega. De las plagas y los hongos te encargas tú.'],
+	'watering.tip': ['Going on a trip? They will wait for you.', '¿Te vas de viaje? Te esperan sin problema.'],
+	'drip.tip': ['With one of these you can forget about watering.', 'Con uno de estos te olvidas de regar.'],
+	'cozy.tip': ['A shelf, a lamp, a chair and five pots.', 'Una balda, una lámpara, una silla y cinco macetas.'],
 	'substrate.tip': ['For perlite, smelt gravel. For bark, craft a log.', 'Perlita: funde grava. Corteza: de un tronco.'],
 	'moving.tip': ['Too dark or too sunny? Carry it somewhere better.', '¿Poca luz o mucho sol? Llévatela a otro sitio.'],
 	'orchids.tip': ['Cattleya, Vanda and Dendrobium want the most light.', 'Cattleya, Vanda y Dendrobium son las que más luz piden.'],
 	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],
 	'light.tip': ['Hold a light meter and look at a plant, or at an empty spot.', 'Con el medidor de luz en la mano, mira la planta o el hueco.'],
 	'place.tip': ['Put a water block nearby: a small pond looks nice.', 'Pon agua cerca: un estanque queda bonito.'],
-	'reading.tip': ['Red numbers and notes tell you what to fix first.', 'Lo que sale en rojo es lo primero que hay que arreglar.'],
+	'reading.tip': ['Vigour comes back on its own once it has what it needs.', 'El vigor vuelve solo en cuanto tiene lo que pide.'],
 	'pots.tip': ['Terracotta pots can be dyed any colour.', 'Las de barro se tiñen de cualquier color.'], 'pots.photo': ['Face, leaf and tile', 'Carita, hoja y azulejo'],
 	'growing.tip': ['Every new leaf comes out in its own size and place.', 'Cada hoja nueva sale con su tamaño y en su sitio.'],
 	'cuttings.tip': ['Start them in a clear cup and watch the roots.', 'Empieza en un vasito y verás crecer las raíces.'], 'cuttings.photo': ['From cutting to plant', 'De esqueje a planta'],
@@ -85,11 +87,11 @@ export const guide = {
 	'variegation.tip': ['The white part makes no food. Give it more light.', 'Lo blanco no la alimenta. Dale más luz.'],
 	'habit.climber': ['Climber', 'Trepadora'], 'habit.shingle': ['Flat climber', 'Trepadora pegada'], 'habit.creeper': ['Creeper', 'Rastrera'], 'habit.rosette': ['Clump', 'Mata'], 'habit.upright': ['Upright', 'Erguida'],
 	'group.monstera': ['Monstera', 'Monstera'], 'group.philodendron': ['Philodendron', 'Philodendron'], 'group.anthurium': ['Anthurium', 'Anthurium'], 'group.alocasia': ['Alocasia', 'Alocasia'], 'group.epipremnum': ['Pothos', 'Potos'], 'group.aroid': ['Other aroids', 'Otras aráceas'], 'group.palm': ['Palms', 'Palmeras'], 'group.fern': ['Ferns', 'Helechos'], 'group.dracaena': ['Tough ones', 'Las duras'], 'group.tree': ['Small trees', 'Arbolitos'], 'group.leafy': ['Patterned leaves', 'Hojas con dibujo'], 'group.trailing': ['Trailing', 'Colgantes'], 'group.succulent': ['Succulents', 'Suculentas'], 'group.orchid': ['Orchids', 'Orquídeas'], 'group.flower': ['Flowers', 'De flor'], tall: [', 2 blocks', ', 2 bloques'],
-	'water.1': ['Water: every 4 days', 'Riego: cada 4 días'], 'water.2': ['Water: every 2 days', 'Riego: cada 2 días'], 'water.3': ['Water: daily', 'Riego: a diario'],
+	water: ['Water: every 4 or 5 days', 'Riego: cada 4-5 días'],
 	'sun.yes': ['Light %s+, likes sun', 'Luz %s+, aguanta sol'], 'sun.no': ['Light %s+, no sun', 'Luz %s+, sin sol'],
 }
 // La guia ensena por separado como se ve cada problema, su causa y su remedio.
-for (const id of ['thirst', 'root_rot', 'sunburn', 'leaf_spot', 'spider_mites', 'thrips', 'mealybugs']) {
+for (const id of ['thirst', 'sunburn', 'pale', 'bugs']) {
 	const parts = guide[id + '.text'].map(text => /^(.*)\n\n(?:Why|Causa): (.*)\n(?:Fix|Remedio): (.*)$/s.exec(text).slice(1).map(part => part[0].toUpperCase() + part.slice(1)))
 	;['looks', 'why', 'fix'].forEach((name, i) => { guide[`${id}.${name}`] = parts.map(part => part[i]) })
 }
@@ -121,7 +123,7 @@ export const notes = {
 	syngonium_podophyllum: ['Syngonium podophyllum. Grows fast.', 'Syngonium podophyllum. Crece rápido.'],
 	philodendron_hederaceum: ['Philodendron hederaceum. Very easy.', 'Philodendron hederaceum. Muy fácil.'],
 	philodendron_brasil: ['A lime stripe on each leaf.', 'Una franja lima en cada hoja.'],
-	zamioculcas_zamiifolia: ['Zamioculcas zamiifolia. Hard to kill.', 'Zamioculcas zamiifolia. Aguanta todo.'],
+	zamioculcas_zamiifolia: ['Zamioculcas zamiifolia. As tough as they come.', 'Zamioculcas zamiifolia. Aguanta todo.'],
 	spathiphyllum_wallisii: ['Spathiphyllum wallisii. Droops when thirsty.', 'Spathiphyllum wallisii. Avisa cuando tiene sed.'],
 	aglaonema_commutatum: ['Aglaonema commutatum. Fine in dim rooms.', 'Aglaonema commutatum. Vive con poca luz.'],
 	dieffenbachia_seguine: ['Dieffenbachia seguine. Big cream leaves.', 'Dieffenbachia seguine. Hojas crema, grandes.'],
@@ -133,12 +135,12 @@ export const notes = {
 	rhapis_excelsa: ['Rhapis excelsa. Leaves like open hands.', 'Rhapis excelsa. Hojas como manos.'],
 	phoenix_roebelenii: ['Phoenix roebelenii. Likes the sun.', 'Phoenix roebelenii. Le gusta el sol.'],
 	nephrolepis_exaltata: ['Nephrolepis exaltata. Spreads by runners.', 'Nephrolepis exaltata. Echa hijuelos.'],
-	adiantum_raddianum: ['Adiantum raddianum. Never let it dry.', 'Adiantum raddianum. Que nunca se seque.'],
+	adiantum_raddianum: ['Adiantum raddianum. Lacy and delicate.', 'Adiantum raddianum. Fina como un encaje.'],
 	asplenium_nidus: ['Asplenium nidus. Whole, shiny fronds.', 'Asplenium nidus. Hojas enteras y brillantes.'],
 	platycerium_bifurcatum: ['Platycerium bifurcatum. Fronds like antlers.', 'Platycerium bifurcatum. Hojas como astas.'],
 	phlebodium_aureum: ['Phlebodium aureum. Blue, lobed fronds.', 'Phlebodium aureum. Hojas azules y lobuladas.'],
 	asparagus_setaceus: ['Asparagus setaceus. Not a real fern.', 'Asparagus setaceus. No es un helecho.'],
-	dracaena_trifasciata: ['Dracaena trifasciata. Forget to water it.', 'Dracaena trifasciata. Olvídate de regarla.'],
+	dracaena_trifasciata: ['Dracaena trifasciata. Stiff, upright swords.', 'Dracaena trifasciata. Espadas tiesas.'],
 	dracaena_laurentii: ['Yellow edges.', 'Bordes amarillos.'],
 	dracaena_fragrans: ['Dracaena fragrans. A yellow stripe.', 'Dracaena fragrans. Una franja amarilla.'],
 	dracaena_reflexa: ['Dracaena reflexa. Gold-edged leaves.', 'Dracaena reflexa. Bordes dorados.'],

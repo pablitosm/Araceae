@@ -2,7 +2,6 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.Album;
-import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.DripTankBlock;
 import es.hinata.araceae.plant.PlantBlock;
@@ -85,7 +84,7 @@ public final class CollectorTests {
 		player.gameMode.useItemOn(player, helper.getLevel(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
 	}
 
-	/** Treinta dias con el deposito siempre con agua: ninguna planta pasa sed ni se encharca. */
+	/** Treinta dias con el deposito siempre con agua: ninguna planta pasa sed. */
 	@GameTest(maxTicks = 400)
 	public void theTankKeepsEveryPlantWatered(GameTestHelper helper) {
 		helper.setBlock(PLANT.above(3), Blocks.GLOWSTONE);
@@ -98,16 +97,16 @@ public final class CollectorTests {
 				tick(helper, PLANT);
 				helper.assertBlockPresent(ModBlocks.PLANTS.get(variety), PLANT);
 				var care = care(helper, PLANT);
-				helper.assertTrue(care.water() >= Care.DRY && care.water() <= Care.SOGGY, variety + " with water " + care.water());
+				helper.assertTrue(care.water() >= Care.DRY, variety + " with water " + care.water());
 				used += 4 - left(helper);
 				// Aqui solo se mira el agua.
-				care.treat(care.ailment().remedy());
+				care.clean();
 				if (!ModBlocks.PLANTS.get(variety).hasChlorophyll(helper.getBlockState(PLANT))) {
 					helper.setBlock(PLANT, ModBlocks.PLANTS.get(variety).defaultBlockState());
 					ModBlocks.PLANTS.get(variety).tend(helper.getLevel(), helper.absolutePos(PLANT));
 				}
 			}
-			helper.assertTrue(used >= 10, variety + " drank only " + used);
+			helper.assertTrue(used >= 8, variety + " drank only " + used);
 			helper.setBlock(PLANT, Blocks.AIR);
 		}
 		helper.succeed();
@@ -122,7 +121,7 @@ public final class CollectorTests {
 		for (int i = 0; i < 200 && care(helper, PLANT).water() > 15; i++) {
 			int before = care(helper, PLANT).water();
 			// Sin plagas: aqui solo se cuenta el agua.
-			care(helper, PLANT).treat(care(helper, PLANT).ailment().remedy());
+			care(helper, PLANT).clean();
 			tick(helper, PLANT);
 			waterings += care(helper, PLANT).water() > before ? 1 : 0;
 		}
@@ -186,10 +185,10 @@ public final class CollectorTests {
 			click(helper, player, album, PLANT);
 			helper.assertValueEqual(Album.of(player).size(), before, variety + " young");
 			plant(helper, PLANT, variety, PlantBlock.ADULT, true);
-			care(helper, PLANT).infect(Ailment.THRIPS);
+			care(helper, PLANT).infest();
 			click(helper, player, album, PLANT);
 			helper.assertValueEqual(Album.of(player).size(), before, variety + " sick");
-			care(helper, PLANT).treat(Ailment.Remedy.SOAP);
+			care(helper, PLANT).clean();
 			click(helper, player, album, before % 2 == 0 ? PLANT : PLANT.below());
 			helper.assertTrue(Album.of(player).containsKey(variety), variety + " missing");
 			click(helper, player, album, PLANT);
