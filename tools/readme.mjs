@@ -1,5 +1,6 @@
 // Draws the pictures of the README.   node tools/readme.mjs [SCREENSHOTS]
-// SCREENSHOTS is the folder left by  ARACEAE_README=1 ./gradlew runClientGameTest ; without it only the banner is made.
+// SCREENSHOTS is the folder left by  ARACEAE_README=1 ./gradlew runClientGameTest
+// The banner needs cover.png in it:  ARACEAE_PHOTOS=cover ./gradlew runClientGameTest , then  node tools/photos.mjs SCREENSHOTS SCREENSHOTS cover
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { Image, rgb } from './png.mjs'
@@ -82,69 +83,11 @@ function write(image, text, x0, y0, color, k = 1) {
 	[...text].forEach((ch, i) => { if (ch !== ' ' && !FONT[ch]) throw new Error('No letter ' + ch); FONT[ch]?.forEach((row, y) => [...row].forEach((dot, x) => { if (dot === '#') for (let b = 0; b < k; b++) for (let a = 0; a < k; a++) image.set(x0 + (i * 6 + x) * k + a, y0 + y * k + b, color) })) })
 }
 
-// --- A monstera leaf. (x, t): across and along the midrib, from the stalk (0) to the tip (1). Returns its light, or null outside.
-function leaf(x, t, { variegated = false, seed = 0 } = {}) {
-	const side = Math.sign(x) || 1, a = Math.abs(x)
-	if (t < -0.16 || t > 1) return null
-	// Heart: two lobes behind the stalk, then narrowing to the tip.
-	const edge = t < 0 ? 0.5 * Math.sqrt(clamp(1 - (t / 0.16) ** 2)) : 0.5 * Math.pow(clamp(1 - Math.pow(t, 1.9)), 0.62) + 0.1 * Math.sin(Math.PI * clamp(t * 1.5))
-	if (a > edge || t < 0 && a < 0.05 + -t * 0.35) return null
-	const across = a / Math.max(edge, 0.001), along = (t - a * 0.42 + 0.17) * 7.2, vein = Math.abs(along - Math.round(along)), between = 0.5 - vein
-	// Splits between the veins, wider towards the edge, and a few holes by the midrib.
-	if (t > -0.02 && t < 0.93 && across > 0.4 && between < 0.05 + (across - 0.4) * 0.34) return null
-	if (t > 0.08 && t < 0.75 && between < 0.13 && Math.abs(across - 0.24) < 0.055) return null
-	let light = 0.5 + (side < 0 ? 0.14 : -0.03) + (0.5 - vein) * -0.1 + (1 - across) * 0.05 - t * 0.08
-	if (vein < 0.07 && across < 0.9) light += 0.2
-	if (a < 0.014) light += 0.34
-	if (variegated) { const patch = noise(x * 5 + 9, t * 7, seed + 3); if (side > 0 ? patch > 0.2 : patch > 0.74) light = 1.2 + (vein < 0.07 ? -0.18 : 0) - across * 0.1 }
-	return light
-}
-
-/** right and down move the leaves, so the same drawing fits another shape. */
-function banner(name, W, H, k, right = 0, down = 0) {
-	const grid = new Image(W, H)
-	// Centre of the stalk, length, turn, how open it is, light; the first ones are in front.
-	const leaves = [
-		{ x: 278, y: 30, long: 98, turn: 0.2, wide: 1.02, level: 1 },
-		{ x: 368, y: 30, long: 86, turn: -0.3, wide: 0.98, level: 1, variegated: true, seed: 4 },
-		{ x: 208, y: 70, long: 58, turn: 0.62, wide: 0.92, level: 0.68 },
-		{ x: 322, y: -14, long: 74, turn: -0.12, wide: 0.95, level: 0.6 },
-		{ x: 240, y: -20, long: 72, turn: 0.4, wide: 1, level: 0.5 },
-		{ x: 436, y: -26, long: 80, turn: 0.35, wide: 1, level: 0.5 },
-		{ x: 352, y: 84, long: 66, turn: 0.1, wide: 1.1, level: 0.42 },
-		{ x: 178, y: 92, long: 60, turn: 0.9, wide: 0.9, level: 0.34 },
-		{ x: 176, y: -26, long: 62, turn: 0.3, wide: 0.95, level: 0.3 },
-		{ x: 90, y: -34, long: 58, turn: -0.3, wide: 1, level: 0.2 }, { x: 24, y: 104, long: 60, turn: -0.7, wide: 1, level: 0.24 },
-	]
-	const stalks = [{ from: [330, 140], bend: [276, 70], to: [278, 30], level: 1 }, { from: [344, 140], bend: [378, 90], to: [368, 30], level: 0.9 }]
-	const onStalk = (x, y) => stalks.some(({ from, bend, to }) => { for (let i = 0; i <= 90; i++) { const t = i / 90, u = 1 - t; if (Math.hypot(u * u * from[0] + 2 * u * t * bend[0] + t * t * to[0] - x, u * u * from[1] + 2 * u * t * bend[1] + t * t * to[1] - y) < 1.3) return true } return false })
-	for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-		const text = smooth(0.75, 1.35, Math.hypot((x - 84) / 104, (y - 66 - down) / 62))
-		let value = (0.35 + noise(x / 34, y / 26, 1) * 1.1 + noise(x / 11, y / 9, 2) * 0.5) * (0.45 + 0.55 * smooth(120, 330, x - right)), shadow = 1
-		for (const l of leaves) {
-			const dx = x - right - l.x, dy = y - down - l.y, cos = Math.cos(l.turn), sin = Math.sin(l.turn), across = (dx * cos + dy * sin) / l.long / l.wide, along = (-dx * sin + dy * cos) / l.long
-			const light = leaf(across, along, l)
-			if (light !== null) { value = (light * 4.3 + 0.25) * l.level * (0.9 + noise(x / 20, y / 20, 7) * 0.2) * shadow; break }
-			// What is behind a leaf gets its shadow.
-			if (leaf(across - 0.05, along - 0.06, l) !== null) shadow *= 0.62
-		}
-		if (shadow === 1 && value < 1.8 && onStalk(x - right, y - down)) value = 2.7
-		grid.set(x, y, dither(value * text, x, y))
-	}
-	write(grid, 'Araceae', 27, 38 + down, '#f0f0f0', 3)
-	write(grid, 'Rare plants to grow,', 27, 76 + down, '#57b457'); write(grid, 'breed and keep alive', 27, 88 + down, '#57b457')
-	enlarge(grid, k).save(DOCS + name + '.png')
-}
-
 const NAMES = {
 	monstera_deliciosa: 'deliciosa', monstera_deliciosa_albo: 'Albo', monstera_deliciosa_aurea: 'Aurea', monstera_deliciosa_thai: 'Thai', monstera_adansonii: 'adansonii', monstera_obliqua: 'obliqua', monstera_dubia: 'dubia',
 	philodendron_erubescens: 'erubescens', philodendron_pink_princess: 'Pink Princess', philodendron_gloriosum: 'gloriosum', philodendron_melanochrysum: 'melanochrysum', philodendron_verrucosum: 'verrucosum', philodendron_glorious: 'Glorious', philodendron_splendid: 'Splendid',
 	anthurium_clarinervium: 'clarinervium', anthurium_warocqueanum: 'warocqueanum', alocasia_reginula: 'Black Velvet', epipremnum_aureum: 'aureum',
 }
-
-banner('banner', 427, 134, 6)
-// 1280x640, for the link previews of GitHub: it is uploaded by hand in Settings.
-banner('social', 320, 160, 4, -104, 16)
 
 // --- Pictures from the game.
 /** Only what Minecraft writes: 8 bits, with or without alpha, not interlaced. */
@@ -180,6 +123,26 @@ function cut(image) {
 	return image
 }
 
+/** The name over a photo with the background out of focus, darker on that side so that it reads well. */
+function banner(name, photo, x0, width, left, k) {
+	const image = crop(photo, x0, 0, width, photo.height), small = Math.round(k * 0.36), top = Math.round(photo.height / 2 - k * 7.2), below = top + k * 7 + small * 7
+	const lines = [['Araceae', top, k, '#ffffff'], ['Rare plants to grow,', below, small, '#e4f2c4'], ['breed and keep alive', below + small * 11, small, '#e4f2c4']]
+	// The shadow of the letters, soft.
+	const letters = new Image(width, image.height), shadow = new Float32Array(width * image.height)
+	for (const [text, y, size, color] of lines) write(letters, text, left, y, color, size)
+	for (let i = 0; i < shadow.length; i++) shadow[i] = letters.data[i * 4 + 3] / 255
+	for (let pass = 0; pass < 3; pass++) for (const step of [1, width]) {
+		const from = shadow.slice(), reach = 7
+		for (let i = 0; i < shadow.length; i++) { let sum = 0; for (let d = -reach; d <= reach; d++) sum += from[i + d * step] ?? 0; shadow[i] = sum / (reach * 2 + 1) }
+	}
+	for (let y = 0; y < image.height; y++) for (let x = 0; x < width; x++) {
+		const i = (y * width + x) * 4, shade = (0.42 + 0.58 * smooth(width * 0.22, width * 0.56, x)) * (1 - 0.6 * (shadow[y * width + x] || 0))
+		if (letters.data[i + 3]) letters.data.copy(image.data, i, i, i + 3)
+		else [0.94, 1, 0.92].forEach((tint, c) => { image.data[i + c] = Math.round(image.data[i + c] * shade * (1 - (1 - tint) * (1 - shade))) })
+	}
+	image.save(DOCS + name + '.png')
+}
+
 /** The edges dissolve into black. */
 function dissolve(image, k = 4) {
 	for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
@@ -203,7 +166,12 @@ function shelves(name, image, eye, rows, top, bottom, labels) {
 }
 
 const shots = process.argv[2]
-if (shots && existsSync(shots)) {
+if (shots && existsSync(shots + '/cover.png')) {
+	const photo = read(shots + '/cover.png')
+	banner('banner', photo, 0, 1920, 110, 15)
+	// 1280x640, for the link previews of GitHub: it is uploaded by hand in Settings.
+	banner('social', photo, 240, 1280, 60, 11)
+} else if (shots && existsSync(shots)) {
 	const shot = part => read(`${shots}/${readdirSync(shots).find(f => f.includes(part))}`), K = 4
 	// The houseplants go by their common name, in one or two lines that fit under each pot.
 	const lang = JSON.parse(readFileSync(new URL('../src/main/resources/assets/araceae/lang/en_us.json', import.meta.url), 'utf8'))

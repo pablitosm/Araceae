@@ -13,7 +13,7 @@ import net.minecraft.server.level.ParticleStatus;
 
 /**
  * Las fotos del libro del medidor: cada planta en casa y al aire libre, y cada decorado vacio, para que tools/photos.mjs sepa que es
- * planta y desenfoque lo demas. Solo con ARACEAE_PHOTOS, que puede ser "all" o nombres separados por comas.
+ * planta y desenfoque lo demas. Solo con ARACEAE_PHOTOS, que puede ser "all", "cover" (la portada del README), "guide" o nombres separados por comas.
  */
 public final class PhotoTests implements FabricClientGameTest {
 	private static final Set<Variety> DRY = Set.of(Variety.ZAMIOCULCAS_ZAMIIFOLIA, Variety.DRACAENA_TRIFASCIATA, Variety.DRACAENA_LAURENTII, Variety.STRELITZIA_REGINAE, Variety.CHLOROPHYTUM_COMOSUM,
@@ -66,6 +66,10 @@ public final class PhotoTests implements FabricClientGameTest {
 			}
 			build(server);
 			server.runCommand("gamemode spectator @a");
+			if (wanted.equals("cover")) {
+				cover(context, server);
+				return;
+			}
 			context.getInput().resizeWindow(944, 704);
 			context.runOnClient(client -> {
 				client.options.fov().set(35);
@@ -109,6 +113,34 @@ public final class PhotoTests implements FabricClientGameTest {
 			context.takeScreenshot("photo_home_" + scene.name + "_guide_" + photo[0]);
 			server.runCommand("fill -1 -59 4 1 -57 4 air strict");
 		}
+	}
+
+	/** La portada del README: una mesa con plantas a la derecha y, detras, un cuarto lleno de ellas que saldra desenfocado. */
+	private static void cover(ClientGameTestContext context, TestServerContext server) {
+		run(server, 140, "forceload add ~-10 -10 ~10 20", "fill ~-9 -61 -6 ~9 -61 11 oak_planks", "fill ~-9 -60 11 ~9 -53 11 white_terracotta", "fill ~-9 -60 -6 ~-9 -53 11 white_terracotta", "fill ~9 -60 -6 ~9 -53 11 white_terracotta",
+				"fill ~-9 -53 -6 ~9 -53 11 spruce_planks", "fill ~2 -59 11 ~6 -55 11 glass", "fill ~-6 -59 11 ~-3 -55 11 glass", "fill ~1 -60 11 ~1 -54 11 stripped_oak_log", "fill ~7 -60 11 ~7 -54 11 stripped_oak_log",
+				"fill ~-2 -60 11 ~-2 -54 11 stripped_oak_log", "fill ~-7 -60 11 ~-7 -54 11 stripped_oak_log", "fill ~-9 -56 -4 ~9 -56 -4 light[level=14]", "fill ~-9 -55 6 ~9 -55 6 light[level=12]", "fill ~-4 -56 2 ~4 -56 2 light[level=15]", "fill ~-4 -58 2 ~4 -58 2 light[level=15]",
+				"fill ~-7 -59 4 ~7 -59 5 spruce_slab[type=top]", "fill ~-8 -60 9 ~8 -59 10 bookshelf", "fill ~-1 -56 10 ~0 -56 10 oak_slab[type=top]", "setblock ~-1 -55 10 lantern", "setblock ~4 -58 9 lantern", "setblock ~-4 -58 9 lantern");
+		String[][] back = {{"7", "epipremnum_aureum"}, {"6", "goeppertia_orbifolia"}, {"5", "nephrolepis_exaltata"}, {"3", "spathiphyllum_wallisii"}, {"2", "caladium_bicolor"}, {"1", "asplenium_nidus"}, {"-1", "begonia_maculata"}, {"-2", "adiantum_raddianum"}, {"-3", "maranta_leuconeura"}, {"-5", "aglaonema_commutatum"}, {"-6", "nephrolepis_exaltata"}};
+		for (int i = 0; i < back.length; i++) {
+			run(server, 140, "setblock ~%s -58 10 araceae:%s".formatted(back[i][0], POTS[i % POTS.length]), "setblock ~%s -57 10 araceae:%s[age=3]".formatted(back[i][0], back[i][1]));
+		}
+		server.runCommand("gamemode spectator @a");
+		server.runCommand("tp @a 140.5 -57.15 -2.7 0 7");
+		context.getInput().resizeWindow(1920, 1000);
+		context.runOnClient(client -> {
+			client.options.fov().set(30);
+			client.options.particles().set(ParticleStatus.MINIMAL);
+		});
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		context.waitTicks(60);
+		context.takeScreenshot("photo_empty_cover");
+		String[][] front = {{"0", "leaf_pot", "goeppertia_orbifolia[age=3]"}, {"-1", "stand_pot", "monstera_deliciosa_albo[age=3]"}, {"-2", "terracotta_pot", "anthurium_andraeanum[age=3]"}, {"-3", "tile_pot", "alocasia_reginula[age=3]"}};
+		for (String[] plant : front) {
+			run(server, 140, "setblock ~%s -58 4 araceae:%s".formatted(plant[0], plant[1]), "setblock ~%s -57 4 araceae:%s".formatted(plant[0], plant[2]));
+		}
+		context.waitTicks(10);
+		context.takeScreenshot("photo_home_cover_readme");
 	}
 
 	private static Scene home(Variety plant) {

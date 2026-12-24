@@ -2,10 +2,13 @@
 // Lo que cambia entre el decorado vacio y la foto es la planta: se queda nitida y lo demas se desenfoca, como con una camara.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { deflateSync, inflateSync } from 'node:zlib'
-const [shots, out = new URL('./photos/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), part = '0/1'] = process.argv.slice(2), [mine, total] = part.split('/').map(Number)
-const [WIDTH, HEIGHT] = [236, 176]
+import { Image } from './png.mjs'
+const [shots, out = new URL('./photos/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), part = '0/1'] = process.argv.slice(2).filter(arg => arg !== 'cover'), [mine, total] = part.split('/').map(Number)
+// Con la palabra cover al final, la portada del README: mas grande, y a todo color para que no se le vean puntos.
+const COVER = process.argv.at(-1) === 'cover'
+const [WIDTH, HEIGHT] = COVER ? [1920, 640] : [236, 176]
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0 }), crc32 = data => { let c = 0xFFFFFFFF; for (const b of data) c = CRC[(c ^ b) & 255] ^ c >>> 8; return (c ^ 0xFFFFFFFF) >>> 0 }
-const K = 4, W = WIDTH * K, H = HEIGHT * K
+const K = COVER ? 1 : 4, W = WIDTH * K, H = HEIGHT * K
 
 function read(path) {
 	const b = readFileSync(path), w = b.readUInt32BE(16), h = b.readUInt32BE(20), n = b[25] === 6 ? 4 : 3, parts = []
@@ -51,7 +54,7 @@ function whole(mask) {
 		if (!mask[start] || seen[start]) continue
 		const found = [start]; seen[start] = 1
 		for (let n = 0; n < found.length; n++) { const i = found[n], x = i % W; for (const j of [i - W, i + W, x ? i - 1 : -1, x < W - 1 ? i + 1 : -1]) if (j >= 0 && j < W * H && mask[j] && !seen[j]) { seen[j] = 1; found.push(j) } }
-		if (found.length < 260) for (const i of found) mask[i] = 0
+		if (found.length < (COVER ? 2600 : 260)) for (const i of found) mask[i] = 0
 	}
 	return mask
 }
@@ -93,14 +96,18 @@ function save(path, pixels) {
 	writeFileSync(path, file); return file.length
 }
 mkdirSync(out, { recursive: true })
-const files = readdirSync(shots).filter(f => /photo_/.test(f)), empties = {}
+const files = readdirSync(shots).filter(f => /photo_/.test(f) && f.includes('_cover') === COVER), empties = {}
 let bytes = 0, count = 0
 for (const file of files) {
 	const [, scene] = /photo_empty_(\w+)\.png/.exec(file) ?? []
-	if (scene) { const image = read(`${shots}/${file}`); empties[scene] = [image, blur(image, 13)] }
+	if (scene) { const image = read(`${shots}/${file}`); empties[scene] = [image, blur(image, COVER ? 15 : 13)] }
 }
 for (const file of files.filter((_, i) => i % total === mine)) {
 	const [, kind, scene, plant] = /photo_(home|wild)_([a-z]+)_(\w+)\.png/.exec(file) ?? []
-	if (kind) { bytes += save(`${out}/${plant}_${kind}.png`, develop(read(`${shots}/${file}`), ...empties[scene])); count++ }
+	if (kind && COVER) {
+		const image = new Image(WIDTH, HEIGHT), pixels = develop(read(`${shots}/${file}`), ...empties[scene])
+		for (let i = 0; i < WIDTH * HEIGHT; i++) { pixels.copy(image.data, i * 4, i * 3, i * 3 + 3); image.data[i * 4 + 3] = 255 }
+		image.save(`${out}/cover.png`)
+	} else if (kind) { bytes += save(`${out}/${plant}_${kind}.png`, develop(read(`${shots}/${file}`), ...empties[scene])); count++ }
 }
 console.log(count, 'fotos,', Math.round(bytes / 1024), 'KB')

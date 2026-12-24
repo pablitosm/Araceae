@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow, breed and keep alive"></p>
+<p align="center"><img src="docs/banner.png" alt="Araceae. Rare plants to grow, breed and keep alive: four potted plants on a table in a sunny room"></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Minecraft-26.4.1-46904a?style=flat-square&labelColor=0a0a0a" alt="Minecraft 26.4.1">
