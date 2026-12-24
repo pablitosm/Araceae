@@ -728,8 +728,8 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("fill -12 -61 -2 12 -61 14 moss_block");
 		server.runCommand("fill -12 -60 6 12 -52 8 jungle_leaves[persistent=true]");
 		server.runCommand("fill -5 -60 5 5 -60 5 stripped_oak_wood");
-		String[] low = {"clear_cup", "face_pot", "pink_pot", "leaf_pot", "terracotta_pot", "tile_pot", "light_blue_pot", "basket_pot", "clear_cup"};
-		String[] lowPlants = {"monstera_deliciosa_albo[age=1]", "alocasia_reginula[age=2]", "monstera_adansonii[age=2]", "anthurium_clarinervium[age=3]", "monstera_deliciosa[age=2]", "philodendron_pink_princess[age=2]", "monstera_obliqua[age=2]", "epipremnum_aureum[age=3]", "monstera_deliciosa[age=0]"};
+		String[] low = {"clear_cup", "face_pot", "orchid_pot", "leaf_pot", "terracotta_pot", "tile_pot", "light_blue_pot", "basket_pot", "clear_cup"};
+		String[] lowPlants = {"monstera_deliciosa_albo[age=1]", "alocasia_reginula[age=2]", "phalaenopsis_amabilis[age=3,bloom=flower]", "anthurium_clarinervium[age=3]", "monstera_deliciosa[age=2]", "philodendron_pink_princess[age=2]", "monstera_obliqua[age=2]", "epipremnum_aureum[age=3]", "monstera_deliciosa[age=0]"};
 		for (int i = 0; i < low.length; i++) {
 			server.runCommand("setblock %d -60 4 araceae:%s".formatted(4 - i, low[i]));
 			server.runCommand("setblock %d -59 4 araceae:%s".formatted(4 - i, lowPlants[i]));
