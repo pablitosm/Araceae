@@ -14,7 +14,7 @@
 <a href="#multiplying-them">Multiplying them</a> ·
 <a href="#the-collectors-album">Album</a> ·
 <a href="#recipes">Recipes</a> ·
-<a href="#build-it">Build it</a>
+<a href="#install">Install</a>
 </p>
 
 **The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with 70 of them: rare monsteras and
@@ -201,26 +201,6 @@ They are all in the recipe book of the game.
 ## Install
 
 You need Minecraft 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api). Put
-the mod in the `mods` folder of the server **and of every player**. There are no downloads yet, so for now you have to build it.
-
-## Build it
-
-With a JDK 25 in `JAVA_HOME`:
-
-```
-./gradlew build -x runGameTest -x runClientGameTest
-```
-
-The mod is left in `build/libs`.
-
-| | |
-|---|---|
-| `./gradlew runGameTest` | Tests on a server, with no window |
-| `./gradlew runClientGameTest` | Opens the game, checks both books and takes pictures |
-| `node tools/plants.mjs` | Writes every texture, model, recipe and text. They are never edited by hand |
-| `node tools/readme.mjs` | Draws the pictures of this page |
-
-To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/houseplants.mjs`, its note in
-`tools/guide.mjs`, its story in `tools/book.mjs` and its two photos in `tools/photos`.
+the mod in the `mods` folder of the server **and of every player**. There are no downloads yet.
 
 <sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>
