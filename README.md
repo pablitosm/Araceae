@@ -3,6 +3,10 @@
 Mod de Fabric para Minecraft 26.4.1: aráceas de coleccionista que se cultivan, se propagan y se cruzan.
 Se instala en el servidor y en cada cliente, junto a Fabric API. No necesita nada más.
 
+## El libro
+
+La **Guía de aráceas** explica todo esto dentro del juego, con índice y una ficha por planta. Se hace con un libro y cualquier esqueje, y también se puede poner en un atril.
+
 ## Plantas
 
 - **Monstera**: deliciosa, deliciosa Albo, deliciosa Aurea, deliciosa Thai Constellation, adansonii, obliqua y dubia.
@@ -67,4 +71,4 @@ Hace falta un JDK 25 en `JAVA_HOME`.
 - `./gradlew runClientGameTest`: abre el juego y saca capturas.
 - `node tools/plants.mjs`: vuelve a escribir texturas, modelos, recetas y textos. No se editan a mano.
 
-Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs`.
+Para añadir una planta: una línea en `Variety.java`, otra en `tools/plants.mjs` y su dibujo en `tools/sprites.mjs` y su nota en `tools/guide.mjs`.

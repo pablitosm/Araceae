@@ -1,0 +1,247 @@
+{
+	"providers": [
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa_albo/free_3_1.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa_aurea/free_3_1.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa_thai/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_adansonii/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_obliqua/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_dubia/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_erubescens/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_pink_princess/free_3_1.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_gloriosum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_melanochrysum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_verrucosum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_glorious/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_splendid/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/anthurium_clarinervium/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/anthurium_warocqueanum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/alocasia_reginula/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/epipremnum_aureum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_wilted.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_yellow.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_burnt.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_spotted.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_infested.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:item/watering_can.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:item/soap.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:item/pollen.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		}
+	]
+}

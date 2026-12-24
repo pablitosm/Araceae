@@ -1,10 +1,12 @@
 package es.hinata.araceae.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.plant.Variety;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
 public final class LookTests implements FabricClientGameTest {
@@ -14,6 +16,7 @@ public final class LookTests implements FabricClientGameTest {
 			var server = world.getServer();
 			server.runCommand("time set noon");
 			server.runCommand("gamerule block_drops false");
+			server.runCommand("gamerule send_command_feedback false");
 			server.runCommand("gamemode creative @a");
 			var all = Variety.values();
 			if (System.getenv("ARACEAE_GARDEN") != null) {
@@ -90,7 +93,41 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(5);
 			context.takeScreenshot("items");
 			context.setScreen(() -> null);
+			guide(context, server);
 		}
+	}
+
+	/** Abre el libro con clic derecho, comprueba en los dos idiomas que todas las paginas caben y fotografia algunas. */
+	private static void guide(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("clear @a");
+		server.runCommand("give @a araceae:guide");
+		context.waitTicks(5);
+		for (String language : new String[] {"en_us", "es_es"}) {
+			context.runOnClient(client -> {
+				client.getLanguageManager().setSelected(language);
+				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+				var pages = Guide.pages();
+				var wrong = new StringBuilder();
+				for (int i = 0; i < pages.size(); i++) {
+					String text = pages.get(i).getString();
+					int lines = client.font.split(pages.get(i), 114).size() - (text.endsWith("\n") ? 1 : 0);
+					if (lines > 14 || text.contains("guide.araceae")) {
+						wrong.append("[page %d, %d lines: %s] ".formatted(i + 1, lines, text.strip().lines().findFirst().orElse("")));
+					}
+				}
+				if (!wrong.isEmpty()) {
+					throw new AssertionError("guide in " + language + ": " + wrong);
+				}
+			});
+		}
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(BookViewScreen.class);
+		for (int page : new int[] {1, 2, 4, 10, 16, 23, Guide.pageOf(Variety.MONSTERA_DELICIOSA_THAI), Guide.pageOf(Variety.ALOCASIA_REGINULA)}) {
+			context.runOnClient(client -> ((BookViewScreen) client.gui.screen()).setPage(page - 1));
+			context.waitTicks(2);
+			context.takeScreenshot("guide_" + page);
+		}
+		context.setScreen(() -> null);
 	}
 
 	private static void label(TestServerContext server, double x, double y, double z, String text) {
@@ -133,6 +170,7 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("setblock %d -59 %d araceae:%s[age=3]".formatted(x, z, all[i].id()));
 		}
 		sick(server, -20);
+		server.runCommand("setblock 2 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
 		server.runCommand("tp @a 0.5 -55 -3 0 18");
 	}
 

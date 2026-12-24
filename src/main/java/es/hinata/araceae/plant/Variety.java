@@ -102,6 +102,10 @@ public enum Variety {
 		return Component.translatable("block.araceae." + this.id());
 	}
 
+	public Genus genus() {
+		return this.genus;
+	}
+
 	public Habit habit() {
 		return this.habit;
 	}

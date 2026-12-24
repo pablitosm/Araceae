@@ -1,6 +1,7 @@
 // Escribe texturas, modelos y datos de todas las plantas.   node tools/plants.mjs
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
 import { bloom, looks, sprites, withLook } from './sprites.mjs'
 
@@ -60,6 +61,7 @@ const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row,
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
+texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
 texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
@@ -133,7 +135,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 function recipe(name, unlock, json) {
 	data(`recipe/${name}`, json)
@@ -145,6 +147,7 @@ recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_sha
 // Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
 recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
 recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
+recipe('guide', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', '#araceae:cuttings'], result: { id: own('guide') } })
 // Cultivo in vitro: la unica forma de conseguir la Thai, como en la vida real.
 recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own('monstera_deliciosa'), 'minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:diamond'], result: { id: own('monstera_deliciosa_thai') } })
 
@@ -164,8 +167,20 @@ const tag = (path, values) => data(`tags/${path}`, { values })
 tag('worldgen/biome/wild_jungle', ['#minecraft:is_jungle'])
 tag('worldgen/biome/wild_swamp', ['minecraft:swamp', 'minecraft:mangrove_swamp'])
 tag('worldgen/biome/humid', ['#minecraft:is_jungle', '#minecraft:is_river', '#minecraft:is_beach', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:lush_caves', 'minecraft:mushroom_fields'])
+tag('item/cuttings', Object.keys(plants).map(own))
+for (const name of ['lectern_books', 'bookshelf_books']) write(`data/minecraft/tags/item/${name}.json`, { values: [own('guide')] })
 write('data/minecraft/tags/block/supports_vegetation.json', { values: [own('planter')] })
 write('data/minecraft/tags/block/mineable/pickaxe.json', { values: [own('planter')] })
+
+// --- Dibujos del libro: letras de una fuente, en el mismo orden que los enum de Java (item/Guide.java).
+const constants = file => [...readFileSync(new URL(`../src/main/java/es/hinata/araceae/plant/${file}.java`, import.meta.url), 'utf8').matchAll(file === 'Look' ? /\b([A-Z]{4,})\b(?=[,;])/g : /^\t([A-Z_]+)\(/gm)].map(m => m[1].toLowerCase()).join()
+if (constants('Variety') !== Object.keys(plants).join() || constants('Look') !== looks.join()) throw new Error('El orden de las plantas o de los aspectos no es el de Java')
+const letters = (first, files) => files.map((file, i) => ({ type: 'bitmap', file: own(file + '.png'), height: 32, ascent: 7, chars: [String.fromCharCode(first + i)] }))
+asset('font/guide', { providers: [
+	...letters(0xE000, Object.entries(plants).map(([name, p]) => `block/${name}/free_3${p.unstable ? '_1' : ''}`)),
+	...letters(0xE100, looks.map(look => `block/monstera_deliciosa/free_3${look === 'healthy' ? '' : '_' + look}`)),
+	...letters(0xE200, ['item/watering_can', 'item/soap', 'item/pollen']),
+] })
 
 // --- Textos
 const texts = {
@@ -182,8 +197,16 @@ const texts = {
 	'message.araceae.tended': ['%s · water %s · vigour %s · %s', '%s · agua %s · vigor %s · %s'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
 	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
+	'tag.item.araceae.cuttings': ['Aroid Cuttings', 'Esquejes de aráceas'], 'item.araceae.guide': ['Aroid Guide', 'Guía de aráceas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
+}
+for (const [key, text] of Object.entries(guide)) texts[`guide.araceae.${key}`] = text
+for (const [name, p] of Object.entries(plants)) {
+	const plain = p.en.replace(' Variegata', '')
+	texts[`guide.araceae.name.${name}`] = [plain, plain]
+	texts[`guide.araceae.short.${name}`] = Array(2).fill(plain.split(' ').slice(1).join(' '))
+	texts[`guide.araceae.note.${name}`] = notes[name]
 }
 for (const [name, p] of Object.entries(plants)) texts[`block.araceae.${name}`] = [p.en, es[name] ?? p.en]
 ;['en_us', 'es_es'].forEach((lang, i) => asset(`lang/${lang}`, Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, v[i]]))))

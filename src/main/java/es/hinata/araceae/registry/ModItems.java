@@ -2,6 +2,7 @@ package es.hinata.araceae.registry;
 
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.CuttingItem;
+import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.item.SeedItem;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
@@ -10,6 +11,7 @@ import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -18,6 +20,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class ModItems {
@@ -37,6 +40,8 @@ public final class ModItems {
 	public static final Item SOAP = register("soap", Item::new);
 	/** Contra los hongos. */
 	public static final Item FUNGICIDE = register("fungicide", Item::new);
+	/** Se abre con la pantalla de libro de vanilla. */
+	public static final Item GUIDE = register("guide", properties -> new WrittenBookItem(properties.stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, Guide.content())));
 	public static final Item POLLEN = register("pollen", VarietyItem::new);
 	public static final Item SEEDS = register("seeds", SeedItem::new);
 
@@ -58,6 +63,7 @@ public final class ModItems {
 				.title(Component.translatable("itemGroup.araceae"))
 				.icon(() -> new ItemStack(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_ALBO)))
 				.displayItems((parameters, output) -> {
+					output.accept(GUIDE);
 					ModBlocks.PLANTS.values().forEach(output::accept);
 					output.accept(MOSS_POLE);
 					output.accept(POT);
