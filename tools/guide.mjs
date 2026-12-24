@@ -50,17 +50,34 @@ export const guide = {
 	variegation: ['Variegation', 'Variegadas'], 'variegation.text': [
 		'Albo, Aurea and Pink Princess change with each leaf: greener or paler.\n\nWith no green left it cannot feed itself: prune it.\n\nSeeds almost never keep it. Cuttings usually do.',
 		'Albo, Aurea y Pink Princess cambian en cada hoja: más verdes o más blancas.\n\nSin nada de verde no se alimenta: pódala.\n\nPor semilla casi nunca se conserva; por esqueje, casi siempre.'],
-	plants: ['The plants', 'Las plantas'],
+	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
+	// Las notas pegadas bajo la foto de cada tema.
+	'start.tip': ['Jungles have the most. Take a cutting and leave the plant.', 'En la selva hay más. Llévate un esqueje y deja la planta.'],
+	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
+	'light.tip': ['A lamp next to it does the job in a dark room.', 'En un cuarto oscuro, basta una lámpara al lado.'],
+	'place.tip': ['Put a water block nearby: a small pond looks nice.', 'Pon agua cerca: un estanque queda bonito.'],
+	'reading.tip': ['Red numbers and notes tell you what to fix first.', 'Lo que sale en rojo es lo primero que hay que arreglar.'],
+	'pots.tip': ['Terracotta pots can be dyed any colour.', 'Las de barro se tiñen de cualquier color.'], 'pots.photo': ['Face, leaf and tile', 'Carita, hoja y azulejo'],
+	'growing.tip': ['Every new leaf comes out in its own size and place.', 'Cada hoja nueva sale con su tamaño y en su sitio.'],
+	'cuttings.tip': ['Start them in a clear cup and watch the roots.', 'Empieza en un vasito y verás crecer las raíces.'], 'cuttings.photo': ['From cutting to plant', 'De esqueje a planta'],
+	'seeds.tip': ['No flowers yet? Only healthy adults bloom.', '¿No hay flores? Solo florecen las adultas sanas.'],
+	'hybrids.tip': ['This is Splendid. It does not exist in the wild.', 'Esta es la Splendid. No existe en la naturaleza.'],
+	'variegation.tip': ['The white part makes no food. Give it more light.', 'Lo blanco no la alimenta. Dale más luz.'],
 	'habit.climber': ['Climber', 'Trepadora'], 'habit.shingle': ['Flat climber', 'Trepadora pegada'], 'habit.creeper': ['Creeper', 'Rastrera'], 'habit.rosette': ['Clump', 'Mata'], 'habit.upright': ['Upright', 'Erguida'],
 	'group.monstera': ['Monstera', 'Monstera'], 'group.philodendron': ['Philodendron', 'Philodendron'], 'group.anthurium': ['Anthurium', 'Anthurium'], 'group.alocasia': ['Alocasia', 'Alocasia'], 'group.epipremnum': ['Pothos', 'Potos'], 'group.aroid': ['Other aroids', 'Otras aráceas'], 'group.palm': ['Palms', 'Palmeras'], 'group.fern': ['Ferns', 'Helechos'], 'group.dracaena': ['Tough ones', 'Las duras'], 'group.tree': ['Small trees', 'Arbolitos'], 'group.leafy': ['Patterned leaves', 'Hojas con dibujo'], 'group.trailing': ['Trailing', 'Colgantes'], 'group.succulent': ['Succulents', 'Suculentas'], 'group.flower': ['Flowers', 'De flor'], tall: [', 2 blocks', ', 2 bloques'],
 	'water.1': ['Water: every 4 days', 'Riego: cada 4 días'], 'water.2': ['Water: every 2 days', 'Riego: cada 2 días'], 'water.3': ['Water: daily', 'Riego: a diario'],
 	'sun.yes': ['Light %s+, likes sun', 'Luz %s+, aguanta sol'], 'sun.no': ['Light %s+, no sun', 'Luz %s+, sin sol'],
 }
+// La guia ensena por separado como se ve cada problema, su causa y su remedio.
+for (const id of ['thirst', 'root_rot', 'sunburn', 'leaf_spot', 'spider_mites', 'thrips', 'mealybugs']) {
+	const parts = guide[id + '.text'].map(text => /^(.*)\n\n(?:Why|Causa): (.*)\n(?:Fix|Remedio): (.*)$/s.exec(text).slice(1).map(part => part[0].toUpperCase() + part.slice(1)))
+	;['looks', 'why', 'fix'].forEach((name, i) => { guide[`${id}.${name}`] = parts.map(part => part[i]) })
+}
 export const notes = {
 	monstera_deliciosa: ['The classic: big split leaves. Good to start with.', 'La clásica: hojas enormes y cortadas. Buena para empezar.'],
 	monstera_deliciosa_albo: ['White halves. Very rare in the wild.', 'Mitades blancas. Rarísima en la selva.'],
 	monstera_deliciosa_aurea: ['Yellow patches. Very rare in the wild.', 'Manchas amarillas. Rarísima en la selva.'],
-	monstera_deliciosa_thai: ['Stable. Lab only: deliciosa, glass bottle, sugar, diamond.', 'Estable. De laboratorio: deliciosa, frasco, azúcar y diamante.'],
+	monstera_deliciosa_thai: ['Stable. Lab only: deliciosa, glass bottle, sugar, diamond.', 'Estable. Se hace con deliciosa, frasco, azúcar y diamante.'],
 	monstera_adansonii: ['Holes along the midrib. Grows fast.', 'Agujeros junto al nervio. Crece rápido.'],
 	monstera_obliqua: ['More hole than leaf. Very slow; sends runners.', 'Más agujero que hoja. Muy lenta; echa hijuelos.'],
 	monstera_dubia: ['Lies flat against the trunk.', 'Pega las hojas al tronco.'],

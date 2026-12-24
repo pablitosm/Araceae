@@ -183,9 +183,9 @@ texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwww
 // El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
 texture('gui/plant_book', bookArt)
 mkdirSync(`${ROOT}assets/${ID}/textures/gui/photo`, { recursive: true })
-for (const name of Object.keys(plants)) for (const kind of ['home', 'wild']) {
-	const photo = `${ROOT}assets/${ID}/textures/gui/photo/${name}_${kind}.png`
-	copyFileSync(new URL(`./photos/${name}_${kind}.png`, import.meta.url), photo)
+for (const name of [...Object.keys(plants).flatMap(name => [name + '_home', name + '_wild']), ...['thirst', 'root_rot', 'sunburn', 'leaf_spot', 'spider_mites', 'thrips', 'mealybugs', 'cups', 'pots'].map(name => `guide_${name}_home`)]) {
+	const photo = `${ROOT}assets/${ID}/textures/gui/photo/${name}.png`
+	copyFileSync(new URL(`./photos/${name}.png`, import.meta.url), photo)
 	writeFileSync(photo + '.mcmeta', '{"texture": {"blur": true, "clamp": true}}\n')
 }
 texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
@@ -435,6 +435,9 @@ for (const [name, p] of Object.entries(plants)) {
 	texts[`guide.araceae.name.${name}`] = [plain, common ? es[name] : plain]
 	texts[`guide.araceae.short.${name}`] = common ? [plain, es[name]] : Array(2).fill(plain.split(' ').slice(1).join(' '))
 	texts[`guide.araceae.note.${name}`] = notes[name]
+	// En el libro de cuero el nombre cientifico ya sale bajo la foto.
+	const latin = name[0].toUpperCase() + name.slice(1).replace('_', ' ') + '. '
+	texts[`guide.araceae.tip.${name}`] = notes[name].map(text => text.startsWith(latin) ? text.slice(latin.length) : text)
 }
 for (const name of Object.keys(plants)) {
 	const { min, size, name: latin, family, origin, about, fact, ...likes } = book[name], page = { name: [latin, latin], size: [size, size], family, origin, about, fact, warmth: [`${min} °C or more.`, `${min} °C o más.`] }

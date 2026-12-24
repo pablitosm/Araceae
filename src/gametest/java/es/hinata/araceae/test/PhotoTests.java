@@ -21,11 +21,18 @@ public final class PhotoTests implements FabricClientGameTest {
 	private static final Set<Variety.Group> SHOWY = Set.of(Variety.Group.ANTHURIUM, Variety.Group.FLOWER, Variety.Group.SUCCULENT);
 	private static final String[] POTS = {"terracotta_pot", "white_pot", "tile_pot", "light_blue_pot", "basket_pot", "yellow_pot", "leaf_pot", "pink_pot", "green_pot", "gray_pot"};
 
+	/** Las de la guia: nombre y lo que se pone encima de la mesa. */
+	private static final String[][] PROBLEMS = {{"thirst", "spathiphyllum_wallisii[age=3,look=wilted]", "white_pot"}, {"root_rot", "epipremnum_aureum[age=3,look=yellow]", "terracotta_pot"}, {"sunburn", "goeppertia_orbifolia[age=3,look=burnt]", "tile_pot"},
+			{"leaf_spot", "anthurium_clarinervium[age=3,look=spotted]", "yellow_pot"}, {"spider_mites", "goeppertia_insignis[age=3,look=infested]", "light_blue_pot"}, {"thrips", "monstera_adansonii[age=3,look=infested]", "basket_pot"}, {"mealybugs", "crassula_ovata[age=3,look=infested]", "pink_pot"}};
+	private static final String[][] GROUPS = {{"cups", "clear_cup", "monstera_deliciosa[age=0]", "clear_cup", "monstera_deliciosa[age=1]", "clear_cup", "monstera_deliciosa[age=2]"},
+			{"pots", "face_pot", "echeveria_elegans[age=3]", "leaf_pot", "pilea_peperomioides[age=3]", "tile_pot", "aloe_vera[age=3]"}};
+
 	/** Un decorado: donde va la planta y desde donde se mira. */
 	private record Scene(String name, int x, int y, int z, String camera) {
 	}
 
 	private static final Scene SHELF = new Scene("shelf", 0, -58, 4, "0.9 -59.45 1.35 8 9");
+	private static final Scene WIDE = new Scene("shelfwide", 0, -58, 4, "0.75 -59.3 0.2 4 9");
 	private static final Scene FLOOR = new Scene("floor", 20, -59, 4, "21.35 -59.0 -0.5 10.5 10");
 	private static final Scene JUNGLE = new Scene("jungle", 40, -60, 4, "41.2 -60.1 -0.1 9.5 6");
 	private static final Scene JUNGLE_NEAR = new Scene("junglenear", 40, -60, 4, "40.95 -60.85 1.3 9 4");
@@ -65,10 +72,13 @@ public final class PhotoTests implements FabricClientGameTest {
 				client.options.particles().set(ParticleStatus.MINIMAL);
 			});
 			context.getInput().pressKey(InputConstants.KEY_F1);
-			for (Scene scene : List.of(SHELF, FLOOR, JUNGLE, JUNGLE_NEAR, TRUNK, FOREST, SCRUB, SCRUB_NEAR)) {
+			for (Scene scene : List.of(SHELF, WIDE, FLOOR, JUNGLE, JUNGLE_NEAR, TRUNK, FOREST, SCRUB, SCRUB_NEAR)) {
 				server.runCommand("tp @a " + scene.camera);
 				context.waitTicks(40);
 				context.takeScreenshot("photo_empty_" + scene.name);
+				if (wanted.equals("all") || wanted.contains("guide")) {
+					guide(context, server, scene);
+				}
 				for (Variety plant : plants) {
 					if (scene == home(plant) || scene == wild(plant)) {
 						place(server, scene, plant);
@@ -81,6 +91,23 @@ public final class PhotoTests implements FabricClientGameTest {
 					}
 				}
 			}
+		}
+	}
+
+	private static void guide(ClientGameTestContext context, TestServerContext server, Scene scene) {
+		for (String[] photo : scene == SHELF ? PROBLEMS : scene == WIDE ? GROUPS : new String[0][]) {
+			if (scene == SHELF) {
+				server.runCommand("setblock 0 -59 4 araceae:" + photo[2]);
+				server.runCommand("setblock 0 -58 4 araceae:" + photo[1]);
+			} else {
+				for (int i = 0; i < 3; i++) {
+					server.runCommand("setblock %d -59 4 araceae:%s".formatted(1 - i, photo[1 + i * 2]));
+					server.runCommand("setblock %d -58 4 araceae:%s".formatted(1 - i, photo[2 + i * 2]));
+				}
+			}
+			context.waitTicks(4);
+			context.takeScreenshot("photo_home_" + scene.name + "_guide_" + photo[0]);
+			server.runCommand("fill -1 -59 4 1 -57 4 air strict");
 		}
 	}
 

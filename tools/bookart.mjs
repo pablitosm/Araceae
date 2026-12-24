@@ -44,7 +44,7 @@ rect(PX, PY, 126, 108, '#d8ccb0'); rect(PX, PY, 125, 107, '#fffdf5'); rect(PX + 
 for (let j = 0; j < 10; j++) for (let i = 0; i < 34; i++) if (!((i === 0 || i === 33) && j % 2)) sheet.set(320 + i, 114 + j, [...mix('#efdc9a', '#d8bd6a', noise(i >> 1, j) * 0.6), 190])
 
 // --- Cintas del lado, 18x24: apagada y elegida.
-;[['#c4694a', '#8d4430', '#e08a68'], ['#d2a23a', '#94701f', '#eec25e'], ['#4d8f95', '#2e6065', '#74b3b6']].forEach(([base, dark, light], n) => [0, 1].forEach(on => {
+;[['#c4694a', '#8d4430', '#e08a68'], ['#d2a23a', '#94701f', '#eec25e'], ['#4d8f95', '#2e6065', '#74b3b6'], ['#8a6aa5', '#5d4573', '#b294c9'], ['#6f9a4a', '#466a2c', '#9cc471']].forEach(([base, dark, light], n) => [0, 1].forEach(on => {
 	const x = 320 + n * 20, y = 128 + on * 26, w = on ? 18 : 14
 	for (let j = 0; j < 24; j++) for (let i = 0; i < w; i++) {
 		if (i > w - 1 - (4 - Math.abs(Math.abs(j - 11.5) - 7.5) * 0.0) && Math.abs(j - 11.5) < i - (w - 5)) continue
@@ -68,6 +68,9 @@ const icons = [
 	['....kkk', '..kkBBBkk', '..kBwwBBk', '.kBwBBBBBk', '.kBwBBBBBk', '.kBBBBBBBk', '..kBBBBBk', '..kkBBBkkk', '....kkk.kpk', '.........kpk', '..........k'], // 10 lupa
 	['.......TT', '......T..T', 'TT...T...T', '.TTTTTTTT.T', '..TtttttT.T', '...TttttT.T', '...TttttTT', '...TttttT', '...TttttT', '...TTTTTT'], // 11 regadera
 	['', '.kkkk.kkkk', 'kwwwwkwwwwk', 'kwSSwkwSSwk', 'kwwwwkwwwwk', 'kwSSwkwSSwk', 'kwwwwkwwwwk', 'kwSSwkwSwwk', 'kwwwwkwwwwk', '.kkkk.kkkk', '.....k'], // 12 libro
+	['..k.....k', '...k...k', '...kkkkk', 'k.kDrDrDk.k', '.kDrrDrrDk', '..DrrDrrD', 'kkDkrDrkDkk', '..DrrDrrD', '.kDrkDkrDk', 'k..DrDrD..k', '....DDD'], // 13 bicho
+	['........eee', '.....eeeGGe', '...eeGGGGGe', '..eGGGGeGGe', '.eGGGGeGGe', '.eGGGeGGGe', 'eGGGeGGGe', 'eGGeGGGe', '.eeGGee', '.keee', 'k'], // 14 hoja
+	['...SSSSS', '..SssssSS', '..SsssssSS', '..SSSkpSSS', '.....kpk', '.....kpk', '.....kpk', '.....kpk', '.....kpk', '.....kpk', '......k'], // 15 martillo
 ]
 icons.forEach((rows, n) => draw(320 + n * 12, 184, rows, K))
 // --- Flechas de pasar pagina, 16x10: normal y senalada.

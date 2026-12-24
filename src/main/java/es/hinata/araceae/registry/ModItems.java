@@ -3,6 +3,7 @@ package es.hinata.araceae.registry;
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.CuttingItem;
 import es.hinata.araceae.item.Guide;
+import es.hinata.araceae.item.GuideItem;
 import es.hinata.araceae.item.SeedItem;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
@@ -20,7 +21,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class ModItems {
@@ -43,8 +43,7 @@ public final class ModItems {
 	public static final Item SOAP = register("soap", Item::new);
 	/** Contra los hongos. */
 	public static final Item FUNGICIDE = register("fungicide", Item::new);
-	/** Se abre con la pantalla de libro de vanilla. */
-	public static final Item GUIDE = register("guide", properties -> new WrittenBookItem(properties.stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, Guide.content())));
+	public static final Item GUIDE = register("guide", properties -> new GuideItem(properties.stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, Guide.content())));
 	public static final Item POLLEN = register("pollen", VarietyItem::new);
 	public static final Item SEEDS = register("seeds", SeedItem::new);
 

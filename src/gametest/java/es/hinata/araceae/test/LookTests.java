@@ -1,6 +1,7 @@
 package es.hinata.araceae.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import es.hinata.araceae.client.GuideScreen;
 import es.hinata.araceae.client.MeterScreen;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.plant.Variety;
@@ -8,7 +9,6 @@ import es.hinata.araceae.registry.ModBlocks;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
-import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.locale.Language;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
@@ -49,6 +49,8 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			if (System.getenv("ARACEAE_METER") != null) {
 				server.runCommand("gamemode survival @a");
+				guide(context, server);
+				server.runCommand("clear @a");
 				meter(context, server);
 				return;
 			}
@@ -243,19 +245,49 @@ public final class LookTests implements FabricClientGameTest {
 						wrong.append("[page %d, %d lines: %s] ".formatted(i + 1, lines, text.strip().lines().findFirst().orElse("")));
 					}
 				}
+				wrong.append(GuideScreen.overflow(client.font));
 				if (!wrong.isEmpty()) {
 					throw new AssertionError("guide in " + language + ": " + wrong);
 				}
 			});
 		}
 		context.getInput().pressKey(options -> options.keyUse);
-		context.waitForScreen(BookViewScreen.class);
-		for (int page : new int[] {1, 2, 4, 10, 16, 23, Guide.pageOf(Variety.MONSTERA_DELICIOSA_THAI), Guide.pageOf(Variety.ALOCASIA_REGINULA), Guide.pageOf(Variety.FICUS_LYRATA), Guide.pageOf(Variety.CHLOROPHYTUM_COMOSUM) }) {
-			context.runOnClient(client -> ((BookViewScreen) client.gui.screen()).setPage(page - 1));
-			context.waitTicks(2);
+		context.waitForScreen(GuideScreen.class);
+		context.waitTicks(3);
+		context.takeScreenshot("guide_cover");
+		// El segundo enlace del indice, la quinta cinta y la flecha de atras.
+		int riego = click(context, 170, 52);
+		int plantas = click(context, 306, 146);
+		int antes = click(context, 20, 184);
+		if (riego != 2 || plantas <= riego || antes != plantas - 1) {
+			throw new AssertionError("guide clicks opened %d, %d and %d".formatted(riego, plantas, antes));
+		}
+		for (String page : new String[] {"start", "watering", "light", "place", "reading", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
+				"monstera_deliciosa_thai", "epipremnum_pinnatum", "ficus_lyrata", "hedera_helix"}) {
+			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
+			context.waitTicks(8);
 			context.takeScreenshot("guide_" + page);
+			if (page.equals("recipes") || page.equals("plants") || page.equals("ficus_lyrata")) {
+				context.getInput().pressKey(InputConstants.KEY_RIGHT);
+				context.waitTicks(8);
+				context.takeScreenshot("guide_" + page + "_next");
+			}
 		}
 		context.setScreen(() -> null);
+	}
+
+	/** Pulsa en un punto de la guia, contado desde su esquina, y dice que pagina queda abierta. */
+	private static int click(ClientGameTestContext context, int x, int y) {
+		double[] point = context.computeOnClient(client -> {
+			var window = client.getWindow();
+			double scale = window.getGuiScale();
+			return new double[] {((window.getGuiScaledWidth() - 316) / 2 + x) * scale, ((window.getGuiScaledHeight() - 200) / 2 + y) * scale};
+		});
+		context.getInput().setCursorPos(point[0], point[1]);
+		context.waitTicks(2);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(8);
+		return context.computeOnClient(client -> ((GuideScreen) client.gui.screen()).spread());
 	}
 
 	/** El libro del medidor: que quepan los textos de todas las plantas en los dos idiomas, y las paginas de una sana, una con problemas y una silvestre. */
@@ -270,7 +302,7 @@ public final class LookTests implements FabricClientGameTest {
 				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
 				var wrong = new StringBuilder();
 				for (Variety plant : Variety.values()) {
-					wrong.append(MeterScreen.overflow(client.font, plant.id(), ModBlocks.PLANTS.get(plant).getName()));
+					wrong.append(MeterScreen.overflow(client.font, plant, ModBlocks.PLANTS.get(plant).getName()));
 					for (String part : new String[] {"name", "family", "origin", "size", "about", "fact", "light", "water", "air", "warmth", "soil", "pets"}) {
 						if (!Language.getInstance().has("book.araceae." + plant.id() + "." + part)) {
 							wrong.append("%s has no %s; ".formatted(plant.id(), part));
@@ -368,11 +400,12 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("give @a araceae:guide");
 		context.waitTicks(10);
 		context.getInput().pressKey(options -> options.keyUse);
-		context.waitForScreen(BookViewScreen.class);
-		for (int page : new int[] {1, 2, Guide.pageOf(Variety.PHILODENDRON_PINK_PRINCESS)}) {
-			context.runOnClient(client -> ((BookViewScreen) client.gui.screen()).setPage(page - 1));
-			context.waitTicks(2);
-			context.takeScreenshot("readme_book_" + page);
+		context.waitForScreen(GuideScreen.class);
+		context.waitTicks(5);
+		for (String page : new String[] {"leaf_spot", "plants"}) {
+			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
+			context.waitTicks(12);
+			context.takeScreenshot("readme_guide_" + page);
 		}
 		context.setScreen(() -> null);
 	}

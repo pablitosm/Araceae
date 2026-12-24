@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.component.WrittenBookContent;
 
-/** Las paginas del libro. Los textos estan en tools/guide.mjs; los datos de cada planta salen de Variety. */
+/** Las paginas del libro tal como se leen en un atril; en la mano lo dibuja GuideScreen. Los textos estan en tools/guide.mjs; los datos de cada planta salen de Variety. */
 public final class Guide {
 	/** Los dibujos son letras de una fuente propia; el orden es el de los enum. */
 	private static final Style PICTURE = Style.EMPTY.withFont(new FontDescription.Resource(Araceae.id("guide"))).withColor(0xFFFFFF);
@@ -70,6 +70,16 @@ public final class Guide {
 	public static WrittenBookContent content() {
 		// Sin titulo, el libro usa el nombre traducido del objeto.
 		return new WrittenBookContent(Filterable.passThrough(""), "Araceae", 0, pages().stream().map(Filterable::passThrough).toList(), true);
+	}
+
+	/** El texto de un apartado, con sus numeros puestos. */
+	public static Component body(String section) {
+		for (Section each : SECTIONS) {
+			if (each.id().equals(section)) {
+				return text(section + ".text", each.args());
+			}
+		}
+		throw new IllegalArgumentException(section);
 	}
 
 	public static List<Component> pages() {
