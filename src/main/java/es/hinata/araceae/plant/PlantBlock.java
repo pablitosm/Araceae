@@ -2,8 +2,8 @@ package es.hinata.araceae.plant;
 
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
+import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.registry.ModItems;
-import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -18,6 +18,7 @@ import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -310,7 +311,13 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 					return InteractionResult.SUCCESS;
 				}
 				this.water(serverLevel, pos);
-				tell(player, this.describe(level.getBlockState(pos), serverLevel, pos));
+				tell(player, this.condition(level.getBlockState(pos), serverLevel, pos).text());
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stack.is(ModItems.METER)) {
+			if (level instanceof ServerLevel serverLevel) {
+				player.openMenu(new SimpleMenuProvider((id, inventory, reader) -> new MeterMenu(id, serverLevel, pos), this.variety.displayName()));
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -382,7 +389,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			return InteractionResult.PASS;
 		}
 		if (level instanceof ServerLevel serverLevel) {
-			tell(player, this.describe(state, serverLevel, pos));
+			tell(player, this.condition(state, serverLevel, pos).text());
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -427,21 +434,23 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 	}
 
-	/** Para la linea de encima de la barra: como esta y lo mas urgente. */
-	public Component describe(BlockState state, ServerLevel level, BlockPos pos) {
-		String health = isRootbound(state, level, pos) ? "rootbound" : this.isCramped(state, level, pos) ? "cramped" : this.hasChlorophyll(state) ? Health.of(level, pos, this.variety).name().toLowerCase(Locale.ROOT) : "albino";
-		Component age = Component.translatable("message.araceae.age." + state.getValue(AGE));
-		if (level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant && plant.care().tended()) {
-			Care care = plant.care();
-			if (care.problem() != null) {
-				health = care.problem();
-			} else if (health.equals("good") && !care.thrives()) {
-				health = "weak";
-			}
-			return Component.translatable("message.araceae.tended", age, care.water(), care.vigor(), Component.translatable("message.araceae.health." + health));
+	/** Lo mas urgente. El resto lo cuenta el medidor. */
+	public Condition condition(BlockState state, ServerLevel level, BlockPos pos) {
+		Care care = level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant && plant.care().tended() ? plant.care() : null;
+		if (care != null && care.problem() != null) {
+			return care.problem();
 		}
-		return Component.translatable("message.araceae.status", this.asItem().getName(this.cutting(state)),
-				age, Component.translatable("message.araceae.health." + health));
+		if (isRootbound(state, level, pos)) {
+			return Condition.ROOTBOUND;
+		}
+		if (this.isCramped(state, level, pos)) {
+			return Condition.CRAMPED;
+		}
+		if (!this.hasChlorophyll(state)) {
+			return Condition.ALBINO;
+		}
+		Condition place = Condition.valueOf(Health.of(level, pos, this.variety).name());
+		return place == Condition.GOOD && care != null && !care.thrives() ? Condition.WEAK : place;
 	}
 
 	public boolean canPrune(BlockState state) {

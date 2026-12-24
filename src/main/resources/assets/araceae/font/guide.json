@@ -242,6 +242,15 @@
 			"chars": [
 				""
 			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:item/plant_meter.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
 		}
 	]
 }

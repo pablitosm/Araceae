@@ -12,10 +12,10 @@ import org.jspecify.annotations.Nullable;
 public final class Care {
 	public static final int DRY = 25;
 	public static final int SOGGY = 100;
-	private static final int MAX_WATER = 150;
+	public static final int MAX_WATER = 150;
 	/** La lluvia moja, pero no encharca. */
 	private static final int RAIN_LIMIT = 90;
-	private static final int MAX_VIGOR = 100;
+	public static final int MAX_VIGOR = 100;
 	private static final int WEAK = 50;
 	private static final int PALE = 60;
 	private static final int UNSCARRED = 90;
@@ -155,8 +155,8 @@ public final class Care {
 	}
 
 	/** Lo mas urgente de la propia planta, o null si solo depende del sitio. */
-	public @Nullable String problem() {
-		return this.ailment != Ailment.NONE ? this.ailment.getSerializedName() : this.water > SOGGY ? "soggy" : this.water < DRY ? "thirsty" : null;
+	public @Nullable Condition problem() {
+		return this.ailment != Ailment.NONE ? Condition.valueOf(this.ailment.name()) : this.water > SOGGY ? Condition.SOGGY : this.water < DRY ? Condition.THIRSTY : null;
 	}
 
 	public void save(ValueOutput output) {

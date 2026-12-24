@@ -2,6 +2,7 @@ package es.hinata.araceae;
 
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
+import es.hinata.araceae.registry.ModMenus;
 import es.hinata.araceae.registry.ModWorldgen;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -13,6 +14,7 @@ public final class Araceae implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.register();
 		ModItems.register();
+		ModMenus.register();
 		ModWorldgen.register();
 	}
 

@@ -29,16 +29,22 @@ public enum Health {
 		if (level.getRawBrightness(pos, 0) < variety.minLight()) {
 			return DARK;
 		}
-		boolean sky = level.canSeeSky(pos);
-		var biome = level.getBiome(pos);
-		// Bajo techo esta en invernadero y el frio no le llega.
-		if (sky && biome.value().coldEnoughToSnow(pos, level.getSeaLevel())) {
+		if (freezing(level, pos)) {
 			return COLD;
 		}
-		if (sky && !variety.likesSun()) {
+		if (level.canSeeSky(pos) && !variety.likesSun()) {
 			return SUNBURNT;
 		}
-		return biome.is(HUMID) || waterNear(level, pos) ? GOOD : DRY;
+		return humid(level, pos) ? GOOD : DRY;
+	}
+
+	/** Bajo techo esta en invernadero y el frio no le llega. */
+	public static boolean freezing(ServerLevel level, BlockPos pos) {
+		return level.canSeeSky(pos) && level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel());
+	}
+
+	public static boolean humid(ServerLevel level, BlockPos pos) {
+		return level.getBiome(pos).is(HUMID) || waterNear(level, pos);
 	}
 
 	private static boolean waterNear(ServerLevel level, BlockPos pos) {

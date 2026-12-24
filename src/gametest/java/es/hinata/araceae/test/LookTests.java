@@ -1,6 +1,7 @@
 package es.hinata.araceae.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import es.hinata.araceae.client.MeterScreen;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
@@ -119,6 +120,7 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("tp @a 0.5 -60 0.8 0 18");
 			context.waitTicks(20);
 			context.takeScreenshot("fancy");
+			meter(context, server);
 		}
 	}
 
@@ -155,6 +157,29 @@ public final class LookTests implements FabricClientGameTest {
 		context.setScreen(() -> null);
 	}
 
+	/** El panel del medidor con una planta sana, una con problemas y una silvestre de nombre largo. */
+	private static void meter(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("give @a araceae:plant_meter");
+		server.runCommand("setblock 2 -60 3 water");
+		server.runCommand("tp @a 0.5 -60 0.5 0 35");
+		String[][] scenes = {
+				{"healthy", "monstera_deliciosa[age=2]", "{tended:1b,water:70,vigor:100}"},
+				{"sick", "philodendron_pink_princess[age=1,look=infested]", "{tended:1b,water:12,vigor:35,ailment:\"spider_mites\"}"},
+				{"wild", "monstera_deliciosa_thai[age=3]", "{}"}};
+		for (String[] scene : scenes) {
+			server.runCommand("setblock 0 -60 2 air");
+			server.runCommand("setblock 0 -60 2 araceae:" + scene[1] + scene[2]);
+			context.waitTicks(10);
+			context.getInput().pressKey(options -> options.keyUse);
+			context.waitForScreen(MeterScreen.class);
+			context.waitTicks(5);
+			context.takeScreenshot("meter_" + scene[0]);
+			context.setScreen(() -> null);
+			context.waitTicks(5);
+		}
+	}
+
 	/** Todas las macetas en dos filas, cada una con una planta que le pega. */
 	private static void pots(TestServerContext server, int front, int back) {
 		String[] plants = {"monstera_deliciosa", "alocasia_reginula", "anthurium_clarinervium", "epipremnum_aureum", "philodendron_pink_princess", "philodendron_gloriosum", "monstera_adansonii", "monstera_deliciosa_albo"};
@@ -163,7 +188,7 @@ public final class LookTests implements FabricClientGameTest {
 			int x = 6 - i % 12;
 			int z = i < 12 ? front : back;
 			server.runCommand("setblock %d -60 %d araceae:%s".formatted(x, z, pot));
-			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
+			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]{tended:1b,water:70,vigor:100}".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
 			i++;
 		}
 	}
@@ -210,19 +235,25 @@ public final class LookTests implements FabricClientGameTest {
 		sick(server, -20);
 		pots(server, 3, 4);
 		server.runCommand("setblock 8 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
+		String[] tools = {"araceae:plant_meter", "araceae:watering_can", "araceae:soap", "araceae:fungicide", "shears", "brush", "araceae:guide"};
+		server.runCommand("setblock 9 -60 3 barrel[facing=up]");
+		for (int i = 0; i < tools.length; i++) {
+			server.runCommand("item replace block 9 -60 3 container.%d with %s".formatted(i, tools[i]));
+		}
 		server.runCommand("tp @a 0.5 -55 -3 0 18");
 	}
 
 	/** Lo que se ve cuando algo va mal, con su nombre. */
 	private static void sick(TestServerContext server, int z) {
 		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
+		String[] care = {"water:70,vigor:100", "water:8,vigor:55", "water:125,vigor:45,ailment:\"root_rot\"", "water:60,vigor:50,burnt:1b", "water:65,vigor:60,ailment:\"leaf_spot\"", "water:60,vigor:55,ailment:\"thrips\""};
 		String[] names = {"Sana", "Con sed", "Raiz podrida", "Quemada", "Hongos", "Plagas"};
 		String[] plants = {"anthurium_clarinervium", "philodendron_pink_princess", "monstera_deliciosa"};
 		for (int i = 0; i < looks.length; i++) {
 			int x = i * 3 - 7;
 			label(server, x, -57.2, z - 2, names[i]);
 			for (int j = 0; j < plants.length; j++) {
-				server.runCommand("setblock %d -60 %d araceae:%s[age=3,look=%s]".formatted(x, z - j * 3, plants[j], looks[i]));
+				server.runCommand("setblock %d -60 %d araceae:%s[age=3,look=%s]{tended:1b,%s}".formatted(x, z - j * 3, plants[j], looks[i], care[i]));
 			}
 		}
 	}

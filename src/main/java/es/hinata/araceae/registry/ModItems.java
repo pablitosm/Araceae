@@ -36,6 +36,8 @@ public final class ModItems {
 
 	public static final Item MOSS_POLE = register("moss_pole", properties -> new BlockItem(ModBlocks.MOSS_POLE, properties.useBlockDescriptionPrefix()));
 	public static final Item POT = register("planter", properties -> new BlockItem(ModBlocks.POT, properties.useBlockDescriptionPrefix()));
+	/** Usado en una planta abre su lectura. */
+	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
 	/** Contra las plagas. */
 	public static final Item SOAP = register("soap", Item::new);
@@ -69,6 +71,7 @@ public final class ModItems {
 					output.accept(MOSS_POLE);
 					output.accept(POT);
 					ModBlocks.POTS.values().forEach(output::accept);
+					output.accept(METER);
 					output.accept(WATERING_CAN);
 					output.accept(SOAP);
 					output.accept(FUNGICIDE);

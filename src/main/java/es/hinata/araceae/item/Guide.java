@@ -38,7 +38,7 @@ public final class Guide {
 			new Section("watering", true, TOOL_PICTURES, WateringCanItem.USES, Care.DRY, Care.SOGGY),
 			new Section("light", true, 0),
 			new Section("place", true, 0),
-			new Section("reading", true, 0),
+			new Section("reading", true, TOOL_PICTURES + 3),
 			new Section("problems", true, 0),
 			new Section("thirst", false, look(Look.WILTED)),
 			new Section("root_rot", false, look(Look.YELLOW)),

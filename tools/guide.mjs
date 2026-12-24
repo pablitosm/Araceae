@@ -14,8 +14,8 @@ export const guide = {
 		'They like humid air: a jungle, or water within 4 blocks. In dry air they grow at half speed.\n\nIn snowy places, keep them under a roof.\n\nA planter drains extra water sooner than soil.',
 		'Les gusta el aire húmedo: selva, o agua a 4 bloques. Con aire seco crecen a la mitad.\n\nDonde nieva, ponlas bajo techo.\n\nLa maceta suelta el agua que sobra antes que la tierra.'],
 	reading: ['How is it doing?', '¿Cómo está?'], 'reading.text': [
-		'Right-click with an empty hand: you will see its water, its vigour and what it needs most.\n\nWith low vigour it turns yellow and stops growing. At zero it loses a leaf, and in the end it dries up.',
-		'Clic derecho con la mano vacía: verás el agua, el vigor y lo más urgente.\n\nCon poco vigor amarillea y no crece. A cero pierde una hoja y, al final, se seca.'],
+		'Use the plant meter on it. The marks on the bars are the limits. With no vigour it loses leaves, then dies.\n\nMeter: copper ingot, redstone and stick.',
+		'Usa el medidor en ella. Las rayas de las barras son los límites. Sin vigor pierde hojas y muere.\n\nMedidor: lingote de cobre, redstone y palo.'],
 	problems: ['Problems', 'Problemas'], 'problems.text': [
 		'The next pages show what each problem looks like and how to fix it.\n\nLeaf spot and pests spread to plants within 3 blocks: keep sick ones apart.\n\nA treatment protects for about a day.',
 		'En las páginas siguientes: cómo se ve cada problema y su remedio.\n\nHongos y plagas pasan a las plantas a 3 bloques: aparta las enfermas.\n\nTratarla la protege un día, más o menos.'],

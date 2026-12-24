@@ -20,7 +20,7 @@ Las silvestres salen en selvas y, menos, en pantanos y manglares. Una variegada 
 ## Cuidados
 
 Las plantas que plantas tú dependen de ti. Las silvestres se cuidan solas, hasta que las riegas: entonces pasan a ser tuyas.
-Clic derecho con la mano vacía dice la etapa, el agua, el vigor y lo más urgente. Solo pasa el tiempo si la zona está cargada.
+El **medidor de plantas** (lingote de cobre, redstone y palo) abre un panel con todo: agua, vigor, luz, aire, sol y qué le pasa. Con la mano vacía, clic derecho dice solo lo más urgente. Solo pasa el tiempo si la zona está cargada.
 
 - **Riego**: regadera (8 usos, se llena en cualquier agua) o frasco de agua. Entre 25 y 100 está bien; por debajo tiene sed y por encima se encharca. Bien regada aguanta de día y medio (Anthurium y Alocasia) a cuatro días (poto). La lluvia riega sin encharcar, y la maceta suelta antes lo que sobra.
 - **Luz**: mínimo 7 el poto, 9 Monstera, Philodendron y Anthurium, 11 la Alocasia; las variegadas, uno más.

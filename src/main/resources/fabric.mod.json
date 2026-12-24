@@ -7,7 +7,8 @@
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["es.hinata.araceae.Araceae"]
+		"main": ["es.hinata.araceae.Araceae"],
+		"client": ["es.hinata.araceae.client.AraceaeClient"]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

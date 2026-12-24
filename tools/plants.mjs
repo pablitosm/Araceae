@@ -62,6 +62,16 @@ const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row,
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
+texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwwwcm', '...kcwwrwgcm', '...kcwrwwgcm', '...kcwwkwwcm', '...kcccccccm', '....mmmmmmm', '......ks', '......ks', '......ks', '......ks', '......ks', '.......k'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', w: '#efe6cc', r: '#b8332c', g: '#5c9a3a', s: '#b9bcc0' }))
+// Fondo del medidor: el panel gris de vanilla, un hueco para la planta, tres barras y una raya.
+const panel = new Image(256, 256), rect = (x, y, w, h, color) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) panel.set(i, j, color) }
+const inset = (x, y, w, h) => { rect(x, y, w, h, '#ffffff'); rect(x, y, w - 1, h - 1, '#373737'); rect(x + 1, y + 1, w - 2, h - 2, '#8b8b8b') }
+const [PW, PH] = [176, 148]
+rect(2, 0, PW - 5, PH, '#000000'); rect(0, 2, PW, PH - 5, '#000000'); rect(1, 1, PW - 3, PH - 3, '#000000'); rect(3, 3, PW - 4, PH - 4, '#000000')
+rect(3, 3, PW - 4, PH - 4, '#555555'); rect(1, 1, PW - 4, PH - 4, '#ffffff'); rect(3, 3, PW - 6, PH - 6, '#c6c6c6')
+inset(8, 8, 18, 18); for (const y of [42, 55, 68]) inset(44, y, 98, 7)
+rect(8, 106, 160, 1, '#8b8b8b'); rect(8, 107, 160, 1, '#ffffff')
+texture('gui/plant_meter', panel)
 texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
 texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
@@ -146,7 +156,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'plant_meter']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // Macetas bonitas
 const itself = name => { asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }); data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own(name))] }] }) }
@@ -170,6 +180,7 @@ function recipe(name, unlock, json) {
 }
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
 recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['BDB', ' B '], key: { B: 'minecraft:brick', D: 'minecraft:dirt' }, result: { id: own('planter') } })
+recipe('plant_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['C', 'R', 'S'], key: { C: 'minecraft:copper_ingot', R: 'minecraft:redstone', S: 'minecraft:stick' }, result: { id: own('plant_meter') } })
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
 const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
 recipe('clear_cup', 'minecraft:glass_pane', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['GDG', ' G '], key: { G: 'minecraft:glass_pane', D: 'minecraft:dirt' }, result: { id: own('clear_cup'), count: 4 } })
@@ -214,7 +225,7 @@ const letters = (first, files) => files.map((file, i) => ({ type: 'bitmap', file
 asset('font/guide', { providers: [
 	...letters(0xE000, Object.entries(plants).map(([name, p]) => `block/${name}/free_3${p.unstable ? '_1' : ''}`)),
 	...letters(0xE100, looks.map(look => `block/monstera_deliciosa/free_3${look === 'healthy' ? '' : '_' + look}`)),
-	...letters(0xE200, ['item/watering_can', 'item/soap', 'item/pollen']),
+	...letters(0xE200, ['item/watering_can', 'item/soap', 'item/pollen', 'item/plant_meter']),
 ] })
 
 // --- Textos
@@ -222,17 +233,20 @@ const texts = {
 	'itemGroup.araceae': ['Araceae', 'Aráceas'],
 	'block.araceae.moss_pole': ['Moss Pole', 'Tutor de musgo'], 'block.araceae.planter': ['Planter', 'Maceta grande'],
 	'item.araceae.pollen': ['Pollen', 'Polen'], 'item.araceae.pollen.of': ['Pollen: %s', 'Polen: %s'], 'item.araceae.seeds': ['Seeds', 'Semillas'], 'item.araceae.seeds.of': ['Seeds: %s', 'Semillas: %s'],
-	'message.araceae.status': ['%s · %s · %s', '%s · %s · %s'],
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
 	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['dry air: put water nearby', 'aire seco: pon agua cerca'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
 	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
 	'message.araceae.health.soggy': ['waterlogged: let it dry', 'encharcada: deja que se seque'], 'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
 	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
 	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
-	'message.araceae.tended': ['%s · water %s · vigour %s · %s', '%s · agua %s · vigor %s · %s'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
 	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
+	'item.araceae.plant_meter': ['Plant Meter', 'Medidor de plantas'],
+	'gui.araceae.meter.wild': ['%s, wild', '%s, silvestre'],
+	'gui.araceae.meter.water': ['Water', 'Agua'], 'gui.araceae.meter.vigour': ['Vigour', 'Vigor'], 'gui.araceae.meter.light': ['Light', 'Luz'],
+	'gui.araceae.meter.air': ['Air', 'Aire'], 'gui.araceae.meter.air.humid': ['Humid', 'Húmedo'], 'gui.araceae.meter.air.dry': ['Dry', 'Seco'], 'gui.araceae.meter.air.freezing': ['Freezing', 'Helado'],
+	'gui.araceae.meter.sun': ['Sun', 'Sol'], 'gui.araceae.meter.sun.shade': ['In the shade', 'A la sombra'], 'gui.araceae.meter.sun.direct': ['Direct, it likes it', 'Directo, lo aguanta'], 'gui.araceae.meter.sun.burns': ['Direct, it burns', 'Directo, se quema'],
 	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
 	'tag.item.araceae.cuttings': ['Aroid Cuttings', 'Esquejes de aráceas'], 'item.araceae.guide': ['Aroid Guide', 'Guía de aráceas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
@@ -247,4 +261,5 @@ for (const [name, p] of Object.entries(plants)) {
 	texts[`guide.araceae.note.${name}`] = notes[name]
 }
 for (const [name, p] of Object.entries(plants)) texts[`block.araceae.${name}`] = [p.en, es[name] ?? p.en]
+for (const key of Object.keys(texts)) if (/^message\.araceae\.(health|age)\./.test(key)) texts[key] = texts[key].map(t => t[0].toUpperCase() + t.slice(1))
 ;['en_us', 'es_es'].forEach((lang, i) => asset(`lang/${lang}`, Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, v[i]]))))

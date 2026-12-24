@@ -1,9 +1,11 @@
 package es.hinata.araceae.test;
 
 import es.hinata.araceae.item.WateringCanItem;
+import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.plant.Ailment;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
+import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.CupBlock;
 import es.hinata.araceae.plant.Health;
 import es.hinata.araceae.plant.Look;
@@ -372,6 +374,36 @@ public final class CareTests {
 		block.grow(level.getBlockState(pos), level, pos, level.getRandom());
 		helper.assertBlockPresent(block, POS.above());
 		helper.assertTrue(!block.repot(level, pos, pot("white_pot")), "a climbing plant fits in a small pot");
+		helper.succeed();
+	}
+
+	/** El medidor abre una lectura que se actualiza sola y se cierra si la planta desaparece. */
+	@GameTest
+	public void meterReadsThePlant(GameTestHelper helper) {
+		var player = helper.makeMockServerPlayerInLevel();
+		var pos = helper.absolutePos(POS);
+		player.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 2.5, 180, 0);
+		plant(helper, POS, state(Variety.ALOCASIA_REGINULA, 2), true);
+		care(helper, POS).infect(Ailment.THRIPS);
+		use(helper, player, new ItemStack(ModItems.METER));
+		helper.assertTrue(player.containerMenu instanceof MeterMenu, "the meter opens nothing");
+		var menu = (MeterMenu) player.containerMenu;
+		helper.assertTrue(menu.tended() && menu.water() == 50 && menu.vigor() == 80 && menu.age() == 2, "reading: " + menu.water() + " " + menu.vigor() + " " + menu.age());
+		helper.assertValueEqual(menu.variety(), Variety.ALOCASIA_REGINULA, "variety");
+		helper.assertValueEqual(menu.condition(), Condition.THRIPS, "condition");
+		helper.assertTrue(!menu.humid(), "humid without water");
+		care(helper, POS).treat(Ailment.Remedy.SOAP);
+		care(helper, POS).water(60);
+		helper.setBlock(new BlockPos(1, 1, 3), Blocks.WATER);
+		for (int i = 0; i < 10; i++) {
+			menu.broadcastChanges();
+		}
+		helper.assertTrue(menu.water() == 110 && menu.humid(), "it does not update: " + menu.water());
+		helper.assertValueEqual(menu.condition(), Condition.SOGGY, "condition after watering");
+		helper.assertTrue(menu.stillValid(player), "closed too soon");
+		helper.setBlock(POS, Blocks.AIR);
+		helper.assertTrue(!menu.stillValid(player), "still open without a plant");
+		player.discard();
 		helper.succeed();
 	}
 }
