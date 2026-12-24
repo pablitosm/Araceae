@@ -7,6 +7,9 @@ export const guide = {
 		'Busca plantas silvestres en la selva; hay algunas en pantanos, sabanas y bosques.\n\nPlántalas en tierra o en una maceta.\n\nLas silvestres se cuidan solas. Las que plantas o riegas dependen de ti.'],
 	watering: ['Watering', 'Riego'], 'watering.text': [
 		'Use a can (%s uses, fill it at any water) or a water bottle.\n\nKeep it between %s and %s. Above that, the roots rot.', 'Con regadera (%s usos, se llena en el agua) o frasco de agua.\n\nMantenla entre %s y %s. Si te pasas, se pudre.'],
+	drip: ['Drip tank', 'Riego por goteo'], 'drip.text': [
+		'The tank waters your plants within %s blocks when they start to dry. Never too much.\n\nA bucket gives %s waterings and it holds %s. Rain fills it too.\n\n2 copper, 2 glass and a bucket.',
+		'El depósito riega tus plantas a %s bloques cuando empiezan a secarse. Nunca se pasa.\n\nUn cubo son %s riegos y caben %s. La lluvia también lo llena.\n\n2 cobres, 2 cristales y un cubo.'],
 	light: ['Light', 'Luz'], 'light.text': [
 		'Each plant has a minimum. Below it, it stops growing and weakens. Lamps count.\n\nDirect sun burns most of them, even through glass. Leaves overhead are enough shade.\n\nVariegated ones burn faster.',
 		'Cada planta pide un mínimo. Con menos, se para y se debilita. Las lámparas valen.\n\nEl sol directo quema a casi todas, incluso tras un cristal. Unas hojas encima bastan.\n\nLas variegadas se queman antes.'],
@@ -16,6 +19,9 @@ export const guide = {
 	reading: ['How is it doing?', '¿Cómo está?'], 'reading.text': [
 		'Use the plant meter on it. The marks on the bars are the limits. With no vigour it loses leaves, then dies.\n\nMeter: copper ingot, redstone and stick.',
 		'Usa el medidor en ella. Las rayas de las barras son los límites. Sin vigor pierde hojas y muere.\n\nMedidor: lingote de cobre, redstone y palo.'],
+	album: ['Your album', 'Tu álbum'], 'album.text': [
+		'Use the album on a plant of yours, adult and healthy, to keep its photo. There are %s.\n\nIf you lose it, make another: the photos stay.\n\nBook, paper and a cutting.',
+		'Usa el álbum en una planta tuya, adulta y sana, y guarda su foto. Hay %s.\n\nSi lo pierdes, haz otro: las fotos siguen.\n\nLibro, papel y esqueje.'],
 	problems: ['Problems', 'Problemas'], 'problems.text': [
 		'The next pages show what each problem looks like and how to fix it.\n\nLeaf spot and pests spread to plants within 3 blocks: keep sick ones apart.\n\nA treatment protects for about a day.',
 		'En las páginas siguientes: cómo se ve cada problema y su remedio.\n\nHongos y plagas pasan a las plantas a 3 bloques: aparta las enfermas.\n\nTratarla la protege un día, más o menos.'],
@@ -54,6 +60,8 @@ export const guide = {
 	// Las notas pegadas bajo la foto de cada tema.
 	'start.tip': ['Jungles have the most. Take a cutting and leave the plant.', 'En la selva hay más. Llévate un esqueje y deja la planta.'],
 	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
+	'drip.tip': ['It only waters. Pests and leaf spot are still up to you.', 'Solo riega. De las plagas y los hongos te encargas tú.'],
+	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],
 	'light.tip': ['A lamp next to it does the job in a dark room.', 'En un cuarto oscuro, basta una lámpara al lado.'],
 	'place.tip': ['Put a water block nearby: a small pond looks nice.', 'Pon agua cerca: un estanque queda bonito.'],
 	'reading.tip': ['Red numbers and notes tell you what to fix first.', 'Lo que sale en rojo es lo primero que hay que arreglar.'],

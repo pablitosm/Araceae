@@ -1,5 +1,6 @@
 package es.hinata.araceae;
 
+import es.hinata.araceae.item.Album;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
 import es.hinata.araceae.registry.ModMenus;
@@ -14,6 +15,7 @@ public final class Araceae implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.register();
 		ModItems.register();
+		Album.register();
 		ModMenus.register();
 		ModWorldgen.register();
 	}

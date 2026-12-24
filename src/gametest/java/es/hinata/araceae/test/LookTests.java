@@ -7,8 +7,10 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.core.BlockPos;
 import com.mojang.blaze3d.platform.InputConstants;
+import es.hinata.araceae.client.AlbumScreen;
 import es.hinata.araceae.client.GuideScreen;
 import es.hinata.araceae.client.MeterScreen;
+import es.hinata.araceae.item.Album;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
@@ -55,9 +57,14 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			if (System.getenv("ARACEAE_METER") != null) {
 				server.runCommand("gamemode survival @a");
+				if (System.getenv("ARACEAE_METER").equals("album")) {
+					album(context, server);
+					return;
+				}
 				guide(context, server);
 				server.runCommand("clear @a");
 				meter(context, server);
+				album(context, server);
 				cutting(context, server);
 				recipesWork(context, server);
 				return;
@@ -272,12 +279,12 @@ public final class LookTests implements FabricClientGameTest {
 		if (riego != 2 || plantas <= riego || antes != plantas - 1) {
 			throw new AssertionError("guide clicks opened %d, %d and %d".formatted(riego, plantas, antes));
 		}
-		for (String page : new String[] {"start", "watering", "light", "place", "reading", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
+		for (String page : new String[] {"start", "watering", "drip", "album", "light", "place", "reading", "pots", "growing", "cuttings", "seeds", "hybrids", "variegation", "problems", "thirst", "root_rot", "sunburn", "leaf_spot", "spider_mites", "mealybugs", "recipes", "plants",
 				"monstera_deliciosa_thai", "epipremnum_pinnatum", "ficus_lyrata", "hedera_helix"}) {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(8);
 			context.takeScreenshot("guide_" + page);
-			for (int more = 1; page.equals("recipes") && more < 4; more++) {
+			for (int more = 1; page.equals("recipes") && more < 5; more++) {
 				context.getInput().pressKey(InputConstants.KEY_RIGHT);
 				context.waitTicks(8);
 				context.takeScreenshot("guide_recipes_" + more);
@@ -291,8 +298,86 @@ public final class LookTests implements FabricClientGameTest {
 		context.setScreen(() -> null);
 	}
 
-	/** Pulsa en un punto de la guia, contado desde su esquina, y dice que pagina queda abierta. */
-	private static int click(ClientGameTestContext context, int x, int y) {
+	/** Pega una foto con el raton, la ve en el album, la pulsa, y repasa el album a medias y completo. Y el deposito, con cada nivel. */
+	private static void album(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		for (int i = 0; i < 5; i++) {
+			server.runCommand("setblock %d -60 3 araceae:drip_tank[water=%d]".formatted(2 - i, i * 8));
+		}
+		server.runCommand("setblock -3 -60 3 araceae:face_pot");
+		server.runCommand("setblock 3 -60 3 minecraft:copper_block");
+		server.runCommand("tp @a 0.5 -60 0.5 0 25");
+		context.waitTicks(10);
+		context.takeScreenshot("tank");
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("clear @a");
+		server.runCommand("give @a araceae:album");
+		server.runCommand("setblock 0 -60 2 araceae:monstera_deliciosa[age=3]{tended:1b,water:70,vigor:100}");
+		server.runCommand("tp @a 0.5 -60 0.5 0 35");
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		context.takeScreenshot("album_added");
+		server.runCommand("setblock 0 -60 2 air");
+		server.runCommand("tp @a 0.5 -60 0.5 0 -60");
+		for (String language : new String[] {"es_es", "en_us"}) {
+			context.runOnClient(client -> {
+				client.getLanguageManager().setSelected(language);
+				client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+				String wrong = AlbumScreen.overflow(client.font);
+				if (!wrong.isEmpty() || Album.of(client.player).size() != 1) {
+					throw new AssertionError("album in " + language + " with " + Album.of(client.player) + ": " + wrong);
+				}
+			});
+		}
+		for (int have : new int[] {1, 24, Variety.values().length}) {
+			server.runOnServer(running -> {
+				var player = running.getPlayerList().getPlayers().getFirst();
+				for (int i = 0; Album.of(player).size() < have; i++) {
+					Album.add(player, Variety.values()[have == 24 ? i * 3 % Variety.values().length : i], i / 2 + 1);
+				}
+			});
+			context.waitTicks(5);
+			context.getInput().pressKey(options -> options.keyUse);
+			context.waitForScreen(AlbumScreen.class);
+			context.waitTicks(3);
+			context.takeScreenshot("album_%d_0".formatted(have));
+			int size = context.computeOnClient(client -> ((AlbumScreen) client.gui.screen()).size());
+			for (int page = 1; page < size - have; page++) {
+				context.getInput().pressKey(InputConstants.KEY_RIGHT);
+				context.waitTicks(8);
+				context.takeScreenshot("album_%d_%d".formatted(have, page));
+			}
+			context.getInput().pressKey(InputConstants.KEY_HOME);
+			context.waitTicks(8);
+			context.getInput().pressKey(InputConstants.KEY_RIGHT);
+			context.waitTicks(8);
+			point(context, 30, 40);
+			context.takeScreenshot("album_%d_hover".formatted(have));
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(8);
+			if (context.computeOnClient(client -> ((AlbumScreen) client.gui.screen()).spread()) != size - have) {
+				throw new AssertionError("the first photo did not open its page");
+			}
+			context.takeScreenshot("album_%d_photo".formatted(have));
+			context.setScreen(() -> null);
+			if (have == 24) {
+				// Morir no borra las fotos, tampoco para el cliente.
+				server.runCommand("gamerule keep_inventory true");
+				server.runCommand("kill @a");
+				context.waitTicks(20);
+				context.runOnClient(client -> client.player.respawn());
+				context.waitTicks(20);
+				context.setScreen(() -> null);
+				if (context.computeOnClient(client -> Album.of(client.player).size()) != have) {
+					throw new AssertionError("the client lost the album after dying");
+				}
+				server.runCommand("tp @a 0.5 -60 0.5 0 -60");
+			}
+		}
+	}
+
+	private static void point(ClientGameTestContext context, int x, int y) {
 		double[] point = context.computeOnClient(client -> {
 			var window = client.getWindow();
 			double scale = window.getGuiScale();
@@ -300,6 +385,11 @@ public final class LookTests implements FabricClientGameTest {
 		});
 		context.getInput().setCursorPos(point[0], point[1]);
 		context.waitTicks(2);
+	}
+
+	/** Pulsa en un punto de la guia, contado desde su esquina, y dice que pagina queda abierta. */
+	private static int click(ClientGameTestContext context, int x, int y) {
+		point(context, x, y);
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(8);
 		return context.computeOnClient(client -> ((GuideScreen) client.gui.screen()).spread());
@@ -506,6 +596,24 @@ public final class LookTests implements FabricClientGameTest {
 			context.runOnClient(client -> ((GuideScreen) client.gui.screen()).open(page));
 			context.waitTicks(12);
 			context.takeScreenshot("readme_guide_" + page);
+		}
+		context.setScreen(() -> null);
+		server.runCommand("clear @a");
+		server.runCommand("give @a araceae:album");
+		server.runOnServer(running -> {
+			var player = running.getPlayerList().getPlayers().getFirst();
+			for (int i = 0; Album.of(player).size() < 28; i++) {
+				Album.add(player, Variety.values()[i * 12 % 71 % Variety.values().length], i + 1);
+			}
+		});
+		context.waitTicks(5);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(AlbumScreen.class);
+		context.getInput().setCursorPos(0, 0);
+		for (int spread = 0; spread < 2; spread++) {
+			context.waitTicks(12);
+			context.takeScreenshot("readme_album_" + spread);
+			context.getInput().pressKey(InputConstants.KEY_RIGHT);
 		}
 		context.setScreen(() -> null);
 	}

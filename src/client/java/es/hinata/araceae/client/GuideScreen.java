@@ -31,8 +31,8 @@ public final class GuideScreen extends Screen {
 	private record Topic(String id, String photo) {
 	}
 
-	private static final List<Topic> CARE = List.of(new Topic("start", "monstera_adansonii_wild"), new Topic("watering", "spathiphyllum_wallisii_home"), new Topic("light", "ficus_lyrata_home"),
-			new Topic("place", "maranta_leuconeura_wild"), new Topic("reading", "goeppertia_orbifolia_home"), new Topic("pots", "guide_pots_home"), new Topic("growing", "monstera_deliciosa_wild"),
+	private static final List<Topic> CARE = List.of(new Topic("start", "monstera_adansonii_wild"), new Topic("watering", "spathiphyllum_wallisii_home"), new Topic("drip", "nephrolepis_exaltata_home"), new Topic("light", "ficus_lyrata_home"),
+			new Topic("place", "maranta_leuconeura_wild"), new Topic("reading", "goeppertia_orbifolia_home"), new Topic("album", "philodendron_gloriosum_home"), new Topic("pots", "guide_pots_home"), new Topic("growing", "monstera_deliciosa_wild"),
 			new Topic("cuttings", "guide_cups_home"), new Topic("seeds", "anthurium_andraeanum_home"), new Topic("hybrids", "philodendron_splendid_home"), new Topic("variegation", "monstera_deliciosa_albo_home"));
 
 	/** Cada problema y lo que lo arregla. */
@@ -80,8 +80,10 @@ public final class GuideScreen extends Screen {
 		var anyCutting = ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA);
 		RECIPES = List.of(
 				Recipe.loose(ModItems.GUIDE, Items.BOOK, anyCutting),
+				Recipe.loose(ModItems.ALBUM, Items.BOOK, Items.PAPER, anyCutting),
 				Recipe.shaped(ModItems.METER, 1, row(null, Items.COPPER_INGOT, null), row(null, Items.REDSTONE, null), row(null, Items.STICK, null)),
 				Recipe.shaped(ModItems.WATERING_CAN, 1, row(null, null, Items.COPPER_INGOT), row(Items.COPPER_INGOT, Items.BUCKET, null)),
+				Recipe.shaped(ModItems.DRIP_TANK, 1, row(null, Items.COPPER_INGOT, null), row(Items.GLASS, Items.BUCKET, Items.GLASS), row(null, Items.COPPER_INGOT, null)),
 				Recipe.shaped(ModItems.MOSS_POLE, 4, row(null, Items.MOSS_BLOCK, null), row(null, Items.STICK, null), row(null, Items.MOSS_BLOCK, null)),
 				Recipe.loose(ModItems.SOAP, Items.GLASS_BOTTLE, Items.CHARCOAL, Items.WHEAT_SEEDS),
 				Recipe.loose(ModItems.FUNGICIDE, Items.GLASS_BOTTLE, Items.COPPER_NUGGET, Items.BONE_MEAL),
@@ -101,6 +103,7 @@ public final class GuideScreen extends Screen {
 	private static final int THUMB_HEIGHT = 18;
 	private static final int PLANT_ROW = 20;
 	private static final int GROUP_ROW = 13;
+	private static final int INDEX_LINE = 9;
 
 	/** Por donde se quedo abierta. */
 	private static int lastSpread;
@@ -184,8 +187,8 @@ public final class GuideScreen extends Screen {
 		int y = this.book.heading(graphics, RIGHT, text("index"));
 		for (var topic : this.topics.entrySet()) {
 			if (!PROBLEMS.containsKey(topic.getKey())) {
-				this.book.link(graphics, text(topic.getKey()), RIGHT, y, PAGE, LINE, RIGHT + 4, topic.getValue());
-				y += LINE;
+				this.book.link(graphics, text(topic.getKey()), RIGHT, y, PAGE - 20, INDEX_LINE, RIGHT + 4, topic.getValue());
+				y += INDEX_LINE;
 			}
 		}
 	}

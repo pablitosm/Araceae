@@ -272,6 +272,11 @@ final class PlantBook {
 		}
 	}
 
+	/** Un hueco que lleva a otra pagina, sin texto. */
+	void area(int x, int y, int width, int height, int spread) {
+		this.links.add(new Link(x, y, width, height, spread));
+	}
+
 	boolean hovered(int x, int y, int width, int height) {
 		return new Link(x, y, width, height, 0).contains(this.mouseX, this.mouseY);
 	}

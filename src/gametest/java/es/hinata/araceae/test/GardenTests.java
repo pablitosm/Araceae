@@ -95,7 +95,7 @@ public final class GardenTests {
 		return stacks.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 
-	private static void settleLight(ServerLevel level, BlockPos pos) {
+	static void settleLight(ServerLevel level, BlockPos pos) {
 		var engine = level.getChunkSource().getLightEngine();
 		var done = engine.waitForPendingTasks(pos.getX() >> 4, pos.getZ() >> 4).orTimeout(20, TimeUnit.SECONDS);
 		while (!done.isDone()) {

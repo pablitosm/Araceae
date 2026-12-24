@@ -12,6 +12,7 @@
 <a href="#keeping-them-alive">Keeping them alive</a> ·
 <a href="#pots">Pots</a> ·
 <a href="#multiplying-them">Multiplying them</a> ·
+<a href="#the-collectors-album">Album</a> ·
 <a href="#recipes">Recipes</a> ·
 <a href="#build-it">Build it</a>
 </p>
@@ -73,7 +74,7 @@ loaded, so nothing dies while you are far away.
 
 The **guide book** explains everything inside the game: care, problems, recipes and every plant. The **plant meter** opens a book about the
 plant you point it at: how it is doing right now and what it needs most, what the real plant likes, and its story. All 70 have
-their own photos, taken at home and in the wild. Both books are in English and Spanish. The stories come from the articles on
+their own photos, taken at home and in the wild. All of it is in English and Spanish. The stories come from the articles on
 [Wikipedia](https://en.wikipedia.org), put in our own words.
 
 ![The plant meter's book: how the plant is today, what it likes, and its story](docs/meter.png)
@@ -98,6 +99,11 @@ Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plant
 pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
 
 For humid air, pick a jungle or keep water within 4 blocks. Where it snows, keep them under a roof.
+
+### A house full of plants
+
+The **drip tank** waters your plants within 4 blocks when they start to dry out, and never too much. One bucket is 8 waterings and it
+holds 32. Outdoors, the rain fills it too, and a comparator reads how much is left. It only waters: light and pests are still up to you.
 
 ### When something goes wrong
 
@@ -138,6 +144,14 @@ To **repot**, use the new pot on the plant. It keeps its age and its health, and
 plant cannot feed itself, and you have to prune it. Seeds keep the variegation 1 time in 20, and a plain green plant gives a
 variegated seedling 1 time in 200. The Thai Constellation is stable, but it only comes out of a lab.
 
+## The collector's album
+
+![The album: how many plants you have, and the page of monsteras and philodendrons with photos and empty slots](docs/album.png)
+
+There is a slot for each of the 70 plants. Use the album on one of yours, adult and healthy, and its photo goes in; wild ones do not
+count. Click a photo to read the story of the plant. The collection is saved with each player, so if you lose the album you can make
+another one and nothing is missing.
+
 ## Recipes
 
 They are all in the recipe book of the game.
@@ -145,8 +159,10 @@ They are all in the recipe book of the game.
 | | |
 |---|---|
 | **Guide book** | Book and any cutting |
+| **Collector's album** | Book, paper and any cutting |
 | **Plant meter** | Copper ingot, redstone and stick, in a column |
 | **Watering can** | 2 copper ingots and a bucket |
+| **Drip tank** | 2 copper ingots, 2 glass and a bucket |
 | **Soap** | Glass bottle, charcoal and wheat seeds |
 | **Fungicide** | Glass bottle, copper nugget and bone meal |
 | **Moss pole** | 2 moss blocks and a stick |

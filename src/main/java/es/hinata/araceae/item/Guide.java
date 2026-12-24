@@ -3,6 +3,7 @@ package es.hinata.araceae.item;
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
+import es.hinata.araceae.plant.DripTankBlock;
 import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.Variety;
 import java.util.ArrayList;
@@ -36,9 +37,11 @@ public final class Guide {
 	private static final List<Section> SECTIONS = List.of(
 			new Section("start", true, 0),
 			new Section("watering", true, TOOL_PICTURES, WateringCanItem.USES, Care.DRY, Care.SOGGY),
+			new Section("drip", false, 0, DripTankBlock.RANGE, DripTankBlock.BUCKET, DripTankBlock.CAPACITY),
 			new Section("light", true, 0),
 			new Section("place", true, 0),
 			new Section("reading", true, TOOL_PICTURES + 3),
+			new Section("album", false, 0, Variety.values().length),
 			new Section("problems", true, 0),
 			new Section("thirst", false, look(Look.WILTED)),
 			new Section("root_rot", false, look(Look.YELLOW)),

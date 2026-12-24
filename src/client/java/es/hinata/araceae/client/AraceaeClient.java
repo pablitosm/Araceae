@@ -1,6 +1,8 @@
 package es.hinata.araceae.client;
 
 import es.hinata.araceae.Araceae;
+import es.hinata.araceae.item.Album;
+import es.hinata.araceae.item.AlbumItem;
 import es.hinata.araceae.item.GuideItem;
 import es.hinata.araceae.registry.ModMenus;
 import net.fabricmc.api.ClientModInitializer;
@@ -15,6 +17,7 @@ public final class AraceaeClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		CustomUnbakedBlockStateModel.register(Araceae.id("leaves"), LeavesModel.Unbaked.CODEC);
 		GuideItem.opener = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
+		AlbumItem.opener = () -> Minecraft.getInstance().gui.setScreen(new AlbumScreen(Album.of(Minecraft.getInstance().player)));
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.METER, MeterScreen::new);
 	}
 }

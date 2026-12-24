@@ -189,6 +189,7 @@ for (const name of [...Object.keys(plants).flatMap(name => [name + '_home', name
 	writeFileSync(photo + '.mcmeta', '{"texture": {"blur": true, "clamp": true}}\n')
 }
 texture('item/guide', draw(['', '...kkkkkkkkk', '..kgggggggggk', '..kgggwggwggk', '..kggwwggwwgk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgwwwwwwwgk', '..kggwwwwwggk', '..kgggwwwgggk', '..kggggwggggk', '..kgggggggggk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#1d3a22', g: '#357a3c', w: '#a9d977', p: '#efe6cc' }))
+texture('item/album', draw(['', '...kkkkkkkkk', '..kddbbbbbbbk', '..kdbbbbbbbbk', '..kdbwwwwwwbk', '..kdbwssssgbk', '..kdbwsgsggbk', '..kdbwggGggbk', '..kdbwgGgGgbk', '..kdbwwwwwwbk', '..kdbbbbbbbbk', '..kdbbyyyybbk', '..kkkkkkkkkkk', '..kppppppppk', '...kkkkkkkkkk'], { k: '#4a2416', b: '#a4552f', d: '#7d3d22', w: '#fffdf5', s: '#9fd0e0', g: '#357a3c', G: '#8fc95c', y: '#e3b94e', p: '#efe6cc' }))
 texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fungicide', bottled('#3f9fb8', '#7fd0dc', '#2a7089'))
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
@@ -321,7 +322,24 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'plant_meter']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'album', 'plant_meter']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+
+// El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
+const tank = new Image(16, 16), tankWater = new Image(16, 16)
+for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+	const edge = x === 4 || x === 11, shine = x === 6 && y > 4 && y < 10 || x === 7 && y > 4 && y < 7
+	tank.set(x, y, shine ? [255, 255, 255, 170] : edge ? [205, 226, 234, 190] : [214, 232, 240, 40])
+	tankWater.set(x, y, (x * 5 + y * 3) % 11 === 0 ? '#5f93e0' : (x * 3 + y * 7) % 13 === 0 ? '#3a69bd' : '#4a7fd6')
+}
+texture('block/drip_tank_glass', tank); texture('block/drip_tank_water', tankWater)
+for (let level = 0; level < 5; level++) asset(`models/block/drip_tank_${level}`, { parent: 'minecraft:block/block', textures: { copper: 'minecraft:block/copper_block', glass: own('block/drip_tank_glass'), water: own('block/drip_tank_water'), particle: '#copper' }, elements: [
+	cube([3, 0, 3], [13, 2, 13], '#copper'), cube([3, 12, 3], [13, 14, 13], '#copper'), cube([6, 14, 6], [10, 15, 10], '#copper'),
+	...(level ? [cube([4.5, 2, 4.5], [11.5, 2 + level * 2.25, 11.5], '#water')] : []),
+	{ from: [4, 2, 4], to: [12, 12, 12], faces: Object.fromEntries(['north', 'south', 'east', 'west'].map(f => [f, { texture: '#glass' }])) },
+] })
+asset('blockstates/drip_tank', { variants: Object.fromEntries(Array.from({ length: 33 }, (_, water) => [`water=${water}`, { model: own(`block/drip_tank_${Math.ceil(water / 8)}`) }])) })
+asset('items/drip_tank', { model: { type: 'minecraft:model', model: own('block/drip_tank_2') } })
+data('loot_table/blocks/drip_tank', { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own('drip_tank'))] }] })
 
 // La planta seca de las macetas; en las pequenas, 7 pixeles mas abajo.
 for (const [model, down] of [['dead_plant', 0], ['low_dead_plant', 7]]) asset(`models/block/${model}`, { ambientocclusion: false, textures: { cross: 'minecraft:block/dead_bush', particle: '#cross' }, elements: [
@@ -365,6 +383,8 @@ recipe('stand_pot', own('white_pot'), { type: 'minecraft:crafting_shaped', categ
 // Jabon potasico: potasa y aceite. Fungicida: caldo bordeles, cobre y cal.
 recipe('soap', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:charcoal', 'minecraft:wheat_seeds'], result: { id: own('soap') } })
 recipe('fungicide', 'minecraft:glass_bottle', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:glass_bottle', 'minecraft:copper_nugget', 'minecraft:bone_meal'], result: { id: own('fungicide') } })
+recipe('drip_tank', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' C ', 'GBG', ' C '], key: { C: 'minecraft:copper_ingot', G: 'minecraft:glass', B: 'minecraft:bucket' }, result: { id: own('drip_tank') } })
+recipe('album', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', 'minecraft:paper', '#araceae:cuttings'], result: { id: own('album') } })
 recipe('guide', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', '#araceae:cuttings'], result: { id: own('guide') } })
 // Cultivo in vitro: la unica forma de conseguir la Thai, como en la vida real.
 recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own('monstera_deliciosa'), 'minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:diamond'], result: { id: own('monstera_deliciosa_thai') } })
@@ -434,6 +454,13 @@ const texts = {
 	'item.araceae.watering_can': ['Watering Can', 'Regadera'], 'item.araceae.soap': ['Insecticidal Soap', 'Jabón potásico'], 'item.araceae.fungicide': ['Copper Fungicide', 'Fungicida de cobre'],
 	'tag.item.araceae.cuttings': ['Plant Cuttings', 'Esquejes'], 'item.araceae.guide': ['Plant Guide', 'Guía de plantas'],
 	'message.araceae.variegation.0': ['%s (reverted)', '%s (casi verde)'], 'message.araceae.variegation.2': ['%s (ghost)', '%s (albina)'],
+	'item.araceae.album': ["Collector's Album", 'Álbum de coleccionista'], 'block.araceae.drip_tank': ['Drip Tank', 'Depósito de riego'],
+	'message.araceae.tank': ['Waterings left: %s of %s', 'Riegos que quedan: %s de %s'],
+	'message.araceae.album.added': ['%s is in your album: %s of %s', '%s, al álbum: %s de %s'], 'message.araceae.album.already': ['You already have this one: %s of %s', 'Esta ya la tienes: %s de %s'],
+	'message.araceae.album.wild': ['It is wild: grow one of your own', 'Es silvestre: cultiva una tuya'], 'message.araceae.album.small': ['Not an adult yet', 'Aún no es adulta'],
+	'message.araceae.album.sick': ['It does not look its best: cure it first', 'No está en su mejor momento: cúrala antes'], 'message.araceae.album.complete': ['Your album is complete: all %s plants!', '¡Álbum completo: las %s plantas!'],
+	'gui.araceae.album.empty': ['Your first photo', 'Tu primera foto'], 'gui.araceae.album.last': ['The latest one', 'La última'], 'gui.araceae.album.count': ['%s of %s plants', '%s de %s plantas'], 'gui.araceae.album.complete': ['Complete!', '¡Completo!'],
+	'gui.araceae.album.missing': ['%s: still missing', '%s: te falta'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
 for (const [name, pot] of Object.entries(pots)) texts[`block.araceae.${name}`] = [pot.en, pot.es]

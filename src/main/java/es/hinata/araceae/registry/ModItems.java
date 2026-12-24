@@ -1,6 +1,7 @@
 package es.hinata.araceae.registry;
 
 import es.hinata.araceae.Araceae;
+import es.hinata.araceae.item.AlbumItem;
 import es.hinata.araceae.item.CuttingItem;
 import es.hinata.araceae.item.Guide;
 import es.hinata.araceae.item.GuideItem;
@@ -36,6 +37,7 @@ public final class ModItems {
 
 	public static final Item MOSS_POLE = register("moss_pole", properties -> new BlockItem(ModBlocks.MOSS_POLE, properties.useBlockDescriptionPrefix()));
 	public static final Item POT = register("planter", properties -> new BlockItem(ModBlocks.POT, properties.useBlockDescriptionPrefix()));
+	public static final Item DRIP_TANK = register("drip_tank", properties -> new BlockItem(ModBlocks.DRIP_TANK, properties.useBlockDescriptionPrefix()));
 	/** Usado en una planta abre su lectura. */
 	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
@@ -44,6 +46,7 @@ public final class ModItems {
 	/** Contra los hongos. */
 	public static final Item FUNGICIDE = register("fungicide", Item::new);
 	public static final Item GUIDE = register("guide", properties -> new GuideItem(properties.stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, Guide.content())));
+	public static final Item ALBUM = register("album", properties -> new AlbumItem(properties.stacksTo(1)));
 	public static final Item POLLEN = register("pollen", VarietyItem::new);
 	public static final Item SEEDS = register("seeds", SeedItem::new);
 
@@ -66,12 +69,14 @@ public final class ModItems {
 				.icon(() -> new ItemStack(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_ALBO)))
 				.displayItems((parameters, output) -> {
 					output.accept(GUIDE);
+					output.accept(ALBUM);
 					ModBlocks.PLANTS.values().forEach(output::accept);
 					output.accept(MOSS_POLE);
 					output.accept(POT);
 					ModBlocks.POTS.values().forEach(output::accept);
 					output.accept(METER);
 					output.accept(WATERING_CAN);
+					output.accept(DRIP_TANK);
 					output.accept(SOAP);
 					output.accept(FUNGICIDE);
 					for (Variety variety : Variety.values()) {

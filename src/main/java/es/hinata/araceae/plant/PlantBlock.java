@@ -1,5 +1,6 @@
 package es.hinata.araceae.plant;
 
+import es.hinata.araceae.item.Album;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
@@ -72,6 +73,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	private static final int CONTAGION_RANGE = 3;
 	private static final float CONTAGION = 0.03F;
 	private static final int WATERING = 35;
+	private static final int DAY = 24000;
 	private static final VoxelShape[] SHAPES = {Block.column(8, 0, 7), Block.column(12, 0, 11), Block.column(14, 0, 15), Block.column(16, 0, 16)};
 
 	private static final VoxelShape[] SUNK_SHAPES = {Block.column(8, -PotBlock.SINK, 3), Block.column(12, -PotBlock.SINK, 4), Block.column(14, -PotBlock.SINK, 8), Block.column(16, -PotBlock.SINK, 9)};
@@ -184,6 +186,9 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		Care care = plant.care();
 		var site = new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside(), level.getBlockState(pos.below()).getBlock() instanceof PotBlock);
 		boolean alive = care.step(site, this.variety, random);
+		if (alive && care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {
+			care.water(WATERING);
+		}
 		if (care.ailment().contagious()) {
 			spread(care.ailment(), level, pos, random);
 		}
@@ -412,6 +417,12 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 			return InteractionResult.SUCCESS;
 		}
+		if (stack.is(ModItems.ALBUM)) {
+			if (level instanceof ServerLevel serverLevel) {
+				tell(player, this.collect(state, serverLevel, pos, player));
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (stack.is(Items.SHEARS)) {
 			if (level instanceof ServerLevel serverLevel) {
 				if (this.treat(serverLevel, pos, Ailment.Remedy.SHEARS)) {
@@ -462,6 +473,29 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			tell(player, this.condition(state, serverLevel, pos).text());
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** Pega su foto en el album si es cultivada, adulta y sana. Devuelve lo que hay que decirle al jugador. */
+	private Component collect(BlockState state, ServerLevel level, BlockPos pos, Player player) {
+		var photos = Album.of(player);
+		int total = Variety.values().length;
+		if (photos.containsKey(this.variety)) {
+			return Component.translatable("message.araceae.album.already", photos.size(), total);
+		}
+		if (!(level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant) || !plant.care().tended()) {
+			return Component.translatable("message.araceae.album.wild");
+		}
+		if (state.getValue(AGE) != ADULT) {
+			return Component.translatable("message.araceae.album.small");
+		}
+		if (plant.care().look() != Look.HEALTHY) {
+			return Component.translatable("message.araceae.album.sick");
+		}
+		Album.add(player, this.variety, (int) (level.getOverworldClockTime() / DAY) + 1);
+		boolean complete = photos.size() + 1 == total;
+		level.sendParticles(complete ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, complete ? 80 : 12, 0.4, 0.4, 0.4, 0.3);
+		play(level, pos, complete ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value() : SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT);
+		return complete ? Component.translatable("message.araceae.album.complete", total) : Component.translatable("message.araceae.album.added", this.variety.displayName(), photos.size() + 1, total);
 	}
 
 	/** Cambia la maceta sin tocar la planta. Falso si no cabe en la nueva. */

@@ -192,5 +192,6 @@ if (shots && existsSync(shots + '/cover.png')) {
 		board.save(DOCS + name + '.png')
 	}
 	books('meter', ['readme_meter_0', 'readme_meter_1', 'readme_meter_2'])
+	books('album', ['readme_album_0', 'readme_album_1'])
 	books('screens', ['readme_guide_leaf_spot', 'readme_guide_plants'])
 }

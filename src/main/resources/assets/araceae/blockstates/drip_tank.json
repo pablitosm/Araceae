@@ -1,0 +1,103 @@
+{
+	"variants": {
+		"water=0": {
+			"model": "araceae:block/drip_tank_0"
+		},
+		"water=1": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=2": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=3": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=4": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=5": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=6": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=7": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=8": {
+			"model": "araceae:block/drip_tank_1"
+		},
+		"water=9": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=10": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=11": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=12": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=13": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=14": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=15": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=16": {
+			"model": "araceae:block/drip_tank_2"
+		},
+		"water=17": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=18": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=19": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=20": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=21": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=22": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=23": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=24": {
+			"model": "araceae:block/drip_tank_3"
+		},
+		"water=25": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=26": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=27": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=28": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=29": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=30": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=31": {
+			"model": "araceae:block/drip_tank_4"
+		},
+		"water=32": {
+			"model": "araceae:block/drip_tank_4"
+		}
+	}
+}
