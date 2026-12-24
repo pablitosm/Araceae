@@ -199,8 +199,9 @@ public final class LookTests implements FabricClientGameTest {
 
 	/** Las fotos del README, que luego recorta tools/readme.mjs: macetas en una terraza, y el panel y el libro sobre negro. */
 	private static void readme(ClientGameTestContext context, TestServerContext server) {
-		context.getInput().resizeWindow(1600, 900);
 		server.runCommand("gamerule random_tick_speed 0");
+		shelves(context, server);
+		context.getInput().resizeWindow(1600, 900);
 		server.runCommand("fill -12 -61 -2 12 -61 14 moss_block");
 		server.runCommand("fill -12 -60 6 12 -52 8 jungle_leaves[persistent=true]");
 		server.runCommand("fill -5 -60 5 5 -60 5 stripped_oak_wood");
@@ -247,6 +248,43 @@ public final class LookTests implements FabricClientGameTest {
 			context.takeScreenshot("readme_book_" + page);
 		}
 		context.setScreen(() -> null);
+	}
+
+	/** Estanterias vistas de frente y de lejos, para que tools/readme.mjs sepa donde cae cada planta y escriba su nombre en la madera. */
+	private static void shelves(ClientGameTestContext context, TestServerContext server) {
+		context.getInput().resizeWindow(1920, 1080);
+		int fov = context.computeOnClient(client -> client.options.fov().get());
+		context.runOnClient(client -> client.options.fov().set(30));
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		String[] pots = {"terracotta", "white", "face", "basket", "light_blue", "leaf", "yellow", "tile", "white", "terracotta", "pink", "basket", "leaf", "terracotta", "face", "cyan", "white", "tile"};
+		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
+		var all = Variety.values();
+		for (boolean sick : new boolean[] {false, true}) {
+			int rows = sick ? 1 : 3;
+			server.runCommand("fill -16 -61 -22 18 -61 9 moss_block");
+			server.runCommand("fill -16 -60 7 18 -42 8 jungle_leaves[persistent=true]");
+			server.runCommand("fill -16 -60 9 18 -42 9 black_concrete");
+			for (int row = 0; row < rows; row++) {
+				int y = -60 + 4 * (rows - 1 - row);
+				server.runCommand("fill -9 %d 5 10 %d 5 dark_oak_planks".formatted(y, y));
+				for (int i = 0; i < 6; i++) {
+					int n = row * 6 + i;
+					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[n].id() + "[age=3]";
+					server.runCommand("setblock %d %d 5 araceae:%s_pot".formatted(8 - i * 3, y + 1, sick ? "terracotta" : pots[n]));
+					server.runCommand("setblock %d %d 5 araceae:%s".formatted(8 - i * 3, y + 2, plant));
+				}
+			}
+			int stand = sick ? -61 : -57;
+			server.runCommand("setblock 1 %d -20 barrier".formatted(stand));
+			server.runCommand("setblock 0 %d -20 barrier".formatted(stand));
+			server.runCommand("tp @a 1.0 %d -19.0 0 0".formatted(stand + 1));
+			context.waitTicks(60);
+			context.takeScreenshot(sick ? "readme_problems" : "readme_plants");
+			server.runCommand("fill -16 -60 -22 18 -42 9 air");
+		}
+		server.runCommand("kill @e[type=item]");
+		context.runOnClient(client -> client.options.fov().set(fov));
+		context.getInput().pressKey(InputConstants.KEY_F1);
 	}
 
 	private static void label(TestServerContext server, double x, double y, double z, String text) {

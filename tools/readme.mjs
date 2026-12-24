@@ -1,9 +1,8 @@
 // Draws the pictures of the README.   node tools/readme.mjs [SCREENSHOTS]
-// SCREENSHOTS is the folder left by  ARACEAE_README=1 ./gradlew runClientGameTest ; without it only the drawn ones are made.
+// SCREENSHOTS is the folder left by  ARACEAE_README=1 ./gradlew runClientGameTest ; without it only the banner is made.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { Image, rgb } from './png.mjs'
-import { looks, sprites, withLook } from './sprites.mjs'
 
 const DOCS = new URL('../docs/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
 const TONES = ['#0a0a0a', '#12301e', '#205a38', '#46904a', '#9ccb6c', '#eef4dc'].map(rgb)
@@ -124,32 +123,13 @@ function banner() {
 	enlarge(grid, 6).save(DOCS + 'banner.png')
 }
 
-/** Dark board, small plants at double size to see them, with a glow of dots behind each thing: cells is [{ image, lines }]. */
-function board(name, cells, columns, cellWidth, cellHeight, k) {
-	const rows = Math.ceil(cells.length / columns), grid = new Image(columns * cellWidth, rows * cellHeight)
-	for (let y = 0; y < grid.height; y++) for (let x = 0; x < grid.width; x++) {
-		const cx = (Math.floor(x / cellWidth) + 0.5) * cellWidth, cy = Math.floor(y / cellHeight) * cellHeight + 26
-		grid.set(x, y, dither(1.05 * (1 - smooth(10, cellWidth * 0.52, Math.hypot(x - cx, (y - cy) * 1.05))), x, y))
-	}
-	cells.forEach(({ image, lines }, i) => {
-		const x = i % columns * cellWidth, y = Math.floor(i / columns) * cellHeight, size = 32 / image.width
-		paste(grid, image, x + Math.round((cellWidth - image.width * size) / 2), y + 42 - image.height * size, size)
-		lines.forEach((line, j) => write(grid, line, x + Math.round((cellWidth - textWidth(line)) / 2), y + 48 + j * 10, j === lines.length - 1 ? '#f0f0f0' : '#57b457'))
-	})
-	enlarge(grid, k).save(DOCS + name + '.png')
-}
-
 const NAMES = {
 	monstera_deliciosa: 'deliciosa', monstera_deliciosa_albo: 'Albo', monstera_deliciosa_aurea: 'Aurea', monstera_deliciosa_thai: 'Thai', monstera_adansonii: 'adansonii', monstera_obliqua: 'obliqua', monstera_dubia: 'dubia',
 	philodendron_erubescens: 'erubescens', philodendron_pink_princess: 'Pink Princess', philodendron_gloriosum: 'gloriosum', philodendron_melanochrysum: 'melanochrysum', philodendron_verrucosum: 'verrucosum', philodendron_glorious: 'Glorious', philodendron_splendid: 'Splendid',
 	anthurium_clarinervium: 'clarinervium', anthurium_warocqueanum: 'warocqueanum', alocasia_reginula: 'Black Velvet', epipremnum_aureum: 'aureum',
 }
-const unstable = name => /albo|aurea|pink/.test(name)
-const adult = name => sprites[name](unstable(name) ? 1 : undefined).free[3]
 
 banner()
-board('plants', Object.entries(NAMES).map(([name, text]) => ({ image: adult(name), lines: [name.split('_')[0].replace(/^./, c => c.toUpperCase()), text] })), 6, 84, 70, 4)
-board('problems', looks.map((look, i) => ({ image: withLook(adult('monstera_deliciosa'), look, Image, true), lines: [['Healthy', 'Thirsty', 'Root rot', 'Sunburnt', 'Leaf spot', 'Pests'][i]] })), 6, 66, 62, 5)
 
 // --- Pictures from the game.
 /** Only what Minecraft writes: 8 bits, with or without alpha, not interlaced. */
@@ -185,16 +165,34 @@ function cut(image) {
 	return image
 }
 
+/** The edges dissolve into black. */
+function dissolve(image, k = 4) {
+	for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
+		const far = Math.min(x, image.width - 1 - x, (y + 12) * 1.2, (image.height + 11 - y) * 1.2)
+		if (smooth(0, 90, far) < (BAYER[Math.floor(y / k) & 7][Math.floor(x / k) & 7] + 1) / 65) image.set(x, y, TONES[0])
+	}
+	return image
+}
+/** Shelves seen from the front (LookTests.shelves): the names go on the wood, each under its plant. */
+function shelves(name, image, eye, rows, top, bottom, labels) {
+	const block = image.height / 2 / Math.tan(Math.PI / 12) / 24, across = x => image.width / 2 - (x - 1) * block, down = y => image.height / 2 - (y - eye) * block
+	labels.forEach((lines, i) => {
+		const shelf = -59 + 4 * (rows - 1 - Math.floor(i / 6)), x = across(8.5 - i % 6 * 3), height = lines.length * 27 - 6
+		lines.forEach((line, j) => {
+			const x0 = Math.round(x - textWidth(line, 3) / 2), y0 = Math.round(down(shelf - 0.5) - height / 2 + j * 27)
+			write(image, line, x0 + 3, y0 + 3, '#150d06', 3); write(image, line, x0, y0, j === lines.length - 1 ? '#ffffff' : '#b5dc7c', 3)
+		})
+	})
+	const x0 = Math.round(across(10.9)), y0 = Math.max(0, Math.round(down(top))), x1 = Math.round(across(-8.9)), y1 = Math.min(image.height, Math.round(down(bottom)))
+	dissolve(crop(image, x0, y0, x1 - x0, y1 - y0)).save(DOCS + name + '.png')
+}
+
 const shots = process.argv[2]
 if (shots && existsSync(shots)) {
 	const shot = part => read(`${shots}/${readdirSync(shots).find(f => f.includes(part))}`), K = 4
-	// The shelf, dissolving into black at the edges.
-	const shelf = crop(shot('readme_pots'), 200, 96, 1200, 520)
-	for (let y = 0; y < shelf.height; y++) for (let x = 0; x < shelf.width; x++) {
-		const gx = Math.floor(x / K), gy = Math.floor(y / K), far = Math.min(x, shelf.width - 1 - x, (y + 12) * 1.2, (shelf.height + 11 - y) * 1.2)
-		if (smooth(0, 90, far) < (BAYER[gy & 7][gx & 7] + 1) / 65) shelf.set(x, y, TONES[0])
-	}
-	shelf.save(DOCS + 'pots.png')
+	shelves('plants', shot('readme_plants'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
+	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Root rot', 'Sunburnt', 'Leaf spot', 'Pests'].map(name => [name]))
+	dissolve(crop(shot('readme_pots'), 200, 96, 1200, 520), K).save(DOCS + 'pots.png')
 	// The panel and two pages of the book on a dark board.
 	const back = new Image(400, 150)
 	for (let y = 0; y < back.height; y++) for (let x = 0; x < back.width; x++) back.set(x, y, dither(1.9 * (1 - smooth(0.2, 1, Math.hypot((x - 200) / 215, (y - 75) / 90))) * (0.7 + noise(x / 30, y / 22, 5) * 0.6), x, y))
