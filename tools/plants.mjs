@@ -230,7 +230,7 @@ asset('font/guide', { providers: [
 
 // --- Textos
 const texts = {
-	'itemGroup.araceae': ['Araceae', 'Aráceas'],
+	'itemGroup.araceae': ['Araceae', 'Araceae'],
 	'block.araceae.moss_pole': ['Moss Pole', 'Tutor de musgo'], 'block.araceae.planter': ['Planter', 'Maceta grande'],
 	'item.araceae.pollen': ['Pollen', 'Polen'], 'item.araceae.pollen.of': ['Pollen: %s', 'Polen: %s'], 'item.araceae.seeds': ['Seeds', 'Semillas'], 'item.araceae.seeds.of': ['Seeds: %s', 'Semillas: %s'],
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],

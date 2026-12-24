@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-	archivesName = 'araceae'
+	archivesName = 'Araceae'
 }
 
 loom {
