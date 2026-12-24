@@ -1,0 +1,11 @@
+{
+	"wants": {
+		"id": "minecraft:emerald",
+		"count": 5
+	},
+	"gives": {
+		"id": "araceae:philodendron_gloriosum"
+	},
+	"max_uses": 3,
+	"reputation_discount": 0.05
+}

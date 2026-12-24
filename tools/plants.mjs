@@ -4,7 +4,7 @@ import { dirname } from 'node:path'
 import { book, care } from './book.mjs'
 import { bookArt } from './bookart.mjs'
 import { guide, notes } from './guide.mjs'
-import { homes, places } from './wild.mjs'
+import { homes, places, trader } from './wild.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
 import { houseplants, leafy, paradise } from './houseplants.mjs'
@@ -402,6 +402,10 @@ for (const [place, { biomes, every, cave, plants: here }] of Object.entries(plac
 const tag = (path, values) => data(`tags/${path}`, { values })
 for (const [place, { biomes }] of Object.entries(places)) tag(`worldgen/biome/wild_${place}`, biomes.map(biome => biome[0] === '#' ? biome : 'minecraft:' + biome))
 if (/PLACES = List.of\((.*?)\)/.exec(readFileSync(new URL('../src/main/java/es/hinata/araceae/registry/ModWorldgen.java', import.meta.url), 'utf8'))[1].replaceAll('"', '') !== Object.keys(places).join(', ')) throw new Error('Los sitios de wild.mjs no son los de ModWorldgen')
+for (const [kind, { uses, plants: sold }] of Object.entries(trader)) {
+	for (const [name, count] of Object.entries(sold)) data(`villager_trade/wandering_trader/${name}`, { wants: { id: 'minecraft:emerald', count }, gives: { id: own(name) }, max_uses: uses, reputation_discount: 0.05 })
+	write(`data/minecraft/tags/villager_trade/wandering_trader/${kind}.json`, { values: Object.keys(sold).map(name => own(`wandering_trader/${name}`)) })
+}
 for (const name of Object.keys(plants)) if (!homes[name]) throw new Error('No se sabe donde sale ' + name)
 tag('worldgen/biome/humid', ['#minecraft:is_jungle', '#minecraft:is_river', '#minecraft:is_beach', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:lush_caves', 'minecraft:mushroom_fields'])
 tag('item/cuttings', Object.keys(plants).map(own))

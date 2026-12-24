@@ -86,6 +86,9 @@ Each one grows wild in the biome that looks most like its real home, in patches 
 
 One patch in 40 hides a rare one among its own kind: an Albo among the *deliciosas*, a Pink Princess among the *erubescens*.
 
+The **wandering trader** helps too. Sometimes it sells cuttings from faraway biomes for 3 to 5 emeralds, and sometimes a rare variety: just
+one, and not cheap. An Albo costs 48.
+
 ## Keeping them alive
 
 Wild plants look after themselves. **The ones you plant, or water, depend on you.** Time only counts while the area is

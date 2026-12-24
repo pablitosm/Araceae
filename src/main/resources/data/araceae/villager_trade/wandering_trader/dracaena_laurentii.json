@@ -1,0 +1,11 @@
+{
+	"wants": {
+		"id": "minecraft:emerald",
+		"count": 16
+	},
+	"gives": {
+		"id": "araceae:dracaena_laurentii"
+	},
+	"max_uses": 1,
+	"reputation_discount": 0.05
+}

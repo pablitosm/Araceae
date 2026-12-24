@@ -1,0 +1,11 @@
+{
+	"wants": {
+		"id": "minecraft:emerald",
+		"count": 48
+	},
+	"gives": {
+		"id": "araceae:monstera_deliciosa_albo"
+	},
+	"max_uses": 1,
+	"reputation_discount": 0.05
+}

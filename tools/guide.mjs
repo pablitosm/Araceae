@@ -58,7 +58,7 @@ export const guide = {
 		'Albo, Aurea y Pink Princess cambian en cada hoja: más verdes o más blancas.\n\nSin nada de verde no se alimenta: pódala.\n\nPor semilla casi nunca se conserva; por esqueje, casi siempre.'],
 	plants: ['The plants', 'Las plantas'], care: ['How to grow it', 'Cómo cuidarla'], recipes: ['Recipes', 'Recetas'], thai: ['Thai Constellation', 'Thai Constellation'], loose: ['Any order', 'Sin orden'], why: ['Why', 'Causa'], fix: ['Fix', 'Remedio'], 'back.list': ['Back to: %s', 'Volver: %s'],
 	// Las notas pegadas bajo la foto de cada tema.
-	'start.tip': ['Look on jungle trunks: the climbers are up there.', 'Mira en los troncos de la selva: ahí están las trepadoras.'],
+	'start.tip': ['The wandering trader brings cuttings, now and then a rare one.', 'El vendedor ambulante a veces trae esquejes.'],
 	'watering.tip': ['Too much water kills more plants than too little.', 'Se mueren más por exceso de agua que por falta.'],
 	'drip.tip': ['It only waters. Pests and leaf spot are still up to you.', 'Solo riega. De las plagas y los hongos te encargas tú.'],
 	'album.tip': ['Click a photo in the album to read its story.', 'Pulsa una foto del álbum para leer su historia.'],

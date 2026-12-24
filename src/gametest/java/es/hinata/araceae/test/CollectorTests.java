@@ -26,10 +26,13 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -261,6 +264,46 @@ public final class CollectorTests {
 			boolean made = plant == Variety.MONSTERA_DELICIOSA_THAI || plant == Variety.PHILODENDRON_GLORIOUS || plant == Variety.PHILODENDRON_SPLENDID;
 			helper.assertValueEqual(homes.containsKey(plant), !made, plant + " grows wild");
 		}
+		helper.succeed();
+	}
+
+	/** De muchos vendedores ambulantes, algunos traen esquejes; todos los tratos salen, y lo comprado se puede plantar. */
+	@GameTest(maxTicks = 200)
+	public void theTraderSellsCuttings(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var sold = new HashMap<Variety, Integer>();
+		int rare = 0;
+		int common = 0;
+		int traders = 400;
+		for (int i = 0; i < traders; i++) {
+			var trader = EntityTypes.WANDERING_TRADER.create(level, EntitySpawnReason.EVENT);
+			boolean hasRare = false;
+			boolean hasCommon = false;
+			for (var offer : trader.getOffers()) {
+				if (Block.byItem(offer.getResult().getItem()) instanceof PlantBlock plant) {
+					helper.assertTrue(offer.getCostA().is(Items.EMERALD) && offer.getCostB().isEmpty(), plant.variety() + " is not paid in emeralds");
+					sold.put(plant.variety(), offer.getCostA().getCount());
+					hasRare |= offer.getMaxUses() == 1;
+					hasCommon |= offer.getMaxUses() > 1;
+					helper.assertTrue(offer.getMaxUses() > 1 || offer.getCostA().getCount() >= 16, plant.variety() + " is too cheap");
+				}
+			}
+			rare += hasRare ? 1 : 0;
+			common += hasCommon ? 1 : 0;
+			trader.discard();
+		}
+		System.out.println("VENDEDOR de " + traders + ": con corrientes " + common + ", con raras " + rare + " " + sold);
+		helper.assertValueEqual(sold.size(), 17, "plants on sale");
+		helper.assertTrue(rare > traders / 5 && rare < traders * 7 / 10 && common > traders / 5 && common < traders * 7 / 10, "traders with rare %d, with common %d".formatted(rare, common));
+		var player = player(helper);
+		for (Variety variety : sold.keySet()) {
+			helper.setBlock(PLANT, Blocks.AIR);
+			helper.setBlock(PLANT.below(), ModBlocks.POT);
+			click(helper, player, new ItemStack(ModBlocks.PLANTS.get(variety)), PLANT.below());
+			helper.assertBlockPresent(ModBlocks.PLANTS.get(variety), PLANT);
+			helper.assertTrue(ModBlocks.PLANTS.get(variety).hasChlorophyll(helper.getBlockState(PLANT)), variety + " has no green");
+		}
+		player.discard();
 		helper.succeed();
 	}
 }

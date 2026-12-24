@@ -25,6 +25,12 @@ export const places = {
 	lush_caves: { en: 'lush caves', es: 'cuevas frondosas', biomes: ['lush_caves'], cave: 14, plants: { anthurium_clarinervium: [3], philodendron_gloriosum: [3], philodendron_verrucosum: [2], streptocarpus_ionanthus: [3] } },
 }
 
+/** Lo que trae a veces el vendedor ambulante, en esmeraldas: corrientes de biomas lejanos, y las raras, de una en una. */
+export const trader = {
+	common: { uses: 3, plants: { anthurium_clarinervium: 5, philodendron_gloriosum: 5, philodendron_verrucosum: 5, alocasia_reginula: 5, phalaenopsis_amabilis: 4, pilea_peperomioides: 3, howea_forsteriana: 4, strelitzia_reginae: 4, echeveria_elegans: 3 } },
+	uncommon: { uses: 1, plants: { monstera_deliciosa_albo: 48, monstera_deliciosa_aurea: 48, philodendron_pink_princess: 40, epipremnum_marble_queen: 20, epipremnum_neon: 20, philodendron_brasil: 20, ficus_tineke: 20, dracaena_laurentii: 16 } },
+}
+
 /** Lo que se le dice al jugador de cada planta: [ingles, espanol]. */
 export const homes = {
 	monstera_deliciosa_thai: ['Only made in a lab', 'Solo de laboratorio'],

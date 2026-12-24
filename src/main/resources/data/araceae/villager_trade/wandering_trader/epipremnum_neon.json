@@ -1,0 +1,11 @@
+{
+	"wants": {
+		"id": "minecraft:emerald",
+		"count": 20
+	},
+	"gives": {
+		"id": "araceae:epipremnum_neon"
+	},
+	"max_uses": 1,
+	"reputation_discount": 0.05
+}
