@@ -172,7 +172,7 @@ const ferny = (c, { tall, counts = [3, 4, 6, 8], spread = 1.25, fall = 0.3, sag 
 /** Mata de cintas. */
 const strappy = (c, { counts = [3, 4, 6, 8], spread = 1.1, fall = 0.3, sag = 3, width = 2, scale = 1, shaded = true, bunch = 1, ...options }) => stages(age => {
 	const image = canvas(age), reach = [7, 11, 14, 15][age] * scale
-	each(fan(image, counts[age], { spread, reach, fall }), ([x, y, k], i) => layer(image, c.k, top => blade(top, rootOf(image), [x, y], { t: i % 2 && shaded ? darker(c) : c, sag: sag * k, width: Math.max(1, width * [0.6, 0.8, 1, 1][age]), ...options })), bunch)
+	each(fan(image, Math.max(counts[age], loose() ? bunch * 6 : 0), { spread, reach, fall }), ([x, y, k], i) => layer(image, c.k, top => blade(top, rootOf(image), [x, y], { t: i % 2 && shaded ? darker(c) : c, sag: sag * k, width: Math.max(1, width * [0.6, 0.8, 1, 1][age]), ...options })), bunch)
 	return image
 })
 function trunk(image, color, dark, top, width = 1, x = image.width / 2 - 1) {
@@ -180,10 +180,10 @@ function trunk(image, color, dark, top, width = 1, x = image.width / 2 - 1) {
 	for (let y = image.height - 1; y >= top; y--) for (let i = 0; i < width; i++) image.set(x + i, y, y % 4 === 0 || i === width - 1 && width > 1 ? dark : color)
 }
 /** Tronco con cabezas de cintas: [x, y, tamano]. */
-const headed = (c, { counts, width, sag = 2, fall = 0.7, spread = 2, bark = c.s, thick = 2, heads, bunch = 3, ...options }) => stages(age => {
+const headed = (c, { counts, width, sag = 2, fall = 0.7, spread = 2, bark = c.s, thick = 2, heads, bunch = 4, ...options }) => stages(age => {
 	const image = canvas(age, true), whole = [[[7.5, 12, 7]], [[7.5, 10, 8]], [[7.5, 8, 8]], heads][age]
 	// En el juego, un solo tronco con las cabezas a distinta altura: asi las hojas pueden girar a su alrededor.
-	const list = piece.only === null ? whole : loose() ? [whole[piece.only % whole.length]].map(([, y, reach]) => [image.width / 2 - 0.5, y, reach]) : [[image.width / 2 - 1, Math.min(...whole.map(h => h[1])), 0]]
+	const list = piece.only === null ? whole : loose() ? [whole[piece.only % whole.length]].map(([, y, reach]) => [image.width / 2 - 0.5, y, reach * 1.25]) : [[image.width / 2 - 1, Math.min(...whole.map(h => h[1])), 0]]
 	if (!loose()) for (const [x, y] of list) { const mid = [image.width / 2 - 1, Math.max(y, image.height * 0.72)]; for (const o of age === 3 && thick > 1 ? [0, 1] : [0]) { line(image, [image.width / 2 - 1 + o, image.height - 1], [mid[0] + o, Math.round(mid[1])], o ? '#5f4a35' : bark); line(image, [mid[0] + o, Math.round(mid[1])], [Math.round(x) + o, Math.round(y)], o ? '#5f4a35' : bark) } }
 	for (const [x, y, reach] of list) each(fan(image, Math.max(counts[age], loose() ? bunch * 6 : 0), { spread, reach, fall, from: [x, y] }), ([tx, ty, k]) => blade(image, [x, y], [tx, ty], { t: c, sag: sag * k, width: age === 3 ? width : Math.max(1, width * 0.7), ...options }), bunch)
 	return image
@@ -201,8 +201,8 @@ const clump = (c, small, mid, flower) => {
 		const image = loose() && flower?.[age] && piece.only === Math.min(5, lists[age].length) ? canvas(age) : bush(lists[age], c), flowers = flower?.[age] ?? [], first = Math.min(5, lists[age].length)
 		// Suelta, solo una, para que no salgan mas flores que hojas.
 		flowers.forEach(([name, x0, y, tone], i) => {
-			if (piece.only !== null && (i || piece.only !== first)) return
-			const x = loose() ? 8 : x0
+			if (piece.only !== null && (i > (w(name) < 5 ? 1 : 0) || piece.only !== first)) return
+			const x = loose() ? 8 + i * 3 : x0
 			line(image, [7, 15], [x + Math.floor(w(name) / 2), y + h(name) - 1], tone.s); stamp(image, name, x, y, tone)
 		})
 		return image
@@ -345,9 +345,9 @@ export const houseplants = {
 	dracaena_trifasciata: () => swords(snake),
 	dracaena_laurentii: () => swords(snake, gold.l),
 	dracaena_fragrans: () => headed(corn, { counts: [4, 5, 7, 9], width: 3.2, middle: corn.l, heads: [[21, 12, 10], [10, 7, 11]] }),
-	dracaena_reflexa: () => headed(song, { counts: [4, 6, 7, 8], width: 3, middle: song.d, edge: song.l, heads: [[8, 14, 8], [23, 15, 8], [16, 6, 9]] }),
-	dracaena_marginata: () => headed(dragon, { counts: [5, 7, 9, 13], bunch: 5, width: 1, spread: 2.2, bands: 3, heads: [[8, 12, 10], [23, 16, 9], [17, 6, 10]] }),
-	chlorophytum_comosum: () => strappy(spider, { counts: [4, 6, 8, 10], spread: 1.6, fall: 0.6, width: 2, sag: 5, shaded: false }),
+	dracaena_reflexa: () => headed(song, { counts: [4, 6, 7, 8], width: 3.2, middle: song.d, edge: song.l, heads: [[8, 14, 8], [23, 15, 8], [16, 6, 9]] }),
+	dracaena_marginata: () => headed(dragon, { counts: [5, 7, 9, 13], bunch: 6, width: 1, spread: 2.2, bands: 3, heads: [[8, 12, 10], [23, 16, 9], [17, 6, 10]] }),
+	chlorophytum_comosum: () => strappy(spider, { counts: [4, 6, 8, 10], bunch: 2, spread: 1.6, fall: 0.6, width: 2, sag: 5, shaded: false }),
 	ficus_elastica: () => tree(rubber, { small: 'rubberSmall', mid: 'rubber', big: [['rubberHuge', 11, 0], ['rubberHuge', 2, 3], ['rubberHuge', 21, 5, F], ['rubberHuge', 4, 15], ['rubberHuge', 18, 16, F]] }),
 	ficus_tineke: () => tree(rubber, { small: 'rubberSmall', mid: 'rubber', white: () => 'rim', light: tinekeLight, big: [['rubberHuge', 11, 0], ['rubberHuge', 2, 3], ['rubberHuge', 21, 5, F], ['rubberHuge', 4, 15], ['rubberHuge', 18, 16, F]] }),
 	ficus_lyrata: () => tree(fiddle, { small: 'small', mid: 'fiddle', big: [['fiddleHuge', 10, 0], ['fiddleHuge', 1, 5], ['fiddleHuge', 20, 3, F], ['fiddle', 5, 16], ['fiddleHuge', 18, 14, F]] }),
@@ -374,7 +374,7 @@ export const houseplants = {
 	tradescantia_zebrina: () => clump(zebrina, 'stripeSmall', 'stripe'),
 	hoya_carnosa: () => climber(hoya, { small: 'waxSmall', mid: 'wax' }),
 	hedera_helix: () => climber(ivy, { small: 'ivySmall', mid: 'ivy' }),
-	aloe_vera: () => strappy(aloe, { counts: [3, 5, 5, 7], spread: 1, fall: 0.05, width: 3.2, sag: 0, shaded: false }),
+	aloe_vera: () => strappy(aloe, { counts: [3, 5, 5, 7], bunch: 2, spread: 1, fall: 0.05, width: 3.2, sag: 0, shaded: false }),
 	crassula_ovata: jadeTree,
 	echeveria_elegans: () => ({ free: rosette }),
 	haworthiopsis_attenuata: () => ({ free: spiky }),
@@ -392,6 +392,6 @@ export const leafy = {
 		if (loose() && piece.only <= age + 1) for (let y = 0; y < 16 - down; y++) for (let x = 8; x < 16; x++) { const i = (y * 16 + x) * 4; if (image.data[i + 3]) out.set(x, y + down, [...image.data.subarray(i, i + 3)]) }
 		return out
 	}) }),
-	echeveria_elegans: () => strappy(echeveria, { counts: [3, 4, 5, 6], spread: 1.45, fall: 0.15, width: 3.6, sag: 0, scale: 0.62, shaded: false }),
-	haworthiopsis_attenuata: () => strappy(haworthia, { counts: [3, 4, 5, 6], spread: 1.05, fall: 0.05, width: 2.6, sag: 0, scale: 0.75, shaded: false, edge: haworthia.h, bands: 2 }),
+	echeveria_elegans: () => strappy(echeveria, { counts: [3, 4, 5, 6], bunch: 2, spread: 1.5, fall: 0.1, width: 4.4, sag: 0, scale: 0.7, shaded: false }),
+	haworthiopsis_attenuata: () => strappy(haworthia, { counts: [3, 4, 5, 6], bunch: 2, spread: 1.2, fall: 0.05, width: 2.8, sag: 0, scale: 0.85, shaded: false, edge: haworthia.h, bands: 2 }),
 }
