@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_1",
+	"textures": {
+		"a": "araceae:block/monstera_obliqua/free_1_spotted_v1",
+		"b": "araceae:block/monstera_obliqua/free_1_spotted_v2"
+	}
+}

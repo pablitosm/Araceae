@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/ficus_elastica/free_2",
+		"b": "araceae:block/ficus_elastica/free_2_v1"
+	}
+}

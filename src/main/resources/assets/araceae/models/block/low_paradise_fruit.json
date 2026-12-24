@@ -36,6 +36,15 @@
 					],
 					"texture": "#bloom"
 				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 12
 			}
 		},
 		{
@@ -69,6 +78,15 @@
 					],
 					"texture": "#bloom"
 				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 12
 			}
 		}
 	]

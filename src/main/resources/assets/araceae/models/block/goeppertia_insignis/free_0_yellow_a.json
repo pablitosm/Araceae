@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/goeppertia_insignis/free_0_yellow",
+		"b": "araceae:block/goeppertia_insignis/free_0_yellow_v1"
+	}
+}

@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/monstera_obliqua/free_2_burnt"
-	}
-}

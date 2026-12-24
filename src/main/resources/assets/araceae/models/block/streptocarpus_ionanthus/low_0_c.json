@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/streptocarpus_ionanthus/free_0_v2",
+		"b": "araceae:block/streptocarpus_ionanthus/free_0"
+	}
+}

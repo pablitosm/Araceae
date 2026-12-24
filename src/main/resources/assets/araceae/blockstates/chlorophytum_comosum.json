@@ -6,9 +6,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -16,9 +60,53 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -26,9 +114,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -36,9 +168,53 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -46,9 +222,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -56,9 +276,53 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -66,9 +330,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -76,9 +384,53 @@
 				"look": "healthy",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -86,9 +438,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -96,9 +492,53 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -106,9 +546,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -116,9 +600,53 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -126,9 +654,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -136,9 +708,53 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -146,9 +762,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -156,9 +816,53 @@
 				"look": "wilted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -166,9 +870,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -176,9 +924,53 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -186,9 +978,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -196,9 +1032,53 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -206,9 +1086,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -216,9 +1140,53 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -226,9 +1194,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -236,9 +1248,53 @@
 				"look": "yellow",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -246,9 +1302,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -256,9 +1356,53 @@
 				"look": "burnt",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -266,9 +1410,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -276,9 +1464,53 @@
 				"look": "burnt",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -286,9 +1518,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -296,9 +1572,53 @@
 				"look": "burnt",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -306,9 +1626,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -316,9 +1680,53 @@
 				"look": "burnt",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -326,9 +1734,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -336,9 +1788,53 @@
 				"look": "spotted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -346,9 +1842,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -356,9 +1896,53 @@
 				"look": "spotted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -366,9 +1950,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -376,9 +2004,53 @@
 				"look": "spotted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -386,9 +2058,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -396,9 +2112,53 @@
 				"look": "spotted",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -406,9 +2166,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_0_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_0_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -416,9 +2220,53 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_0_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_0_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -426,9 +2274,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_1_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_1_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -436,9 +2328,53 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_1_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_1_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -446,9 +2382,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_2_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_2_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -456,9 +2436,53 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_2_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_2_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -466,9 +2490,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/low_3_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/low_3_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -476,63 +2544,191 @@
 				"look": "infested",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/chlorophytum_comosum/free_3_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_a"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_b"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_c"
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/chlorophytum_comosum/free_3_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "flower",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/dracaena_flower"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/dracaena_flower"
+				},
+				{
+					"model": "araceae:block/dracaena_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/dracaena_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/dracaena_flower",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "flower",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_dracaena_flower"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_dracaena_flower"
+				},
+				{
+					"model": "araceae:block/low_dracaena_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_dracaena_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_dracaena_flower",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "pollinated",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/dracaena_pollinated"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/dracaena_pollinated"
+				},
+				{
+					"model": "araceae:block/dracaena_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/dracaena_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/dracaena_pollinated",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "pollinated",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_dracaena_pollinated"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_dracaena_pollinated"
+				},
+				{
+					"model": "araceae:block/low_dracaena_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_dracaena_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_dracaena_pollinated",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "fruit",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/dracaena_fruit"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/dracaena_fruit"
+				},
+				{
+					"model": "araceae:block/dracaena_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/dracaena_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/dracaena_fruit",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "fruit",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_dracaena_fruit"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_dracaena_fruit"
+				},
+				{
+					"model": "araceae:block/low_dracaena_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_dracaena_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_dracaena_fruit",
+					"y": 270
+				}
+			]
 		}
 	]
 }

@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_32_2",
+	"textures": {
+		"a": "araceae:block/philodendron_splendid/free_3_v2",
+		"b": "araceae:block/philodendron_splendid/free_3"
+	}
+}

@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/alocasia_reginula/free_2_infested"
-	}
-}

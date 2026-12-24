@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/philodendron_verrucosum/free_0_spotted",
+		"b": "araceae:block/philodendron_verrucosum/free_0_spotted_v1"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/tradescantia_zebrina/free_3_burnt_v2",
+		"b": "araceae:block/tradescantia_zebrina/free_3_burnt"
+	}
+}

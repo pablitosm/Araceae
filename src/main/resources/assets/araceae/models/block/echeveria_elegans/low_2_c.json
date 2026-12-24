@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/echeveria_elegans/free_2_v2",
+		"b": "araceae:block/echeveria_elegans/free_2"
+	}
+}

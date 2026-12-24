@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/goeppertia_orbifolia/free_2_burnt_v2",
+		"b": "araceae:block/goeppertia_orbifolia/free_2_burnt"
+	}
+}

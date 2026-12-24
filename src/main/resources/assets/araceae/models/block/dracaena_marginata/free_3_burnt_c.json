@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_32_2",
+	"textures": {
+		"a": "araceae:block/dracaena_marginata/free_3_burnt_v2",
+		"b": "araceae:block/dracaena_marginata/free_3_burnt"
+	}
+}

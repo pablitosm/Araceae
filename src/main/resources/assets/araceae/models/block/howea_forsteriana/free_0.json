@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/howea_forsteriana/free_0"
-	}
-}

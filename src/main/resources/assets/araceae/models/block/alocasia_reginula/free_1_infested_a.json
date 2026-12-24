@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/alocasia_reginula/free_1_infested",
+		"b": "araceae:block/alocasia_reginula/free_1_infested_v1"
+	}
+}

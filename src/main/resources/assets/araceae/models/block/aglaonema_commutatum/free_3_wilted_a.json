@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/aglaonema_commutatum/free_3_wilted",
+		"b": "araceae:block/aglaonema_commutatum/free_3_wilted_v1"
+	}
+}

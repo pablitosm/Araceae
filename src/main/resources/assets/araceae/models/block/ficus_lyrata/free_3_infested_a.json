@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_32_0",
+	"textures": {
+		"a": "araceae:block/ficus_lyrata/free_3_infested",
+		"b": "araceae:block/ficus_lyrata/free_3_infested_v1"
+	}
+}

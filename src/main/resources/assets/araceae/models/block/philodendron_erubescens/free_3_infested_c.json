@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_32_2",
+	"textures": {
+		"a": "araceae:block/philodendron_erubescens/free_3_infested_v2",
+		"b": "araceae:block/philodendron_erubescens/free_3_infested"
+	}
+}

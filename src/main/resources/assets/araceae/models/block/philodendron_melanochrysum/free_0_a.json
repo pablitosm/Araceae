@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/philodendron_melanochrysum/free_0",
+		"b": "araceae:block/philodendron_melanochrysum/free_0_v1"
+	}
+}

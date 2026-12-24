@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/epipremnum_neon/free_2_yellow"
-	}
-}

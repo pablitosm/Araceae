@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/epipremnum_marble_queen/free_2_spotted"
-	}
-}

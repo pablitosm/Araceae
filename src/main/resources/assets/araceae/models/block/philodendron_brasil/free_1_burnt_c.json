@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/philodendron_brasil/free_1_burnt_v2",
+		"b": "araceae:block/philodendron_brasil/free_1_burnt"
+	}
+}

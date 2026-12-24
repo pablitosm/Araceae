@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/begonia_maculata/free_2_infested",
+		"b": "araceae:block/begonia_maculata/free_2_infested_v1"
+	}
+}

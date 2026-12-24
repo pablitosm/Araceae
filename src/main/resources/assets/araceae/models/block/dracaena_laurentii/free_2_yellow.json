@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/dracaena_laurentii/free_2_yellow"
-	}
-}

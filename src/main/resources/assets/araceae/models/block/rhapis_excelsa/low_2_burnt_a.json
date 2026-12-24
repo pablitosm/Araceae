@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/rhapis_excelsa/free_2_burnt",
+		"b": "araceae:block/rhapis_excelsa/free_2_burnt_v1"
+	}
+}

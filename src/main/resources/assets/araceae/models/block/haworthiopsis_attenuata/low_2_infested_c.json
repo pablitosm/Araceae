@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/haworthiopsis_attenuata/free_2_infested_v2",
+		"b": "araceae:block/haworthiopsis_attenuata/free_2_infested"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_2",
+	"textures": {
+		"a": "araceae:block/epipremnum_pinnatum/free_2_spotted_v2",
+		"b": "araceae:block/epipremnum_pinnatum/free_2_spotted"
+	}
+}

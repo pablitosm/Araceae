@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/hedera_helix/free_1",
+		"b": "araceae:block/hedera_helix/free_1_v1"
+	}
+}

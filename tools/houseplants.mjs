@@ -1,6 +1,6 @@
 // Las plantas de interior de toda la vida. Las de hoja ancha se montan con hojas dibujadas; palmeras, helechos y cintas, a trazos.
 import { Image } from './png.mjs'
-import { bush, butter, climber, deep, gold, green, leaves, line, lime, pale, pink, pothos, stamp } from './sprites.mjs'
+import { bush, butter, climber, deep, gold, green, leaves, line, lime, luck, pale, pink, pothos, shake, stamp, variation } from './sprites.mjs'
 
 const tones = (h, l, m, d, k, s, more) => ({ h, l, m, d, k, s, ...more })
 const neon = tones('#e2f27a', '#c6e24c', '#a6cc3a', '#83ac30', '#5f8428', '#a8c84a')
@@ -156,7 +156,7 @@ function frond(image, from, to, { leaf = 3, gap = 2, lean = 0.7, sag = 4, bare =
 function fan(image, count, { spread = 1.2, reach, fall = 0.35, from = rootOf(image), jitter = 0.12 }) {
 	const tips = []
 	for (let i = 0; i < count; i++) {
-		const k = count === 1 ? 0.15 : i / (count - 1) * 2 - 1, a = k * spread, far = reach * (1 - (i % 2 ? jitter : 0))
+		const k = count === 1 ? 0.15 : i / (count - 1) * 2 - 1, a = (k + (variation.n ? (luck(i, 6) - 0.5) * 0.3 : 0)) * spread, far = reach * (1 - (i % 2 ? jitter : 0)) * (variation.n ? 0.84 + luck(i, 7) * 0.16 : 1)
 		tips.push([Math.min(image.width - 1, Math.max(0, from[0] + Math.sin(a) * far)), Math.max(0, from[1] - Math.cos(a) * far + Math.abs(k) ** 2 * fall * reach), Math.abs(k)])
 	}
 	return tips.sort((a, b) => a[2] - b[2])
@@ -195,7 +195,9 @@ const clump = (c, small, mid, flower) => {
 	]
 	return stages(age => {
 		const image = bush(lists[age], c)
-		for (const [name, x, y, tone] of flower?.[age] ?? []) { line(image, [7, 15], [x + Math.floor(w(name) / 2), y + h(name) - 1], tone.s); stamp(image, name, x, y, tone) }
+		for (const [name, x0, y, tone] of flower?.[age] ?? []) {
+			const x = Math.max(0, Math.min(16 - w(name), x0 + (variation.n ? Math.round((luck(x0, 8) - 0.5) * 4) : 0)))
+			 line(image, [7, 15], [x + Math.floor(w(name) / 2), y + h(name) - 1], tone.s); stamp(image, name, x, y, tone) }
 		return image
 	})
 }
@@ -209,7 +211,7 @@ const tree = (c, { small, mid, big, bark = '#8b7355', dark = '#6a563f', top = 6,
 		[top, big],
 	]
 	return stages(age => {
-		const image = canvas(age, true), x0 = image.width / 2 - 1, [y0, list] = young[age]
+		const image = canvas(age, true), x0 = image.width / 2 - 1, y0 = young[age][0], list = shake(young[age][1], image.width)
 		trunk(image, bark, dark, y0, age === 3 ? 2 : 1)
 		for (const [n, x, y] of list) { const cx = x + Math.floor(w(n) / 2), cy = y + h(n) - 2; line(image, [x0, Math.min(image.height - (age === 3 ? 7 : 3), cy + (age === 3 ? 4 : 2))], [cx, cy], c.d) }
 		for (const [n, x, y, o] of hue(list)) stamp(image, n, x, y, c, o)

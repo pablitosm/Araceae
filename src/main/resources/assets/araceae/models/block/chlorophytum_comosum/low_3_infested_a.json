@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/chlorophytum_comosum/free_3_infested",
+		"b": "araceae:block/chlorophytum_comosum/free_3_infested_v1"
+	}
+}

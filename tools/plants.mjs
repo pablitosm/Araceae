@@ -5,8 +5,8 @@ import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
 import { houseplants, paradise } from './houseplants.mjs'
-import { vanilla } from './vanilla.mjs'
-import { bloom, looks, sprites as aroids, withLook } from './sprites.mjs'
+import { specimen, vanilla } from './vanilla.mjs'
+import { bloom, looks, sprites as aroids, variation, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
 const ROOT = process.env.ARACEAE_OUT ?? new URL('../src/main/resources/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
@@ -202,48 +202,60 @@ const STEM = '#5f8f45'
 
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/${kind}_${state}`, { parent: own('block/bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 
-const plane = angle => ({ from: [-8, 0, 8], to: [24, 32, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) })
-asset('models/block/big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: [plane(45), plane(-45)] })
 
 // Las mismas, bajadas para entrar en una maceta pequena: PotBlock.SINK.
 const SINK = 7
-const lowered = (width, height) => [45, -45].map(angle => ({ from: [8 - width / 2, -SINK, 8], to: [8 + width / 2, height - SINK, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle }, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#cross' }])) }))
-asset('models/block/low_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(16, 16) })
-asset('models/block/low_big_cross', { ambientocclusion: false, textures: { particle: '#cross' }, elements: lowered(32, 32) })
 // La flor del ave del paraiso es tan alta como la planta.
-const bigBloom = drop => [['north', 'south'], ['east', 'west']].map((sides, i) => ({ ...sheet(i ? [8, -drop, -8] : [-8, -drop, 8], i ? [8, 32 - drop, 24] : [24, 32 - drop, 8], sides) }))
+const bigBloom = drop => [['north', 'south'], ['east', 'west']].map((sides, i) => ({ ...sheet(i ? [8, -drop, -8] : [-8, -drop, 8], i ? [8, 32 - drop, 24] : [24, 32 - drop, 8], sides), rotation: { origin: [8, 8, 8], axis: 'y', angle: 12 } }))
 for (const state of ['flower', 'pollinated', 'fruit']) for (const [prefix, drop] of [['', 0], ['low_', SINK]]) asset(`models/block/${prefix}paradise_${state}`, { ambientocclusion: false, textures: { bloom: own(`block/paradise_${state}`), particle: '#bloom' }, elements: bigBloom(drop) })
 asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${kind}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 
 /** El dibujo sano con los colores de vanilla. En estas, lo blanco son flores. */
 const PETALS = ['spathiphyllum_wallisii', 'anthurium_andraeanum', 'phalaenopsis_amabilis', 'streptocarpus_ionanthus']
-const colored = (name, level) => Object.fromEntries(Object.entries(sprites[name](level)).map(([kind, images]) => [kind, images.map(image => image && vanilla(image, { petals: PETALS.includes(name) }))]))
+const VARIANTS = [0, 1, 2]
+function colored(name, level, n = 0) {
+	variation.n = n
+	const drawn = sprites[name](level); variation.n = 0
+	return Object.fromEntries(Object.entries(drawn).map(([kind, images]) => [kind, images.map(image => image && vanilla(kind === 'free' && n ? specimen(image, n) : image, { petals: PETALS.includes(name), light: [1, 0.92, 1.06][n] }))]))
+}
+// Dos planos cruzados con un ejemplar distinto en cada uno, y algo descentrados. Al girarlos, cada bloque sale diferente.
+// Las grandes se salen del bloque: a 45 grados justos, dos vecinas en diagonal quedarian en el mismo plano y parpadearian.
+const SHIFTS = [[1.5, 0.5], [-1, 1.5], [0.5, -2]], TURN = { 16: [45, 38, 41], 32: [38, 40, 36] }
+for (const [prefix, drop] of [['', 0], ['low_', SINK]]) for (const size of [16, 32]) SHIFTS.forEach(([dx, dz], i) => {
+	const k = drop ? 0 : size === 32 ? 0.4 : 1, x = 8 + dx * k, z = 8 + dz * k, rotation = { origin: [x, 8, z], axis: 'y', angle: TURN[size][i] }
+	asset(`models/block/${prefix}plant_${size}_${i}`, { ambientocclusion: false, textures: { particle: '#a' }, elements: [
+		{ from: [x - size / 2, -drop, z], to: [x + size / 2, size - drop, z], shade_direction_override: 'up', rotation, faces: Object.fromEntries(['north', 'south'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#a' }])) },
+		{ from: [x, -drop, z - size / 2], to: [x, size - drop, z + size / 2], shade_direction_override: 'up', rotation, faces: Object.fromEntries(['east', 'west'].map(f => [f, { uv: [0, 0, 16, 16], texture: '#b' }])) },
+	] })
+})
+const spun = models => models.flatMap(model => [0, 90, 180, 270].map(y => turned(model, y)))
 /** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = []
 	for (const level of levels(p)) for (const look of looks) {
-		const drawn = colored(name, p.unstable ? level : undefined), suffix = (p.unstable ? `_${level}` : '') + (look === 'healthy' ? '' : `_${look}`)
+		const specimens = VARIANTS.map(n => colored(name, p.unstable ? level : undefined, n)), drawn = specimens[0], suffix = (p.unstable ? `_${level}` : '') + (look === 'healthy' ? '' : `_${look}`)
 		for (const age of [0, 1, 2, 3]) {
-			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, withLook(image, look, Image, kind === 'free')); return own(`block/${name}/${kind}_${age}${suffix}`) } }
-			const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, free = put('free')
-			asset(`models/block/${name}/free_${age}${suffix}`, drawn.free[age].width === 32 ? { parent: own('block/big_cross'), textures: { cross: free } } : { parent: 'minecraft:block/cross', textures: { cross: free } })
-			asset(`models/block/${name}/low_${age}${suffix}`, { parent: own(drawn.free[age].width === 32 ? 'block/low_big_cross' : 'block/low_cross'), textures: { cross: free } })
-			parts.push({ when: { ...when, sunk: 'true' }, apply: { model: own(`block/${name}/low_${age}${suffix}`) } })
-			parts.push({ when: { ...when, sunk: 'false', ...(climbs && { support: 'none' }) }, apply: { model: own(`block/${name}/free_${age}${suffix}`) } })
+			const put = (kind, n = 0) => { const image = specimens[n][kind]?.[age], path = `block/${name}/${kind}_${age}${suffix}${n ? '_v' + n : ''}`; if (image) { texture(path, withLook(image, look, Image, kind === 'free')); return own(path) } }
+			const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, free = VARIANTS.map(n => put('free', n)), size = drawn.free[age].width
+			const models = prefix => VARIANTS.map(n => { const path = `block/${name}/${prefix || 'free_'}${age}${suffix}_${'abc'[n]}`; asset('models/' + path, { parent: own(`block/${prefix}plant_${size}_${n}`), textures: { a: free[n], b: free[(n + 1) % 3] } }); return own(path) })
+			parts.push({ when: { ...when, sunk: 'true' }, apply: spun(models('low_')) })
+			parts.push({ when: { ...when, sunk: 'false', ...(climbs && { support: 'none' }) }, apply: spun(models('')) })
 			if (!climbs) continue
 			const big = drawn.held[age].width === 32, [x0, x1, reach, v] = big ? [-8, 24, 32, 8] : [0, 16, 16.8, 16]
-			const front = put('held'), out = put('out'), stem = stemTexture(p.stem ?? STEM)
-			asset(`models/block/${name}/held_${age}${suffix}`, { ambientocclusion: false, textures: { particle: front, front, stem, ...(out && { out }) }, elements: [
-				{ from: [x0, 0, 0.8], to: [x1, 16, 0.8], shade_direction_override: 'up', faces: { south: { uv: [0, 0, 16, v], texture: '#front' }, north: { uv: [16, 0, 0, v], texture: '#front' } } },
+			const stem = stemTexture(p.stem ?? STEM), held = age < 2 ? [0] : VARIANTS, heldModel = n => `block/${name}/held_${age}${suffix}${n ? '_v' + n : ''}`
+			for (const n of held) { const front = put('held', n), out = put('out', n)
+			asset('models/' + heldModel(n), { ambientocclusion: false, textures: { particle: front, front, stem, ...(out && { out }) }, elements: [
+				// Un poco ladeada: si no, la de al lado, que se solapa, estaria en el mismo plano.
+				{ from: [x0, 0, 1], to: [x1, 16, 1], shade_direction_override: 'up', ...(big && { rotation: { origin: [8, 8, 1], axis: 'y', angle: 2.5 } }), faces: { south: { uv: [0, 0, 16, v], texture: '#front' }, north: { uv: [16, 0, 0, v], texture: '#front' } } },
 				...(out ? [{ from: [8, 0, 0.8], to: [8, 16, reach], shade_direction_override: 'up', faces: { east: { uv: [big ? 15.6 : 16, 0, 0, v], texture: '#out' }, west: { uv: [0, 0, big ? 15.6 : 16, v], texture: '#out' } } }] : []),
 				...roots([6, 11, 16, 16][age]),
-			] })
-			for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: turned(own(`block/${name}/held_${age}${suffix}`), y) })
+			] }) }
+			for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: held.map(n => turned(own(heldModel(n)), y)) })
 		}
 		if (look === 'healthy') asset(`models/item/${name}${suffix}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`block/${name}/free_2${suffix}`) } })
 	}
-	for (const state of ['flower', 'pollinated', 'fruit']) for (const low of [false, true]) parts.push({ when: { bloom: state, sunk: String(low) }, apply: { model: own(`block/${low ? 'low_' : ''}${(p.bloom ?? p.group)}_${state}`) } })
+	for (const state of ['flower', 'pollinated', 'fruit']) for (const low of [false, true]) parts.push({ when: { bloom: state, sunk: String(low) }, apply: spun([own(`block/${low ? 'low_' : ''}${p.bloom ?? p.group}_${state}`)]) })
 	asset(`blockstates/${name}`, { multipart: parts })
 	const icon = level => ({ type: 'minecraft:model', model: own(`item/${name}${p.unstable ? `_${level}` : ''}`) })
 	asset(`items/${name}`, { model: p.unstable ? { type: 'minecraft:select', property: 'minecraft:block_state', block_state_property: 'variegation', cases: [0, 2].map(l => ({ when: String(l), model: icon(l) })), fallback: icon(1) } : icon(1) })

@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/peperomia_argyreia/free_1_wilted"
-	}
-}

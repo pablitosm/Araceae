@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/asparagus_setaceus/free_3_v2",
+		"b": "araceae:block/asparagus_setaceus/free_3"
+	}
+}

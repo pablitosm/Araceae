@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/epipremnum_aureum/free_1_wilted_v2",
+		"b": "araceae:block/epipremnum_aureum/free_1_wilted"
+	}
+}

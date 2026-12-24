@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/streptocarpus_ionanthus/free_0_wilted"
-	}
-}

@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/syngonium_podophyllum/free_1_infested",
+		"b": "araceae:block/syngonium_podophyllum/free_1_infested_v1"
+	}
+}

@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/zamioculcas_zamiifolia/free_0_wilted"
-	}
-}

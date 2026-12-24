@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/nephrolepis_exaltata/free_0_spotted_v2",
+		"b": "araceae:block/nephrolepis_exaltata/free_0_spotted"
+	}
+}

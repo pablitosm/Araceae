@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/howea_forsteriana/free_2_wilted",
+		"b": "araceae:block/howea_forsteriana/free_2_wilted_v1"
+	}
+}

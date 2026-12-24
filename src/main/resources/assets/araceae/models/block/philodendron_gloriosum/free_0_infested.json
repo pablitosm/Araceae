@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/philodendron_gloriosum/free_0_infested"
-	}
-}

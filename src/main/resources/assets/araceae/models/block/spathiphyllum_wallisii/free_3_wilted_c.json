@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/spathiphyllum_wallisii/free_3_wilted_v2",
+		"b": "araceae:block/spathiphyllum_wallisii/free_3_wilted"
+	}
+}

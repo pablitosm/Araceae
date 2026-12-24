@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_32_0",
+	"textures": {
+		"a": "araceae:block/philodendron_pink_princess/free_3_1_spotted",
+		"b": "araceae:block/philodendron_pink_princess/free_3_1_spotted_v1"
+	}
+}

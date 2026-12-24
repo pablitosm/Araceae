@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "araceae:block/dracaena_trifasciata/free_3_burnt"
-	}
-}

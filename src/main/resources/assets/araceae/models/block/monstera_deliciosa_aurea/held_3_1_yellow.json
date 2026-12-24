@@ -11,14 +11,23 @@
 			"from": [
 				-8,
 				0,
-				0.8
+				1
 			],
 			"to": [
 				24,
 				16,
-				0.8
+				1
 			],
 			"shade_direction_override": "up",
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1
+				],
+				"axis": "y",
+				"angle": 2.5
+			},
 			"faces": {
 				"south": {
 					"uv": [

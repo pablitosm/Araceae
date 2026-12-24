@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/adiantum_raddianum/free_1",
+		"b": "araceae:block/adiantum_raddianum/free_1_v1"
+	}
+}

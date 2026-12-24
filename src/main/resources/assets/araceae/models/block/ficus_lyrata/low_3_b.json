@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_32_1",
+	"textures": {
+		"a": "araceae:block/ficus_lyrata/free_3_v1",
+		"b": "araceae:block/ficus_lyrata/free_3_v2"
+	}
+}

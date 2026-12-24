@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/crassula_ovata/free_3_wilted",
+		"b": "araceae:block/crassula_ovata/free_3_wilted_v1"
+	}
+}

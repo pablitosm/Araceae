@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/monstera_deliciosa_aurea/free_2_1_wilted",
+		"b": "araceae:block/monstera_deliciosa_aurea/free_2_1_wilted_v1"
+	}
+}

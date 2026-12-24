@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/aloe_vera/free_2_infested_v2",
+		"b": "araceae:block/aloe_vera/free_2_infested"
+	}
+}

@@ -1,6 +1,0 @@
-{
-	"parent": "araceae:block/low_cross",
-	"textures": {
-		"cross": "araceae:block/scindapsus_pictus/free_3_infested"
-	}
-}

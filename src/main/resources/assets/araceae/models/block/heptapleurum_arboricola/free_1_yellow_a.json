@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_0",
+	"textures": {
+		"a": "araceae:block/heptapleurum_arboricola/free_1_yellow",
+		"b": "araceae:block/heptapleurum_arboricola/free_1_yellow_v1"
+	}
+}

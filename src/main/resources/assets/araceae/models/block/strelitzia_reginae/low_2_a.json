@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/low_plant_16_0",
+	"textures": {
+		"a": "araceae:block/strelitzia_reginae/free_2",
+		"b": "araceae:block/strelitzia_reginae/free_2_v1"
+	}
+}

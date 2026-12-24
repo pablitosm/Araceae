@@ -6,9 +6,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -17,9 +61,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -27,9 +115,11 @@
 				"look": "healthy",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0"
+				}
+			]
 		},
 		{
 			"when": {
@@ -37,10 +127,12 @@
 				"look": "healthy",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -48,10 +140,12 @@
 				"look": "healthy",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -59,10 +153,12 @@
 				"look": "healthy",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -70,9 +166,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -81,9 +221,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -91,9 +275,11 @@
 				"look": "healthy",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1"
+				}
+			]
 		},
 		{
 			"when": {
@@ -101,10 +287,12 @@
 				"look": "healthy",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -112,10 +300,12 @@
 				"look": "healthy",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -123,10 +313,12 @@
 				"look": "healthy",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -134,9 +326,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -145,9 +381,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -155,9 +435,17 @@
 				"look": "healthy",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -165,10 +453,20 @@
 				"look": "healthy",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -176,10 +474,20 @@
 				"look": "healthy",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -187,10 +495,20 @@
 				"look": "healthy",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -198,9 +516,53 @@
 				"look": "healthy",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -209,9 +571,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -219,9 +625,17 @@
 				"look": "healthy",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -229,10 +643,20 @@
 				"look": "healthy",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -240,10 +664,20 @@
 				"look": "healthy",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -251,10 +685,20 @@
 				"look": "healthy",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -262,9 +706,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -273,9 +761,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -283,9 +815,11 @@
 				"look": "wilted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_wilted"
+				}
+			]
 		},
 		{
 			"when": {
@@ -293,10 +827,12 @@
 				"look": "wilted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -304,10 +840,12 @@
 				"look": "wilted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -315,10 +853,12 @@
 				"look": "wilted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_wilted",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -326,9 +866,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -337,9 +921,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -347,9 +975,11 @@
 				"look": "wilted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_wilted"
+				}
+			]
 		},
 		{
 			"when": {
@@ -357,10 +987,12 @@
 				"look": "wilted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -368,10 +1000,12 @@
 				"look": "wilted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -379,10 +1013,12 @@
 				"look": "wilted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_wilted",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -390,9 +1026,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -401,9 +1081,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -411,9 +1135,17 @@
 				"look": "wilted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -421,10 +1153,20 @@
 				"look": "wilted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -432,10 +1174,20 @@
 				"look": "wilted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -443,10 +1195,20 @@
 				"look": "wilted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_wilted_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -454,9 +1216,53 @@
 				"look": "wilted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -465,9 +1271,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_wilted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -475,9 +1325,17 @@
 				"look": "wilted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_wilted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -485,10 +1343,20 @@
 				"look": "wilted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -496,10 +1364,20 @@
 				"look": "wilted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -507,10 +1385,20 @@
 				"look": "wilted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_wilted_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -518,9 +1406,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -529,9 +1461,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -539,9 +1515,11 @@
 				"look": "yellow",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_yellow"
+				}
+			]
 		},
 		{
 			"when": {
@@ -549,10 +1527,12 @@
 				"look": "yellow",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -560,10 +1540,12 @@
 				"look": "yellow",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -571,10 +1553,12 @@
 				"look": "yellow",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_yellow",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -582,9 +1566,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -593,9 +1621,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -603,9 +1675,11 @@
 				"look": "yellow",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_yellow"
+				}
+			]
 		},
 		{
 			"when": {
@@ -613,10 +1687,12 @@
 				"look": "yellow",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -624,10 +1700,12 @@
 				"look": "yellow",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -635,10 +1713,12 @@
 				"look": "yellow",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_yellow",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -646,9 +1726,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -657,9 +1781,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -667,9 +1835,17 @@
 				"look": "yellow",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -677,10 +1853,20 @@
 				"look": "yellow",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -688,10 +1874,20 @@
 				"look": "yellow",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -699,10 +1895,20 @@
 				"look": "yellow",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_yellow_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -710,9 +1916,53 @@
 				"look": "yellow",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -721,9 +1971,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_yellow_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -731,9 +2025,17 @@
 				"look": "yellow",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_yellow"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -741,10 +2043,20 @@
 				"look": "yellow",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -752,10 +2064,20 @@
 				"look": "yellow",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -763,10 +2085,20 @@
 				"look": "yellow",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_yellow_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -774,9 +2106,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -785,9 +2161,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -795,9 +2215,11 @@
 				"look": "burnt",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_burnt"
+				}
+			]
 		},
 		{
 			"when": {
@@ -805,10 +2227,12 @@
 				"look": "burnt",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -816,10 +2240,12 @@
 				"look": "burnt",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -827,10 +2253,12 @@
 				"look": "burnt",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_burnt",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -838,9 +2266,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -849,9 +2321,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -859,9 +2375,11 @@
 				"look": "burnt",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_burnt"
+				}
+			]
 		},
 		{
 			"when": {
@@ -869,10 +2387,12 @@
 				"look": "burnt",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -880,10 +2400,12 @@
 				"look": "burnt",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -891,10 +2413,12 @@
 				"look": "burnt",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_burnt",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -902,9 +2426,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -913,9 +2481,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -923,9 +2535,17 @@
 				"look": "burnt",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -933,10 +2553,20 @@
 				"look": "burnt",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -944,10 +2574,20 @@
 				"look": "burnt",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -955,10 +2595,20 @@
 				"look": "burnt",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_burnt_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -966,9 +2616,53 @@
 				"look": "burnt",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -977,9 +2671,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_burnt_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -987,9 +2725,17 @@
 				"look": "burnt",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_burnt"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -997,10 +2743,20 @@
 				"look": "burnt",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1008,10 +2764,20 @@
 				"look": "burnt",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1019,10 +2785,20 @@
 				"look": "burnt",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_burnt_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1030,9 +2806,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1041,9 +2861,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1051,9 +2915,11 @@
 				"look": "spotted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_spotted"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1061,10 +2927,12 @@
 				"look": "spotted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1072,10 +2940,12 @@
 				"look": "spotted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1083,10 +2953,12 @@
 				"look": "spotted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_spotted",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1094,9 +2966,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1105,9 +3021,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1115,9 +3075,11 @@
 				"look": "spotted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_spotted"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1125,10 +3087,12 @@
 				"look": "spotted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1136,10 +3100,12 @@
 				"look": "spotted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1147,10 +3113,12 @@
 				"look": "spotted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_spotted",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1158,9 +3126,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1169,9 +3181,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1179,9 +3235,17 @@
 				"look": "spotted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1189,10 +3253,20 @@
 				"look": "spotted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1200,10 +3274,20 @@
 				"look": "spotted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1211,10 +3295,20 @@
 				"look": "spotted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_spotted_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1222,9 +3316,53 @@
 				"look": "spotted",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1233,9 +3371,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_spotted_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1243,9 +3425,17 @@
 				"look": "spotted",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_spotted"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1253,10 +3443,20 @@
 				"look": "spotted",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1264,10 +3464,20 @@
 				"look": "spotted",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1275,10 +3485,20 @@
 				"look": "spotted",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_spotted_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1286,9 +3506,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_0_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_0_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1297,9 +3561,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_0_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_0_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1307,9 +3615,11 @@
 				"look": "infested",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_infested"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1317,10 +3627,12 @@
 				"look": "infested",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1328,10 +3640,12 @@
 				"look": "infested",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1339,10 +3653,12 @@
 				"look": "infested",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_0_infested",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1350,9 +3666,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_1_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_1_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1361,9 +3721,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_1_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_1_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1371,9 +3775,11 @@
 				"look": "infested",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_infested"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1381,10 +3787,12 @@
 				"look": "infested",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1392,10 +3800,12 @@
 				"look": "infested",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1403,10 +3813,12 @@
 				"look": "infested",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_1_infested",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1414,9 +3826,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_2_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_2_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1425,9 +3881,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_2_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_2_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1435,9 +3935,17 @@
 				"look": "infested",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1445,10 +3953,20 @@
 				"look": "infested",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1456,10 +3974,20 @@
 				"look": "infested",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1467,10 +3995,20 @@
 				"look": "infested",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_2_infested_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1478,9 +4016,53 @@
 				"look": "infested",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/low_3_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/low_3_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1489,9 +4071,53 @@
 				"sunk": "false",
 				"support": "none"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/free_3_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_a"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_a",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_a",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_a",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_b"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_b",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_b",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_b",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_c"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_c",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_c",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/free_3_infested_c",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
@@ -1499,9 +4125,17 @@
 				"look": "infested",
 				"support": "north"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_infested"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v1"
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v2"
+				}
+			]
 		},
 		{
 			"when": {
@@ -1509,10 +4143,20 @@
 				"look": "infested",
 				"support": "east"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
-				"y": 90
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v1",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v2",
+					"y": 90
+				}
+			]
 		},
 		{
 			"when": {
@@ -1520,10 +4164,20 @@
 				"look": "infested",
 				"support": "south"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
-				"y": 180
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v1",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v2",
+					"y": 180
+				}
+			]
 		},
 		{
 			"when": {
@@ -1531,64 +4185,158 @@
 				"look": "infested",
 				"support": "west"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
-				"y": 270
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v1",
+					"y": 270
+				},
+				{
+					"model": "araceae:block/epipremnum_pinnatum/held_3_infested_v2",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "flower",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_flower"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_flower"
+				},
+				{
+					"model": "araceae:block/epipremnum_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_flower",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "flower",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_epipremnum_flower"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_epipremnum_flower"
+				},
+				{
+					"model": "araceae:block/low_epipremnum_flower",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_epipremnum_flower",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_epipremnum_flower",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "pollinated",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_pollinated"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_pollinated"
+				},
+				{
+					"model": "araceae:block/epipremnum_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_pollinated",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "pollinated",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_epipremnum_pollinated"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_epipremnum_pollinated"
+				},
+				{
+					"model": "araceae:block/low_epipremnum_pollinated",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_epipremnum_pollinated",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_epipremnum_pollinated",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "fruit",
 				"sunk": "false"
 			},
-			"apply": {
-				"model": "araceae:block/epipremnum_fruit"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/epipremnum_fruit"
+				},
+				{
+					"model": "araceae:block/epipremnum_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/epipremnum_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/epipremnum_fruit",
+					"y": 270
+				}
+			]
 		},
 		{
 			"when": {
 				"bloom": "fruit",
 				"sunk": "true"
 			},
-			"apply": {
-				"model": "araceae:block/low_epipremnum_fruit"
-			}
+			"apply": [
+				{
+					"model": "araceae:block/low_epipremnum_fruit"
+				},
+				{
+					"model": "araceae:block/low_epipremnum_fruit",
+					"y": 90
+				},
+				{
+					"model": "araceae:block/low_epipremnum_fruit",
+					"y": 180
+				},
+				{
+					"model": "araceae:block/low_epipremnum_fruit",
+					"y": 270
+				}
+			]
 		}
 	]
 }

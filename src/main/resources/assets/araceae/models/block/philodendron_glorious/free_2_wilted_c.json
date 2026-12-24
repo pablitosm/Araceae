@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_16_2",
+	"textures": {
+		"a": "araceae:block/philodendron_glorious/free_2_wilted_v2",
+		"b": "araceae:block/philodendron_glorious/free_2_wilted"
+	}
+}

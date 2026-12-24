@@ -1,0 +1,7 @@
+{
+	"parent": "araceae:block/plant_32_0",
+	"textures": {
+		"a": "araceae:block/dracaena_fragrans/free_3_infested",
+		"b": "araceae:block/dracaena_fragrans/free_3_infested_v1"
+	}
+}

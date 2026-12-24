@@ -40,6 +40,23 @@ public final class LookTests implements FabricClientGameTest {
 				context.waitTicks(5);
 				return;
 			}
+			// Apretadas: cada una distinta, y sin parpadeos donde se cruzan.
+			String[] crowd = {"monstera_deliciosa", "strelitzia_reginae", "goeppertia_orbifolia"};
+			for (int i = 0; i < 48; i++) {
+				String plant = crowd[i / 16];
+				server.runCommand("setblock %d -60 %d araceae:%s[age=3%s]".formatted(8 - i / 16 * 6 - i % 4, 4 + i % 16 / 4, plant, i / 16 == 1 ? ",bloom=flower" : ""));
+			}
+			server.runCommand("fill -11 -60 9 -8 -56 9 jungle_log");
+			for (int i = 0; i < 16; i++) {
+				server.runCommand("setblock %d %d 8 araceae:%s[age=3,support=south]".formatted(-8 - i % 4, -60 + i / 4, i % 4 < 2 ? "monstera_deliciosa" : "epipremnum_aureum"));
+			}
+			context.getInput().resizeWindow(1600, 900);
+			server.runCommand("fill -4 -59 -1 4 -59 -1 barrier");
+			server.runCommand("tp @a -0.5 -58 -0.5 0 14");
+			context.waitTicks(30);
+			context.takeScreenshot("crowd");
+			server.runCommand("fill -11 -60 -1 9 -56 9 air");
+			context.getInput().resizeWindow(854, 480);
 			// El ave del paraiso: flor, polinizada y fruto; en maceta y en el suelo.
 			String[] birds = {"flower", "pollinated", "fruit"};
 			for (int i = 0; i < 3; i++) {
