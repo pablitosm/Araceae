@@ -34,10 +34,12 @@ public class ClimbingPlantBlock extends PlantBlock {
 		return adapted.setValue(SUPPORT, adapted.getValue(SUNK) ? Support.NONE : Support.find(level, pos, state.getValue(SUPPORT)));
 	}
 
+	/** En la tierra, o encima de un tramo adulto: uno mas pequeno no llega hasta aqui. */
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+		var below = level.getBlockState(pos.below());
 		return super.canSurvive(state, level, pos)
-				|| level.getBlockState(pos.below()).is(this) && Support.find(level, pos, Support.NONE) != Support.NONE;
+				|| below.is(this) && below.getValue(AGE) == ADULT && Support.find(level, pos, Support.NONE) != Support.NONE;
 	}
 
 	@Override

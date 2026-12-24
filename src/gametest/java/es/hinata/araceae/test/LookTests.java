@@ -1,5 +1,8 @@
 package es.hinata.araceae.test;
 
+import es.hinata.araceae.plant.PlantBlock;
+import java.util.Arrays;
+import net.minecraft.core.BlockPos;
 import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.client.GuideScreen;
 import es.hinata.araceae.client.MeterScreen;
@@ -52,6 +55,7 @@ public final class LookTests implements FabricClientGameTest {
 				guide(context, server);
 				server.runCommand("clear @a");
 				meter(context, server);
+				cutting(context, server);
 				return;
 			}
 			if (System.getenv("ARACEAE_GARDEN") != null) {
@@ -224,6 +228,7 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("fancy");
 			meter(context, server);
+			cutting(context, server);
 		}
 	}
 
@@ -296,6 +301,68 @@ public final class LookTests implements FabricClientGameTest {
 	}
 
 	/** El libro del medidor: que quepan los textos de todas las plantas en los dos idiomas, y las paginas de una sana, una con problemas y una silvestre. */
+	/** Con el raton y las teclas: cortar una trepadora de tres, recoger lo que cae y plantarlo en un vasito. */
+	private static void cutting(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("gamemode survival @a");
+		server.runCommand("clear @a");
+		server.runCommand("gamerule block_drops true");
+		server.runCommand("item replace entity @a hotbar.0 with shears");
+		for (int y = -60; y < -57; y++) {
+			server.runCommand("setblock 0 %d 3 araceae:moss_pole".formatted(y));
+		}
+		for (int y = -60; y < -57; y++) {
+			server.runCommand("setblock 0 %d 2 araceae:monstera_deliciosa[age=3,support=south]".formatted(y));
+		}
+		server.runCommand("setblock 1 -60 1 araceae:clear_cup");
+		server.runCommand("tp @a 0.5 -60 0.5 0 40");
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		context.waitTicks(10);
+		context.takeScreenshot("cut_before");
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		context.takeScreenshot("cut_after");
+		var block = ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA);
+		context.runOnClient(client -> {
+			var base = new BlockPos(0, -60, 2);
+			if (!client.level.getBlockState(base).is(block) || client.level.getBlockState(base).getValue(PlantBlock.AGE) != 1 || !client.level.isEmptyBlock(base.above()) || !client.level.isEmptyBlock(base.above(2))) {
+				throw new AssertionError("after the cut the player sees " + client.level.getBlockState(base) + " and " + client.level.getBlockState(base.above()));
+			}
+		});
+		// Pasa por encima para recogerlos.
+		server.runCommand("execute as @e[type=item] run data modify entity @s PickupDelay set value 0s");
+		server.runCommand("execute as @e[type=item] at @s run tp @s 0.5 -60 0.5");
+		context.waitFor(client -> client.player.getInventory().countItem(block.asItem()) == 3);
+		context.waitTicks(5);
+		server.runCommand("clear @a");
+		server.runCommand("item replace entity @a hotbar.1 with araceae:monstera_deliciosa 3");
+		context.getInput().pressKey(options -> options.keyHotbarSlots[1]);
+		// En la hierba y en el vasito.
+		String[][] places = {{"-2.5 -60 0.5 0 45", "-3 -60 2"}, {"1.5 -60 -0.5 0 40", "1 -59 1"}};
+		int left = 3;
+		for (String[] place : places) {
+			server.runCommand("tp @a " + place[0]);
+			context.waitTicks(10);
+			context.getInput().pressKey(options -> options.keyUse);
+			context.waitTicks(10);
+			context.takeScreenshot("cut_planted_" + left--);
+			int now = left;
+			context.runOnClient(client -> {
+				int[] at = Arrays.stream(place[1].split(" ")).mapToInt(Integer::parseInt).toArray();
+				var state = client.level.getBlockState(new BlockPos(at[0], at[1], at[2]));
+				int have = client.player.getInventory().countItem(block.asItem());
+				if (!state.is(block) || have != now) {
+					var hit = client.hitResult instanceof net.minecraft.world.phys.BlockHitResult b ? b.getBlockPos() + " " + b.getDirection() + " " + client.level.getBlockState(b.getBlockPos()) : "nothing";
+					throw new AssertionError("not planted at " + place[1] + ": " + state + ", " + have + " left, looking at " + hit);
+				}
+			});
+		}
+		server.runCommand("gamerule block_drops false");
+		server.runCommand("gamemode creative @a");
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("clear @a");
+	}
+
 	private static void meter(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
 		server.runCommand("give @a araceae:plant_meter");
@@ -339,7 +406,9 @@ public final class LookTests implements FabricClientGameTest {
 					context.waitTicks(10);
 				}
 			}
-			context.setScreen(() -> null);
+			// Como lo cierra el jugador: asi se entera tambien el servidor.
+			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+			context.waitForScreen(null);
 			context.waitTicks(5);
 		}
 	}
@@ -466,7 +535,7 @@ public final class LookTests implements FabricClientGameTest {
 	private static final int GARDEN_ROW = 18;
 
 	private static void garden(TestServerContext server) {
-		for (String command : new String[] {"defaultgamemode creative", "setworldspawn 0 -60 0", "gamerule respawn_radius 0", "gamerule random_tick_speed 0", "gamerule spawn_mobs false"}) {
+		for (String command : new String[] {"defaultgamemode creative", "gamerule block_drops true", "setworldspawn 0 -60 0", "gamerule respawn_radius 0", "gamerule random_tick_speed 0", "gamerule spawn_mobs false"}) {
 			server.runCommand(command);
 		}
 		// Una fila por planta, de esqueje a adulta y con flor; al final, trepando si trepa.

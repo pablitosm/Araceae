@@ -47,7 +47,8 @@ public final class ModBlocks {
 		pot("basket_pot", true, BlockSoundSets.SCAFFOLDING);
 		pot("stand_pot", false, BlockSoundSets.DECORATED_POT);
 		for (Variety variety : Variety.values()) {
-			PLANTS.put(variety, register(variety.id(), Blocks.SHORT_GRASS, base -> {
+			// Como una flor y no como la hierba, que desaparece al colocar algo encima.
+			PLANTS.put(variety, register(variety.id(), Blocks.DANDELION, base -> {
 				var properties = base.randomTicks().offsetType(BlockBehaviour.OffsetType.NONE);
 				return variety.unstable() ? new VariegatedPlantBlock(variety, properties)
 						: variety.habit().climbs() ? new ClimbingPlantBlock(variety, properties) : new PlantBlock(variety, properties);
