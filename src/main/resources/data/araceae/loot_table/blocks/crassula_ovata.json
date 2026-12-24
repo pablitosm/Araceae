@@ -1,0 +1,34 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:crassula_ovata"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "araceae:crassula_ovata",
+				"state": {
+					"age": "3"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:crassula_ovata",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
+}

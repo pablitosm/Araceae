@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/echeveria_elegans/free_1_burnt"
+	}
+}

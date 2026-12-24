@@ -33,7 +33,7 @@ public final class LookTests implements FabricClientGameTest {
 					context.waitTicks(20);
 					context.takeScreenshot("garden_" + (27 - x));
 				}
-				server.runCommand("tp @a 0.5 -58 -15 180 22");
+				server.runCommand("tp @a 0.5 -58 -23 180 22");
 				context.waitTicks(20);
 				context.takeScreenshot("garden_sick");
 				server.runCommand("tp @a 0.5 -60 0.5 0 0");
@@ -42,17 +42,17 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			nextToVanilla(context, server);
 			for (int i = 0; i < all.length; i++) {
-				int x = (i % 6) * 2 - 5;
-				int y = -60 + i / 6;
-				int z = 5 + (i / 6) * 3;
+				int x = 13 - (i % 14) * 2;
+				int y = -60 + i / 14 * 2;
+				int z = 9 + (i / 14) * 3;
 				server.runCommand("setblock %d %d %d araceae:planter".formatted(x, y, z));
 				server.runCommand("setblock %d %d %d araceae:%s[age=3]".formatted(x, y + 1, z, all[i].id()));
 			}
-			server.runCommand("tp @a 0.5 -57.5 2 0 15");
+			server.runCommand("tp @a 0.5 -56 0 0 0");
 			context.waitTicks(40);
 			context.takeScreenshot("all_adults");
 
-			server.runCommand("fill -9 -60 3 9 -52 14 air");
+			server.runCommand("fill -15 -60 3 15 -48 24 air");
 			String[] climbers = {"monstera_deliciosa", "monstera_deliciosa_albo", "monstera_deliciosa_thai", "monstera_adansonii", "monstera_dubia", "philodendron_pink_princess", "epipremnum_aureum"};
 			for (int i = 0; i < climbers.length; i++) {
 				int x = i * 2 - 6;
@@ -81,10 +81,20 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(30);
 			context.takeScreenshot("stages_and_blooms");
 
-			server.runCommand("clear @a");
-			for (Variety variety : all) {
-				server.runCommand("give @a araceae:" + variety.id());
+			// Todas en el inventario, de 36 en 36.
+			for (int first = 0; first < all.length; first += 36) {
+				server.runCommand("clear @a");
+				for (int i = first; i < Math.min(all.length, first + 36); i++) {
+					server.runCommand("give @a araceae:" + all[i].id());
+				}
+				server.runCommand("gamemode survival @a");
+				context.waitTicks(5);
+				context.getInput().pressKey(options -> options.keyInventory);
+				context.waitTicks(5);
+				context.takeScreenshot("items_" + first);
+				context.setScreen(() -> null);
 			}
+			server.runCommand("clear @a");
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"2\"}]");
 			server.runCommand("give @a araceae:monstera_deliciosa_albo[block_state={variegation:\"0\"}]");
 			server.runCommand("give @a araceae:moss_pole");
@@ -153,7 +163,7 @@ public final class LookTests implements FabricClientGameTest {
 		}
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(BookViewScreen.class);
-		for (int page : new int[] {1, 2, 4, 10, 16, 23, Guide.pageOf(Variety.MONSTERA_DELICIOSA_THAI), Guide.pageOf(Variety.ALOCASIA_REGINULA)}) {
+		for (int page : new int[] {1, 2, 4, 10, 16, 23, Guide.pageOf(Variety.MONSTERA_DELICIOSA_THAI), Guide.pageOf(Variety.ALOCASIA_REGINULA), Guide.pageOf(Variety.FICUS_LYRATA), Guide.pageOf(Variety.CHLOROPHYTUM_COMOSUM) }) {
 			context.runOnClient(client -> ((BookViewScreen) client.gui.screen()).setPage(page - 1));
 			context.waitTicks(2);
 			context.takeScreenshot("guide_" + page);
@@ -259,7 +269,10 @@ public final class LookTests implements FabricClientGameTest {
 		String[] pots = {"terracotta", "white", "face", "basket", "light_blue", "leaf", "yellow", "tile", "white", "terracotta", "pink", "basket", "leaf", "terracotta", "face", "cyan", "white", "tile"};
 		String[] looks = {"healthy", "wilted", "yellow", "burnt", "spotted", "infested"};
 		var all = Variety.values();
-		for (boolean sick : new boolean[] {false, true}) {
+		// De 18 en 18 y, al final, la balda de las enfermas.
+		int pages = (all.length + 17) / 18;
+		for (int page = 0; page <= pages; page++) {
+			boolean sick = page == pages;
 			int rows = sick ? 1 : 3;
 			server.runCommand("fill -16 -61 -22 18 -61 9 moss_block");
 			server.runCommand("fill -16 -60 7 18 -42 8 jungle_leaves[persistent=true]");
@@ -269,7 +282,10 @@ public final class LookTests implements FabricClientGameTest {
 				server.runCommand("fill -9 %d 5 10 %d 5 dark_oak_planks".formatted(y, y));
 				for (int i = 0; i < 6; i++) {
 					int n = row * 6 + i;
-					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[n].id() + "[age=3]";
+					if (!sick && page * 18 + n >= all.length) {
+						break;
+					}
+					String plant = sick ? "monstera_deliciosa[age=3,look=" + looks[i] + "]" : all[page * 18 + n].id() + "[age=3]";
 					server.runCommand("setblock %d %d 5 araceae:%s_pot".formatted(8 - i * 3, y + 1, sick ? "terracotta" : pots[n]));
 					server.runCommand("setblock %d %d 5 araceae:%s".formatted(8 - i * 3, y + 2, plant));
 				}
@@ -279,7 +295,7 @@ public final class LookTests implements FabricClientGameTest {
 			server.runCommand("setblock 0 %d -20 barrier".formatted(stand));
 			server.runCommand("tp @a 1.0 %d -19.0 0 0".formatted(stand + 1));
 			context.waitTicks(60);
-			context.takeScreenshot(sick ? "readme_problems" : "readme_plants");
+			context.takeScreenshot(sick ? "readme_problems" : "readme_plants_" + page);
 			server.runCommand("fill -16 -60 -22 18 -42 9 air");
 		}
 		server.runCommand("kill @e[type=item]");
@@ -292,6 +308,8 @@ public final class LookTests implements FabricClientGameTest {
 	}
 
 	/** Mundo de muestra para pasear: etapas, trepando, comparacion con vanilla y todas las adultas. */
+	private static final int GARDEN_ROW = 18;
+
 	private static void garden(TestServerContext server) {
 		for (String command : new String[] {"defaultgamemode creative", "setworldspawn 0 -60 0", "gamerule respawn_radius 0", "gamerule random_tick_speed 0", "gamerule spawn_mobs false"}) {
 			server.runCommand(command);
@@ -299,19 +317,20 @@ public final class LookTests implements FabricClientGameTest {
 		// Una fila por planta, de esqueje a adulta y con flor; al final, trepando si trepa.
 		var all = Variety.values();
 		for (int i = 0; i < all.length; i++) {
-			int x = 34 - i * 4;
+			int x = 34 - i % GARDEN_ROW * 4;
+			int back = i / GARDEN_ROW * 22;
 			var id = all[i].id();
-			server.runCommand("summon text_display %s -57.4 4.5 {text:{translate:\"block.araceae.%s\"},billboard:\"center\",line_width:80}".formatted(x + 0.5, id));
+			server.runCommand("summon text_display %s -57.4 %s {text:{translate:\"block.araceae.%s\"},billboard:\"center\",line_width:80}".formatted(x + 0.5, back + 4.5, id));
 			for (int age = 0; age < 4; age++) {
-				server.runCommand("setblock %d -60 %d araceae:%s[age=%d]".formatted(x, 5 + age * 2, id, age));
+				server.runCommand("setblock %d -60 %d araceae:%s[age=%d]".formatted(x, back + 5 + age * 2, id, age));
 			}
-			server.runCommand("setblock %d -60 14 araceae:%s[age=3,bloom=flower]".formatted(x, id));
+			server.runCommand("setblock %d -60 %d araceae:%s[age=3,bloom=flower]".formatted(x, back + 14, id));
 			if (!all[i].habit().climbs()) {
 				continue;
 			}
-			server.runCommand("fill %d -60 19 %d -57 19 %s".formatted(x, x, all[i] == Variety.MONSTERA_DUBIA ? "jungle_log" : "araceae:moss_pole"));
+			server.runCommand("fill %d -60 %d %d -57 %d %s".formatted(x, back + 19, x, back + 19, all[i] == Variety.MONSTERA_DUBIA ? "jungle_log" : "araceae:moss_pole"));
 			for (int y = 0; y < 4; y++) {
-				server.runCommand("setblock %d %d 18 araceae:%s[age=%d,support=south]".formatted(x, y - 60, id, y == 3 ? 2 : 3));
+				server.runCommand("setblock %d %d %d araceae:%s[age=%d,support=south]".formatted(x, y - 60, back + 18, id, y == 3 ? 2 : 3));
 			}
 		}
 		String[] vanilla = {"fern", "sweet_berry_bush[age=3]", "oxeye_daisy", "azalea", "allium", "cornflower"};
@@ -321,12 +340,12 @@ public final class LookTests implements FabricClientGameTest {
 		}
 		label(server, 0, -57.5, -7, "Todas, en maceta");
 		for (int i = 0; i < all.length; i++) {
-			int x = 12 - i % 9 * 3;
-			int z = -6 - i / 9 * 4;
+			int x = 26 - i % 18 * 3;
+			int z = -6 - i / 18 * 4;
 			server.runCommand("setblock %d -60 %d araceae:planter".formatted(x, z));
 			server.runCommand("setblock %d -59 %d araceae:%s[age=3]".formatted(x, z, all[i].id()));
 		}
-		sick(server, -20);
+		sick(server, -28);
 		pots(server, 3, 4);
 		server.runCommand("setblock 8 -60 3 lectern[facing=north,has_book=true]{Book:{id:\"araceae:guide\",count:1}}");
 		String[] tools = {"araceae:plant_meter", "araceae:watering_can", "araceae:soap", "araceae:fungicide", "shears", "brush", "araceae:guide"};

@@ -35,7 +35,7 @@ public enum Health {
 		if (level.canSeeSky(pos) && !variety.likesSun()) {
 			return SUNBURNT;
 		}
-		return humid(level, pos) ? GOOD : DRY;
+		return variety.hardy() || humid(level, pos) ? GOOD : DRY;
 	}
 
 	/** Bajo techo esta en invernadero y el frio no le llega. */

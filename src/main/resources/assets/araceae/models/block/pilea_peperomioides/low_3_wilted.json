@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/pilea_peperomioides/free_3_wilted"
+	}
+}

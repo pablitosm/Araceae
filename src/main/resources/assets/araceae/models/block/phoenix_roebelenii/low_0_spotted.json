@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/phoenix_roebelenii/free_0_spotted"
+	}
+}

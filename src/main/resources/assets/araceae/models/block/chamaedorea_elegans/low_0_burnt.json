@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/chamaedorea_elegans/free_0_burnt"
+	}
+}

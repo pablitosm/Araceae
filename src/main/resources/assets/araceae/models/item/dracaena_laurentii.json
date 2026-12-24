@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:block/dracaena_laurentii/free_2"
+	}
+}

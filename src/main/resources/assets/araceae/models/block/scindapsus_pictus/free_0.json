@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/scindapsus_pictus/free_0"
+	}
+}

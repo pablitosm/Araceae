@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/dypsis_lutescens/free_2"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/maranta_leuconeura/free_0"
+	}
+}

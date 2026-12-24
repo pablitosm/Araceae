@@ -9,23 +9,38 @@
 <a href="#build-it">Build it</a>
 </p>
 
-**The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with monsteras, philodendrons,
-anthuriums and other aroids for collectors. You find them in the jungle, take them home, and then the real work starts:
-water, light, pests, cuttings, crosses, and that one variegated leaf you have been waiting for.
+**The houseplants people lose their minds over, in Minecraft.** Araceae is a Fabric mod with 70 of them: rare monsteras and
+philodendrons for collectors, and the ones everybody has at home, from pothos and palms to ferns and succulents. You find them
+in the wild, take them home, and then the real work starts: water, light, pests, cuttings, crosses, and that one variegated
+leaf you have been waiting for.
 
 > **They look like they belong.** Every plant is drawn in 16x16 pixels, or 32x32 for the big ones, to sit next to the ferns and flowers of the game.
 
 ## The plants
 
-![The 18 plants: seven monsteras, seven philodendrons, two anthuriums, an alocasia and an epipremnum](docs/plants.png)
+### For collectors
+
+![Shelves with 18 potted plants: seven monsteras, seven philodendrons, two anthuriums, an alocasia and an epipremnum](docs/plants.png)
+
+### For every home
+
+![Shelves with pothos, vines, a peace lily, a caladium, a flamingo flower and five palms](docs/houseplants-1.png)
+
+![Shelves with ferns, snake plants, dracaenas, a spider plant, figs, a bird of paradise and a money tree](docs/houseplants-2.png)
+
+![Shelves with an umbrella tree, calatheas, a begonia, a pilea, trailing plants, succulents, an orchid and an African violet](docs/houseplants-3.png)
+
+### How they grow
 
 Each one grows the way it does in real life:
 
 - **Climbers** go up trunks, walls and moss poles, up to 6 blocks, and their leaves get bigger with age.
 - **Creepers**, like *gloriosum*, crawl along the ground.
 - **Clumps**, like the anthuriums, stay where you put them.
+- **Palms and small trees** grow straight up and need two free blocks.
 
-Wild ones grow in jungles and, less often, in swamps and mangroves. Finding a variegated one out there is a once-in-a-world thing.
+Most grow wild in jungles and, less often, in swamps. Succulents, dracaenas and other tough ones come from the savanna, and ivy
+from the forest. Finding a variegated one out there is a once-in-a-world thing.
 
 ## Keeping them alive
 
@@ -37,16 +52,26 @@ loaded, so nothing dies while you are far away.
 The **plant meter** tells you how a plant is doing and what it needs most. The **guide book** explains everything inside the
 game, with a page for each plant. Both are in English and Spanish.
 
-| | Light, at least | Water, about every | Direct sun |
+| | Light, at least | Water, about every | Dry air |
 |---|---|---|---|
-| **Monstera** | 9 | 2 days | Burns, except the green *deliciosa* |
-| **Philodendron** | 9 | 2 days | Burns |
-| **Anthurium** | 9 | Day and a half | Burns |
-| **Alocasia** | 11 | Day and a half | Burns |
-| **Epipremnum** | 7 | 4 days | Fine |
+| **Monstera, Philodendron** | 9 | 2 days | Slows them down |
+| **Anthurium** | 9 | Day and a half | Slows it down |
+| **Alocasia** | 11 | Day and a half | Slows it down |
+| **Pothos** | 7 | 4 days | Slows it down |
+| **Peace lily, syngonium and other aroids** | 8 | 2 days | Slows them down |
+| **Palms** | 9 | 2 days | Slows them down |
+| **Ferns** | 7 | Day and a half | Slows them down |
+| **Calatheas, begonias, pileas** | 8 | Day and a half | Slows them down |
+| **Orchids and African violets** | 9 | 2 days | Slows them down |
+| **Snake plants, dracaenas, ZZ, spider plant** | 7 | 4 days | Fine |
+| **Figs and other small trees** | 10 | 2 days | Fine |
+| **Ivy, hoya, tradescantia** | 8 | 2 days | Fine |
+| **Succulents** | 11 | 4 days | Fine |
 
-Variegated plants need one more level of light and burn almost twice as fast. All of them like humid air: a jungle, or water
-within 4 blocks. Where it snows, keep them under a roof.
+Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
+pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
+
+For humid air, pick a jungle or keep water within 4 blocks. Where it snows, keep them under a roof.
 
 ### When something goes wrong
 
@@ -78,8 +103,9 @@ To **repot**, use the new pot on the plant. It keeps its age and its health, and
 ## Multiplying them
 
 - **Cuttings.** Use shears on a young or adult plant. It sprouts again.
-- **Runners.** *Gloriosum*, Glorious, *obliqua*, *aureum* and Black Velvet spread on their own, up to a limit.
-- **Seeds.** Brush a flower for its pollen, use it on the flower of another plant, and wait for the fruit.
+- **Runners.** Pothos, spider plants, pileas, tradescantias and several more spread on their own, up to a limit.
+- **Seeds.** Brush a flower for its pollen, use it on the flower of another plant, and wait for the fruit. Ferns never
+  bloom: they spread, or give a second plant when you dig up an adult.
 - **Hybrids.** *Gloriosum* × *melanochrysum* gives **Glorious**. *Verrucosum* × *melanochrysum* gives **Splendid**.
 
 **Variegation is a gamble.** With Albo, Aurea and Pink Princess, each new leaf can come out greener or paler. With no green left the
@@ -128,7 +154,7 @@ The mod is left in `build/libs`.
 | `node tools/plants.mjs` | Writes every texture, model, recipe and text. They are never edited by hand |
 | `node tools/readme.mjs` | Draws the pictures of this page |
 
-To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/sprites.mjs` and its note in
+To add a plant: a line in `Variety.java`, another in `tools/plants.mjs`, its drawing in `tools/houseplants.mjs` and its note in
 `tools/guide.mjs`.
 
 <sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>

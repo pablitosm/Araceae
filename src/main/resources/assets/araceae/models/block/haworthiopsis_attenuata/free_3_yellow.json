@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/haworthiopsis_attenuata/free_3_yellow"
+	}
+}

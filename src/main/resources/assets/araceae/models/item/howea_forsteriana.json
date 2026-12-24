@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:block/howea_forsteriana/free_2"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_big_cross",
+	"textures": {
+		"cross": "araceae:block/dracaena_fragrans/free_3_wilted"
+	}
+}

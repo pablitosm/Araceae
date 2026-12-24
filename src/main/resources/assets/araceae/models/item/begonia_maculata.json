@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:block/begonia_maculata/free_2"
+	}
+}

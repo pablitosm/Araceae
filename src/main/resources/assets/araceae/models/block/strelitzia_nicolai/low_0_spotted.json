@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/strelitzia_nicolai/free_0_spotted"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/big_cross",
+	"textures": {
+		"cross": "araceae:block/dypsis_lutescens/free_3"
+	}
+}

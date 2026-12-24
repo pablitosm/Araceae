@@ -9,7 +9,9 @@ public enum Habit {
 	/** Rizoma que avanza por el suelo. */
 	CREEPER,
 	/** Mata que no se mueve del sitio. */
-	ROSETTE;
+	ROSETTE,
+	/** Palmera o arbolito, con su tallo. */
+	UPRIGHT;
 
 	public boolean climbs() {
 		return this == CLIMBER || this == SHINGLE;

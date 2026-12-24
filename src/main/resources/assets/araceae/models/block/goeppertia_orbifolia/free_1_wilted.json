@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/goeppertia_orbifolia/free_1_wilted"
+	}
+}

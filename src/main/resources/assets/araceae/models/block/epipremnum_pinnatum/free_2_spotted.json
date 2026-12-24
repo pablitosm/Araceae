@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/epipremnum_pinnatum/free_2_spotted"
+	}
+}

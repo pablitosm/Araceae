@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/platycerium_bifurcatum/free_3_yellow"
+	}
+}

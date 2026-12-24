@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:block/phoenix_roebelenii/free_2"
+	}
+}

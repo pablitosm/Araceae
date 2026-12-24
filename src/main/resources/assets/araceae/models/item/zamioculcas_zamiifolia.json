@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "araceae:block/zamioculcas_zamiifolia/free_2"
+	}
+}

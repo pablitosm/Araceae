@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/platycerium_bifurcatum/free_0_yellow"
+	}
+}

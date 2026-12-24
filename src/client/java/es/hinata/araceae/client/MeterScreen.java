@@ -68,7 +68,7 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 		this.bar(graphics, 2, "light", true, light, MAX_LIGHT, light >= minLight, LIGHT, minLight);
 
 		boolean burns = this.menu.openSky() && !this.menu.variety().likesSun();
-		this.row(graphics, AIR_Y, "air", this.menu.freezing() ? "freezing" : this.menu.humid() ? "humid" : "dry", this.menu.freezing() || !this.menu.humid());
+		this.row(graphics, AIR_Y, "air", this.menu.freezing() ? "freezing" : this.menu.humid() ? "humid" : "dry", this.menu.freezing() || !this.menu.humid() && !this.menu.variety().hardy());
 		this.row(graphics, SUN_Y, "sun", !this.menu.openSky() ? "shade" : burns ? "burns" : "direct", burns);
 
 		var condition = this.menu.condition();

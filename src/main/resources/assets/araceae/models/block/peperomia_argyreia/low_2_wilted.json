@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/peperomia_argyreia/free_2_wilted"
+	}
+}

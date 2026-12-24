@@ -1,0 +1,538 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "healthy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "healthy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "healthy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "healthy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "wilted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "wilted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "wilted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "wilted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3_wilted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "yellow",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "yellow",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "yellow",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "yellow",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3_yellow"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "burnt",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3_burnt"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "spotted",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3_spotted"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "infested",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_0_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "infested",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_1_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "infested",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_2_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/low_3_infested"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "infested",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_laurentii/free_3_infested"
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_dracaena_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_dracaena_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_fruit"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/low_dracaena_fruit"
+			}
+		}
+	]
+}

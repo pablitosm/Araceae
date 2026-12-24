@@ -1,0 +1,1982 @@
+{
+	"type": "minecraft:simple_block",
+	"to_place": {
+		"type": "minecraft:weighted",
+		"entries": [
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_albo",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_albo",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_albo",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_aurea",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_aurea",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_deliciosa_aurea",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_adansonii",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_adansonii",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_adansonii",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 200
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_obliqua",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 20
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_obliqua",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 20
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_obliqua",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 20
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_dubia",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_dubia",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:monstera_dubia",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_erubescens",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_erubescens",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_erubescens",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_pink_princess",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_pink_princess",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_pink_princess",
+					"properties": {
+						"support": "none",
+						"variegation": "1",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_gloriosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_gloriosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_gloriosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_melanochrysum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_melanochrysum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_melanochrysum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_verrucosum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_verrucosum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_verrucosum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_clarinervium",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_clarinervium",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_clarinervium",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_warocqueanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 30
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_warocqueanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 30
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_warocqueanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 30
+			},
+			{
+				"data": {
+					"id": "araceae:alocasia_reginula",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:alocasia_reginula",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:alocasia_reginula",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_aureum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 150
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_aureum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 150
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_aureum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 150
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_marble_queen",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_marble_queen",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_marble_queen",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_neon",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_neon",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_neon",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_pinnatum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_pinnatum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:epipremnum_pinnatum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:scindapsus_pictus",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:scindapsus_pictus",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:scindapsus_pictus",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:syngonium_podophyllum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:syngonium_podophyllum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:syngonium_podophyllum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_hederaceum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_hederaceum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_hederaceum",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_brasil",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_brasil",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:philodendron_brasil",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:spathiphyllum_wallisii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:spathiphyllum_wallisii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:spathiphyllum_wallisii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:aglaonema_commutatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:aglaonema_commutatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:aglaonema_commutatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dieffenbachia_seguine",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dieffenbachia_seguine",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dieffenbachia_seguine",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:caladium_bicolor",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:caladium_bicolor",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:caladium_bicolor",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_andraeanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_andraeanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:anthurium_andraeanum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:chamaedorea_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:chamaedorea_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:chamaedorea_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:howea_forsteriana",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:howea_forsteriana",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:howea_forsteriana",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:dypsis_lutescens",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dypsis_lutescens",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dypsis_lutescens",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:rhapis_excelsa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:rhapis_excelsa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:rhapis_excelsa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phoenix_roebelenii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phoenix_roebelenii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phoenix_roebelenii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:nephrolepis_exaltata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:nephrolepis_exaltata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:nephrolepis_exaltata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:adiantum_raddianum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:adiantum_raddianum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:adiantum_raddianum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:asplenium_nidus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:asplenium_nidus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:asplenium_nidus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:platycerium_bifurcatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:platycerium_bifurcatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:platycerium_bifurcatum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phlebodium_aureum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:phlebodium_aureum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:phlebodium_aureum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_elastica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_elastica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_elastica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_tineke",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_tineke",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_tineke",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_lyrata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_lyrata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_lyrata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_benjamina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_benjamina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:ficus_benjamina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:pachira_aquatica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:pachira_aquatica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:pachira_aquatica",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:heptapleurum_arboricola",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:heptapleurum_arboricola",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:heptapleurum_arboricola",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_orbifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_orbifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_orbifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_insignis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_insignis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:goeppertia_insignis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:maranta_leuconeura",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:maranta_leuconeura",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:maranta_leuconeura",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:begonia_maculata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:begonia_maculata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:begonia_maculata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:pilea_peperomioides",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:pilea_peperomioides",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:pilea_peperomioides",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:peperomia_argyreia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:peperomia_argyreia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:peperomia_argyreia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:tradescantia_zebrina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:tradescantia_zebrina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:tradescantia_zebrina",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:hoya_carnosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:hoya_carnosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:hoya_carnosa",
+					"properties": {
+						"support": "none",
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phalaenopsis_amabilis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phalaenopsis_amabilis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:phalaenopsis_amabilis",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:streptocarpus_ionanthus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:streptocarpus_ionanthus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:streptocarpus_ionanthus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			}
+		]
+	}
+}

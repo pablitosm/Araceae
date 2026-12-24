@@ -25,6 +25,18 @@ function paste(to, from, x0, y0, k = 1) {
 
 // --- Letters, 5 wide; the tails go below the line.
 const FONT = Object.fromEntries(`
+D ####.|#...#|#...#|#...#|#...#|#...#|####.
+F #####|#....|#....|####.|#....|#....|#....
+I .###.|..#..|..#..|..#..|..#..|..#..|.###.
+J ....#|....#|....#|....#|....#|#...#|.###.
+K #...#|#..#.|#.#..|##...|#.#..|#..#.|#...#
+N #...#|##..#|#.#.#|#..##|#...#|#...#|#...#
+O .###.|#...#|#...#|#...#|#...#|#...#|.###.
+U #...#|#...#|#...#|#...#|#...#|#...#|.###.
+W #...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#
+Z #####|....#|...#.|..#..|.#...|#....|#####
+z .....|.....|#####|...#.|..#..|.#...|#####
+' ..#..|..#..|.....|.....|.....|.....|.....
 A .###.|#...#|#...#|#####|#...#|#...#|#...#
 B ####.|#...#|#...#|####.|#...#|#...#|####.
 C .###.|#...#|#....|#....|#....|#...#|.###.
@@ -190,7 +202,14 @@ function shelves(name, image, eye, rows, top, bottom, labels) {
 const shots = process.argv[2]
 if (shots && existsSync(shots)) {
 	const shot = part => read(`${shots}/${readdirSync(shots).find(f => f.includes(part))}`), K = 4
-	shelves('plants', shot('readme_plants'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
+	// The houseplants go by their common name, in one or two lines that fit under each pot.
+	const lang = JSON.parse(readFileSync(new URL('../src/main/resources/assets/araceae/lang/en_us.json', import.meta.url), 'utf8'))
+	const others = Object.keys(lang).filter(key => key.startsWith('guide.araceae.name.')).map(key => key.slice(19)).filter(id => !NAMES[id]).map(id => {
+		const words = lang['guide.araceae.name.' + id].split(' '), cuts = words.map((_, i) => [words.slice(0, i).join(' '), words.slice(i).join(' ')])
+		return cuts.sort((a, b) => Math.max(...a.map(t => t.length)) - Math.max(...b.map(t => t.length)))[0].filter(Boolean)
+	})
+	for (let page = 1; (page - 1) * 18 < others.length; page++) shelves('houseplants-' + page, shot('readme_plants_' + page), -54.38, 3, -47.6, -60.6, others.slice((page - 1) * 18, page * 18))
+	shelves('plants', shot('readme_plants_0'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
 	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Root rot', 'Sunburnt', 'Leaf spot', 'Pests'].map(name => [name]))
 	dissolve(crop(shot('readme_pots'), 200, 96, 1200, 520), K).save(DOCS + 'pots.png')
 	// The panel and two pages of the book on a dark board.
@@ -198,6 +217,6 @@ if (shots && existsSync(shots)) {
 	for (let y = 0; y < back.height; y++) for (let x = 0; x < back.width; x++) back.set(x, y, dither(1.9 * (1 - smooth(0.2, 1, Math.hypot((x - 200) / 215, (y - 75) / 90))) * (0.7 + noise(x / 30, y / 22, 5) * 0.6), x, y))
 	const screens = enlarge(back, K)
 	paste(screens, cut(crop(shot('readme_meter'), 536, 228, 532, 446)), 70, 77)
-	paste(screens, cut(crop(shot('readme_book_2'), 572, 6, 442, 546)), 640, 27); paste(screens, cut(crop(shot('readme_book_35'), 572, 6, 442, 546)), 1100, 27)
+	paste(screens, cut(crop(shot('readme_book_2'), 572, 6, 442, 546)), 640, 27); paste(screens, cut(crop(shot(readdirSync(shots).filter(f => /readme_book_\d+/.test(f)).at(-1)), 572, 6, 442, 546)), 1100, 27)
 	screens.save(DOCS + 'screens.png')
 }

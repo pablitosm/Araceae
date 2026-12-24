@@ -14,35 +14,92 @@ import org.jspecify.annotations.Nullable;
 
 /** Todas las plantas del mod: especies, cultivares e hibridos. Para anadir una, aqui y en tools/plants.mjs. */
 public enum Variety {
-	MONSTERA_DELICIOSA(Genus.MONSTERA, Habit.CLIMBER, 5, 0, true),
+	MONSTERA_DELICIOSA(Group.MONSTERA, Habit.CLIMBER, 5, 0, true, true),
 	MONSTERA_DELICIOSA_ALBO(MONSTERA_DELICIOSA, 8, true),
 	MONSTERA_DELICIOSA_AUREA(MONSTERA_DELICIOSA, 8, true),
 	/** Sale del laboratorio, no de semilla, y su dibujo es estable. */
 	MONSTERA_DELICIOSA_THAI(MONSTERA_DELICIOSA, 7, false),
-	MONSTERA_ADANSONII(Genus.MONSTERA, Habit.CLIMBER, 4, 0, false),
-	MONSTERA_OBLIQUA(Genus.MONSTERA, Habit.CLIMBER, 9, 3, false),
-	MONSTERA_DUBIA(Genus.MONSTERA, Habit.SHINGLE, 6, 0, false),
-	PHILODENDRON_ERUBESCENS(Genus.PHILODENDRON, Habit.CLIMBER, 5, 0, false),
+	MONSTERA_ADANSONII(Group.MONSTERA, Habit.CLIMBER, 4, 0, false, false),
+	MONSTERA_OBLIQUA(Group.MONSTERA, Habit.CLIMBER, 9, 3, false, false),
+	MONSTERA_DUBIA(Group.MONSTERA, Habit.SHINGLE, 6, 0, false, false),
+	PHILODENDRON_ERUBESCENS(Group.PHILODENDRON, Habit.CLIMBER, 5, 0, false, true),
 	PHILODENDRON_PINK_PRINCESS(PHILODENDRON_ERUBESCENS, 8, true),
-	PHILODENDRON_GLORIOSUM(Genus.PHILODENDRON, Habit.CREEPER, 7, 5, false),
-	PHILODENDRON_MELANOCHRYSUM(Genus.PHILODENDRON, Habit.CLIMBER, 7, 0, false),
-	PHILODENDRON_VERRUCOSUM(Genus.PHILODENDRON, Habit.CLIMBER, 7, 0, false),
-	PHILODENDRON_GLORIOUS(Genus.PHILODENDRON, Habit.CREEPER, 5, 4, false),
-	PHILODENDRON_SPLENDID(Genus.PHILODENDRON, Habit.CLIMBER, 5, 0, false),
-	ANTHURIUM_CLARINERVIUM(Genus.ANTHURIUM, Habit.ROSETTE, 7, 0, false),
-	ANTHURIUM_WAROCQUEANUM(Genus.ANTHURIUM, Habit.ROSETTE, 9, 0, false),
-	ALOCASIA_REGINULA(Genus.ALOCASIA, Habit.ROSETTE, 6, 3, false),
-	EPIPREMNUM_AUREUM(Genus.EPIPREMNUM, Habit.CLIMBER, 3, 6, true);
+	PHILODENDRON_GLORIOSUM(Group.PHILODENDRON, Habit.CREEPER, 7, 5, false, false),
+	PHILODENDRON_MELANOCHRYSUM(Group.PHILODENDRON, Habit.CLIMBER, 7, 0, false, true),
+	PHILODENDRON_VERRUCOSUM(Group.PHILODENDRON, Habit.CLIMBER, 7, 0, false, true),
+	PHILODENDRON_GLORIOUS(Group.PHILODENDRON, Habit.CREEPER, 5, 4, false, false),
+	PHILODENDRON_SPLENDID(Group.PHILODENDRON, Habit.CLIMBER, 5, 0, false, true),
+	ANTHURIUM_CLARINERVIUM(Group.ANTHURIUM, Habit.ROSETTE, 7, 0, false, false),
+	ANTHURIUM_WAROCQUEANUM(Group.ANTHURIUM, Habit.ROSETTE, 9, 0, false, true),
+	ALOCASIA_REGINULA(Group.ALOCASIA, Habit.ROSETTE, 6, 3, false, false),
+	EPIPREMNUM_AUREUM(Group.EPIPREMNUM, Habit.CLIMBER, 3, 6, true, false),
+	EPIPREMNUM_MARBLE_QUEEN(EPIPREMNUM_AUREUM, 4, false),
+	EPIPREMNUM_NEON(EPIPREMNUM_AUREUM, 4, false),
+	EPIPREMNUM_PINNATUM(Group.EPIPREMNUM, Habit.CLIMBER, 4, 4, false, false),
+	SCINDAPSUS_PICTUS(Group.AROID, Habit.CLIMBER, 5, 3, false, false),
+	SYNGONIUM_PODOPHYLLUM(Group.AROID, Habit.CLIMBER, 3, 4, false, false),
+	PHILODENDRON_HEDERACEUM(Group.PHILODENDRON, Habit.CLIMBER, 3, 4, false, false),
+	PHILODENDRON_BRASIL(PHILODENDRON_HEDERACEUM, 4, false),
+	ZAMIOCULCAS_ZAMIIFOLIA(Group.DRACAENA, Habit.ROSETTE, 6, 0, false, false),
+	SPATHIPHYLLUM_WALLISII(Group.AROID, Habit.ROSETTE, 4, 0, false, false),
+	AGLAONEMA_COMMUTATUM(Group.AROID, Habit.ROSETTE, 5, 0, false, false),
+	DIEFFENBACHIA_SEGUINE(Group.AROID, Habit.ROSETTE, 4, 0, false, true),
+	CALADIUM_BICOLOR(Group.AROID, Habit.ROSETTE, 4, 0, false, false),
+	ANTHURIUM_ANDRAEANUM(Group.ANTHURIUM, Habit.ROSETTE, 5, 0, false, false),
+	CHAMAEDOREA_ELEGANS(Group.PALM, Habit.UPRIGHT, 5, 0, false, false),
+	HOWEA_FORSTERIANA(Group.PALM, Habit.UPRIGHT, 7, 0, false, true),
+	DYPSIS_LUTESCENS(Group.PALM, Habit.UPRIGHT, 5, 0, false, true),
+	RHAPIS_EXCELSA(Group.PALM, Habit.UPRIGHT, 7, 0, false, true),
+	PHOENIX_ROEBELENII(Group.PALM, Habit.UPRIGHT, 7, 0, true, true),
+	NEPHROLEPIS_EXALTATA(Group.FERN, Habit.ROSETTE, 3, 5, false, false),
+	ADIANTUM_RADDIANUM(Group.FERN, Habit.ROSETTE, 4, 3, false, false),
+	ASPLENIUM_NIDUS(Group.FERN, Habit.ROSETTE, 6, 0, false, false),
+	PLATYCERIUM_BIFURCATUM(Group.FERN, Habit.ROSETTE, 7, 0, false, false),
+	PHLEBODIUM_AUREUM(Group.FERN, Habit.ROSETTE, 5, 3, false, false),
+	ASPARAGUS_SETACEUS(Group.FERN, Habit.ROSETTE, 4, 0, false, false),
+	DRACAENA_TRIFASCIATA(Group.DRACAENA, Habit.ROSETTE, 6, 3, true, false),
+	DRACAENA_LAURENTII(DRACAENA_TRIFASCIATA, 7, false),
+	DRACAENA_FRAGRANS(Group.DRACAENA, Habit.UPRIGHT, 6, 0, false, true),
+	DRACAENA_REFLEXA(Group.DRACAENA, Habit.UPRIGHT, 6, 0, false, true),
+	DRACAENA_MARGINATA(Group.DRACAENA, Habit.UPRIGHT, 6, 0, true, true),
+	CHLOROPHYTUM_COMOSUM(Group.DRACAENA, Habit.ROSETTE, 3, 6, false, false),
+	FICUS_ELASTICA(Group.TREE, Habit.UPRIGHT, 5, 0, true, true),
+	FICUS_TINEKE(FICUS_ELASTICA, 7, false),
+	FICUS_LYRATA(Group.TREE, Habit.UPRIGHT, 6, 0, false, true),
+	FICUS_BENJAMINA(Group.TREE, Habit.UPRIGHT, 5, 0, true, true),
+	STRELITZIA_NICOLAI(Group.TREE, Habit.UPRIGHT, 7, 0, true, true),
+	PACHIRA_AQUATICA(Group.TREE, Habit.UPRIGHT, 5, 0, false, true),
+	HEPTAPLEURUM_ARBORICOLA(Group.TREE, Habit.UPRIGHT, 4, 0, false, true),
+	GOEPPERTIA_ORBIFOLIA(Group.LEAFY, Habit.ROSETTE, 6, 0, false, false),
+	GOEPPERTIA_INSIGNIS(Group.LEAFY, Habit.ROSETTE, 5, 0, false, false),
+	MARANTA_LEUCONEURA(Group.LEAFY, Habit.ROSETTE, 4, 3, false, false),
+	BEGONIA_MACULATA(Group.LEAFY, Habit.ROSETTE, 4, 0, false, false),
+	PILEA_PEPEROMIOIDES(Group.LEAFY, Habit.ROSETTE, 3, 5, false, false),
+	PEPEROMIA_ARGYREIA(Group.LEAFY, Habit.ROSETTE, 5, 0, false, false),
+	TRADESCANTIA_ZEBRINA(Group.TRAILING, Habit.CREEPER, 2, 7, false, false),
+	HOYA_CARNOSA(Group.TRAILING, Habit.CLIMBER, 7, 0, false, false),
+	HEDERA_HELIX(Group.TRAILING, Habit.CLIMBER, 3, 5, true, false),
+	ALOE_VERA(Group.SUCCULENT, Habit.ROSETTE, 5, 3, true, false),
+	CRASSULA_OVATA(Group.SUCCULENT, Habit.ROSETTE, 7, 0, true, false),
+	ECHEVERIA_ELEGANS(Group.SUCCULENT, Habit.ROSETTE, 5, 4, true, false),
+	HAWORTHIOPSIS_ATTENUATA(Group.SUCCULENT, Habit.ROSETTE, 6, 4, false, false),
+	PHALAENOPSIS_AMABILIS(Group.FLOWER, Habit.ROSETTE, 8, 0, false, false),
+	STREPTOCARPUS_IONANTHUS(Group.FLOWER, Habit.ROSETTE, 4, 0, false, false);
 
-	public enum Genus {
-		MONSTERA(9, 2), PHILODENDRON(9, 2), ANTHURIUM(9, 3), ALOCASIA(11, 3), EPIPREMNUM(7, 1);
+	/** Plantas que se cuidan igual: un genero, o varios parecidos. */
+	public enum Group {
+		MONSTERA(9, 2, false), PHILODENDRON(9, 2, false), ANTHURIUM(9, 3, false), ALOCASIA(11, 3, false), EPIPREMNUM(7, 1, false),
+		AROID(8, 2, false), PALM(9, 2, false), FERN(7, 3, false), DRACAENA(7, 1, true), TREE(10, 2, true), LEAFY(8, 3, false),
+		TRAILING(8, 2, true), SUCCULENT(11, 1, true), FLOWER(9, 2, false);
 
 		private final int minLight;
 		private final int thirst;
+		private final boolean hardy;
 
-		Genus(int minLight, int thirst) {
+		Group(int minLight, int thirst, boolean hardy) {
 			this.minLight = minLight;
 			this.thirst = thirst;
+			this.hardy = hardy;
 		}
 	}
 
@@ -52,7 +109,11 @@ public enum Variety {
 	/** Mutaciones que pueden salir de semilla; la Thai no esta porque es de laboratorio. */
 	private static final Map<Variety, List<Variety>> MUTATIONS = Map.of(
 			MONSTERA_DELICIOSA, List.of(MONSTERA_DELICIOSA_ALBO, MONSTERA_DELICIOSA_AUREA),
-			PHILODENDRON_ERUBESCENS, List.of(PHILODENDRON_PINK_PRINCESS));
+			PHILODENDRON_ERUBESCENS, List.of(PHILODENDRON_PINK_PRINCESS),
+			PHILODENDRON_HEDERACEUM, List.of(PHILODENDRON_BRASIL),
+			EPIPREMNUM_AUREUM, List.of(EPIPREMNUM_MARBLE_QUEEN, EPIPREMNUM_NEON),
+			DRACAENA_TRIFASCIATA, List.of(DRACAENA_LAURENTII),
+			FICUS_ELASTICA, List.of(FICUS_TINEKE));
 	private static final Map<Set<Variety>, Variety> HYBRIDS = Map.of(
 			Set.of(PHILODENDRON_GLORIOSUM, PHILODENDRON_MELANOCHRYSUM), PHILODENDRON_GLORIOUS,
 			Set.of(PHILODENDRON_VERRUCOSUM, PHILODENDRON_MELANOCHRYSUM), PHILODENDRON_SPLENDID);
@@ -60,32 +121,35 @@ public enum Variety {
 	private static final float KEEPS_VARIEGATION = 0.05F;
 	private static final float MUTATES = 0.005F;
 
-	private final Genus genus;
+	private final Group group;
 	private final Habit habit;
 	private final int slowness;
 	private final int runners;
 	private final boolean likesSun;
+	private final boolean tall;
 	private final @Nullable Variety species;
 	private final boolean unstable;
 
-	Variety(Genus genus, Habit habit, int slowness, int runners, boolean likesSun) {
-		this.genus = genus;
+	Variety(Group group, Habit habit, int slowness, int runners, boolean likesSun, boolean tall) {
+		this.group = group;
 		this.habit = habit;
 		this.slowness = slowness;
 		this.runners = runners;
 		this.likesSun = likesSun;
+		this.tall = tall;
 		this.species = null;
 		this.unstable = false;
 	}
 
 	/** Cultivar de una especie ya puesta. */
 	Variety(Variety species, int slowness, boolean unstable) {
-		this.genus = species.genus;
+		this.group = species.group;
 		this.habit = species.habit;
 		this.slowness = slowness;
 		this.runners = species.runners;
 		// Lo blanco se quema con el sol directo.
 		this.likesSun = false;
+		this.tall = species.tall;
 		this.species = species;
 		this.unstable = unstable;
 	}
@@ -102,8 +166,8 @@ public enum Variety {
 		return Component.translatable("block.araceae." + this.id());
 	}
 
-	public Genus genus() {
-		return this.genus;
+	public Group group() {
+		return this.group;
 	}
 
 	public Habit habit() {
@@ -126,12 +190,22 @@ public enum Variety {
 
 	/** Luz con la que ya vive. Los cultivares variegados piden algo mas: tienen menos verde. */
 	public int minLight() {
-		return this.genus.minLight + (this.species == null ? 0 : 1);
+		return this.group.minLight + (this.species == null ? 0 : 1);
 	}
 
 	/** Agua que gasta cada vez. */
 	public int thirst() {
-		return this.genus.thirst;
+		return this.group.thirst;
+	}
+
+	/** No le importa el aire seco. */
+	public boolean hardy() {
+		return this.group.hardy;
+	}
+
+	/** Los helechos se multiplican por esporas y por division: ni flor ni semillas. */
+	public boolean flowers() {
+		return this.group != Group.FERN || this == ASPARAGUS_SETACEUS;
 	}
 
 	/** Su variegacion cambia de hoja en hoja y de esqueje en esqueje. */
@@ -145,10 +219,7 @@ public enum Variety {
 
 	/** Suelta y adulta ocupa dos bloques de alto. */
 	public boolean tall() {
-		return switch (this.species()) {
-			case MONSTERA_DELICIOSA, PHILODENDRON_ERUBESCENS, PHILODENDRON_MELANOCHRYSUM, PHILODENDRON_VERRUCOSUM, PHILODENDRON_SPLENDID, ANTHURIUM_WAROCQUEANUM -> true;
-			default -> false;
-		};
+		return this.tall;
 	}
 
 	/** Lo que llevan las semillas al polinizar esta planta con otra, o null si no son compatibles. */

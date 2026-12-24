@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/phlebodium_aureum/free_0_wilted"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/dieffenbachia_seguine/free_0_yellow"
+	}
+}

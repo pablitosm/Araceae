@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/philodendron_hederaceum/free_2_yellow"
+	}
+}

@@ -3,7 +3,7 @@
 	"id": "araceae",
 	"version": "${version}",
 	"name": "Araceae",
-	"description": "Collector aroids to grow, propagate and breed: monsteras, philodendrons, anthuriums and more.",
+	"description": "Collector plants and houseplants to grow, propagate and breed: monsteras, pothos, palms, ferns and more.",
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {

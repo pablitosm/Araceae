@@ -164,6 +164,474 @@
 		},
 		{
 			"type": "bitmap",
+			"file": "araceae:block/epipremnum_marble_queen/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/epipremnum_neon/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/epipremnum_pinnatum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/scindapsus_pictus/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/syngonium_podophyllum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_hederaceum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/philodendron_brasil/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/zamioculcas_zamiifolia/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/spathiphyllum_wallisii/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/aglaonema_commutatum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dieffenbachia_seguine/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/caladium_bicolor/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/anthurium_andraeanum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/chamaedorea_elegans/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/howea_forsteriana/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dypsis_lutescens/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/rhapis_excelsa/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/phoenix_roebelenii/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/nephrolepis_exaltata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/adiantum_raddianum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/asplenium_nidus/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/platycerium_bifurcatum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/phlebodium_aureum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/asparagus_setaceus/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dracaena_trifasciata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dracaena_laurentii/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dracaena_fragrans/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dracaena_reflexa/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/dracaena_marginata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/chlorophytum_comosum/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/ficus_elastica/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/ficus_tineke/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/ficus_lyrata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/ficus_benjamina/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/strelitzia_nicolai/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/pachira_aquatica/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/heptapleurum_arboricola/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/goeppertia_orbifolia/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/goeppertia_insignis/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/maranta_leuconeura/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/begonia_maculata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/pilea_peperomioides/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/peperomia_argyreia/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/tradescantia_zebrina/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/hoya_carnosa/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/hedera_helix/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/aloe_vera/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/crassula_ovata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/echeveria_elegans/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/haworthiopsis_attenuata/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/phalaenopsis_amabilis/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
+			"file": "araceae:block/streptocarpus_ionanthus/free_3.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
 			"file": "araceae:block/monstera_deliciosa/free_3.png",
 			"height": 32,
 			"ascent": 7,

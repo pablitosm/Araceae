@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/bloom",
+	"textures": {
+		"bloom": "araceae:block/flower_fruit"
+	}
+}

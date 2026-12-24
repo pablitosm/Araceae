@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/nephrolepis_exaltata/free_2_wilted"
+	}
+}

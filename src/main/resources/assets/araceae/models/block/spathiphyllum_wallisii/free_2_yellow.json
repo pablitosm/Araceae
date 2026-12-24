@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/spathiphyllum_wallisii/free_2_yellow"
+	}
+}

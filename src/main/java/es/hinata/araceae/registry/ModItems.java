@@ -76,7 +76,9 @@ public final class ModItems {
 					output.accept(SOAP);
 					output.accept(FUNGICIDE);
 					for (Variety variety : Variety.values()) {
-						output.accept(VarietyItem.of(SEEDS, variety, 1));
+						if (variety.flowers()) {
+							output.accept(VarietyItem.of(SEEDS, variety, 1));
+						}
 					}
 				})
 				.build());

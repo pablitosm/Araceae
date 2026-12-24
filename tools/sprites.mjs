@@ -2,16 +2,16 @@
 import { Image } from './png.mjs'
 
 // Tonos: h luz, l claro, m medio, d sombra, k borde oscuro, s tallo; w y v, nervios o plata.
-const green = { h: '#6cb03a', l: '#4a8f28', m: '#2f7327', d: '#235424', k: '#1a381f', s: '#3f7a2a' }
-const deep = { h: '#4d8a52', l: '#38734a', m: '#28593c', d: '#1d4230', k: '#142e26', s: '#4d7a3c', w: '#e6eedb', v: '#9dbd9c' }
-const silver = { h: '#9dbd98', l: '#5c8f5f', m: '#3d6f48', d: '#295239', k: '#1a3a2b', s: '#5b6b35' }
-const gold = { h: '#f5e88a', l: '#ead65c', m: '#d3ba45', d: '#a9943a', k: '#7d6f33', s: '#c2ab40' }
-const cream = { h: '#f7f2cf', l: '#ebe4b4', m: '#d6cf98', d: '#b0ad78', k: '#84875a', s: '#c4bf88' }
-const lime = { h: '#7cc25c', l: '#56a548', m: '#3c8a3c', d: '#2b6b30', k: '#1d4d27', s: '#8fcb72' }
+export const green = { h: '#6cb03a', l: '#4a8f28', m: '#2f7327', d: '#235424', k: '#1a381f', s: '#3f7a2a' }
+export const deep = { h: '#4d8a52', l: '#38734a', m: '#28593c', d: '#1d4230', k: '#142e26', s: '#4d7a3c', w: '#e6eedb', v: '#9dbd9c' }
+export const silver = { h: '#9dbd98', l: '#5c8f5f', m: '#3d6f48', d: '#295239', k: '#1a3a2b', s: '#5b6b35' }
+export const gold = { h: '#f5e88a', l: '#ead65c', m: '#d3ba45', d: '#a9943a', k: '#7d6f33', s: '#c2ab40' }
+export const cream = { h: '#f7f2cf', l: '#ebe4b4', m: '#d6cf98', d: '#b0ad78', k: '#84875a', s: '#c4bf88' }
+export const lime = { h: '#7cc25c', l: '#56a548', m: '#3c8a3c', d: '#2b6b30', k: '#1d4d27', s: '#8fcb72' }
 const lace = { h: '#93d676', l: '#6fbb58', m: '#549f4a', d: '#3a7f3c', k: '#2a5f31', s: '#84c868' }
 const redback = { h: '#549447', l: '#3c7a3a', m: '#2d6034', d: '#64323a', k: '#43202a', s: '#a34f4c' }
 const burgundy = { h: '#4b6b4e', l: '#38553d', m: '#2a4232', d: '#1f2f28', k: '#151f1c', s: '#7a3346' }
-const pink = { h: '#f9b4cc', l: '#ee8bb0', m: '#d96c95', d: '#b04f76', k: '#7d3856', s: '#c25a82' }
+export const pink = { h: '#f9b4cc', l: '#ee8bb0', m: '#d96c95', d: '#b04f76', k: '#7d3856', s: '#c25a82' }
 const velvet = { h: '#41673b', l: '#325433', m: '#25402a', d: '#192c1e', k: '#101c14', s: '#b5c46e', v: '#6f8d4a' }
 const bright = { h: '#3f7a42', l: '#306438', m: '#244e2e', d: '#183a22', k: '#102818', s: '#a6dc6c', v: '#7db757' }
 const splendid = { h: '#3f7040', l: '#305a35', m: '#23462b', d: '#17301e', k: '#0f2015', s: '#bcd673', v: '#86a953' }
@@ -19,12 +19,12 @@ const satin = { h: '#5a9c6a', l: '#458557', m: '#356d48', d: '#255238', k: '#183
 const glorious = { h: '#4c8450', l: '#3a6d42', m: '#2b5636', d: '#1d3f29', k: '#132b1d', s: '#dce8b8', v: '#98b87c' }
 const queen = { h: '#3f7a4c', l: '#30633e', m: '#234d32', d: '#173625', k: '#0f2519', s: '#dbe8cc', v: '#86aa80' }
 const black = { h: '#47584e', l: '#303f38', m: '#232e2a', d: '#181f1e', k: '#0d1211', s: '#66754f', w: '#dbe3d8', v: '#93a499' }
-const pothos = { h: '#8ccf4a', l: '#64b344', m: '#48963b', d: '#307532', k: '#235a2a', s: '#6da545' }
-const butter = { h: '#f6f2ac', l: '#ebe482', m: '#d6cf68', d: '#aeb052', k: '#7d8a40', s: '#c9c765' }
-const pale = { h: '#fbfbf0', l: '#eef2e0', m: '#d5e0c6', d: '#b3c5a5', k: '#8fa686', s: '#a9bf83' }
+export const pothos = { h: '#8ccf4a', l: '#64b344', m: '#48963b', d: '#307532', k: '#235a2a', s: '#6da545' }
+export const butter = { h: '#f6f2ac', l: '#ebe482', m: '#d6cf68', d: '#aeb052', k: '#7d8a40', s: '#c9c765' }
+export const pale = { h: '#fbfbf0', l: '#eef2e0', m: '#d5e0c6', d: '#b3c5a5', k: '#8fa686', s: '#a9bf83' }
 
 // En 16x16 ninguna pasa de 7 pixeles: mas grande, el cruce de los dos planos la parte y parece un bloque.
-const leaves = {
+export const leaves = {
 	// Deliciosa: luz a la izquierda y cortes que entran por los bordes, a distinta altura en cada lado.
 	// La de la adulta, para dibujos de 32x32: cortes hasta casi el nervio.
 	huge: ['..hl...mm..', '.hhll.mmmm.', 'hhhllsmmmmd', 'hhlllsmmmmd', '....lsmmmdd', 'hhhllsm....', 'hhlllsmmmdd', '....lsmmmdd', '.hhllsm....', '.hlllsmmdk.', '...llsmdk..', '.....sk....'],
@@ -64,9 +64,9 @@ const leaves = {
 
 /** Que pixeles de la hoja van en blanco. */
 const speck = (x, y) => (Math.imul(x * 31 + y * 17 + 5, 2654435761) >>> 0) % 100
-const whites = { streaks: (x, y) => [2, 9, 13].includes((x * 5 + y * 3) % 14) || x < 2 && y > 1 && y < 4, stars: (x, y) => speck(x, y) < 16 || speck((x >> 1) + 7, (y >> 1) + 3) < 24, all: () => true, right: (x, y, w) => x >= w / 2 - (y % 3 === 1 ? 1 : 0), left: (x, y, w) => x < w / 2 - (y % 3 === 2 ? 1 : 0), spot: (x, y) => (x === 1 || x === 2) && y > 1 && y < 5 && x + y !== 3 || x === 5 && y === 2 }
+const whites = { marble: (x, y) => speck(x >> 1, y) < 52, middle: (x, y, w) => Math.abs(x - (w - 1) / 2 - (y % 3 - 1) * 0.5) < 1.2, rim: (x, y, w) => x < 2 + (y % 4 === 1) || x > w - 3 - (y % 5 === 2), streaks: (x, y) => [2, 9, 13].includes((x * 5 + y * 3) % 14) || x < 2 && y > 1 && y < 4, stars: (x, y) => speck(x, y) < 16 || speck((x >> 1) + 7, (y >> 1) + 3) < 24, all: () => true, right: (x, y, w) => x >= w / 2 - (y % 3 === 1 ? 1 : 0), left: (x, y, w) => x < w / 2 - (y % 3 === 2 ? 1 : 0), spot: (x, y) => (x === 1 || x === 2) && y > 1 && y < 5 && x + y !== 3 || x === 5 && y === 2 }
 
-function stamp(image, name, x0, y0, tones, { flip = false, white, light = pale, wrap = false } = {}) {
+export function stamp(image, name, x0, y0, tones, { flip = false, white, light = pale, wrap = false } = {}) {
 	const rows = leaves[name], w = rows[0].length
 	// Sombra sobre lo que queda detras, para que las hojas se separen.
 	const at = (x, y) => rows[y]?.[flip ? w - 1 - x : x] ?? '.', row16 = y => wrap ? (y + 16) % 16 : y
@@ -81,13 +81,13 @@ function stamp(image, name, x0, y0, tones, { flip = false, white, light = pale, 
 		image.set(x0 + px, row16(y0 + y), (white && whites[white](px, y, w) ? light : tones)[ch] ?? tones[ch])
 	}))
 }
-function line(image, [x0, y0], [x1, y1], color) {
+export function line(image, [x0, y0], [x1, y1], color) {
 	const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1)
 	for (let i = 0; i <= n; i++) image.set(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), color)
 }
 
 /** Mata: cada hoja es [dibujo, x, y, opciones]; el peciolo sale solo, curvado hacia la hoja. */
-function bush(list, tones, size = 16) {
+export function bush(list, tones, size = 16) {
 	const image = new Image(size, size), root = [size / 2 - 1, size - 1]
 	for (const [name, x, y] of list) {
 		const cx = x + Math.floor((leaves[name][0].length - 1) / 2), cy = y + 1, bend = [Math.round((root[0] * 2 + cx) / 3), Math.round((root[1] + cy) / 2)]
@@ -149,7 +149,7 @@ const scales = [
 ]
 
 /** Trepadora a partir de sus hojas. huge: si la tiene, de adulta ocupa dos bloques. */
-function climber(tones, { small, mid, huge }, level, light) {
+export function climber(tones, { small, mid, huge }, level, light) {
 	const w = n => leaves[n][0].length, h = n => leaves[n].length, put = list => paint(list, level, light)
 	const full = [[mid, Math.floor((15 - w(mid)) / 2), 0], [mid, 0, 3], [mid, 16 - w(mid), 2, F], [small, 2, 15 - h(small)], [small, 14 - w(small), 14 - h(small), F]]
 	const half = [[mid, Math.floor((15 - w(mid)) / 2), 1], [mid, 0, 5], [mid, 16 - w(mid), 4, F]]
@@ -233,10 +233,15 @@ export const sprites = {
 
 /** Flor o fruto en 16x16. colors: espata, espadice. */
 const flower = ['....a...', '...ab...', '..aab...', '..abyb..', '.aabyb..', '.aabyb..', '..abyb..', '...bbs..', '....s...', '....s...', '....s...', '....s...', '....s...', '....s...', '....s...', '....s...']
+/** Ramillete de florecitas, para palmeras y arbolitos. */
+const spray = ['....a...', '..a.b.a.', '..byaybb', '.a.aba..', '.bya.yab', '..ab.ab.', '...bsb..', ...Array(9).fill('....s...')]
+/** Flor abierta de cinco petalos. */
+const star = ['...aa...', '..aaab..', 'aa.aa.ab', 'aaayyabb', '.abyyab.', '..aaab..', '.aab.ab.', '.ab..bb.', ...Array(8).fill('....s...')]
+const shapes = { flower, spray, star }
 const fruit = flower.map((row, y) => y > 7 ? row : y < 2 ? '........' : '...xyz..')
 export function bloom(rows, tones) {
 	const image = new Image(16, 16)
-	;(rows === 'flower' ? flower : fruit).forEach((row, y) => [...row].forEach((ch, x) => ch !== '.' && image.set(x + 4, y, ch === 's' ? green.s : tones[ch])))
+	;(shapes[rows] ?? fruit).forEach((row, y) => [...row].forEach((ch, x) => ch !== '.' && image.set(x + 4, y, ch === 's' ? green.s : tones[ch])))
 	return image
 }
 

@@ -1,0 +1,34 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:goeppertia_orbifolia"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "araceae:goeppertia_orbifolia",
+				"state": {
+					"age": "3"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:goeppertia_orbifolia",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
+}

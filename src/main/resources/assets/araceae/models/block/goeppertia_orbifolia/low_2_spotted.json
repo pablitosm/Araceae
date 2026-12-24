@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/goeppertia_orbifolia/free_2_spotted"
+	}
+}

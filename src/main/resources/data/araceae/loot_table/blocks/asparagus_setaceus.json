@@ -1,0 +1,34 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:asparagus_setaceus"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "araceae:asparagus_setaceus",
+				"state": {
+					"age": "3"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "araceae:asparagus_setaceus",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
+}

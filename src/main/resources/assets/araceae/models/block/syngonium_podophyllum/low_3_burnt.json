@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/syngonium_podophyllum/free_3_burnt"
+	}
+}

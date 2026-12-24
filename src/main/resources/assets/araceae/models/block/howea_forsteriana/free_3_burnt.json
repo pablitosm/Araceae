@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/big_cross",
+	"textures": {
+		"cross": "araceae:block/howea_forsteriana/free_3_burnt"
+	}
+}

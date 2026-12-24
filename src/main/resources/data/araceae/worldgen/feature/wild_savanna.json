@@ -1,0 +1,476 @@
+{
+	"type": "minecraft:simple_block",
+	"to_place": {
+		"type": "minecraft:weighted",
+		"entries": [
+			{
+				"data": {
+					"id": "araceae:zamioculcas_zamiifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:zamioculcas_zamiifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:zamioculcas_zamiifolia",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:asparagus_setaceus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:asparagus_setaceus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:asparagus_setaceus",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_trifasciata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_trifasciata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_trifasciata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_laurentii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_laurentii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_laurentii",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_fragrans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_fragrans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_fragrans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_reflexa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_reflexa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_reflexa",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 40
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_marginata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_marginata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:dracaena_marginata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:chlorophytum_comosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:chlorophytum_comosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:chlorophytum_comosum",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:strelitzia_nicolai",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:strelitzia_nicolai",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:strelitzia_nicolai",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:aloe_vera",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:aloe_vera",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:aloe_vera",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 100
+			},
+			{
+				"data": {
+					"id": "araceae:crassula_ovata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:crassula_ovata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:crassula_ovata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 80
+			},
+			{
+				"data": {
+					"id": "araceae:echeveria_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:echeveria_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:echeveria_elegans",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:haworthiopsis_attenuata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "1"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:haworthiopsis_attenuata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "2"
+					}
+				},
+				"weight": 60
+			},
+			{
+				"data": {
+					"id": "araceae:haworthiopsis_attenuata",
+					"properties": {
+						"bloom": "none",
+						"look": "healthy",
+						"sunk": "false",
+						"age": "3"
+					}
+				},
+				"weight": 60
+			}
+		]
+	}
+}

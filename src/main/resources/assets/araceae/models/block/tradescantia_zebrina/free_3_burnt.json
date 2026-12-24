@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/tradescantia_zebrina/free_3_burnt"
+	}
+}

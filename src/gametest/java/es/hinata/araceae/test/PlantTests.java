@@ -13,6 +13,7 @@ import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -289,6 +290,20 @@ public final class PlantTests {
 		helper.succeed();
 	}
 
+	/** Las duras crecen bien sin agua cerca; los helechos no echan flor. */
+	@GameTest
+	public void hardyPlantsDoNotMindDryAir(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		helper.setBlock(POS.above(3), Blocks.GLOWSTONE);
+		settleLight(level, pos);
+		helper.assertValueEqual(Health.of(level, pos, Variety.CRASSULA_OVATA), Health.GOOD, "succulent in dry air");
+		helper.assertValueEqual(Health.of(level, pos, Variety.NEPHROLEPIS_EXALTATA), Health.DRY, "fern in dry air");
+		helper.assertTrue(!Variety.NEPHROLEPIS_EXALTATA.flowers() && Variety.CRASSULA_OVATA.flowers(), "ferns have no flowers");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void plantsLiveInPlanters(GameTestHelper helper) {
 		helper.setBlock(POS.below(), ModBlocks.POT);
@@ -311,6 +326,10 @@ public final class PlantTests {
 		var biomes = server.registryAccess().lookupOrThrow(Registries.BIOME);
 		var wild = features.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Araceae.id("wild_jungle"))).value();
 		helper.assertTrue(biomes.getOrThrow(Biomes.JUNGLE).value().getGenerationSettings().hasFeature(wild), "jungle has aroids");
+		for (var place : List.of(Map.entry("savanna", Biomes.SAVANNA), Map.entry("forest", Biomes.FOREST), Map.entry("swamp", Biomes.SWAMP))) {
+			var here = features.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Araceae.id("wild_" + place.getKey()))).value();
+			helper.assertTrue(biomes.getOrThrow(place.getValue()).value().getGenerationSettings().hasFeature(here), place.getKey() + " has plants");
+		}
 		helper.assertTrue(!biomes.getOrThrow(Biomes.PLAINS).value().getGenerationSettings().hasFeature(wild), "plains have no aroids");
 		helper.succeed();
 	}

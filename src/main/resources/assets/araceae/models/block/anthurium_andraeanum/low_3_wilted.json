@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/anthurium_andraeanum/free_3_wilted"
+	}
+}

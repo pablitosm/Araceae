@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/aglaonema_commutatum/free_2_burnt"
+	}
+}

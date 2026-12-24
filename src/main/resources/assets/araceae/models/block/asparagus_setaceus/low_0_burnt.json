@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/asparagus_setaceus/free_0_burnt"
+	}
+}

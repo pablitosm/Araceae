@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/adiantum_raddianum/free_2_yellow"
+	}
+}

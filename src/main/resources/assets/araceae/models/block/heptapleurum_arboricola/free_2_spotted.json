@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "araceae:block/heptapleurum_arboricola/free_2_spotted"
+	}
+}

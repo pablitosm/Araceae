@@ -58,9 +58,11 @@ public final class Guide {
 			new Section("variegation", true, 0));
 	private static final int COVER_PAGES = 2;
 	private static final int FIRST_LIST = COVER_PAGES + SECTIONS.size() + 1;
-	/** Los generos de cada pagina de la lista, para que quepan. */
-	private static final List<List<Variety.Genus>> LISTS = List.of(
-			List.of(Variety.Genus.MONSTERA, Variety.Genus.ALOCASIA, Variety.Genus.EPIPREMNUM), List.of(Variety.Genus.PHILODENDRON, Variety.Genus.ANTHURIUM));
+	/** Los grupos de cada pagina de la lista, para que quepan. */
+	private static final List<List<Variety.Group>> LISTS = List.of(
+			List.of(Variety.Group.MONSTERA, Variety.Group.ALOCASIA, Variety.Group.FLOWER), List.of(Variety.Group.PHILODENDRON),
+			List.of(Variety.Group.EPIPREMNUM, Variety.Group.AROID), List.of(Variety.Group.PALM, Variety.Group.FERN),
+			List.of(Variety.Group.DRACAENA, Variety.Group.SUCCULENT), List.of(Variety.Group.TREE, Variety.Group.TRAILING), List.of(Variety.Group.LEAFY, Variety.Group.ANTHURIUM));
 
 	private Guide() {
 	}
@@ -82,7 +84,7 @@ public final class Guide {
 			page.append(text(section.id() + ".text", section.args()));
 			pages.add(page);
 		}
-		LISTS.forEach(genera -> pages.add(list(genera)));
+		LISTS.forEach(groups -> pages.add(list(groups)));
 		for (Variety variety : Variety.values()) {
 			pages.add(plant(variety));
 		}
@@ -99,13 +101,12 @@ public final class Guide {
 		return page.append(link(text("plants"), FIRST_LIST));
 	}
 
-	private static Component list(List<Variety.Genus> genera) {
+	private static Component list(List<Variety.Group> groups) {
 		var page = Component.empty();
-		for (Variety.Genus genus : genera) {
-			String name = genus.name().charAt(0) + genus.name().substring(1).toLowerCase(Locale.ROOT);
-			page.append(back(title(Component.literal(name)), 2)).append("\n");
+		for (Variety.Group group : groups) {
+			page.append(back(heading("group." + group.name().toLowerCase(Locale.ROOT)), 2)).append("\n");
 			for (Variety variety : Variety.values()) {
-				if (variety.genus() == genus) {
+				if (variety.group() == group) {
 					page.append(link(text("short." + variety.id()), pageOf(variety))).append("\n");
 				}
 			}
@@ -119,7 +120,7 @@ public final class Guide {
 
 	private static Component plant(Variety variety) {
 		int list = FIRST_LIST;
-		while (!LISTS.get(list - FIRST_LIST).contains(variety.genus())) {
+		while (!LISTS.get(list - FIRST_LIST).contains(variety.group())) {
 			list++;
 		}
 		return Component.empty().append(back(title(text("name." + variety.id())), list)).append("\n").append(picture(PLANT_PICTURES + variety.ordinal()))

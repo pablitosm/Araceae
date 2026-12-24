@@ -224,7 +224,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 		} else if (random.nextInt(this.slowness(state, level, pos)) == 0) {
 			this.grow(state, level, pos, random);
-		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && random.nextInt(BLOOM_CHANCE) == 0) {
+		} else if (state.getValue(AGE) == ADULT && state.getValue(BLOOM) == Bloom.NONE && this.variety.flowers() && random.nextInt(BLOOM_CHANCE) == 0) {
 			this.change(state.setValue(BLOOM, Bloom.FLOWER), level, pos);
 		}
 	}

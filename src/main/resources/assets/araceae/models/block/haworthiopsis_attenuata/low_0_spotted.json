@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_cross",
+	"textures": {
+		"cross": "araceae:block/haworthiopsis_attenuata/free_0_spotted"
+	}
+}

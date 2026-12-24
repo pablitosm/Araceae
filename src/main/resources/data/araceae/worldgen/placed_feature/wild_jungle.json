@@ -1,9 +1,9 @@
 {
-	"feature": "araceae:wild_aroids",
+	"feature": "araceae:wild_jungle",
 	"placement": [
 		{
 			"type": "minecraft:rarity_filter",
-			"chance": 3
+			"chance": 2
 		},
 		{
 			"type": "minecraft:in_square"
