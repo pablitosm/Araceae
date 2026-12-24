@@ -5,6 +5,7 @@ import { guide, notes } from './guide.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
 import { houseplants, paradise } from './houseplants.mjs'
+import { vanilla } from './vanilla.mjs'
 import { bloom, looks, sprites as aroids, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
@@ -154,7 +155,7 @@ const levels = p => p.unstable ? [0, 1, 2] : [1]
 const stems = {}
 const stemTexture = color => stems[color] ??= (() => {
 	const n = color.slice(1), c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)), shade = k => c.map(v => Math.min(255, Math.round(v * k)))
-	texture(`block/stem_${n}`, speckled(16, [c, shade(0.88), shade(1.08), c, shade(0.94)]))
+	texture(`block/stem_${n}`, vanilla(speckled(16, [c, shade(0.88), shade(1.08), c, shade(0.94)])))
 	return own(`block/stem_${n}`)
 })()
 const blooms = { // espata, espadice, fruto verde, fruto maduro y, si no es una espata, la forma
@@ -168,10 +169,10 @@ const blooms = { // espata, espadice, fruto verde, fruto maduro y, si no es una 
 const shades = (color, ...ks) => { const c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)); return ks.map(k => c.map(v => Math.min(255, Math.round(v * k)))) }
 for (const [kind, [spathe, spadix, unripe, ripe, shape = 'flower']] of Object.entries(blooms)) {
 	const [a, b] = shades(spathe, 1, 0.8), [y] = shades(spadix, 1), berry = color => { const [x, y, z] = shades(color, 1.12, 1, 0.78); return { x, y, z } }
-	texture(`block/${kind}_flower`, bloom(shape, { a, b, y }))
-	texture(`block/${kind}_pollinated`, bloom('fruit', berry(unripe))); texture(`block/${kind}_fruit`, bloom('fruit', berry(ripe)))
+	texture(`block/${kind}_flower`, vanilla(bloom(shape, { a, b, y }), { petals: true }))
+	texture(`block/${kind}_pollinated`, vanilla(bloom('fruit', berry(unripe)), { petals: true })); texture(`block/${kind}_fruit`, vanilla(bloom('fruit', berry(ripe)), { petals: true }))
 }
-for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/paradise_${state}`, paradise(state))
+for (const state of ['flower', 'pollinated', 'fruit']) texture(`block/paradise_${state}`, vanilla(paradise(state), { petals: true }))
 const draw = (rows, colors) => { const i = new Image(16, 16); rows.forEach((row, y) => [...row].forEach((ch, x) => colors[ch] && i.set(x, y, colors[ch]))); return i }
 texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo.yo', '..o..oyyyyo', '.oyo.oywyyyo', '..o.oyywwyyo', '...oyyyyyyyyo', '..oyywyyyyoyyo', '..oyyyyyoyyyyo', '...oooyyyyyoo', '......ooooo'], { o: '#b98a22', y: '#efcf4a', w: '#fbefa0' }))
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
@@ -215,11 +216,14 @@ for (const state of ['flower', 'pollinated', 'fruit']) for (const [prefix, drop]
 asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${kind}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 
+/** El dibujo sano con los colores de vanilla. En estas, lo blanco son flores. */
+const PETALS = ['spathiphyllum_wallisii', 'anthurium_andraeanum', 'phalaenopsis_amabilis', 'streptocarpus_ionanthus']
+const colored = (name, level) => Object.fromEntries(Object.entries(sprites[name](level)).map(([kind, images]) => [kind, images.map(image => image && vanilla(image, { petals: PETALS.includes(name) }))]))
 /** Dos planos cruzados si esta suelta; contra un soporte, plana como una enredadera y con otra de perfil. */
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = []
 	for (const level of levels(p)) for (const look of looks) {
-		const drawn = sprites[name](p.unstable ? level : undefined), suffix = (p.unstable ? `_${level}` : '') + (look === 'healthy' ? '' : `_${look}`)
+		const drawn = colored(name, p.unstable ? level : undefined), suffix = (p.unstable ? `_${level}` : '') + (look === 'healthy' ? '' : `_${look}`)
 		for (const age of [0, 1, 2, 3]) {
 			const put = kind => { const image = drawn[kind]?.[age]; if (image) { texture(`block/${name}/${kind}_${age}${suffix}`, withLook(image, look, Image, kind === 'free')); return own(`block/${name}/${kind}_${age}${suffix}`) } }
 			const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, free = put('free')
