@@ -3,7 +3,10 @@ package es.hinata.araceae.plant;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
+import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -47,6 +50,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -210,7 +215,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			boolean younger = leaves.length <= Leaves.least(age, this.isHeld(state));
 			this.change(state.setValue(AGE, younger ? age - 1 : age).setValue(BLOOM, Bloom.NONE), Leaves.shed(leaves), level, base);
 		} else {
-			this.change(Blocks.DEAD_BUSH.defaultBlockState(), level, base);
+			this.change(level.getBlockState(base.below()).getBlock() instanceof PotBlock pot ? ModBlocks.DEAD_PLANT.in(pot) : Blocks.DEAD_BUSH.defaultBlockState(), level, base);
 			return false;
 		}
 		return true;
@@ -611,9 +616,27 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			seeds = plant.seeds();
 			plant.setSeeds(null);
 		}
-		Block.popResource(level, pos, VarietyItem.of(ModItems.SEEDS, seeds, 2 + level.getRandom().nextInt(3)));
+		Block.popResource(level, pos, fruit(seeds, level.getRandom()));
 		this.change(state.setValue(BLOOM, Bloom.NONE), level, pos);
 		play(level, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES);
+	}
+
+	/** Arrancarla con el fruto maduro no lo echa a perder. */
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		var drops = super.getDrops(state, params);
+		if (state.getValue(BLOOM) != Bloom.FRUIT) {
+			return drops;
+		}
+		var seeds = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof PlantBlockEntity plant && plant.seeds() != null ? plant.seeds() : this.variety;
+		var more = new ArrayList<>(drops);
+		more.add(fruit(seeds, params.getLevel().getRandom()));
+		return more;
+	}
+
+	/** De 2 a 4 semillas. */
+	private static ItemStack fruit(Variety seeds, RandomSource random) {
+		return VarietyItem.of(ModItems.SEEDS, seeds, 2 + random.nextInt(3));
 	}
 
 	private static void play(ServerLevel level, BlockPos pos, SoundEvent sound) {

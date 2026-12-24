@@ -3,6 +3,7 @@ package es.hinata.araceae.registry;
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.CupBlock;
+import es.hinata.araceae.plant.DeadPlantBlock;
 import es.hinata.araceae.plant.MossPoleBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
@@ -33,6 +34,8 @@ public final class ModBlocks {
 	public static final Block POT = register("planter", Blocks.TERRACOTTA, properties -> new PotBlock(false, properties.strength(0.6F).noOcclusion()));
 	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
+	/** Sin objeto: solo sale cuando se seca una planta en maceta. */
+	public static final DeadPlantBlock DEAD_PLANT = register("dead_plant", Blocks.DEAD_BUSH, properties -> new DeadPlantBlock(properties.offsetType(BlockBehaviour.OffsetType.NONE)));
 	public static final BlockEntityType<PlantBlockEntity> PLANT_ENTITY;
 
 	static {

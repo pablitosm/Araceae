@@ -323,6 +323,14 @@ asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/mo
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
 for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'fungicide', 'guide', 'plant_meter']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
+// La planta seca de las macetas; en las pequenas, 7 pixeles mas abajo.
+for (const [model, down] of [['dead_plant', 0], ['low_dead_plant', 7]]) asset(`models/block/${model}`, { ambientocclusion: false, textures: { cross: 'minecraft:block/dead_bush', particle: '#cross' }, elements: [
+	{ from: [0.8, -down, 8], to: [15.2, 16 - down, 8], rotation: { origin: [8, 8, 8], axis: 'y', angle: 45, rescale: true }, shade: false, faces: { north: { uv: [0, 0, 16, 16], texture: '#cross' }, south: { uv: [0, 0, 16, 16], texture: '#cross' } } },
+	{ from: [8, -down, 0.8], to: [8, 16 - down, 15.2], rotation: { origin: [8, 8, 8], axis: 'y', angle: 45, rescale: true }, shade: false, faces: { west: { uv: [0, 0, 16, 16], texture: '#cross' }, east: { uv: [0, 0, 16, 16], texture: '#cross' } } },
+] })
+asset('blockstates/dead_plant', { variants: { 'sunk=false': { model: own('block/dead_plant') }, 'sunk=true': { model: own('block/low_dead_plant') } } })
+data('loot_table/blocks/dead_plant', { type: 'minecraft:block', pools: [{ rolls: { type: 'minecraft:uniform', min: 0, max: 2 }, entries: [drop('minecraft:stick')] }] })
+
 // Macetas bonitas
 const itself = name => { asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }); data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [{ rolls: 1, entries: [drop(own(name))] }] }) }
 // En la mano y en el inventario, algo mas grandes y centradas.
@@ -408,6 +416,7 @@ const texts = {
 	'message.araceae.health.root_rot': ['root rot: cut it with shears', 'raíz podrida: córtala con tijeras'], 'message.araceae.health.leaf_spot': ['leaf spot: use fungicide or prune', 'hongos: fungicida o poda'],
 	'message.araceae.health.spider_mites': ['spider mites: soap, and water nearby', 'araña roja: jabón y agua cerca'], 'message.araceae.health.thrips': ['thrips: use soap', 'trips: échale jabón'], 'message.araceae.health.mealybugs': ['mealybugs: use soap', 'cochinilla: échale jabón'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
+	'block.araceae.dead_plant': ['Dead Plant', 'Planta seca'],
 	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.too_small_to_cut': ['Too small to cut: let it grow first', 'Aún es pequeña para cortarla: deja que crezca'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
 	'item.araceae.plant_meter': ['Plant Meter', 'Medidor de plantas'],

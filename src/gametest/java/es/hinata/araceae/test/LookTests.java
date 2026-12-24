@@ -2,6 +2,9 @@ package es.hinata.araceae.test;
 
 import es.hinata.araceae.plant.PlantBlock;
 import java.util.Arrays;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.core.BlockPos;
 import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.client.GuideScreen;
@@ -56,6 +59,7 @@ public final class LookTests implements FabricClientGameTest {
 				server.runCommand("clear @a");
 				meter(context, server);
 				cutting(context, server);
+				recipesWork(context, server);
 				return;
 			}
 			if (System.getenv("ARACEAE_GARDEN") != null) {
@@ -229,6 +233,7 @@ public final class LookTests implements FabricClientGameTest {
 			context.takeScreenshot("fancy");
 			meter(context, server);
 			cutting(context, server);
+			recipesWork(context, server);
 		}
 	}
 
@@ -301,6 +306,27 @@ public final class LookTests implements FabricClientGameTest {
 	}
 
 	/** El libro del medidor: que quepan los textos de todas las plantas en los dos idiomas, y las paginas de una sana, una con problemas y una silvestre. */
+	/** Lo que ensena la guia se puede fabricar tal cual. */
+	private static void recipesWork(ClientGameTestContext context, TestServerContext server) {
+		server.runOnServer(running -> GuideScreen.eachRecipe((grid, result) -> {
+			var input = CraftingInput.of(3, 3, grid);
+			var made = running.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, running.overworld()).map(found -> found.value().assemble(input)).orElse(ItemStack.EMPTY);
+			if (!made.is(result.getItem()) || made.getCount() != result.getCount()) {
+				throw new AssertionError("the guide says " + grid + " makes " + result + ", but it makes " + made);
+			}
+		}));
+		// Como queda una planta seca en cada clase de maceta.
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		String[] pots = {"planter", "stand_pot", "clear_cup", "terracotta_pot", "face_pot", "basket_pot"};
+		for (int i = 0; i < pots.length; i++) {
+			server.runCommand("setblock %d -60 4 araceae:%s".formatted(3 - i, pots[i]));
+			server.runCommand("setblock %d -59 4 araceae:dead_plant[sunk=%s]".formatted(3 - i, i > 1));
+		}
+		server.runCommand("tp @a 0.5 -59 0.5 0 22");
+		context.waitTicks(10);
+		context.takeScreenshot("dead_plants");
+	}
+
 	/** Con el raton y las teclas: cortar una trepadora de tres, recoger lo que cae y plantarlo en un vasito. */
 	private static void cutting(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");

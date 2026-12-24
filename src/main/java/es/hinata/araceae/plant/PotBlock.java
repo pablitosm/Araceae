@@ -51,7 +51,7 @@ public class PotBlock extends Block {
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		var above = level.getBlockState(pos.above());
 		// Plantar vale por cualquier lado de la maceta: si no, por el costado iria al suelo.
-		if (above.isAir() && hit.getDirection() != Direction.UP && (Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS))) {
+		if (above.canBeReplaced() && hit.getDirection() != Direction.UP && (Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS))) {
 			return stack.useOn(new UseOnContext(player, hand, hit.withDirection(Direction.UP)));
 		}
 		return above.getBlock() instanceof PlantBlock && !isPot(stack) ? above.useItemOn(stack, level, player, hand, hit.withPosition(pos.above()))

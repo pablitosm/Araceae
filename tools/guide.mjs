@@ -41,8 +41,8 @@ export const guide = {
 		'Climbers go up trunks, walls and moss poles, up to %s blocks. Water any part: they share roots.\n\nCreepers spread on their own.\n\nBig ones without support need two free blocks.',
 		'Las trepadoras suben por troncos, paredes y tutores, hasta %s bloques. Riega cualquier tramo: comparten raíz.\n\nLas rastreras se extienden solas.\n\nLas grandes, sueltas, piden dos bloques libres.'],
 	cuttings: ['Cuttings', 'Esquejes'], 'cuttings.text': [
-		'Use shears on a young or adult plant: you get a cutting and it sprouts again.\n\nOn a climber, all above the cut comes off: one cutting per block.\n\nAdult Anthurium and Alocasia may give an extra plant when dug up.',
-		'Tijeras en una planta joven o adulta: da un esqueje y rebrota.\n\nEn una trepadora cae todo desde el corte: un esqueje por bloque.\n\nAnthurium y Alocasia adultos pueden dar otra planta al arrancarlos.'],
+		'Use shears on a young or adult plant: you get a cutting and it sprouts again.\n\nOn a climber, all above the cut comes off: one cutting per block.\n\nAdult clumps may give an extra plant when dug up.',
+		'Tijeras en una planta joven o adulta: da un esqueje y rebrota.\n\nEn una trepadora cae todo desde el corte: un esqueje por bloque.\n\nLas matas adultas pueden dar otra planta al arrancarlas.'],
 	seeds: ['Seeds', 'Semillas'], 'seeds.text': ['1. Brush a flower: you get pollen.\n2. Use it on the flower of another plant.\n3. When the fruit ripens, right-click.', '1. Cepilla una flor y saca polen.\n2. Úsalo en la flor de otra planta.\n3. Con el fruto maduro, clic derecho.'],
 	hybrids: ['Hybrids', 'Híbridos'], 'hybrids.text': [
 		'Two crosses give a new plant:\n\nGlorious: gloriosum and melanochrysum.\n\nSplendid: verrucosum and melanochrysum.\n\nThe rest only cross within their species. Ferns never bloom.',

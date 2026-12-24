@@ -12,6 +12,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -261,6 +263,13 @@ public final class GuideScreen extends Screen {
 				graphics.text(this.font, text("loose"), x + ARROW, top + 2 * SLOT + 9, FADED, false);
 			}
 			y += RECIPE_HEIGHT;
+		}
+	}
+
+	/** Lo que promete cada receta: los nueve huecos y lo que sale. Lo comprueban las pruebas. */
+	public static void eachRecipe(BiConsumer<List<ItemStack>, ItemStack> check) {
+		for (Recipe recipe : RECIPES) {
+			check.accept(IntStream.range(0, GRID * GRID).mapToObj(i -> recipe.ordered() ? shaped(recipe, i) : loose(recipe, i)).toList(), new ItemStack(recipe.result(), recipe.count()));
 		}
 	}
 
