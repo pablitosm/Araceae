@@ -1238,6 +1238,178 @@
 		},
 		{
 			"when": {
+				"age": "0",
+				"look": "mealy",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_0_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_0_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_0_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_1_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_1_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_1_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_2_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_2_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_2_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_3_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_3_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_3_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/philodendron_verrucosum/stem_3_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
 				"bloom": "flower",
 				"sunk": "false",
 				"support": "none"

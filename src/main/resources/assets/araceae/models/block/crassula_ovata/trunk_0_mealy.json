@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/trunk_16",
+	"textures": {
+		"trunk": "araceae:block/crassula_ovata/trunk_0_mealy"
+	}
+}

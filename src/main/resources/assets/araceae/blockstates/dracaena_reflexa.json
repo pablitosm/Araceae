@@ -605,6 +605,86 @@
 		},
 		{
 			"when": {
+				"age": "0",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/trunk_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/low_trunk_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/trunk_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/low_trunk_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/trunk_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/low_trunk_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/trunk_3_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/dracaena_reflexa/low_trunk_3_mealy"
+			}
+		},
+		{
+			"when": {
 				"bloom": "flower",
 				"sunk": "false"
 			},

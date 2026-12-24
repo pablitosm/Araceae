@@ -686,6 +686,15 @@
 		},
 		{
 			"type": "bitmap",
+			"file": "araceae:block/monstera_deliciosa/free_3_mealy.png",
+			"height": 32,
+			"ascent": 7,
+			"chars": [
+				""
+			]
+		},
+		{
+			"type": "bitmap",
 			"file": "araceae:item/watering_can.png",
 			"height": 32,
 			"ascent": 7,

@@ -46,7 +46,7 @@ public final class Guide {
 			new Section("leaf_spot", false, look(Look.SPOTTED)),
 			new Section("spider_mites", false, look(Look.INFESTED)),
 			new Section("thrips", false, look(Look.INFESTED)),
-			new Section("mealybugs", false, look(Look.INFESTED)),
+			new Section("mealybugs", false, look(Look.MEALY)),
 			new Section("tools", true, 0),
 			new Section("remedies", false, TOOL_PICTURES + 1),
 			new Section("pots", true, 0),

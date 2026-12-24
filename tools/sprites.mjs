@@ -284,24 +284,53 @@ const paintLook = {
 	// Lacia y sin color.
 	wilted: (c, light) => mix(c, [60 + light * 90, 62 + light * 66, 32 + light * 40], 0.7),
 	yellow: (c, light) => mix(c, [120 + light * 125, 100 + light * 115, 28 + light * 50], 0.78),
-	// Puntas secas y calvas palidas.
-	burnt: (c, light, x, y, edge) => edge ? [112, 70, 36] : noise(x >> 1, y >> 1) < 30 ? [206, 178, 120] : c,
+	// Bordes y puntas secos y calvas palidas. En las hojas finas, que son todo borde, solo a trozos.
+	burnt: (c, light, x, y, { edge, thin, tip }) => {
+		const n = noise(x >> 1, y >> 1)
+		return thin ? (n < 24 || tip && n < 70 ? [112, 70, 36] : c) : edge ? [112, 70, 36] : n < 30 ? [206, 178, 120] : c
+	},
 	// Manchas pardas con cerco amarillo.
-	spotted: (c, light, x, y) => { const n = noise(x >> 1, y >> 1); return n < 24 ? ((x + y) % 3 ? [74, 44, 26] : [196, 176, 62]) : c },
-	// Punteado palido y borra blanca.
-	infested: (c, light, x, y) => { const n = noise(x, y); return n < 14 ? [240, 238, 228] : mix(c, [168, 166, 112], n % 2 ? 0.55 : 0.2) },
+	spotted: (c, light, x, y, { mark }) => mark ? [[62, 36, 22], [92, 56, 30], [214, 186, 62]][mark - 1] : c,
+	// Punteado palido, muy menudo. Sobre lo blanco, bronceado.
+	infested: (c, light, x, y) => noise(x, y) % 3 ? mix(c, [168, 166, 112], 0.3) : light > 0.62 ? mix(c, [150, 122, 74], 0.6) : mix(c, [230, 222, 172], 0.7),
+	// Borra blanca, con su sombra para que se vea tambien sobre lo blanco.
+	mealy: (c, light, x, y, { mark }) => mark ? [[250, 250, 246], [226, 226, 222], [150, 148, 142]][mark - 1] : mix(c, [150, 150, 130], 0.15),
 }
 export const looks = ['healthy', ...Object.keys(paintLook)]
+/** Lo que se pinta en cada mancha: [x, y, tono]. Los tonos bajos tapan a los altos. */
+const marks = {
+	spotted: { every: 17, shape: [[0, 0, 1], [1, 0, 1], [0, 1, 2], [1, 1, 1], [-1, 0, 3], [0, -1, 3], [2, 1, 3]] },
+	mealy: { every: 15, shape: [[0, 0, 1], [1, 0, 1], [0, 1, 2], [1, 1, 3], [0, 2, 3]] },
+}
 
-/** droop: las hojas de fuera cuelgan. Solo sirve con la planta suelta; agarrada se descolocaria del tallo. */
-export function withLook(image, look, Image, droop) {
-	if (look === 'healthy') return image
+/** Reparte manchas por la hoja, separadas, y siempre alguna por pequena que sea. */
+function blotches(image, look, solid, thin) {
+	const at = new Map(), kind = marks[look]
+	if (!kind) return at
+	const all = [], chosen = []
+	for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) if (solid(x, y)) all.push([x, y])
+	// Antes en lo ancho de la hoja que en el rabillo.
+	const order = ([x, y]) => (thin(x, y) ? 1000 : 0) + noise(x * 5 + 3, y * 7 + 1), wanted = Math.max(2, Math.round(all.length / kind.every))
+	for (const [x, y] of all.sort((a, b) => order(a) - order(b))) if (chosen.length < wanted && chosen.every(([a, b]) => Math.abs(a - x) + Math.abs(b - y) > 3)) chosen.push([x, y])
+	for (const [x, y] of chosen) for (const [dx, dy, tone] of kind.shape) {
+		const key = (y + dy) * image.width + x + dx
+		if (solid(x + dx, y + dy) && (at.get(key) ?? 9) > tone) at.set(key, tone)
+	}
+	return at
+}
+
+/** droop: las hojas de fuera cuelgan. Solo sirve con la planta suelta; agarrada se descolocaria del tallo. stem: es un tallo, que ni se quema ni se mancha. */
+export function withLook(image, look, Image, droop, stem) {
+	if (look === 'healthy' || stem && (look === 'burnt' || look === 'spotted')) return image
 	const out = new Image(image.width, image.height), at = (x, y) => x < 0 || y < 0 || x >= image.width || y >= image.height ? 0 : image.data[(y * image.width + x) * 4 + 3]
+	const inside = (x, y) => at(x, y) && at(x - 1, y) && at(x + 1, y) && at(x, y - 1) && at(x, y + 1)
+	const thin = (x, y) => ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([dx, dy]) => inside(x + dx, y + dy))
+	const spots = blotches(image, look, at, thin)
 	for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
 		if (!at(x, y)) continue
 		const i = (y * image.width + x) * 4, c = [...image.data.subarray(i, i + 3)], light = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255
 		const edge = !at(x - 1, y) || !at(x + 1, y) || !at(x, y + 1), fall = look === 'wilted' && droop ? Math.floor(Math.abs(x - image.width / 2 + 0.5) / 3) : 0
-		out.set(x, Math.min(image.height - 1, y + fall), paintLook[look](c, light, x, y, edge))
+		out.set(x, Math.min(image.height - 1, y + fall), paintLook[look](c, light, x, y, { edge, thin: thin(x, y), tip: !at(x, y + 1) || !at(x - 1, y) !== !at(x + 1, y), mark: spots.get(y * image.width + x) }))
 	}
 	return out
 }

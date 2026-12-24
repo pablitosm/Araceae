@@ -266,12 +266,12 @@ function vanillaLook(name, p) {
 				const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, trunk = plant.trunk[age]
 				if (trunk) {
 					const path = `block/${name}/trunk_${age}${suffix}`
-					texture(path, withLook(trunk, look, Image))
+					texture(path, withLook(trunk, look, Image, false, true))
 					for (const low of [false, true]) { const model = low ? path.replace('trunk', 'low_trunk') : path; asset('models/' + model, { parent: own(`block/${low ? 'low_' : ''}trunk_${trunk.width}`), textures: { trunk: own(path) } }); parts.push({ when: { ...when, sunk: String(low), ...(climbs && !low && { support: 'none' }) }, apply: { model: own(model) } }) }
 				}
 				if (!climbs) continue
 				const image = plant.stem[age], big = image.width === 32, [x0, x1, v] = big ? [-8, 24, 8] : [0, 16, 16], path = `block/${name}/stem_${age}${suffix}`
-				texture(path, withLook(image, look, Image))
+				texture(path, withLook(image, look, Image, false, true))
 				asset('models/' + path, { ambientocclusion: false, textures: { particle: own(path), front: own(path) }, elements: [
 					{ from: [x0, 0, 1], to: [x1, 16, 1], shade_direction_override: 'up', faces: { south: { uv: [0, 0, 16, v], texture: '#front' }, north: { uv: [16, 0, 0, v], texture: '#front' } } },
 					// De perfil, el mismo tallo.

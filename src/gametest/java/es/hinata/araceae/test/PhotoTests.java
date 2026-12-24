@@ -2,8 +2,10 @@ package es.hinata.araceae.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.plant.Habit;
+import es.hinata.araceae.plant.Look;
 import es.hinata.araceae.plant.Variety;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -13,7 +15,7 @@ import net.minecraft.server.level.ParticleStatus;
 
 /**
  * Las fotos del libro del medidor: cada planta en casa y al aire libre, y cada decorado vacio, para que tools/photos.mjs sepa que es
- * planta y desenfoque lo demas. Solo con ARACEAE_PHOTOS, que puede ser "all", "cover" (la portada del README), "guide" o nombres separados por comas.
+ * planta y desenfoque lo demas. Solo con ARACEAE_PHOTOS, que puede ser "all", "cover" (la portada del README), "looks" (todas con todas las enfermedades), "guide" o nombres separados por comas.
  */
 public final class PhotoTests implements FabricClientGameTest {
 	private static final Set<Variety> DRY = Set.of(Variety.ZAMIOCULCAS_ZAMIIFOLIA, Variety.DRACAENA_TRIFASCIATA, Variety.DRACAENA_LAURENTII, Variety.STRELITZIA_REGINAE, Variety.CHLOROPHYTUM_COMOSUM,
@@ -23,7 +25,7 @@ public final class PhotoTests implements FabricClientGameTest {
 
 	/** Las de la guia: nombre y lo que se pone encima de la mesa. */
 	private static final String[][] PROBLEMS = {{"thirst", "spathiphyllum_wallisii[age=3,look=wilted]", "white_pot"}, {"root_rot", "epipremnum_aureum[age=3,look=yellow]", "terracotta_pot"}, {"sunburn", "goeppertia_orbifolia[age=3,look=burnt]", "tile_pot"},
-			{"leaf_spot", "anthurium_clarinervium[age=3,look=spotted]", "yellow_pot"}, {"spider_mites", "goeppertia_insignis[age=3,look=infested]", "light_blue_pot"}, {"thrips", "monstera_adansonii[age=3,look=infested]", "basket_pot"}, {"mealybugs", "crassula_ovata[age=3,look=infested]", "pink_pot"}};
+			{"leaf_spot", "anthurium_clarinervium[age=3,look=spotted]", "yellow_pot"}, {"spider_mites", "goeppertia_insignis[age=3,look=infested]", "light_blue_pot"}, {"thrips", "monstera_adansonii[age=3,look=infested]", "basket_pot"}, {"mealybugs", "crassula_ovata[age=3,look=mealy]", "pink_pot"}};
 	private static final String[][] GROUPS = {{"cups", "clear_cup", "monstera_deliciosa[age=0]", "clear_cup", "monstera_deliciosa[age=1]", "clear_cup", "monstera_deliciosa[age=2]"},
 			{"pots", "face_pot", "echeveria_elegans[age=3]", "leaf_pot", "pilea_peperomioides[age=3]", "tile_pot", "aloe_vera[age=3]"}};
 
@@ -66,6 +68,10 @@ public final class PhotoTests implements FabricClientGameTest {
 			}
 			build(server);
 			server.runCommand("gamemode spectator @a");
+			if (wanted.equals("looks")) {
+				looks(context, server);
+				return;
+			}
 			if (wanted.equals("cover")) {
 				cover(context, server);
 				return;
@@ -112,6 +118,35 @@ public final class PhotoTests implements FabricClientGameTest {
 			context.waitTicks(4);
 			context.takeScreenshot("photo_home_" + scene.name + "_guide_" + photo[0]);
 			server.runCommand("fill -1 -59 4 1 -57 4 air strict");
+		}
+	}
+
+	/** Cada planta en una fila con todos sus aspectos, sana la primera: adulta, pequena y, las que trepan, agarrada. Diez por foto, sobre fondo gris. */
+	private static void looks(ClientGameTestContext context, TestServerContext server) {
+		run(server, 140, "forceload add ~-20 -10 ~20 40", "fill ~-16 -60 6 ~16 -40 6 white_concrete", "fill ~-16 -61 -30 ~16 -61 6 white_concrete");
+		context.getInput().resizeWindow(1800, 1080);
+		context.runOnClient(client -> {
+			client.options.fov().set(30);
+			client.options.particles().set(ParticleStatus.MINIMAL);
+		});
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		server.runCommand("tp @a 140.5 -54.6 -27 0 0");
+		context.waitTicks(40);
+		for (String kind : List.of("adult", "small", "held")) {
+			var plants = Arrays.stream(Variety.values()).filter(plant -> !kind.equals("held") || plant.habit().climbs()).toList();
+			for (int first = 0; first < plants.size(); first += 10) {
+				run(server, 140, "fill ~-16 -60 2 ~16 -40 5 air strict");
+				for (int i = first; i < Math.min(first + 10, plants.size()); i++) {
+					for (Look look : Look.values()) {
+						int x = 13 - (i - first) % 2 * 15 - look.ordinal() * 2;
+						int y = -48 - (i - first) / 2 * 3;
+						String state = "age=%d,look=%s%s".formatted(kind.equals("small") ? 1 : 3, look.getSerializedName(), kind.equals("held") ? ",support=south" : "");
+						run(server, 140, "setblock ~%d %d 3 %s strict".formatted(x, y - 1, "smooth_stone"), "setblock ~%d %d 4 %s strict".formatted(x, y, kind.equals("held") ? "oak_planks" : "air"), "setblock ~%d %d 3 araceae:%s[%s] strict".formatted(x, y, plants.get(i).id(), state));
+					}
+				}
+				context.waitTicks(12);
+				context.takeScreenshot("looks_%s_%d".formatted(kind, first / 10));
+			}
 		}
 	}
 

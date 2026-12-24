@@ -16,7 +16,7 @@ public enum Ailment implements StringRepresentable {
 	/** Llegan solos, aunque la cuides bien. */
 	THRIPS(5, Look.INFESTED, Remedy.SOAP),
 	/** Se ceban con las plantas debiles. */
-	MEALYBUGS(4, Look.INFESTED, Remedy.SOAP);
+	MEALYBUGS(4, Look.MEALY, Remedy.SOAP);
 
 	public enum Remedy { NONE, SHEARS, FUNGICIDE, SOAP }
 

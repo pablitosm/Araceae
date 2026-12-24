@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/low_trunk_16",
+	"textures": {
+		"trunk": "araceae:block/philodendron_glorious/trunk_2_mealy"
+	}
+}

@@ -591,6 +591,86 @@
 		},
 		{
 			"when": {
+				"age": "0",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"sunk": "false"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/trunk_3_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"sunk": "true"
+			},
+			"apply": {
+				"model": "araceae:block/ficus_lyrata/low_trunk_3_mealy"
+			}
+		},
+		{
+			"when": {
 				"bloom": "flower",
 				"sunk": "false"
 			},

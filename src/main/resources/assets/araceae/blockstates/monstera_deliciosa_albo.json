@@ -1342,6 +1342,194 @@
 		{
 			"when": {
 				"age": "0",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_0_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_0_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_0_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_0_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_0_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_0_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_0_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_0_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_0_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_0_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_0_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_0_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "0",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_0_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "0",
 				"look": "healthy",
 				"variegation": "1",
 				"support": "north"
@@ -2470,6 +2658,194 @@
 		{
 			"when": {
 				"age": "0",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_1_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_1_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_1_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_1_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_1_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_1_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_1_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_1_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_1_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_1_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_1_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_1_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "1",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_1_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "0",
 				"look": "healthy",
 				"variegation": "2",
 				"support": "north"
@@ -3592,6 +3968,194 @@
 			},
 			"apply": {
 				"model": "araceae:block/monstera_deliciosa_albo/stem_3_2_infested",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_2_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_2_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "0",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_0_2_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_2_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_2_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "1",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_1_2_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_2_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_2_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "2",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_2_2_mealy",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_2_mealy"
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_2_mealy",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_2_mealy",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"age": "3",
+				"look": "mealy",
+				"variegation": "2",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/monstera_deliciosa_albo/stem_3_2_mealy",
 				"y": 270
 			}
 		},
