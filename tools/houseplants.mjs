@@ -354,9 +354,10 @@ export const houseplants = {
 	ficus_benjamina: () => stages(age => {
 		const image = canvas(age, true), s = image.width / 16, spots = [[[6, 9], [9, 10], [7, 7]], [[4, 8], [10, 8], [7, 4], [6, 10], [10, 5]], [[2, 7], [11, 7], [7, 1], [4, 4], [10, 3], [4, 10], [10, 10]],
 			[[13, 0], [18, 1], [9, 3], [22, 4], [5, 7], [26, 8], [15, 5], [12, 8], [20, 8], [2, 12], [28, 13], [8, 12], [24, 12], [16, 11], [4, 17], [26, 18], [11, 16], [20, 16], [1, 18], [7, 20], [23, 21]]][age]
-		trunk(image, '#b3a184', '#8b7a5c', Math.round(6 * s), age === 3 ? 2 : 1)
+		const top = Math.round(6 * s)
+		trunk(image, '#b3a184', '#8b7a5c', top, age === 3 ? 2 : 1)
 		const twig = piece.only === null ? spots : spots.map(([x, y]) => [Math.round(image.width / 2 + Math.abs(x - image.width / 2) * 0.9), y])
-		each(twig, ([x, y]) => line(image, [image.width / 2 - 1, Math.min(image.height - 3, y + 5)], [x + 1, y + 1], weeping.s), 3)
+		each(twig, ([x, y]) => line(image, [image.width / 2 - 1, Math.min(image.height - 3, Math.max(top, y + 5))], [x + 1, y + 1], weeping.s), 3)
 		each(twig, ([x, y]) => { stamp(image, 'drop', x, y, weeping); stamp(image, 'drop', x + 1, y + 3, weeping, F); stamp(image, 'drop', x - 2, y + 2, weeping) }, 3)
 		return image
 	}),

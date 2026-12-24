@@ -192,10 +192,6 @@ texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c')); texture('item/fu
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
 // --- Modelos
-const r2 = v => Math.round(v * 100) / 100
-const box = (from, to, tex, rotation) => ({ from: from.map(r2), to: to.map(r2), shade_direction_override: 'up', ...(rotation && { rotation }), faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { uv: [0, 0, 2, 8], texture: tex }])) })
-// Raices aereas: llegan hasta el tutor del bloque de al lado; en una pared quedan dentro y no se ven.
-const roots = h => [0.25, 0.75].map(k => box([7.5, h * k, -6], [8.5, h * k + 1, 1], '#stem'))
 const sheet = (from, to, sides) => ({ from, to, shade_direction_override: 'up', faces: Object.fromEntries(sides.map(f => [f, { uv: [0, 0, 16, 16], texture: '#bloom' }])) })
 asset('models/block/bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4, 8], [16, 20, 8], ['north', 'south']), sheet([8, 4, 0], [8, 20, 16], ['east', 'west'])] })
 const STEM = '#5f8f45'
@@ -205,10 +201,10 @@ for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinat
 
 // Las mismas, bajadas para entrar en una maceta pequena: PotBlock.SINK.
 const SINK = 7
-// La flor del ave del paraiso es tan alta como la planta.
-const bigBloom = drop => [['north', 'south'], ['east', 'west']].map((sides, i) => ({ ...sheet(i ? [8, -drop, -8] : [-8, -drop, 8], i ? [8, 32 - drop, 24] : [24, 32 - drop, 8], sides), rotation: { origin: [8, 8, 8], axis: 'y', angle: 12 } }))
-for (const state of ['flower', 'pollinated', 'fruit']) for (const [prefix, drop] of [['', 0], ['low_', SINK]]) asset(`models/block/${prefix}paradise_${state}`, { ambientocclusion: false, textures: { bloom: own(`block/paradise_${state}`), particle: '#bloom' }, elements: bigBloom(drop) })
 asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
+// En una trepadora agarrada sale del tallo, que va pegado al soporte.
+asset('models/block/held_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 1, 3.6], [16, 17, 3.6], ['north', 'south']), { ...sheet([8, 1, 0.6], [8, 17, 11.6], []), faces: { east: { uv: [16, 0, 5, 16], texture: '#bloom' }, west: { uv: [5, 0, 16, 16], texture: '#bloom' } } }] })
+for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/held_${kind}_${state}`, { parent: own('block/held_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/low_${kind}_${state}`, { parent: own('block/low_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 
 /** El dibujo sano con los colores de vanilla. En estas, lo blanco son flores. */
@@ -275,18 +271,22 @@ function vanillaLook(name, p) {
 				if (!climbs) continue
 				const image = plant.stem[age], big = image.width === 32, [x0, x1, v] = big ? [-8, 24, 8] : [0, 16, 16], path = `block/${name}/stem_${age}${suffix}`
 				texture(path, withLook(image, look, Image))
-				asset('models/' + path, { ambientocclusion: false, textures: { particle: own(path), front: own(path), stem: stemTexture(p.stem ?? STEM) }, elements: [
+				asset('models/' + path, { ambientocclusion: false, textures: { particle: own(path), front: own(path) }, elements: [
 					{ from: [x0, 0, 1], to: [x1, 16, 1], shade_direction_override: 'up', faces: { south: { uv: [0, 0, 16, v], texture: '#front' }, north: { uv: [16, 0, 0, v], texture: '#front' } } },
 					// De perfil, el mismo tallo.
 					{ from: [8, 0, 0], to: [8, 16, 2], shade_direction_override: 'up', faces: Object.fromEntries(['east', 'west'].map(f => [f, { uv: big ? [7.5, 0, 8.5, 8] : [7, 0, 9, 16], texture: '#front' }])) },
-					...roots([6, 11, 16, 16][age]),
 				] })
 				for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { ...when, support: side }, apply: turned(own(path), y) })
 			}
 		}
 	}
-	parts.unshift({ apply: { 'fabric:type': own('leaves'), plant: own(name), variegated: !!p.unstable, flat: p.habit === 'shingle', ...boxes } })
-	for (const state of ['flower', 'pollinated', 'fruit']) for (const low of [false, true]) parts.push({ when: { bloom: state, sunk: String(low) }, apply: [0, 90, 180, 270].map(y => turned(own(`block/${low ? 'low_' : ''}${p.bloom ?? p.group}_${state}`), y)) })
+	parts.unshift({ apply: { 'fabric:type': own('leaves'), plant: own(name), variegated: !!p.unstable, flat: p.habit === 'shingle', ...(climbs && { roots: stemTexture(p.stem ?? STEM) }), ...(p.bloom === 'paradise' && { flower: own('block/paradise') }), ...boxes } })
+	// La flor del ave del paraiso, tan grande como la planta, la pone LeavesModel.
+	for (const state of p.bloom === 'paradise' ? [] : ['flower', 'pollinated', 'fruit']) {
+		const kind = `${p.bloom ?? p.group}_${state}`
+		for (const low of [false, true]) parts.push({ when: { bloom: state, sunk: String(low), ...(climbs && !low && { support: 'none' }) }, apply: [0, 90, 180, 270].map(y => turned(own(`block/${low ? 'low_' : ''}${kind}`), y)) })
+		if (climbs) for (const [side, y] of Object.entries(TURNS)) parts.push({ when: { bloom: state, support: side }, apply: turned(own(`block/held_${kind}`), y) })
+	}
 	asset(`blockstates/${name}`, { multipart: parts })
 	const icon = level => ({ type: 'minecraft:model', model: own(`item/${name}${p.unstable ? `_${level}` : ''}`) })
 	asset(`items/${name}`, { model: p.unstable ? { type: 'minecraft:select', property: 'minecraft:block_state', block_state_property: 'variegation', cases: [0, 2].map(l => ({ when: String(l), model: icon(l) })), fallback: icon(1) } : icon(1) })

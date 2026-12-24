@@ -3,13 +3,16 @@ package es.hinata.araceae.client;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import es.hinata.araceae.plant.Bloom;
 import es.hinata.araceae.plant.ClimbingPlantBlock;
 import es.hinata.araceae.plant.Leaves;
 import es.hinata.araceae.plant.Look;
+import es.hinata.araceae.plant.MossPoleBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PotBlock;
 import es.hinata.araceae.plant.Support;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
@@ -25,6 +28,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 /** Dibuja las hojas una a una alrededor del tallo, cada una donde y como le salio a la planta. */
 public final class LeavesModel implements BlockStateModel {
@@ -32,14 +36,22 @@ public final class LeavesModel implements BlockStateModel {
 	private static final int[] STEM_TOP = {6, 11, 16, 16};
 	/** Fila del dibujo por la que una hoja de trepadora se une al tallo. */
 	private static final int NODE = 2;
+	/** Lo que se puede alejar una hoja del centro del bloque sin meterse en la pared de al lado. */
+	private static final float ROOM = 7.8F;
+	/** Separacion entre las hojas de una trepadora, para que dos parecidas no caigan en el mismo plano. */
+	private static final float LAYER = 0.12F;
+	/** Lado del dibujo de la flor grande. */
+	private static final int FLOWER = 32;
 
 	/** Dibujos por edad de la planta; cada uno, [lado de la textura, x0, y0, x1, y1] de lo que ocupa. */
-	public record Unbaked(Identifier plant, boolean variegated, boolean flat, List<List<List<Integer>>> free, List<List<List<Integer>>> held) implements CustomUnbakedBlockStateModel {
+	public record Unbaked(Identifier plant, boolean variegated, boolean flat, Optional<Identifier> roots, Optional<Identifier> flower, List<List<List<Integer>>> free, List<List<List<Integer>>> held) implements CustomUnbakedBlockStateModel {
 		private static final Codec<List<List<List<Integer>>>> PIECES = Codec.INT.listOf(5, 5).listOf().listOf();
 		public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Identifier.CODEC.fieldOf("plant").forGetter(Unbaked::plant),
 				Codec.BOOL.fieldOf("variegated").forGetter(Unbaked::variegated),
 				Codec.BOOL.fieldOf("flat").forGetter(Unbaked::flat),
+				Identifier.CODEC.optionalFieldOf("roots").forGetter(Unbaked::roots),
+				Identifier.CODEC.optionalFieldOf("flower").forGetter(Unbaked::flower),
 				PIECES.fieldOf("free").forGetter(Unbaked::free),
 				PIECES.optionalFieldOf("held", List.of()).forGetter(Unbaked::held)).apply(instance, Unbaked::new));
 
@@ -54,7 +66,24 @@ public final class LeavesModel implements BlockStateModel {
 
 		@Override
 		public BlockStateModel bake(ModelBaker baker) {
-			return new LeavesModel(this.flat, this.pieces("free", this.free, baker), this.pieces("held", this.held, baker));
+			var roots = this.roots.map(texture -> new Piece(16, 0, 0, 7, 1, this.same(texture, baker))).orElse(null);
+			return new LeavesModel(this.flat, roots, this.flower.map(texture -> this.halves(texture, baker)).orElse(null), this.pieces("free", this.free, baker), this.pieces("held", this.held, baker));
+		}
+
+		/** Por momento de la floracion, la mitad derecha del dibujo y la izquierda. */
+		private Piece[][] halves(Identifier flower, ModelBaker baker) {
+			var halves = new Piece[Bloom.values().length][];
+			for (Bloom bloom : Bloom.values()) {
+				if (bloom != Bloom.NONE) {
+					var materials = this.same(flower.withSuffix("_" + bloom.getSerializedName()), baker);
+					halves[bloom.ordinal()] = new Piece[] {new Piece(FLOWER, FLOWER / 2, 0, FLOWER, FLOWER, materials), new Piece(FLOWER, FLOWER / 2, 0, 0, FLOWER, materials)};
+				}
+			}
+			return halves;
+		}
+
+		private Material.Baked[][] same(Identifier texture, ModelBaker baker) {
+			return new Material.Baked[][] {{baker.materials().get(new Material(texture), () -> this.plant + " leaves")}};
 		}
 
 		private Piece[][] pieces(String kind, List<List<List<Integer>>> ages, ModelBaker baker) {
@@ -82,11 +111,15 @@ public final class LeavesModel implements BlockStateModel {
 	}
 
 	private final boolean flat;
+	private final @Nullable Piece roots;
+	private final Piece @Nullable [][] flower;
 	private final Piece[][] free;
 	private final Piece[][] held;
 
-	private LeavesModel(boolean flat, Piece[][] free, Piece[][] held) {
+	private LeavesModel(boolean flat, @Nullable Piece roots, Piece @Nullable [][] flower, Piece[][] free, Piece[][] held) {
 		this.flat = flat;
+		this.roots = roots;
+		this.flower = flower;
 		this.free = free;
 		this.held = held;
 	}
@@ -101,13 +134,72 @@ public final class LeavesModel implements BlockStateModel {
 		int look = state.getValue(PlantBlock.LOOK).ordinal();
 		// Un pelin de giro propio de cada sitio: dos vecinas nunca tienen hojas en el mismo plano, que parpadearian.
 		float turn = ((Leaves.seed(pos) & 0xFF) / 255F - 0.5F) * 2.4F;
-		for (int leaf : plant.leaves(saved, state, pos)) {
-			if (support == Support.NONE) {
-				this.loose(emitter, leaf, look, turn, state.getValue(PlantBlock.SUNK) ? -PotBlock.SINK : 0);
-			} else {
-				this.climbing(emitter, leaf, look, turn, support, state.getValue(PlantBlock.AGE));
+		int[] leaves = plant.leaves(saved, state, pos);
+		if (support == Support.NONE) {
+			int walls = walls(level, pos) | (state.getValue(PlantBlock.AGE) == PlantBlock.ADULT && plant.variety().tall() ? walls(level, pos.above()) : 0);
+			int down = state.getValue(PlantBlock.SUNK) ? -PotBlock.SINK : 0;
+			for (int leaf : leaves) {
+				this.loose(emitter, leaf, look, turn, down, walls);
+			}
+			if (this.flower != null && state.getValue(PlantBlock.BLOOM) != Bloom.NONE) {
+				this.flower(emitter, state.getValue(PlantBlock.BLOOM), down, walls);
+			}
+			return;
+		}
+		int age = state.getValue(PlantBlock.AGE);
+		int walls = walls(level, pos);
+		boolean roof = level.getBlockState(pos.above()).isFaceSturdy(level, pos.above(), Direction.DOWN);
+		for (int i = 0; i < leaves.length; i++) {
+			this.climbing(emitter, leaves[i], look, turn, support, age, walls, roof, i * LAYER);
+		}
+		if (this.roots != null && level.getBlockState(pos.relative(support.side())).getBlock() instanceof MossPoleBlock) {
+			this.roots(emitter, support.side(), STEM_TOP[age]);
+		}
+	}
+
+	/** Los lados con pared, un bit por direccion. */
+	private static int walls(BlockAndTintGetter level, BlockPos pos) {
+		int walls = 0;
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			var next = pos.relative(side);
+			if (level.getBlockState(next).isFaceSturdy(level, next, side.getOpposite())) {
+				walls |= 1 << side.get2DDataValue();
 			}
 		}
+		return walls;
+	}
+
+	/** Cierto si una hoja que sale (reach) pixeles del centro hacia ese angulo no se mete en ninguna pared. */
+	private static boolean fits(int walls, float angle, float reach) {
+		float x = (float) Math.cos(Math.toRadians(angle)) * reach;
+		float z = (float) Math.sin(Math.toRadians(angle)) * reach;
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			if ((walls & 1 << side.get2DDataValue()) != 0 && x * side.getStepX() + z * side.getStepZ() > ROOM) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** Reparte la vuelta entera entre los angulos que caben: la planta se abre hacia donde tiene sitio y las hojas siguen separadas. */
+	private static float squeeze(int walls, float part, float reach) {
+		int room = 0;
+		for (int angle = 0; angle < 360; angle++) {
+			room += fits(walls, angle, reach) ? 1 : 0;
+		}
+		if (room == 0 || room == 360) {
+			return part * 360;
+		}
+		float left = part * room;
+		for (int angle = 0; angle < 360; angle++) {
+			if (fits(walls, angle, reach)) {
+				if (left < 1) {
+					return angle + left;
+				}
+				left--;
+			}
+		}
+		return part * 360;
 	}
 
 	private static Piece pick(Piece[][] pieces, int leaf) {
@@ -116,30 +208,64 @@ public final class LeavesModel implements BlockStateModel {
 	}
 
 	/** Alrededor del centro, mirando a cualquier lado. */
-	private void loose(QuadEmitter emitter, int leaf, int look, float turn, int down) {
+	private void loose(QuadEmitter emitter, int leaf, int look, float turn, int down, int walls) {
 		var piece = pick(this.free, leaf);
-		float angle = (Leaves.direction(leaf) + 0.5F) * 360 / Leaves.DIRECTIONS + turn;
+		// Lo que sale la mas larga de su edad: asi todas se aprietan igual y no se juntan dos.
+		float reach = 0;
+		for (Piece other : this.free[Leaves.age(leaf)]) {
+			reach = Math.max(reach, other.x1 - other.size / 2F);
+		}
+		float angle = squeeze(walls, (Leaves.direction(leaf) + 0.5F) / Leaves.DIRECTIONS, reach) + turn;
 		quad(emitter, piece, leaf, look, 8, 8, angle, piece.x0 - piece.size / 2F, down + piece.size - piece.y1);
 	}
 
 	/** Contra el soporte: a cualquier altura del tallo y solo hacia fuera. */
-	private void climbing(QuadEmitter emitter, int leaf, int look, float turn, Support support, int age) {
+	private void climbing(QuadEmitter emitter, int leaf, int look, float turn, Support support, int age, int walls, boolean roof, float layer) {
 		var piece = pick(this.held, leaf);
 		float side = (Leaves.direction(leaf) + 0.5F) / Leaves.DIRECTIONS * 2 - 1;
 		float spread = this.flat ? Math.signum(side) * 84 : side * 78;
 		float node = 3 + (STEM_TOP[age] - 3) * (Leaves.height(leaf) + 0.5F) / Leaves.HEIGHTS;
 		var wall = support.side();
 		float outwards = (float) Math.toDegrees(Math.atan2(-wall.getStepZ(), -wall.getStepX()));
-		quad(emitter, piece, leaf, look, 8 + wall.getStepX() * 7, 8 + wall.getStepZ() * 7, outwards + spread + turn, piece.x0, Math.max(0.05F, node + NODE - piece.y1));
+		// En un rincon la hoja se abre hacia fuera hasta que cabe.
+		var beside = side > 0 ? wall.getCounterClockWise() : wall.getClockWise();
+		if ((walls & 1 << beside.get2DDataValue()) != 0 && piece.x1 > ROOM) {
+			float widest = (float) Math.toDegrees(Math.asin(ROOM / piece.x1)) - 2;
+			spread = side * Math.min(widest, this.flat ? widest : 78);
+		}
+		float bottom = node + NODE - piece.y1;
+		if (roof) {
+			bottom = Math.min(bottom, 15.9F - (piece.y1 - piece.y0));
+		}
+		float axis = 7 - layer;
+		quad(emitter, piece, leaf, look, 8 + wall.getStepX() * axis, 8 + wall.getStepZ() * axis, outwards + spread + turn, piece.x0, Math.max(0.05F, bottom));
+	}
+
+	/** Raices aereas hasta el tutor del bloque de al lado: dos, a dos alturas. */
+	private void roots(QuadEmitter emitter, Direction side, float height) {
+		float angle = (float) Math.toDegrees(Math.atan2(side.getStepZ(), side.getStepX()));
+		for (float at : new float[] {0.25F, 0.75F}) {
+			for (float edge : new float[] {-0.5F, 0.5F}) {
+				quad(emitter, this.roots, 0, 0, 8 + side.getStepX() * 7 + side.getStepZ() * edge, 8 + side.getStepZ() * 7 + side.getStepX() * edge, angle, 0, height * at);
+			}
+		}
+	}
+
+	/** La flor del ave del paraiso, tan alta como la planta: cuatro medios dibujos que tampoco se meten en la pared. */
+	private void flower(QuadEmitter emitter, Bloom bloom, int down, int walls) {
+		var halves = this.flower[bloom.ordinal()];
+		for (int i = 0; i < 4; i++) {
+			quad(emitter, halves[i / 2], 0, 0, 8, 8, squeeze(walls, i / 4F + 1 / 30F, FLOWER / 2F), 0, down);
+		}
 	}
 
 	/** Una hoja: un plano que sale del eje (x, z), con las dos caras. Todo en pixeles. */
 	private static void quad(QuadEmitter emitter, Piece piece, int leaf, int look, float x, float z, float angle, float from, float bottom) {
 		float cos = (float) Math.cos(Math.toRadians(angle));
 		float sin = (float) Math.sin(Math.toRadians(angle));
-		float to = from + piece.x1 - piece.x0;
+		float to = from + Math.abs(piece.x1 - piece.x0);
 		float top = bottom + piece.y1 - piece.y0;
-		var material = piece.materials[Math.min(Leaves.variegation(leaf), LEVELS - 1)][look];
+		var material = piece.materials[Math.min(Leaves.variegation(leaf), piece.materials.length - 1)][look];
 		for (int face = 0; face < 2; face++) {
 			for (int i = 0; i < 4; i++) {
 				// Arriba, abajo, abajo, arriba; la otra cara, al reves.

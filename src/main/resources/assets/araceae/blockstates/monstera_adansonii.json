@@ -6,6 +6,7 @@
 				"plant": "araceae:monstera_adansonii",
 				"variegated": false,
 				"flat": false,
+				"roots": "araceae:block/stem_5f8f45",
 				"free": [
 					[
 						[
@@ -1217,7 +1218,8 @@
 		{
 			"when": {
 				"bloom": "flower",
-				"sunk": "false"
+				"sunk": "false",
+				"support": "none"
 			},
 			"apply": [
 				{
@@ -1262,8 +1264,48 @@
 		},
 		{
 			"when": {
+				"bloom": "flower",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_flower"
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_flower",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_flower",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bloom": "flower",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_flower",
+				"y": 270
+			}
+		},
+		{
+			"when": {
 				"bloom": "pollinated",
-				"sunk": "false"
+				"sunk": "false",
+				"support": "none"
 			},
 			"apply": [
 				{
@@ -1308,8 +1350,48 @@
 		},
 		{
 			"when": {
+				"bloom": "pollinated",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_pollinated"
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_pollinated",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_pollinated",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bloom": "pollinated",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_pollinated",
+				"y": 270
+			}
+		},
+		{
+			"when": {
 				"bloom": "fruit",
-				"sunk": "false"
+				"sunk": "false",
+				"support": "none"
 			},
 			"apply": [
 				{
@@ -1351,6 +1433,45 @@
 					"y": 270
 				}
 			]
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"support": "north"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_fruit"
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"support": "east"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_fruit",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"support": "south"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_fruit",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bloom": "fruit",
+				"support": "west"
+			},
+			"apply": {
+				"model": "araceae:block/held_monstera_fruit",
+				"y": 270
+			}
 		}
 	]
 }

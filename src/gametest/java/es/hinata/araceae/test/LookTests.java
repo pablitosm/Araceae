@@ -93,6 +93,19 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(30);
 			context.takeScreenshot("crowd");
 			server.runCommand("fill -11 -60 -1 9 -56 9 air");
+			// Contra la pared, en rincones y con flor: ninguna hoja se mete dentro.
+			server.runCommand("fill -5 -60 5 5 -56 5 calcite");
+			server.runCommand("fill 5 -60 1 5 -56 4 calcite");
+			server.runCommand("fill -5 -60 1 -5 -56 4 glass");
+			String[] wall = {"monstera_deliciosa[age=3,support=south]", "hoya_carnosa[age=3,support=south,bloom=flower]", "monstera_dubia[age=3,support=south]", "strelitzia_reginae[age=3,bloom=flower]", "ficus_lyrata[age=3]"};
+			for (int i = 0; i < wall.length; i++) {
+				server.runCommand("setblock %d -60 4 araceae:planter".formatted(4 - i * 2));
+				server.runCommand("setblock %d -59 4 araceae:%s".formatted(4 - i * 2, wall[i]));
+			}
+			server.runCommand("tp @a 0.5 -60 -0.5 0 5");
+			context.waitTicks(30);
+			context.takeScreenshot("wall");
+			server.runCommand("fill -5 -60 1 5 -56 5 air");
 			context.getInput().resizeWindow(854, 480);
 			// El ave del paraiso: flor, polinizada y fruto; en maceta y en el suelo.
 			String[] birds = {"flower", "pollinated", "fruit"};

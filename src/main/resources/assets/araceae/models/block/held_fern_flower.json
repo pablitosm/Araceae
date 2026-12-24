@@ -1,0 +1,6 @@
+{
+	"parent": "araceae:block/held_bloom",
+	"textures": {
+		"bloom": "araceae:block/fern_flower"
+	}
+}
