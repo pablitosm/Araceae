@@ -459,6 +459,80 @@ public final class SoilTests {
 		return (PottingMenu) player.containerMenu;
 	}
 
+	private static int tablesOnTheFloor(GameTestHelper helper) {
+		var items = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(5)).stream().filter(item -> item.isAlive() && item.getItem().is(ModItems.POTTING_TABLE)).toList();
+		int count = items.stream().mapToInt(item -> item.getItem().getCount()).sum();
+		items.forEach(net.minecraft.world.entity.Entity::discard);
+		return count;
+	}
+
+	/** Ocupa dos bloques: crece hacia donde quepa, se abre por las dos mitades y al romper una cae una sola mesa. */
+	@GameTest
+	public void theTableIsTwoBlocksLong(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var player = player(helper);
+		for (int x = 0; x < 7; x++) {
+			for (int z = 0; z < 7; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+			}
+		}
+		for (Direction look : Direction.Plane.HORIZONTAL) {
+			var right = POS.relative(look.getClockWise());
+			var left = POS.relative(look.getCounterClockWise());
+			player.setYRot(look.toYRot());
+			player.setYHeadRot(look.toYRot());
+			for (boolean blocked : new boolean[] {false, true}) {
+				var other = blocked ? left : right;
+				for (int breaking = 0; breaking < 3; breaking++) {
+					String name = "looking " + look + (blocked ? ", right blocked" : "") + ", breaking " + breaking;
+					helper.setBlock(right, blocked ? Blocks.STONE : Blocks.AIR);
+					var stack = new ItemStack(ModItems.POTTING_TABLE);
+					click(helper, player, stack, POT);
+					helper.assertTrue(stack.isEmpty(), "not placed " + name);
+					helper.assertBlockPresent(ModBlocks.POTTING_TABLE, POS);
+					helper.assertBlockPresent(ModBlocks.POTTING_TABLE, other);
+					for (BlockPos half : new BlockPos[] {POS, other}) {
+						click(helper, player, ItemStack.EMPTY, half);
+						helper.assertTrue(player.containerMenu instanceof PottingMenu menu && menu.stillValid(player), "closed " + name);
+						player.closeContainer();
+					}
+					var broken = helper.absolutePos(breaking == 0 ? POS : other);
+					if (breaking == 2) {
+						player.setGameMode(GameType.CREATIVE);
+					}
+					player.gameMode.destroyBlock(broken);
+					player.setGameMode(GameType.SURVIVAL);
+					helper.assertBlockPresent(Blocks.AIR, POS);
+					helper.assertBlockPresent(Blocks.AIR, other);
+					helper.assertValueEqual(tablesOnTheFloor(helper), breaking == 2 ? 0 : 1, "tables dropped " + name);
+				}
+			}
+			// En creativo, rompiendo tambien la primera mitad; y sin sitio a ningun lado, no se pone.
+			helper.setBlock(left, Blocks.STONE);
+			var stack = new ItemStack(ModItems.POTTING_TABLE);
+			click(helper, player, stack, POT);
+			helper.assertBlockPresent(Blocks.AIR, POS);
+			helper.assertValueEqual(stack.getCount(), 1, "spent with no room");
+			helper.setBlock(left, Blocks.AIR);
+			helper.setBlock(right, Blocks.AIR);
+			click(helper, player, stack, POT);
+			player.setGameMode(GameType.CREATIVE);
+			player.gameMode.destroyBlock(helper.absolutePos(POS));
+			player.setGameMode(GameType.SURVIVAL);
+			helper.assertBlockPresent(Blocks.AIR, right);
+			helper.assertValueEqual(tablesOnTheFloor(helper), 0, "dropped in creative");
+		}
+		// Las de un bloque, de antes, siguen en pie y sueltan una.
+		helper.setBlock(POS, ModBlocks.POTTING_TABLE);
+		helper.setBlock(POS.east(), Blocks.STONE);
+		helper.setBlock(POS.west(), Blocks.STONE);
+		helper.assertBlockPresent(ModBlocks.POTTING_TABLE, POS);
+		level.destroyBlock(helper.absolutePos(POS), true);
+		helper.assertValueEqual(tablesOnTheFloor(helper), 1, "an old table");
+		player.discard();
+		helper.succeed();
+	}
+
 	/** Cinco paladas y remover: salen cuatro sacos de cada receta. Lo que no se termina, vuelve. */
 	@GameTest
 	public void theTableMixes(GameTestHelper helper) {

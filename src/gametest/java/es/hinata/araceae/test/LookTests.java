@@ -492,13 +492,24 @@ public final class LookTests implements FabricClientGameTest {
 	/** La mesa de sustratos con el raton de verdad: elegir receta, echar las paladas y remover en circulos. */
 	private static void potting(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
-		server.runCommand("setblock 0 -60 2 araceae:potting_table[facing=north]");
+		server.runCommand("setblock 0 -60 2 araceae:potting_table[facing=north,part=left] strict");
+		server.runCommand("setblock -1 -60 2 araceae:potting_table[facing=north,part=right] strict");
+		server.runCommand("give @a araceae:potting_table");
 		server.runCommand("tp @a 0.5 -60 0.5 0 40");
 		for (String item : new String[] {"dirt 9", "araceae:bark 24", "moss_block 6", "araceae:perlite 11", "charcoal 5", "sand 8"}) {
 			server.runCommand("give @a " + item);
 		}
 		context.waitTicks(20);
 		context.takeScreenshot("table_block");
+		server.runCommand("tp @a 0 -59 -0.6 0 28");
+		context.waitTicks(10);
+		context.takeScreenshot("table_front");
+		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(6));
+		server.runCommand("tp @a 1.8 -59.4 0 40 25");
+		context.waitTicks(15);
+		context.takeScreenshot("table_side");
+		server.runCommand("tp @a 0.5 -60 0.5 0 40");
+		context.waitTicks(10);
 		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(8));
 		int made = 0;
 		for (String language : new String[] {"en_us", "es_es"}) {
@@ -564,7 +575,7 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(5);
 		}
 		// Las macetas con cada sustrato, y lo que se lleva en la mano.
-		server.runCommand("setblock 0 -60 2 air");
+		server.runCommand("fill -1 -60 2 0 -60 2 air strict");
 		String[] fills = {"plain", "empty", "soil", "bark", "moss", "grit"};
 		for (int i = 0; i < fills.length; i++) {
 			server.runCommand("setblock %d -60 3 araceae:white_pot[fill=%s]".formatted(3 - i, fills[i]));

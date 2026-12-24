@@ -5,7 +5,7 @@ import { book, care } from './book.mjs'
 import { bookArt } from './bookart.mjs'
 import { guide, notes } from './guide.mjs'
 import { orchids } from './orchids.mjs'
-import { fills, hollow, items as pottingItems, pottingArt, table, texts as pottingTexts } from './potting.mjs'
+import { fills, hollow, items as pottingItems, pottingArt, tables, texts as pottingTexts } from './potting.mjs'
 import { homes, places, trader } from './wild.mjs'
 import { Image } from './png.mjs'
 import { cup, pots } from './pots.mjs'
@@ -392,10 +392,11 @@ asset('blockstates/clear_cup', { variants: Object.fromEntries(['plain', 'empty',
 const allPots = ['clear_cup', ...Object.keys(pots)]
 
 // La mesa, el saquito de sustrato y la planta que se lleva en la mano: la maceta debajo y la planta encima.
-asset('models/block/potting_table', table)
-asset('blockstates/potting_table', { variants: Object.fromEntries(Object.entries(TURNS).map(([side, y]) => [`facing=${side}`, turned(own('block/potting_table'), y)])) })
-asset('models/item/potting_table', { parent: own('block/potting_table'), display: { gui: { rotation: [30, 225, 0], translation: [0, -1, 0], scale: [0.55, 0.55, 0.55] } } })
+for (const [part, model] of Object.entries(tables)) asset(`models/block/potting_table_${part}`, model)
+asset('blockstates/potting_table', { variants: Object.fromEntries(Object.entries(TURNS).flatMap(([side, y]) => ['single', 'left', 'right'].map(part => [`facing=${side},part=${part}`, turned(own(`block/potting_table_${part}`), y)]))) })
+asset('models/item/potting_table', { parent: own('block/potting_table_whole'), display: { gui: { rotation: [30, 205, 0], translation: [0, -0.5, 0], scale: [0.46, 0.46, 0.46] }, firstperson_righthand: { rotation: [0, 205, 0], translation: [0, 0, 0], scale: [0.3, 0.3, 0.3] }, fixed: { rotation: [0, 180, 0], scale: [0.45, 0.45, 0.45] } } })
 itself('potting_table')
+data('loot_table/blocks/potting_table', { type: 'minecraft:block', pools: [{ rolls: 1, condition: { type: 'minecraft:survives_explosion' }, entries: ['single', 'left'].map(part => drop(own('potting_table'), { condition: { type: 'minecraft:match_block', blocks: own('potting_table'), state: { part } } })) }] })
 asset('models/item/substrate', { parent: 'minecraft:item/generated', textures: { layer0: own('item/substrate_bag'), layer1: own('item/substrate_fill') } })
 asset('items/substrate', { model: { type: 'minecraft:model', model: own('item/substrate'), tints: [{ type: 'minecraft:constant', value: -1 }, { type: 'minecraft:custom_model_data', index: 0, default: 0x523828 }] } })
 /** En la mano las dos piezas llevan la misma escala, para que encajen. */

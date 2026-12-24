@@ -3,10 +3,31 @@
 	"pools": [
 		{
 			"rolls": 1,
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
 			"entries": [
 				{
 					"type": "minecraft:item",
-					"name": "araceae:potting_table"
+					"name": "araceae:potting_table",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "araceae:potting_table",
+						"state": {
+							"part": "single"
+						}
+					}
+				},
+				{
+					"type": "minecraft:item",
+					"name": "araceae:potting_table",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "araceae:potting_table",
+						"state": {
+							"part": "left"
+						}
+					}
 				}
 			]
 		}

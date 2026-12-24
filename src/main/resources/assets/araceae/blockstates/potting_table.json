@@ -1,18 +1,48 @@
 {
 	"variants": {
-		"facing=north": {
-			"model": "araceae:block/potting_table"
+		"facing=north,part=single": {
+			"model": "araceae:block/potting_table_single"
 		},
-		"facing=east": {
-			"model": "araceae:block/potting_table",
+		"facing=north,part=left": {
+			"model": "araceae:block/potting_table_left"
+		},
+		"facing=north,part=right": {
+			"model": "araceae:block/potting_table_right"
+		},
+		"facing=east,part=single": {
+			"model": "araceae:block/potting_table_single",
 			"y": 90
 		},
-		"facing=south": {
-			"model": "araceae:block/potting_table",
+		"facing=east,part=left": {
+			"model": "araceae:block/potting_table_left",
+			"y": 90
+		},
+		"facing=east,part=right": {
+			"model": "araceae:block/potting_table_right",
+			"y": 90
+		},
+		"facing=south,part=single": {
+			"model": "araceae:block/potting_table_single",
 			"y": 180
 		},
-		"facing=west": {
-			"model": "araceae:block/potting_table",
+		"facing=south,part=left": {
+			"model": "araceae:block/potting_table_left",
+			"y": 180
+		},
+		"facing=south,part=right": {
+			"model": "araceae:block/potting_table_right",
+			"y": 180
+		},
+		"facing=west,part=single": {
+			"model": "araceae:block/potting_table_single",
+			"y": 270
+		},
+		"facing=west,part=left": {
+			"model": "araceae:block/potting_table_left",
+			"y": 270
+		},
+		"facing=west,part=right": {
+			"model": "araceae:block/potting_table_right",
 			"y": 270
 		}
 	}

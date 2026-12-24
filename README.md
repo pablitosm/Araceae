@@ -159,7 +159,7 @@ and ends up as a dead bush.
 
 ## Substrates
 
-First the pot, then the substrate, then the plant. You mix the substrate yourself at the **potting table**: take five scoops from the
+First the pot, then the substrate, then the plant. You mix the substrate yourself at the **potting table**, two blocks long: take five scoops from the
 jars and stir the bowl with the mouse, in circles. The recipe card shows what each mix is for, and the slate tells you which plants
 would like the one in the bowl, so you can also make up your own.
 

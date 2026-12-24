@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 	public static final Map<Variety, PlantBlock> PLANTS = new EnumMap<>(Variety.class);
@@ -39,7 +40,7 @@ public final class ModBlocks {
 	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final Block DRIP_TANK = register("drip_tank", Blocks.GLASS, DripTankBlock::new);
-	public static final Block POTTING_TABLE = register("potting_table", Blocks.CRAFTING_TABLE, properties -> new PottingTableBlock(properties.noOcclusion()));
+	public static final Block POTTING_TABLE = register("potting_table", Blocks.CRAFTING_TABLE, properties -> new PottingTableBlock(properties.noOcclusion().pushReaction(PushReaction.POPPED)));
 	/** Sin objeto: solo sale cuando se seca una planta en maceta. */
 	public static final DeadPlantBlock DEAD_PLANT = register("dead_plant", Blocks.DEAD_BUSH, properties -> new DeadPlantBlock(properties.offsetType(BlockBehaviour.OffsetType.NONE)));
 	public static final BlockEntityType<PlantBlockEntity> PLANT_ENTITY;

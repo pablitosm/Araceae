@@ -60,12 +60,25 @@ export const items = {
 }
 /** El bloque: mesa con balda y trasera, y encima un cuenco, una maceta y un saco. Mira al norte. */
 const cube = (from, to, tex, top = tex) => ({ from, to, faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { texture: f === 'up' ? top : tex }])) })
-export const table = { parent: 'minecraft:block/block', textures: { wood: 'minecraft:block/spruce_planks', light: 'minecraft:block/oak_planks', leg: 'minecraft:block/stripped_spruce_log', clay: 'minecraft:block/terracotta', dirt: 'minecraft:block/rooted_dirt', moss: 'minecraft:block/moss_block', bark: 'araceae:block/pot/fill_bark', particle: '#wood' }, elements: [
+const single = { parent: 'minecraft:block/block', textures: { wood: 'minecraft:block/spruce_planks', light: 'minecraft:block/oak_planks', leg: 'minecraft:block/stripped_spruce_log', clay: 'minecraft:block/terracotta', dirt: 'minecraft:block/rooted_dirt', moss: 'minecraft:block/moss_block', bark: 'araceae:block/pot/fill_bark', particle: '#wood' }, elements: [
 	cube([0, 11, 0], [16, 14, 16], '#light'), ...[[1, 1], [13, 1], [1, 13], [13, 13]].map(([x, z]) => cube([x, 0, z], [x + 2, 11, z + 2], '#leg')), cube([1, 3, 1], [15, 4, 15], '#wood'),
 	cube([0, 14, 14], [16, 20, 16], '#wood'), cube([1, 18, 11], [15, 19, 14], '#light'),
 	cube([3, 14, 3], [10, 16, 9], '#clay', '#bark'), cube([11.5, 14, 6], [14.5, 17, 9], '#clay', '#dirt'), cube([2, 19, 11.5], [4, 21, 13.5], '#clay', '#moss'), cube([6, 19, 11.5], [8, 21, 13.5], '#clay', '#dirt'), cube([10, 19, 11.5], [12, 21, 13.5], '#clay', '#bark'),
 	cube([3, 4, 4], [8, 9, 11], '#dirt'), cube([9, 4, 5], [13, 8, 10], '#moss'),
 ] }
+// La mesa de dos bloques. Mirando al norte, la mitad izquierda es la del este (x mayor).
+const pot = (x, y, z, size, top) => cube([x, y, z], [x + size, y + size, z + size], '#clay', top)
+const frame = leg => [cube([0, 11, 0], [16, 14, 16], '#light'), cube([leg, 0, 1], [leg + 2, 11, 3], '#leg'), cube([leg, 0, 13], [leg + 2, 11, 15], '#leg'), cube([leg === 1 ? 1 : 0, 3, 1], [leg === 1 ? 16 : 15, 4, 15], '#wood'), cube([0, 14, 14], [16, 22, 16], '#wood'), cube([leg === 1 ? 1 : 0, 18, 11], [leg === 1 ? 16 : 15, 19, 14], '#light')]
+const left = [...frame(13), pot(11, 14, 4, 4, '#dirt'), pot(6, 14, 6, 3, '#moss'), pot(1, 14, 3, 3, '#bark'), pot(11.5, 19, 11.5, 2, '#moss'), pot(7.5, 19, 11.5, 2, '#bark'), pot(3, 19, 11.5, 2, '#dirt'), cube([8, 4, 4], [13, 9, 11], '#dirt'), cube([2, 4, 5], [6, 8, 10], '#moss')]
+// El cuenco, con su borde, y la paleta al lado.
+const right = [...frame(1), cube([5, 14, 3], [13, 15, 10], '#clay'), cube([4, 15, 2], [14, 17, 3], '#clay'), cube([4, 15, 10], [14, 17, 11], '#clay'), cube([4, 15, 3], [5, 17, 10], '#clay'), cube([13, 15, 3], [14, 17, 10], '#clay'), cube([5, 15, 3], [13, 16, 10], '#bark'),
+	cube([1, 14, 3], [3, 14.5, 6], '#metal'), cube([1.5, 14, 6], [2.5, 15, 10], '#leg'), pot(12, 19, 11.5, 2, '#bark'), pot(7.5, 19, 11.5, 2, '#moss'), pot(3, 19, 11.5, 2, '#dirt'), cube([3, 4, 3], [10, 8, 12], '#bark')]
+const textures = { ...single.textures, metal: 'minecraft:block/iron_block' }, slid = by => ({ from, to, faces }) => ({ from: [from[0] + by, from[1], from[2]], to: [to[0] + by, to[1], to[2]], faces: Object.fromEntries(Object.entries(faces).map(([f, face]) => [f, { uv: face.uv ?? flat(f, from, to), ...face }])) })
+/** El trozo de textura que toma el juego por su cuenta, escrito, para que al correr la pieza no cambie. */
+const flat = (f, [x0, y0, z0], [x1, y1, z1]) => ({ up: [x0, z0, x1, z1], down: [x0, 16 - z1, x1, 16 - z0], north: [16 - x1, 16 - y1, 16 - x0, 16 - y0], south: [x0, 16 - y1, x1, 16 - y0], west: [z0, 16 - y1, z1, 16 - y0], east: [16 - z1, 16 - y1, 16 - z0, 16 - y0] })[f].map(v => Math.max(0, Math.min(16, v)))
+const lifted = ({ from, to, faces }) => from[1] < 16 && to[1] <= 16 ? { from, to, faces } : { from, to, faces: Object.fromEntries(Object.entries(faces).map(([f, face]) => [f, f === 'up' || f === 'down' ? face : { uv: flat(f, [from[0], from[1] % 16, from[2]], [to[0], from[1] % 16 + to[1] - from[1], to[2]]).map((v, i) => v), ...face }])) }
+const half = elements => ({ parent: 'minecraft:block/block', textures, elements: elements.map(lifted) })
+export const tables = { single, left: half(left), right: half(right), whole: half([...left.map(lifted).map(slid(8)), ...right.map(lifted).map(slid(-8))]) }
 
 export const texts = {
 	'block.araceae.potting_table': ['Potting Table', 'Mesa de sustratos'], 'item.araceae.bark': ['Bark Chips', 'Corteza'], 'item.araceae.perlite': ['Perlite', 'Perlita'], 'item.araceae.substrate': ['Substrate', 'Sustrato'],
