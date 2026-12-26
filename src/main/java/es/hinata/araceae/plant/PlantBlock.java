@@ -1,11 +1,11 @@
 package es.hinata.araceae.plant;
 
+import es.hinata.araceae.Hint;
 import es.hinata.araceae.item.Album;
 import es.hinata.araceae.item.PlantedItem;
 import es.hinata.araceae.item.VarietyItem;
 import es.hinata.araceae.item.WateringCanItem;
 import es.hinata.araceae.menu.MeterMenu;
-import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +43,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.EntityBlock;
@@ -375,110 +374,138 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	// --- Cuidados
 
+	/** Lo que hace un objeto al usarlo en la planta, ya en el servidor. */
+	@FunctionalInterface
+	private interface Use {
+		void on(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand);
+	}
+
+	/** Lo que hace ese objeto en una planta asi, o null si nada. */
+	private @Nullable Use use(ItemStack stack, BlockState state) {
+		boolean flower = state.getValue(BLOOM) == Bloom.FLOWER;
+		if (stack.is(ModItems.WATERING_CAN) || isWater(stack)) {
+			return this::useWater;
+		} else if (stack.is(Items.NAME_TAG)) {
+			return this::useNameTag;
+		} else if (stack.is(ModItems.METER)) {
+			return this::useMeter;
+		} else if (stack.is(ItemTags.SHOVELS)) {
+			return this::useShovel;
+		} else if (stack.is(ModItems.SOAP)) {
+			return this::useSoap;
+		} else if (stack.is(ModItems.ALBUM)) {
+			return (album, now, level, pos, player, hand) -> Hint.show(player, this.collect(level, pos, player));
+		} else if (stack.is(Items.SHEARS)) {
+			return this::useShears;
+		} else if (stack.is(Items.BRUSH) && flower) {
+			return this::useBrush;
+		} else if (stack.is(ModItems.POLLEN) && flower) {
+			return this::usePollen;
+		}
+		return null;
+	}
+
+	private static boolean isWater(ItemStack stack) {
+		return stack.is(Items.POTION) && stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER);
+	}
+
+	private boolean isPotted(BlockGetter level, BlockPos pos) {
+		return level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock;
+	}
+
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		boolean flower = state.getValue(BLOOM) == Bloom.FLOWER;
-		boolean bottle = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER) && stack.is(Items.POTION);
-		if (bottle || stack.is(ModItems.WATERING_CAN)) {
-			if (level instanceof ServerLevel serverLevel) {
-				if (bottle) {
-					player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
-				} else if (!WateringCanItem.pour(stack, player)) {
-					tell(player, Component.translatable("message.araceae.can_empty"));
-					return InteractionResult.SUCCESS;
-				}
-				this.water(serverLevel, pos);
-				this.cheer(serverLevel, pos);
-				tell(player, this.report(level.getBlockState(pos), serverLevel, pos));
+		if (this.isPotted(level, pos)) {
+			if (PotBlock.isPot(stack)) {
+				Hint.show(player, "how_to_repot");
+				return InteractionResult.SUCCESS;
 			}
-			return InteractionResult.SUCCESS;
-		}
-		if (stack.is(Items.NAME_TAG)) {
-			if (level instanceof ServerLevel serverLevel) {
-				var name = stack.get(DataComponents.CUSTOM_NAME);
-				if (name == null) {
-					tell(player, Component.translatable("message.araceae.blank_tag"));
-				} else if (level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant) {
-					plant.setName(name);
-					stack.consume(1, player);
-					this.cheer(serverLevel, pos);
-					tell(player, this.report(state, serverLevel, pos));
-				}
+			if (stack.is(ModItems.SUBSTRATE)) {
+				BlockPos pot = this.base(level, pos).below();
+				return level.getBlockState(pot).useItemOn(stack, level, player, hand, hit.withPosition(pot));
 			}
-			return InteractionResult.SUCCESS;
 		}
-		if (stack.is(ModItems.METER)) {
-			if (level instanceof ServerLevel serverLevel) {
-				player.openMenu(new SimpleMenuProvider((id, inventory, reader) -> new MeterMenu(id, serverLevel, pos), Objects.requireNonNullElse(this.name(level, pos), CommonComponents.EMPTY)));
-			}
-			return InteractionResult.SUCCESS;
+		var use = this.use(stack, state);
+		if (use == null) {
+			return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		}
-		if (PotBlock.isPot(stack) && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
-			tell(player, Component.translatable("message.araceae.how_to_repot"));
-			return InteractionResult.SUCCESS;
+		// En modo aventura se puede cuidar, pero no llevarse nada ni cortarlo.
+		if (!player.mayBuild() && (stack.is(ItemTags.SHOVELS) || stack.is(Items.SHEARS))) {
+			return InteractionResult.PASS;
 		}
-		if (stack.is(ModItems.SUBSTRATE) && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
-			return level.getBlockState(this.base(level, pos).below()).useItemOn(stack, level, player, hand, hit.withPosition(this.base(level, pos).below()));
+		if (level instanceof ServerLevel serverLevel) {
+			use.on(stack, state, serverLevel, pos, player, hand);
 		}
-		if (stack.is(ItemTags.SHOVELS)) {
-			if (level instanceof ServerLevel serverLevel) {
-				if (this.isTended(level, pos)) {
-					stack.hurtAndBreak(1, player, hand);
-					player.getInventory().placeItemBackInInventory(PlantedItem.of(Planted.lift(serverLevel, this.base(level, pos), false)), Prediction.SERVER_ONLY);
-				} else {
-					tell(player, Component.translatable("message.araceae.wild_stays"));
-				}
-			}
-			return InteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
+	}
+
+	private void useWater(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		if (isWater(stack)) {
+			player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+		} else if (!WateringCanItem.pour(stack, player)) {
+			Hint.show(player, "can_empty");
+			return;
 		}
-		if (stack.is(ModItems.SOAP)) {
-			if (level instanceof ServerLevel serverLevel) {
-				if (this.clean(serverLevel, pos)) {
-					player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
-					play(serverLevel, pos, SoundEvents.BOTTLE_EMPTY);
-					this.cheer(serverLevel, pos);
-				} else {
-					tell(player, Component.translatable("message.araceae.wrong_remedy"));
-				}
-			}
-			return InteractionResult.SUCCESS;
+		this.water(level, pos);
+		this.cheer(level, pos);
+		Hint.show(player, this.report(level.getBlockState(pos), level, pos));
+	}
+
+	private void useNameTag(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		var name = stack.get(DataComponents.CUSTOM_NAME);
+		if (name == null) {
+			Hint.show(player, "blank_tag");
+		} else if (level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant) {
+			plant.setName(name);
+			stack.consume(1, player);
+			this.cheer(level, pos);
+			Hint.show(player, this.report(state, level, pos));
 		}
-		if (stack.is(ModItems.ALBUM)) {
-			if (level instanceof ServerLevel serverLevel) {
-				tell(player, this.collect(state, serverLevel, pos, player));
-			}
-			return InteractionResult.SUCCESS;
+	}
+
+	private void useMeter(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		player.openMenu(new SimpleMenuProvider((id, inventory, reader) -> new MeterMenu(id, level, pos), Objects.requireNonNullElse(this.name(level, pos), CommonComponents.EMPTY)));
+	}
+
+	private void useShovel(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		if (!this.isTended(level, pos)) {
+			Hint.show(player, "wild_stays");
+			return;
 		}
-		if (stack.is(Items.SHEARS)) {
-			if (level instanceof ServerLevel serverLevel) {
-				if (this.canPrune(state, level, pos)) {
-					this.prune(serverLevel, pos);
-				} else {
-					tell(player, Component.translatable("message.araceae.too_small_to_cut"));
-					return InteractionResult.SUCCESS;
-				}
-				stack.hurtAndBreak(1, player, hand);
-			}
-			return InteractionResult.SUCCESS;
+		stack.hurtAndBreak(1, player, hand);
+		player.getInventory().placeItemBackInInventory(PlantedItem.of(Planted.lift(level, this.base(level, pos), false)), Prediction.SERVER_ONLY);
+	}
+
+	private void useSoap(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		if (!this.clean(level, pos)) {
+			Hint.show(player, "wrong_remedy");
+			return;
 		}
-		if (stack.is(Items.BRUSH) && flower) {
-			if (level instanceof ServerLevel serverLevel) {
-				this.collectPollen(state, serverLevel, pos);
-				stack.hurtAndBreak(1, player, hand);
-			}
-			return InteractionResult.SUCCESS;
+		player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+		play(level, pos, SoundEvents.BOTTLE_EMPTY);
+		this.cheer(level, pos);
+	}
+
+	private void useShears(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		if (!this.canPrune(state, level, pos)) {
+			Hint.show(player, "too_small_to_cut");
+			return;
 		}
-		if (stack.is(ModItems.POLLEN) && flower) {
-			if (level instanceof ServerLevel serverLevel) {
-				if (this.pollinate(state, serverLevel, pos, VarietyItem.variety(stack))) {
-					stack.consume(1, player);
-				} else {
-					tell(player, Component.translatable("message.araceae.incompatible"));
-				}
-			}
-			return InteractionResult.SUCCESS;
+		this.prune(level, pos);
+		stack.hurtAndBreak(1, player, hand);
+	}
+
+	private void useBrush(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		this.collectPollen(state, level, pos);
+		stack.hurtAndBreak(1, player, hand);
+	}
+
+	private void usePollen(ItemStack stack, BlockState state, ServerLevel level, BlockPos pos, Player player, InteractionHand hand) {
+		if (this.pollinate(state, level, pos, VarietyItem.variety(stack))) {
+			stack.consume(1, player);
+		} else {
+			Hint.show(player, "incompatible");
 		}
-		return super.useItemOn(stack, state, level, pos, player, hand, hit);
 	}
 
 	/** El que le han puesto con una etiqueta, o null. */
@@ -500,7 +527,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		// Agachado y con las manos vacias se levanta con maceta y todo.
-		if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty() && level.getBlockState(this.base(level, pos).below()).getBlock() instanceof PotBlock) {
+		if (player.isSecondaryUseActive() && player.mayBuild() && player.getMainHandItem().isEmpty() && this.isPotted(level, pos)) {
 			if (level instanceof ServerLevel serverLevel) {
 				player.setItemInHand(InteractionHand.MAIN_HAND, PlantedItem.of(Planted.lift(serverLevel, this.base(level, pos), true)));
 			}
@@ -512,12 +539,12 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 			}
 			return InteractionResult.SUCCESS;
 		}
-		// Con algo en la mano se deja pasar, para poder colocar bloques al lado.
-		if (!player.getMainHandItem().isEmpty()) {
+		// Con algo en la mano se deja pasar, para poder colocar bloques al lado. Y si lo de la otra mano sirve aqui, le toca a esa.
+		if (!player.getMainHandItem().isEmpty() || this.use(player.getOffhandItem(), state) != null || this.isPotted(level, pos) && player.getOffhandItem().is(ModItems.SUBSTRATE)) {
 			return InteractionResult.PASS;
 		}
 		if (level instanceof ServerLevel serverLevel) {
-			tell(player, this.report(state, serverLevel, pos));
+			Hint.show(player, this.report(state, serverLevel, pos));
 			this.cheer(serverLevel, pos);
 		}
 		return InteractionResult.SUCCESS;
@@ -543,7 +570,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	}
 
 	/** Pega su foto en el album si es cultivada, adulta y sana. Devuelve lo que hay que decirle al jugador. */
-	private Component collect(BlockState state, ServerLevel level, BlockPos pos, Player player) {
+	private Component collect(ServerLevel level, BlockPos pos, Player player) {
 		var photos = Album.of(player);
 		int total = Variety.values().length;
 		if (photos.containsKey(this.variety)) {
@@ -552,7 +579,8 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		if (!(level.getBlockEntity(this.base(level, pos)) instanceof PlantBlockEntity plant) || !plant.care().tended()) {
 			return Component.translatable("message.araceae.album.wild");
 		}
-		if (state.getValue(AGE) != ADULT) {
+		// Cuenta la base: la punta de una trepadora casi siempre es joven.
+		if (level.getBlockState(this.base(level, pos)).getValue(AGE) != ADULT) {
 			return Component.translatable("message.araceae.album.small");
 		}
 		if (plant.care().look() != Look.HEALTHY) {
@@ -588,12 +616,6 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		}
 		this.refresh(plant, level, base);
 		return true;
-	}
-
-	private static void tell(Player player, Component message) {
-		if (player instanceof ServerPlayer serverPlayer) {
-			serverPlayer.sendSystemMessage(message, true);
-		}
 	}
 
 	/** Lo mas urgente. El resto lo cuenta el medidor. */

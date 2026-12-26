@@ -18,6 +18,16 @@ public enum Support implements StringRepresentable {
 		this.side = side;
 	}
 
+	/** El de ese lado; NONE para arriba y abajo. */
+	public static Support of(Direction side) {
+		for (Support support : values()) {
+			if (support.side == side) {
+				return support;
+			}
+		}
+		return NONE;
+	}
+
 	/** Hacia donde esta el soporte, o null si va suelta. */
 	public Direction side() {
 		return this.side;

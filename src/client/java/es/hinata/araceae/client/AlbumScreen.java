@@ -3,7 +3,6 @@ package es.hinata.araceae.client;
 import static es.hinata.araceae.client.PlantBook.*;
 
 import es.hinata.araceae.Araceae;
-import es.hinata.araceae.item.Album;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
@@ -15,13 +14,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** El album: un hueco por planta, con su foto si ya la has tenido. Pulsar una foto abre su pagina. */
-public final class AlbumScreen extends Screen {
+public final class AlbumScreen extends BookScreen {
 	private static final int COLUMNS = 3;
 	private static final int STEP_X = 43;
 	private static final int STEP_Y = 33;
@@ -70,7 +66,8 @@ public final class AlbumScreen extends Screen {
 		this.book = new PlantBook(this.font, List.of(new Tab(BOOK, guide("index"), 0), new Tab(LEAF, guide("plants"), 1)), this.spreads, 0);
 	}
 
-	private PlantBook book() {
+	@Override
+	protected PlantBook book() {
 		return this.book;
 	}
 
@@ -178,64 +175,6 @@ public final class AlbumScreen extends Screen {
 		var back = guide("back.list", name(plant.group()));
 		int width = this.font.width(back);
 		this.book.link(graphics, back, LEFT + PAGE - width, ARROW_Y - 1, width, LINE, LEFT + PAGE - width, this.groups.get(plant.group()));
-	}
-
-	// --- La pantalla
-
-	private int left() {
-		return (this.width - WIDTH) / 2;
-	}
-
-	private int top() {
-		return (this.height - HEIGHT) / 2;
-	}
-
-	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics) {
-		super.extractBackground(graphics);
-		this.book.cover(graphics, this.left(), this.top());
-	}
-
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(this.left(), this.top());
-		this.book.pages(graphics, this.left(), this.top());
-		graphics.pose().popMatrix();
-	}
-
-	@Override
-	public boolean isPauseScreen() {
-		return false;
-	}
-
-	public int spread() {
-		return this.book.spread();
-	}
-
-	public int size() {
-		return this.book.size();
-	}
-
-	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		return event.isLeftMouse() && this.book.click(event.x() - this.left(), event.y() - this.top()) || super.mouseClicked(event, doubleClick);
-	}
-
-	@Override
-	public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-		this.book.scroll(vertical);
-		return true;
-	}
-
-	@Override
-	public boolean keyPressed(KeyEvent event) {
-		if (this.minecraft.options.keyInventory.matches(event)) {
-			this.onClose();
-			return true;
-		}
-		return this.book.key(event.key()) || super.keyPressed(event);
 	}
 
 	/** Lo que no cabria, o vacio. Lo miran las pruebas, en cada idioma. */

@@ -6,6 +6,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -45,6 +47,18 @@ public class ClimbingPlantBlock extends PlantBlock {
 	@Override
 	public boolean isHeld(BlockState state) {
 		return state.getValue(SUPPORT) != Support.NONE;
+	}
+
+	@Override
+	protected BlockState rotate(BlockState state, Rotation rotation) {
+		var side = state.getValue(SUPPORT).side();
+		return side == null ? state : state.setValue(SUPPORT, Support.of(rotation.rotate(side)));
+	}
+
+	@Override
+	protected BlockState mirror(BlockState state, Mirror mirror) {
+		var side = state.getValue(SUPPORT).side();
+		return side == null ? state : state.setValue(SUPPORT, Support.of(mirror.mirror(side)));
 	}
 
 	/** Los tramos comparten raiz. */

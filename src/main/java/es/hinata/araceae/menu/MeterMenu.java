@@ -2,6 +2,7 @@ package es.hinata.araceae.menu;
 
 import es.hinata.araceae.plant.Condition;
 import es.hinata.araceae.plant.Health;
+import es.hinata.araceae.plant.LightReading;
 import es.hinata.araceae.plant.Mix;
 import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.PlantBlockEntity;
@@ -80,9 +81,10 @@ public final class MeterMenu extends AbstractContainerMenu {
 		this.data.set(MIX, pot == null ? -1 : pot.mix().code() % HALF);
 		this.data.set(MIX_HIGH, pot == null ? 0 : pot.mix().code() / HALF);
 		this.data.set(LIKED, block.likesSoil(this.level, base) ? 1 : 0);
-		this.data.set(LIGHT, this.level.getRawBrightness(this.pos, 0));
+		var reading = LightReading.at(this.level, this.pos);
+		this.data.set(LIGHT, reading.light());
 		this.data.set(HUMID, Health.humid(this.level, this.pos) ? 1 : 0);
-		this.data.set(OPEN_SKY, this.level.canSeeSky(this.pos) ? 1 : 0);
+		this.data.set(OPEN_SKY, reading.sun() ? 1 : 0);
 		this.data.set(FREEZING, Health.freezing(this.level, this.pos) ? 1 : 0);
 		this.data.set(CONDITION, block.condition(state, this.level, this.pos).ordinal());
 	}

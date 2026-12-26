@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jspecify.annotations.Nullable;
 
 /** Una planta entera en la mano, con sus hojas y sus cuidados: con su maceta, o solo con las raices. */
@@ -85,7 +86,12 @@ public record Planted(Optional<Block> pot, Optional<Mix> mix, List<Piece> pieces
 		}
 		var first = this.pieces.getFirst().state();
 		var pot = this.pot.isPresent() ? this.pot.get() : level.getBlockState(base.below()).getBlock();
-		if (this.pot.isEmpty() && !first.canSurvive(level, base)) {
+		// Como cualquier bloque, la maceta no se pone encima de nadie.
+		if (this.pot.isPresent() && !level.isUnobstructed(this.pot.get().defaultBlockState(), pos, CollisionContext.empty())) {
+			return "no_room";
+		}
+		// Encima de otra trepadora igual aguantaria, pero pasaria a ser un tramo suyo y perderia su nombre y sus cuidados.
+		if (this.pot.isEmpty() && (pot instanceof PlantBlock || !first.canSurvive(level, base))) {
 			return pot instanceof PotBlock ? "needs_substrate" : "needs_soil";
 		}
 		if (pot instanceof PotBlock found && (first.getValue(PlantBlock.AGE) > found.maxAge() || this.pieces.size() > 1 && found.small())) {

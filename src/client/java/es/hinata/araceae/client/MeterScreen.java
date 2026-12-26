@@ -1,11 +1,10 @@
 package es.hinata.araceae.client;
 
-import static es.hinata.araceae.client.PlantBook.*;
-
 import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.menu.MeterMenu;
 import es.hinata.araceae.plant.Care;
 import es.hinata.araceae.plant.Condition;
+import es.hinata.araceae.plant.LightReading;
 import es.hinata.araceae.plant.Variety;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -16,6 +15,8 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import static es.hinata.araceae.client.PlantBook.*;
+
 
 /** El medidor abre un libro sobre la planta: como esta ahora, lo que le gusta en la realidad y su historia. */
 public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
@@ -23,8 +24,6 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 	private static final int VIGOR_COLOR = 0xFF6BA544;
 	private static final int LIGHT_COLOR = 0xFFE0B63C;
 	private static final int LOW_COLOR = 0xFFC8513F;
-	private static final int MAX_LIGHT = 15;
-	private static final int WEAK = 50;
 	public static final int SPREADS = 3;
 
 	private final PlantBook book = new PlantBook(this.font, List.of(new Tab(LENS, label("today"), 0), new Tab(CAN, label("likes"), 1), new Tab(BOOK, label("story"), 2)), List.of(
@@ -69,8 +68,8 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 		var variety = this.menu.variety();
 		boolean tended = this.menu.tended();
 		this.bar(graphics, y, WATER, "water", tended, this.menu.water(), Care.MAX_WATER, this.waterIsGood(), WATER_COLOR, Care.DRY);
-		this.bar(graphics, y + 23, HEART, "vigour", tended, this.menu.vigor(), Care.MAX_VIGOR, this.menu.vigor() >= WEAK, VIGOR_COLOR);
-		this.bar(graphics, y + 46, SUN, "light", true, this.menu.light(), MAX_LIGHT, this.menu.light() >= variety.minLight(), LIGHT_COLOR, variety.minLight());
+		this.bar(graphics, y + 23, HEART, "vigour", tended, this.menu.vigor(), Care.MAX_VIGOR, this.menu.vigor() >= Care.WEAK, VIGOR_COLOR);
+		this.bar(graphics, y + 46, SUN, "light", true, this.menu.light(), LightReading.MAX, this.menu.light() >= variety.minLight(), LIGHT_COLOR, variety.minLight());
 		this.row(graphics, y + 70, CLOUD, "air", this.menu.freezing() ? "freezing" : this.menu.humid() ? "humid" : "dry", this.menu.freezing());
 		this.row(graphics, y + 83, WINDOW, "sun", !this.menu.openSky() ? "shade" : variety.likesSun() ? "direct" : "burns", !this.sunIsGood());
 		this.book.note(graphics, RIGHT, y + 101, this.menu.condition().text(), this.menu.condition() == Condition.GOOD || this.menu.condition() == Condition.DRY);

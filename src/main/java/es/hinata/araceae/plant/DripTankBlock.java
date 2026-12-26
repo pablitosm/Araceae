@@ -1,11 +1,11 @@
 package es.hinata.araceae.plant;
 
+import es.hinata.araceae.Hint;
+import es.hinata.araceae.item.WateringCanItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class DripTankBlock extends Block {
 	public static final int CAPACITY = 32;
 	/** Los riegos de un cubo, los mismos que caben en la regadera. */
-	public static final int BUCKET = 8;
+	public static final int BUCKET = WateringCanItem.USES;
 	public static final int RANGE = 4;
 	private static final int HEIGHT_RANGE = 3;
 	private static final int RAIN = 4;
@@ -95,7 +95,7 @@ public final class DripTankBlock extends Block {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.getMainHandItem().isEmpty()) {
+		if (!player.getMainHandItem().isEmpty() || player.getOffhandItem().is(Items.WATER_BUCKET)) {
 			return InteractionResult.PASS;
 		}
 		tell(level, pos, player);
@@ -103,9 +103,7 @@ public final class DripTankBlock extends Block {
 	}
 
 	private static void tell(Level level, BlockPos pos, Player player) {
-		if (player instanceof ServerPlayer serverPlayer) {
-			serverPlayer.sendSystemMessage(Component.translatable("message.araceae.tank", level.getBlockState(pos).getValue(WATER), CAPACITY), true);
-		}
+		Hint.show(player, "tank", level.getBlockState(pos).getValue(WATER), CAPACITY);
 	}
 
 	@Override

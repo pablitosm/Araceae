@@ -515,6 +515,33 @@ public final class LookTests implements FabricClientGameTest {
 		context.takeScreenshot("can_inventory");
 		context.runOnClient(client -> client.player.closeContainer());
 		server.runCommand("clear @a");
+		// Con la mano derecha vacia, lo de la izquierda tambien vale: con los botones de verdad.
+		server.runCommand("gamemode survival @a");
+		server.runCommand("setblock 0 -59 2 air");
+		server.runCommand("setblock 0 -60 2 araceae:white_pot[fill=empty]");
+		server.runCommand("item replace entity @a weapon.offhand with araceae:substrate");
+		server.runCommand("tp @a 0.5 -60 0.5 0 38");
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		server.runOnServer(running -> {
+			if (running.overworld().getBlockState(new BlockPos(0, -60, 2)).getValue(es.hinata.araceae.plant.PotBlock.FILL) == es.hinata.araceae.plant.PotBlock.Fill.EMPTY) {
+				throw new AssertionError("the substrate of the off hand does not fill the pot");
+			}
+		});
+		server.runCommand("setblock 0 -59 2 araceae:spathiphyllum_wallisii[age=3]{tended:1b,water:10,vigor:100}");
+		server.runCommand("item replace entity @a weapon.offhand with araceae:watering_can");
+		server.runCommand("tp @a 0.5 -60 0.5 0 30");
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		server.runOnServer(running -> {
+			if (!(running.overworld().getBlockEntity(new BlockPos(0, -59, 2)) instanceof es.hinata.araceae.plant.PlantBlockEntity plant) || plant.care().water() < 99) {
+				throw new AssertionError("the watering can of the off hand does not water");
+			}
+		});
+		server.runCommand("gamemode creative @a");
+		server.runCommand("clear @a");
 	}
 
 	/** Lo cozy: macetas de premio, hojas tiernas, una planta con nombre, visitas y los logros. */

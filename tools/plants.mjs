@@ -224,7 +224,9 @@ const SINK = 7
 asset('models/block/low_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 4 - SINK, 8], [16, 20 - SINK, 8], ['north', 'south']), sheet([8, 4 - SINK, 0], [8, 20 - SINK, 16], ['east', 'west'])] })
 // En una trepadora agarrada sale del tallo, que va pegado al soporte.
 asset('models/block/held_bloom', { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, 1, 3.6], [16, 17, 3.6], ['north', 'south']), { ...sheet([8, 1, 0.6], [8, 17, 11.6], []), faces: { east: { uv: [16, 0, 5, 16], texture: '#bloom' }, west: { uv: [5, 0, 16, 16], texture: '#bloom' } } }] })
-for (const kind of Object.keys(blooms)) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/held_${kind}_${state}`, { parent: own('block/held_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
+// Agarradas solo florecen las trepadoras.
+const heldKinds = new Set(Object.values(plants).filter(p => ['climber', 'shingle'].includes(p.habit)).map(p => p.bloom ?? p.group))
+for (const kind of Object.keys(blooms).filter(kind => heldKinds.has(kind))) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/held_${kind}_${state}`, { parent: own('block/held_bloom'), textures: { bloom: own(`block/${kind}_${state}`) } })
 for (const [prefix, y] of [['', 0], ['low_', -SINK]]) {
 	asset(`models/block/${prefix}spray`, { ambientocclusion: false, textures: { particle: '#bloom' }, elements: [sheet([0, y, 8], [16, y + 16, 8], ['north', 'south']), sheet([8, y, 0], [8, y + 16, 16], ['east', 'west'])] })
 	for (const name of sprays) for (const state of ['flower', 'pollinated', 'fruit']) asset(`models/block/${prefix}${name}_${state}`, { parent: own(`block/${prefix}spray`), textures: { bloom: own(`block/${name}/${state}`) } })

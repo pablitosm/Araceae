@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.ObjIntConsumer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -16,6 +17,8 @@ final class Sway {
 	private static final Map<PlantBlockEntity, Integer> MOVING = new LinkedHashMap<>();
 	/** Lo que tarda en abrirse una hoja nueva. */
 	private static final int OPENING = 30;
+	/** Mas lejos no se aprecia, y redibujar una casa llena por cada hoja costaria lo suyo. */
+	private static final double SEEN = 16;
 	private static final Map<PlantBlockEntity, Integer> OPENED = new LinkedHashMap<>();
 
 	private Sway() {
@@ -24,8 +27,11 @@ final class Sway {
 	static void register() {
 		PlantBlockEntity.swayer = plant -> MOVING.put(plant, 0);
 		PlantBlockEntity.opener = plant -> {
-			OPENED.put(plant, 0);
-			plant.open(0);
+			var player = Minecraft.getInstance().player;
+			if (player != null && plant.getBlockPos().closerToCenterThan(player.position(), SEEN)) {
+				OPENED.put(plant, 0);
+				plant.open(0);
+			}
 		};
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			advance(client.level, MOVING, TICKS, (plant, age) -> plant.lean(age >= TICKS ? 0 : lean(age)));

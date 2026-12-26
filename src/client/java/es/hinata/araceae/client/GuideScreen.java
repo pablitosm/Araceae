@@ -18,16 +18,13 @@ import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
 /** La guia, con el mismo libro del medidor: temas con foto, problemas con su remedio, recetas y dos dobles paginas por planta. */
-public final class GuideScreen extends Screen {
+public final class GuideScreen extends BookScreen {
 	/** Un tema: su texto en tools/guide.mjs y su foto. */
 	private record Topic(String id, String photo) {
 	}
@@ -167,7 +164,8 @@ public final class GuideScreen extends Screen {
 		this.spreads.add(new Spread(left, right));
 	}
 
-	private PlantBook book() {
+	@Override
+	protected PlantBook book() {
 		return this.book;
 	}
 
@@ -379,34 +377,6 @@ public final class GuideScreen extends Screen {
 
 	// --- La pantalla
 
-	private int left() {
-		return (this.width - WIDTH) / 2;
-	}
-
-	private int top() {
-		return (this.height - HEIGHT) / 2;
-	}
-
-	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics) {
-		super.extractBackground(graphics);
-		this.book.cover(graphics, this.left(), this.top());
-	}
-
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(this.left(), this.top());
-		this.book.pages(graphics, this.left(), this.top());
-		graphics.pose().popMatrix();
-	}
-
-	@Override
-	public boolean isPauseScreen() {
-		return false;
-	}
-
 	@Override
 	public void removed() {
 		lastSpread = this.book.spread();
@@ -416,31 +386,6 @@ public final class GuideScreen extends Screen {
 	public void open(String id) {
 		var spread = this.topics.get(id);
 		this.book.open(spread != null ? spread : this.plants.get(Variety.byId(id)));
-	}
-
-	public int spread() {
-		return this.book.spread();
-	}
-
-	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		return event.isLeftMouse() && this.book.click(event.x() - this.left(), event.y() - this.top()) || super.mouseClicked(event, doubleClick);
-	}
-
-	@Override
-	public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-		this.book.scroll(vertical);
-		return true;
-	}
-
-	/** La tecla del inventario tambien la cierra, como en los demas menus. */
-	@Override
-	public boolean keyPressed(KeyEvent event) {
-		if (this.minecraft.options.keyInventory.matches(event)) {
-			this.onClose();
-			return true;
-		}
-		return this.book.key(event.key()) || super.keyPressed(event);
 	}
 
 	/** Lo que no cabria, o vacio. Lo miran las pruebas, en cada idioma. */

@@ -1,6 +1,7 @@
 package es.hinata.araceae.plant;
 
 import es.hinata.araceae.registry.ModBlocks;
+import java.util.Arrays;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
@@ -144,8 +145,8 @@ public final class PlantBlockEntity extends BlockEntity {
 		this.leaves = input.getIntArray("leaves").orElseGet(() -> new int[0]);
 		if (this.level != null && this.level.isClientSide()) {
 			this.redraw();
-			// Sin hojas de antes puede ser que acabemos de llegar: solo se abre la que sale delante de nosotros.
-			if (before.length > 0 && this.leaves.length > 0 && before[before.length - 1] != this.leaves[this.leaves.length - 1]) {
+			// Sin hojas de antes puede ser que acabemos de llegar: solo se abre la que sale delante de nosotros. Y al podar, la ultima ya estaba.
+			if (before.length > 0 && this.leaves.length > 0 && Arrays.stream(before).noneMatch(leaf -> leaf == this.leaves[this.leaves.length - 1])) {
 				opener.accept(this);
 			}
 		}

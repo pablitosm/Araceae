@@ -31,13 +31,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 	public static final Map<Variety, PlantBlock> PLANTS = new EnumMap<>(Variety.class);
 	public static final Block MOSS_POLE = register("moss_pole", Blocks.MOSS_BLOCK, properties -> new MossPoleBlock(properties.noOcclusion()));
-	/** Maceta: ocupa el bloque entero para que la planta de encima no quede en el aire. */
-	public static final Block POT = register("planter", Blocks.TERRACOTTA, properties -> new PotBlock(false, properties.strength(0.6F).noOcclusion()));
+	/** Maceta: ocupa el bloque entero para que la planta de encima no quede en el aire. No copia a la terracota, que rota a mano no suelta nada. */
+	public static final Block POT = register("planter", Blocks.FLOWER_POT, properties -> new PotBlock(false, properties.strength(0.6F).mapColor(MapColor.COLOR_ORANGE).pushReaction(PushReaction.IMMOVEABLE)));
 	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final Block DRIP_TANK = register("drip_tank", Blocks.GLASS, DripTankBlock::new);

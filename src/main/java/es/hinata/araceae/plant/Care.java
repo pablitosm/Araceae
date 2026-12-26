@@ -17,7 +17,9 @@ public final class Care {
 	public static final int MAX_VIGOR = 100;
 	/** Lo menos que le queda, para que nunca tarde mucho en recuperarse. */
 	private static final int MIN_VIGOR = 20;
-	private static final int WEAK = 50;
+	/** Con menos vigor no crece. */
+	public static final int WEAK = 50;
+	private static final int FIRST_VIGOR = 80;
 	private static final int PALE = 60;
 	private static final int UNSCARRED = 90;
 	private static final int RAIN = 15;
@@ -30,7 +32,7 @@ public final class Care {
 
 	private boolean tended;
 	private int water = MAX_WATER;
-	private int vigor = 80;
+	private int vigor = FIRST_VIGOR;
 	private boolean burnt;
 	private boolean bugs;
 
@@ -118,7 +120,7 @@ public final class Care {
 	public void load(ValueInput input) {
 		this.tended = input.getBooleanOr("tended", false);
 		this.water = Math.clamp(input.getIntOr("water", MAX_WATER), 0, MAX_WATER);
-		this.vigor = Math.clamp(input.getIntOr("vigor", 80), MIN_VIGOR, MAX_VIGOR);
+		this.vigor = Math.clamp(input.getIntOr("vigor", FIRST_VIGOR), MIN_VIGOR, MAX_VIGOR);
 		this.burnt = input.getBooleanOr("burnt", false);
 		this.bugs = input.getBooleanOr("bugs", false);
 	}

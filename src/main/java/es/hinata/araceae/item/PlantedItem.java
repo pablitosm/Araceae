@@ -1,5 +1,6 @@
 package es.hinata.araceae.item;
 
+import es.hinata.araceae.Hint;
 import es.hinata.araceae.plant.Planted;
 import es.hinata.araceae.registry.ModItems;
 import java.util.List;
@@ -7,7 +8,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,10 +57,13 @@ public final class PlantedItem extends Item {
 			String obstacle = planted.obstacle(level, context.getClickedPos());
 			if (obstacle == null) {
 				planted.place(level, context.getClickedPos());
-				// Tambien en creativo: es una planta concreta, no una mas.
 				use.getItemInHand().shrink(1);
-			} else if (player instanceof ServerPlayer serverPlayer) {
-				serverPlayer.sendSystemMessage(Component.translatable("message.araceae." + obstacle, planted.pieces().size()), true);
+				if (player != null) {
+					// Tambien en creativo, que si no le devuelve la cuenta al objeto: es una planta concreta, no una mas.
+					player.setItemInHand(use.getHand(), ItemStack.EMPTY);
+				}
+			} else if (player != null) {
+				Hint.show(player, obstacle, planted.pieces().size());
 			}
 		}
 		return InteractionResult.SUCCESS;

@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -174,8 +175,18 @@ public final class PottingMenu extends AbstractContainerMenu {
 	@Override
 	public void removed(Player player) {
 		super.removed(player);
-		if (this.level != null) {
-			this.giveBack();
+		if (this.level == null) {
+			return;
+		}
+		var left = this.bowl.toArray(ItemStack[]::new);
+		this.clear();
+		if (player.isAlive()) {
+			// Si se esta desconectando, su inventario ya se ha guardado: esto lo tiene en cuenta y lo suelta en el suelo.
+			this.clearContainer(player, new SimpleContainer(left));
+		} else {
+			for (ItemStack stack : left) {
+				player.drop(stack, false, Prediction.SERVER_ONLY);
+			}
 		}
 	}
 

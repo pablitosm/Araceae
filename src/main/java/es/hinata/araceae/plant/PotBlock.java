@@ -1,5 +1,6 @@
 package es.hinata.araceae.plant;
 
+import es.hinata.araceae.Hint;
 import es.hinata.araceae.item.PlantedItem;
 import es.hinata.araceae.item.SubstrateItem;
 import es.hinata.araceae.registry.ModItems;
@@ -7,9 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -152,14 +151,17 @@ public class PotBlock extends Block implements EntityBlock {
 		var above = level.getBlockState(pos.above());
 		boolean empty = state.getValue(FILL) == Fill.EMPTY;
 		boolean planted = above.getBlock() instanceof PlantBlock;
-		if (stack.is(ModItems.SUBSTRATE) || empty && stack.is(Items.DIRT)) {
+		if (!player.mayBuild() && (isFilling(stack, state) || !planted && stack.is(ItemTags.SHOVELS))) {
+			return InteractionResult.PASS;
+		}
+		if (isFilling(stack, state)) {
 			if (level instanceof ServerLevel serverLevel) {
 				var old = contents(state, level.getBlockEntity(pos));
 				fill(serverLevel, pos, stack.is(Items.DIRT) ? Mix.of(Mix.SCOOPS, 0, 0, 0, 0, 0) : SubstrateItem.mix(stack));
 				stack.consume(1, player);
 				give(player, old);
 				if (planted) {
-					tell(player, "renewed");
+					Hint.show(player, "renewed");
 				}
 			}
 			return InteractionResult.SUCCESS;
@@ -176,10 +178,9 @@ public class PotBlock extends Block implements EntityBlock {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		boolean uprooted = PlantedItem.isUprooted(stack);
-		if (above.canBeReplaced() && (uprooted || Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS))) {
+		if (above.canBeReplaced() && isPlantable(stack)) {
 			if (empty) {
-				tell(player, "needs_substrate");
+				Hint.show(player, "needs_substrate");
 				return InteractionResult.SUCCESS;
 			}
 			// Plantar vale por cualquier lado de la maceta: si no, por el costado iria al suelo.
@@ -197,22 +198,29 @@ public class PotBlock extends Block implements EntityBlock {
 		if (above.getBlock() instanceof PlantBlock) {
 			return above.useWithoutItem(level, player, hit.withPosition(pos.above()));
 		}
+		// Si lo de la otra mano sirve aqui, le toca a esa.
+		if (player.getMainHandItem().isEmpty() && (isFilling(player.getOffhandItem(), state) || isPlantable(player.getOffhandItem()))) {
+			return InteractionResult.PASS;
+		}
 		if (state.getValue(FILL) == Fill.EMPTY && player.getMainHandItem().isEmpty()) {
-			tell(player, "needs_substrate");
+			Hint.show(player, "needs_substrate");
 			return InteractionResult.SUCCESS;
 		}
 		return super.useWithoutItem(state, level, pos, player, hit);
 	}
 
+	/** Cierto si llenaria la maceta: cualquier sustrato, y si esta vacia tambien tierra. */
+	private static boolean isFilling(ItemStack stack, BlockState state) {
+		return stack.is(ModItems.SUBSTRATE) || state.getValue(FILL) == Fill.EMPTY && stack.is(Items.DIRT);
+	}
+
+	private static boolean isPlantable(ItemStack stack) {
+		return PlantedItem.isUprooted(stack) || Block.byItem(stack.getItem()) instanceof PlantBlock || stack.is(ModItems.SEEDS);
+	}
+
 	private static void give(Player player, ItemStack stack) {
 		if (!stack.isEmpty() && !player.hasInfiniteMaterials()) {
 			player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
-		}
-	}
-
-	private static void tell(Player player, String message) {
-		if (player instanceof ServerPlayer serverPlayer) {
-			serverPlayer.sendSystemMessage(Component.translatable("message.araceae." + message), true);
 		}
 	}
 
