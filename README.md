@@ -235,7 +235,7 @@ They are all in the recipe book of the game.
 | **Guide book** | Book and any cutting |
 | **Collector's album** | Book, paper and any cutting |
 | **Plant meter** | Copper ingot, redstone and stick, in a column |
-| **Watering can** | 2 copper ingots and a bucket |
+| **Watering can** | 2 iron ingots and a bucket |
 | **Drip tank** | 2 copper ingots, 2 glass and a bucket |
 | **Soap** | Glass bottle, charcoal and wheat seeds |
 | **Moss pole** | 2 moss blocks and a stick |

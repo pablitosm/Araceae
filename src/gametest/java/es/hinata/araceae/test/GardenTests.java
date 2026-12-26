@@ -94,9 +94,16 @@ public final class GardenTests {
 		return stacks.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 
+	/** Espera a que la luz este al dia, tambien en los chunks de al lado: una prueba puede pisar dos, y cada uno va a su ritmo. */
 	static void settleLight(ServerLevel level, BlockPos pos) {
 		var engine = level.getChunkSource().getLightEngine();
-		var done = engine.waitForPendingTasks(pos.getX() >> 4, pos.getZ() >> 4).orTimeout(20, TimeUnit.SECONDS);
+		var chunks = new java.util.ArrayList<java.util.concurrent.CompletableFuture<?>>();
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -1; z <= 1; z++) {
+				chunks.add(engine.waitForPendingTasks((pos.getX() >> 4) + x, (pos.getZ() >> 4) + z));
+			}
+		}
+		var done = java.util.concurrent.CompletableFuture.allOf(chunks.toArray(java.util.concurrent.CompletableFuture[]::new)).orTimeout(20, TimeUnit.SECONDS);
 		while (!done.isDone()) {
 			engine.tryScheduleUpdate();
 			LockSupport.parkNanos(1_000_000);

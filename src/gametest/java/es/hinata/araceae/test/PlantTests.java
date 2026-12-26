@@ -17,8 +17,6 @@ import es.hinata.araceae.registry.ModItems;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -450,13 +448,7 @@ public final class PlantTests {
 
 	/** La luz va en otro hilo y aqui los ticks vuelan: contar ticks no basta, hay que esperar a que acabe. */
 	private static void settleLight(ServerLevel level, BlockPos pos) {
-		var engine = level.getChunkSource().getLightEngine();
-		var done = engine.waitForPendingTasks(pos.getX() >> 4, pos.getZ() >> 4).orTimeout(20, TimeUnit.SECONDS);
-		while (!done.isDone()) {
-			engine.tryScheduleUpdate();
-			LockSupport.parkNanos(1_000_000);
-		}
-		done.join();
+		GardenTests.settleLight(level, pos);
 	}
 
 	@GameTest

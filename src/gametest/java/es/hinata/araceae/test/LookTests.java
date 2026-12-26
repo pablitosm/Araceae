@@ -57,6 +57,10 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			if (System.getenv("ARACEAE_METER") != null) {
 				server.runCommand("gamemode survival @a");
+				if (System.getenv("ARACEAE_METER").equals("can")) {
+					can(context, server);
+					return;
+				}
 				if (System.getenv("ARACEAE_METER").equals("cozy")) {
 					server.runCommand("gamemode creative @a");
 					cozy(context, server);
@@ -486,6 +490,30 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("gamerule block_drops false");
 		server.runCommand("gamemode creative @a");
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("clear @a");
+	}
+
+	/** La regadera por todos los lados: en la mano, en el inventario, en un marco y en el suelo. */
+	private static void can(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("setblock 2 -60 3 araceae:white_pot");
+		server.runCommand("setblock 2 -59 3 araceae:spathiphyllum_wallisii[age=3]{tended:1b,water:80,vigor:100}");
+		server.runCommand("fill -3 -60 5 3 -57 5 oak_planks");
+		server.runCommand("summon item_frame 0 -59 4 {Facing:2b,Item:{id:\"araceae:watering_can\",count:1}}");
+		server.runCommand("summon item -1.5 -60 2.5 {Item:{id:\"araceae:watering_can\",count:1},PickupDelay:32767}");
+		server.runCommand("give @a araceae:watering_can");
+		server.runCommand("tp @a 0.5 -60 0.5 0 15");
+		context.waitTicks(30);
+		context.takeScreenshot("can_hand");
+		for (var view : new net.minecraft.client.CameraType[] {net.minecraft.client.CameraType.THIRD_PERSON_BACK, net.minecraft.client.CameraType.THIRD_PERSON_FRONT}) {
+			context.runOnClient(client -> client.options.setCameraType(view));
+			context.waitTicks(5);
+			context.takeScreenshot("can_" + view.name().toLowerCase(java.util.Locale.ROOT));
+		}
+		context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitTicks(10);
+		context.takeScreenshot("can_inventory");
+		context.runOnClient(client -> client.player.closeContainer());
 		server.runCommand("clear @a");
 	}
 

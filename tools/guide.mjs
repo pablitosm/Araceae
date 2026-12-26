@@ -43,8 +43,8 @@ export const guide = {
 	pale: ['Pale leaves', 'Amarilla'], 'pale.text': ['All yellow.\n\nWhy: too dark, or too cold.\nFix: a lamp nearby, or a roof where it snows.', 'Toda amarilla.\n\nCausa: poca luz o mucho frío.\nRemedio: una lámpara cerca, o un techo donde nieva.'],
 	bugs: ['Little bugs', 'Bichitos'], 'bugs.text': ['White fluff.\n\nWhy: just chance, once in a blue moon. They do no harm and do not spread.\nFix: soap.', 'Borra blanca.\n\nCausa: casualidad, muy de vez en cuando. No hacen daño ni se contagian.\nRemedio: jabón.'],
 	tools: ['Tools', 'Utensilios'], 'tools.text': [
-		'Watering can: 2 copper ingots and a bucket.\n\nPlanter: 5 bricks.\n\nMoss pole: 2 moss blocks and a stick.\n\nShears and a brush are useful too.',
-		'Regadera: 2 lingotes de cobre y un cubo.\n\nMaceta grande: 5 ladrillos.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
+		'Watering can: 2 iron ingots and a bucket.\n\nPlanter: 5 bricks.\n\nMoss pole: 2 moss blocks and a stick.\n\nShears and a brush are useful too.',
+		'Regadera: 2 lingotes de hierro y un cubo.\n\nMaceta grande: 5 ladrillos.\n\nTutor: 2 bloques de musgo y un palo.\n\nTambién sirven las tijeras y el cepillo.'],
 	remedies: ['Soap', 'Jabón'], 'remedies.text': [
 		'For the little bugs: glass bottle, charcoal and wheat seeds.', 'Para los bichitos: frasco, carbón vegetal y semillas de trigo.'],
 	pots: ['Pots', 'Macetas'], 'pots.text': [
