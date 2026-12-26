@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/fern",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:zamioculcas_zamiifolia"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/dracaena.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/dracaena.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/dracaena"
+	}
+}

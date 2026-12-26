@@ -50,4 +50,35 @@ public final class CozyTests {
 		player.discard();
 		helper.succeed();
 	}
+
+	/** Cuantas mas distintas, mas visitas y sus logros; curar, cura lo mismo. */
+	@GameTest
+	public void morePlantsBringVisitors(GameTestHelper helper) {
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		var at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3)));
+		player.snapTo(at.x, at.y, at.z);
+		player.setHealth(10);
+		var advancements = helper.getLevel().getServer().getAdvancements();
+		for (int i = 0; i < CozyCorner.LOTS; i++) {
+			var pos = new BlockPos(1 + i % 5, 2, 1 + i / 5 * 2);
+			helper.setBlock(pos.below(), Blocks.GRASS_BLOCK);
+			helper.setBlock(pos, ModBlocks.PLANTS.get(Variety.values()[i]));
+			ModBlocks.PLANTS.get(Variety.values()[i]).tend(helper.getLevel(), helper.absolutePos(pos));
+			player.setHealth(10);
+			player.removeAllEffects();
+			float before = player.getHealth();
+			CozyCorner.rest(player);
+			int count = i + 1;
+			var effect = player.getEffect(CozyCorner.COZY);
+			helper.assertValueEqual(effect == null ? -1 : effect.getAmplifier(), count >= 15 ? 2 : count >= 10 ? 1 : count >= 5 ? 0 : -1, "level with " + count);
+			helper.assertValueEqual(player.getHealth() - before, count >= 5 ? 1F : 0F, "healed with " + count);
+			for (var goal : java.util.Map.of("cozy", 5, "butterflies", 10, "greenhouse", 15).entrySet()) {
+				boolean done = player.getAdvancements().getOrStartProgress(advancements.get(es.hinata.araceae.Araceae.id(goal.getKey()))).isDone();
+				helper.assertValueEqual(done, count >= goal.getValue(), goal.getKey() + " with " + count);
+			}
+		}
+		player.discard();
+		helper.succeed();
+	}
 }

@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/palm",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:nephrolepis_exaltata"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/fern.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/fern.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/fern"
+	}
+}

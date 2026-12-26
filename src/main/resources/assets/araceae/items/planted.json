@@ -190,6 +190,118 @@
 						}
 					},
 					{
+						"when": "album_monstera_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_monstera_pot"
+						}
+					},
+					{
+						"when": "album_philodendron_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_philodendron_pot"
+						}
+					},
+					{
+						"when": "album_anthurium_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_anthurium_pot"
+						}
+					},
+					{
+						"when": "album_alocasia_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_alocasia_pot"
+						}
+					},
+					{
+						"when": "album_epipremnum_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_epipremnum_pot"
+						}
+					},
+					{
+						"when": "album_aroid_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_aroid_pot"
+						}
+					},
+					{
+						"when": "album_palm_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_palm_pot"
+						}
+					},
+					{
+						"when": "album_fern_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_fern_pot"
+						}
+					},
+					{
+						"when": "album_dracaena_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_dracaena_pot"
+						}
+					},
+					{
+						"when": "album_tree_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_tree_pot"
+						}
+					},
+					{
+						"when": "album_leafy_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_leafy_pot"
+						}
+					},
+					{
+						"when": "album_trailing_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_trailing_pot"
+						}
+					},
+					{
+						"when": "album_succulent_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_succulent_pot"
+						}
+					},
+					{
+						"when": "album_flower_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_flower_pot"
+						}
+					},
+					{
+						"when": "album_orchid_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/album_orchid_pot"
+						}
+					},
+					{
+						"when": "golden_pot",
+						"model": {
+							"type": "minecraft:model",
+							"model": "araceae:item/held/golden_pot"
+						}
+					},
+					{
 						"when": "stand_pot",
 						"model": {
 							"type": "minecraft:model",

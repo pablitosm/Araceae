@@ -4,19 +4,22 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-/** Quimera inestable: cada hoja nueva puede salir mas verde o mas blanca. */
+/** Quimera inestable: mientras crece, cada hoja nueva puede salir mas verde o mas blanca. De adulta ya no cambia. */
 public final class VariegatedPlantBlock extends ClimbingPlantBlock {
-	/** Casi verde, a medias, o albina del todo, que ya no crece hasta que se poda. */
+	/** Casi verde, a medias, o albina del todo, que es la mas rara y crece mas despacio. */
 	public static final IntegerProperty VARIEGATION = IntegerProperty.create("variegation", 0, 2);
-	private static final float LEAF_SHIFT = 0.15F;
+	private static final float LEAF_SHIFT = 0.1F;
 	private static final float CUTTING_SHIFT = 0.25F;
+	/** De las que cambian estando a medias, las que se quedan sin verde. */
+	private static final float GHOSTS = 0.2F;
+	private static final int GHOST_SLOWNESS = 2;
 
 	public VariegatedPlantBlock(Variety variety, BlockBehaviour.Properties properties) {
 		super(variety, properties);
@@ -30,12 +33,12 @@ public final class VariegatedPlantBlock extends ClimbingPlantBlock {
 	}
 
 	private static int shift(int variegation, float chance, RandomSource random) {
-		return random.nextFloat() >= chance ? variegation : variegation == 1 ? (random.nextBoolean() ? 0 : 2) : 1;
+		return random.nextFloat() >= chance ? variegation : variegation == 1 ? (random.nextFloat() < GHOSTS ? 2 : 0) : 1;
 	}
 
 	@Override
 	protected BlockState newLeaf(BlockState state, RandomSource random) {
-		return state.setValue(VARIEGATION, shift(state.getValue(VARIEGATION), LEAF_SHIFT, random));
+		return state.getValue(AGE) == ADULT ? state : state.setValue(VARIEGATION, shift(state.getValue(VARIEGATION), LEAF_SHIFT, random));
 	}
 
 	@Override
@@ -48,20 +51,10 @@ public final class VariegatedPlantBlock extends ClimbingPlantBlock {
 		return super.offspring(parent, random).setValue(VARIEGATION, shift(parent.getValue(VARIEGATION), CUTTING_SHIFT, random));
 	}
 
+	/** Sin verde se alimenta peor. */
 	@Override
-	public boolean hasChlorophyll(BlockState state) {
-		return state.getValue(VARIEGATION) < 2;
-	}
-
-	/** La albina se poda antes: es lo que se hace para que rebrote con verde. */
-	@Override
-	public boolean canPrune(BlockState state, BlockGetter level, BlockPos pos) {
-		return super.canPrune(state, level, pos) || !this.hasChlorophyll(state);
-	}
-
-	@Override
-	protected BlockState resprout(BlockState state) {
-		return this.hasChlorophyll(state) ? state : state.setValue(VARIEGATION, 1);
+	protected float slowness(BlockState state, LevelReader level, BlockPos pos) {
+		return super.slowness(state, level, pos) * (state.getValue(VARIEGATION) == 2 ? GHOST_SLOWNESS : 1);
 	}
 
 	@Override

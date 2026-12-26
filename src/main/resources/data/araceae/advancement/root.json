@@ -1,0 +1,28 @@
+{
+	"criteria": {
+		"has": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#araceae:cuttings"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:monstera_deliciosa"
+		},
+		"title": {
+			"translate": "advancements.araceae.root.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.root.description"
+		},
+		"background": "minecraft:gui/advancements/backgrounds/husbandry",
+		"show_toast": false,
+		"announce_to_chat": false
+	}
+}

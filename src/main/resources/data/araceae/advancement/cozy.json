@@ -1,0 +1,24 @@
+{
+	"parent": "araceae:root",
+	"criteria": {
+		"rests": {
+			"trigger": "minecraft:effects_changed",
+			"conditions": {
+				"effects": {
+					"araceae:cozy": {}
+				}
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:white_pot"
+		},
+		"title": {
+			"translate": "advancements.araceae.cozy.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.cozy.description"
+		}
+	}
+}

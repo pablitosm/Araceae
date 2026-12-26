@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/** Con el medidor de luz en la mano, un cartelito dice la luz de lo que se mira y si le va bien. */
+/** Con el medidor en la mano, un cartelito dice la luz de lo que se mira y si le va bien. */
 public final class LightMeterHud {
 	private static final int WIDTH = 196;
 	private static final int HEIGHT = 48;
@@ -34,7 +34,7 @@ public final class LightMeterHud {
 	static void draw(GuiGraphicsExtractor graphics) {
 		var client = Minecraft.getInstance();
 		var player = client.player;
-		if (player == null || client.level == null || client.gui.screen() != null || !player.getMainHandItem().is(ModItems.LIGHT_METER) && !player.getOffhandItem().is(ModItems.LIGHT_METER)) {
+		if (player == null || client.level == null || client.gui.screen() != null || !player.getMainHandItem().is(ModItems.METER) && !player.getOffhandItem().is(ModItems.METER)) {
 			return;
 		}
 		boolean aiming = client.hitResult instanceof BlockHitResult && client.hitResult.getType() == HitResult.Type.BLOCK;
@@ -58,6 +58,9 @@ public final class LightMeterHud {
 	}
 
 	private static Component title(Font font, LightReading reading, boolean aiming) {
+		if (reading.name() != null) {
+			return Component.literal(font.plainSubstrByWidth(reading.name().getString(), NAME_ROOM));
+		}
 		return reading.plant() != null ? name(font, reading.plant()) : text(aiming ? "spot" : "here");
 	}
 

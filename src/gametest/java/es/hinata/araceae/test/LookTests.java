@@ -57,6 +57,11 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			if (System.getenv("ARACEAE_METER") != null) {
 				server.runCommand("gamemode survival @a");
+				if (System.getenv("ARACEAE_METER").equals("cozy")) {
+					server.runCommand("gamemode creative @a");
+					cozy(context, server);
+					return;
+				}
 				if (System.getenv("ARACEAE_METER").equals("album")) {
 					album(context, server);
 					return;
@@ -484,10 +489,75 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("clear @a");
 	}
 
+	/** Lo cozy: macetas de premio, hojas tiernas, una planta con nombre, visitas y los logros. */
+	private static void cozy(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		server.runCommand("gamerule block_drops false");
+		var prizes = ModBlocks.POTS.keySet().stream().filter(name -> name.startsWith("album_") || name.equals("golden_pot")).toList();
+		server.runCommand("fill -4 -60 5 3 -60 5 oak_planks");
+		for (int i = 0; i < prizes.size(); i++) {
+			String place = "%d %d %d".formatted(3 - i % 8, i < 8 ? -60 : -59, i < 8 ? 3 : 5);
+			server.runCommand("setblock %s araceae:%s".formatted(place, prizes.get(i)));
+		}
+		server.runCommand("tp @a 0 -60 0.2 0 22");
+		context.waitTicks(20);
+		context.takeScreenshot("cozy_pots");
+		// Una hoja que sale con el jugador delante: a medio abrir y abierta.
+		String[] grown = {"monstera_deliciosa", "goeppertia_orbifolia", "monstera_deliciosa_albo", "philodendron_gloriosum"};
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		for (int n = 12; n <= 13; n++) {
+			String leaves = LEAVES.lines().limit(n).collect(java.util.stream.Collectors.joining(","));
+			for (int i = 0; i < grown.length; i++) {
+				server.runCommand((n == 12 ? "setblock %d -60 4 araceae:%s[age=3]{leaves:[I;%s]}" : "data merge block %d -60 4 {leaves:[I;%3$s]}").formatted(3 - i * 2, grown[i], leaves));
+			}
+			server.runCommand("tp @a 0.5 -60 0.5 0 20");
+			context.waitTicks(n == 12 ? 20 : 6);
+			context.takeScreenshot("cozy_leaf_" + (n == 12 ? "before" : "opening"));
+		}
+		context.waitTicks(40);
+		context.takeScreenshot("cozy_leaf_open");
+		// Con nombre: el cartel y el libro.
+		server.runCommand("data merge block 3 -60 4 {name:\"Paco\",tended:1b}");
+		server.runCommand("give @a araceae:plant_meter");
+		server.runCommand("tp @a 3.5 -60 2 0 45");
+		context.waitTicks(15);
+		context.takeScreenshot("cozy_name");
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(15);
+		context.takeScreenshot("cozy_name_book");
+		context.runOnClient(client -> client.player.closeContainer());
+		server.runCommand("clear @a");
+		// Quince distintas: vienen mariposas, y de noche luciernagas. Sin que el tiempo pase, para que el sol no las queme.
+		server.runCommand("gamerule random_tick_speed 0");
+		server.runCommand("fill -12 -60 0 12 -52 14 air");
+		for (int i = 0; i < 15; i++) {
+			server.runCommand("setblock %d -60 %d araceae:%s".formatted(3 - i % 5 * 2 + 1, 3 + i / 5, prizes.get(i)));
+			server.runCommand("setblock %d -59 %d araceae:%s[age=3]{tended:1b,water:100,vigor:100}".formatted(3 - i % 5 * 2 + 1, 3 + i / 5, Variety.values()[20 + i * 3].id()));
+		}
+		server.runCommand("tp @a 0.5 -60 0.8 0 15");
+		context.waitTicks(200);
+		context.takeScreenshot("cozy_butterflies");
+		server.runCommand("time set midnight");
+		context.waitTicks(320);
+		for (int i = 0; i < 3; i++) {
+			context.waitTicks(25);
+			context.takeScreenshot("cozy_fireflies_" + i);
+		}
+		server.runCommand("gamerule random_tick_speed 3");
+		server.runCommand("time set noon");
+		server.runCommand("advancement grant @a from araceae:root");
+		context.waitTicks(260);
+		context.runOnClient(client -> client.gui.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(client.player.connection.getAdvancements())));
+		context.waitTicks(10);
+		context.takeScreenshot("cozy_goals");
+		context.runOnClient(client -> client.gui.setScreen(null));
+		server.runCommand("clear @a");
+	}
+
 	/** El cartel del medidor de luz: una bien, una que se quema, una a oscuras y un hueco. */
 	private static void lightMeter(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
-		server.runCommand("give @a araceae:light_meter");
+		server.runCommand("give @a araceae:plant_meter");
 		server.runCommand("fill -5 -60 8 5 -56 8 oak_planks");
 		server.runCommand("fill -5 -56 1 -1 -56 8 oak_planks");
 		server.runCommand("fill -6 -60 1 -6 -56 8 oak_planks");
@@ -708,17 +778,43 @@ public final class LookTests implements FabricClientGameTest {
 		}
 	}
 
-	/** Todas las macetas en dos filas, cada una con una planta que le pega. */
+	/** Todas las macetas en filas, cada una con una planta que le pega. */
 	private static void pots(TestServerContext server, int front, int back) {
 		String[] plants = {"monstera_deliciosa", "alocasia_reginula", "anthurium_clarinervium", "epipremnum_aureum", "philodendron_pink_princess", "philodendron_gloriosum", "monstera_adansonii", "monstera_deliciosa_albo"};
 		int i = 0;
 		for (String pot : ModBlocks.POTS.keySet()) {
 			int x = 6 - i % 13;
-			int z = i < 13 ? front : back;
+			int z = front + i / 13 * (back - front);
 			server.runCommand("setblock %d -60 %d araceae:%s".formatted(x, z, pot));
 			server.runCommand("setblock %d -59 %d araceae:%s[age=%d]{tended:1b,water:70,vigor:100}".formatted(x, z, plants[i % plants.length], pot.equals("stand_pot") ? 3 : pot.equals("clear_cup") ? 0 : 1 + i % 2));
 			i++;
 		}
+	}
+
+	/** Las macetas de premio en una terraza, cada una con una planta de su familia. */
+	private static void prizes(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("fill -12 -60 -4 12 -52 14 air");
+		server.runCommand("fill -12 -61 -2 12 -61 14 moss_block");
+		server.runCommand("fill -12 -60 6 12 -52 8 jungle_leaves[persistent=true]");
+		server.runCommand("fill -5 -60 5 5 -60 5 stripped_oak_wood");
+		String[] low = {"album_monstera_pot", "album_anthurium_pot", "album_fern_pot", "album_orchid_pot", "golden_pot", "album_flower_pot", "album_alocasia_pot", "album_succulent_pot", "album_epipremnum_pot"};
+		String[] lowPlants = {"monstera_adansonii[age=2]", "anthurium_andraeanum[age=3]", "adiantum_raddianum[age=2]", "phalaenopsis_schilleriana[age=3,bloom=flower]", "monstera_deliciosa_albo[age=2]", "streptocarpus_ionanthus[age=3,bloom=flower]", "alocasia_reginula[age=2]", "echeveria_elegans[age=3]", "epipremnum_neon[age=2]"};
+		String[] high = {"album_palm_pot", "album_leafy_pot", "album_philodendron_pot", "album_trailing_pot", "album_tree_pot", "album_aroid_pot", "album_dracaena_pot"};
+		String[] highPlants = {"chamaedorea_elegans[age=3]", "goeppertia_orbifolia[age=3]", "philodendron_gloriosum[age=3]", "tradescantia_zebrina[age=3]", "ficus_benjamina[age=2]", "caladium_bicolor[age=3]", "dracaena_laurentii[age=3]"};
+		for (int i = 0; i < low.length; i++) {
+			server.runCommand("setblock %d -60 4 araceae:%s".formatted(4 - i, low[i]));
+			server.runCommand("setblock %d -59 4 araceae:%s".formatted(4 - i, lowPlants[i]));
+		}
+		for (int i = 0; i < high.length; i++) {
+			server.runCommand("setblock %d -59 5 araceae:%s".formatted(3 - i, high[i]));
+			server.runCommand("setblock %d -58 5 araceae:%s".formatted(3 - i, highPlants[i]));
+		}
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		server.runCommand("tp @a 0.5 -59.6 -1.2 0 6");
+		context.waitTicks(60);
+		context.takeScreenshot("readme_prizes");
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		server.runCommand("fill -12 -60 -4 12 -52 14 air");
 	}
 
 	/** Las fotos del README, que luego recorta tools/readme.mjs: macetas en una terraza, y el panel y el libro sobre negro. */
@@ -726,6 +822,7 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("gamerule random_tick_speed 0");
 		shelves(context, server);
 		context.getInput().resizeWindow(1600, 900);
+		prizes(context, server);
 		server.runCommand("fill -12 -61 -2 12 -61 14 moss_block");
 		server.runCommand("fill -12 -60 6 12 -52 8 jungle_leaves[persistent=true]");
 		server.runCommand("fill -5 -60 5 5 -60 5 stripped_oak_wood");

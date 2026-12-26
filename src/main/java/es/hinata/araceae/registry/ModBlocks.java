@@ -62,6 +62,11 @@ public final class ModBlocks {
 		}
 		pot("basket_pot", true, BlockSoundSets.SCAFFOLDING);
 		pot("stand_pot", false, BlockSoundSets.DECORATED_POT);
+		// Los premios del album: una por familia completa, y la dorada por tenerlas todas.
+		for (Variety.Group family : Variety.Group.values()) {
+			pot(prize(family), true, BlockSoundSets.DECORATED_POT);
+		}
+		pot("golden_pot", true, BlockSoundSets.DECORATED_POT);
 		for (Variety variety : Variety.values()) {
 			// Como una flor y no como la hierba, que desaparece al colocar algo encima.
 			PLANTS.put(variety, register(variety.id(), Blocks.DANDELION, base -> {
@@ -78,6 +83,11 @@ public final class ModBlocks {
 	}
 
 	private ModBlocks() {
+	}
+
+	/** La maceta que da el album por esa familia. */
+	public static String prize(Variety.Group family) {
+		return "album_" + family.id() + "_pot";
 	}
 
 	private static void pot(String name, boolean small, ResourceKey<BlockSoundSet> sound) {

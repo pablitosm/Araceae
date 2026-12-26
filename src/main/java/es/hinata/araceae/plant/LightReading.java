@@ -2,6 +2,7 @@ package es.hinata.araceae.plant;
 
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
@@ -10,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  * La luz de un sitio y, si hay una planta, como le sienta. Con las mismas cuentas que Health, que son de dia aunque sea de noche.
  * Lo que sobra no es el numero, sino el sol directo. Vale en el servidor y en el cliente.
  */
-public record LightReading(@Nullable Variety plant, int light, boolean sun) {
+public record LightReading(@Nullable Variety plant, @Nullable Component name, int light, boolean sun) {
 	public static final int MAX = 15;
 
 	public enum Verdict {
@@ -18,7 +19,8 @@ public record LightReading(@Nullable Variety plant, int light, boolean sun) {
 	}
 
 	public static LightReading at(Level level, BlockPos pos) {
-		return new LightReading(level.getBlockState(pos).getBlock() instanceof PlantBlock plant ? plant.variety() : null, light(level, pos), sun(level, pos));
+		var plant = level.getBlockState(pos).getBlock() instanceof PlantBlock found ? found : null;
+		return new LightReading(plant == null ? null : plant.variety(), plant == null ? null : plant.name(level, pos), light(level, pos), sun(level, pos));
 	}
 
 	/** De lo que se apunta: la planta, la que hay en la maceta, o el hueco que queda delante. */

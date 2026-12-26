@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/epipremnum",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:scindapsus_pictus"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/aroid.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/aroid.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/aroid"
+	}
+}

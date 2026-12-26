@@ -42,7 +42,7 @@ public final class Guide {
 			new Section("place", true, 0),
 			new Section("reading", true, TOOL_PICTURES + 3),
 			new Section("album", false, 0, Variety.values().length),
-			new Section("cozy", false, 0, CozyCorner.PLANTS, CozyCorner.RANGE),
+			new Section("cozy", false, 0, CozyCorner.PLANTS, CozyCorner.RANGE, CozyCorner.MANY),
 			new Section("substrate", false, 0),
 			new Section("moving", false, 0),
 			new Section("orchids", false, 0),

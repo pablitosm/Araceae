@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/first",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:chamaedorea_elegans"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/palm.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/palm.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/palm"
+	}
+}

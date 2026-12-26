@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/first",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:aloe_vera"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/succulent.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/succulent.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/succulent"
+	}
+}

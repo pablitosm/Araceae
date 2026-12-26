@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/alocasia",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:epipremnum_aureum"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/epipremnum.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/epipremnum.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/epipremnum"
+	}
+}

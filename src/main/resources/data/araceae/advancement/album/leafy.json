@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/tree",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:goeppertia_orbifolia"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/leafy.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/leafy.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/leafy"
+	}
+}

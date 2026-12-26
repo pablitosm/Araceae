@@ -107,6 +107,14 @@ public enum Variety {
 			this.minLight = minLight;
 			this.hardy = hardy;
 		}
+
+		public String id() {
+			return this.name().toLowerCase(Locale.ROOT);
+		}
+
+		public List<Variety> plants() {
+			return Arrays.stream(Variety.values()).filter(plant -> plant.group == this).toList();
+		}
 	}
 
 	private static final Map<String, Variety> BY_ID = Arrays.stream(values()).collect(Collectors.toMap(Variety::id, Function.identity()));

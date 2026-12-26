@@ -1,0 +1,19 @@
+{
+	"parent": "araceae:root",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:album"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/first.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/first.description"
+		}
+	}
+}

@@ -39,7 +39,7 @@ public final class PlantedItem extends Item {
 	@Override
 	public Component getName(ItemStack stack) {
 		var planted = stack.get(ModItems.CONTENTS);
-		return planted == null ? super.getName(stack) : Component.translatable("item.araceae.planted." + (planted.pot().isPresent() ? "pot" : "roots"), planted.plant().variety().displayName());
+		return planted == null ? super.getName(stack) : planted.name() != null ? planted.name() : Component.translatable("item.araceae.planted." + (planted.pot().isPresent() ? "pot" : "roots"), planted.plant().variety().displayName());
 	}
 
 	@Override

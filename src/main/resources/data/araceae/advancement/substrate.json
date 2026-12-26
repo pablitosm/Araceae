@@ -1,0 +1,26 @@
+{
+	"parent": "araceae:root",
+	"criteria": {
+		"has": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "araceae:substrate"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:potting_table"
+		},
+		"title": {
+			"translate": "advancements.araceae.substrate.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.substrate.description"
+		}
+	}
+}

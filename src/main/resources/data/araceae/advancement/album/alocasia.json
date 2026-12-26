@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/first",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:alocasia_reginula"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/alocasia.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/alocasia.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/alocasia"
+	}
+}

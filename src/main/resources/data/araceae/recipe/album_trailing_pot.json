@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"araceae:album_trailing_pot",
+		"araceae:terracotta_pot"
+	],
+	"result": {
+		"id": "araceae:album_trailing_pot",
+		"count": 2
+	}
+}

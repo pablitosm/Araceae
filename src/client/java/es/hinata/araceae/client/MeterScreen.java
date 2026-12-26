@@ -59,7 +59,9 @@ public final class MeterScreen extends AbstractContainerScreen<MeterMenu> {
 
 	private void portrait(GuiGraphicsExtractor graphics) {
 		var age = Component.translatable("message.araceae.age." + this.menu.age());
-		this.book.portrait(graphics, this.menu.variety(), this.menu.icon().getHoverName(), this.menu.tended() ? age : Component.translatable("gui.araceae.meter.wild", age));
+		// El titulo es el nombre que le hayan puesto, o nada.
+		var name = this.title.getString().isEmpty() ? this.menu.icon().getHoverName() : Component.literal(this.font.plainSubstrByWidth(this.title.getString(), PAGE - 10));
+		this.book.portrait(graphics, this.menu.variety(), name, this.menu.tended() ? age : Component.translatable("gui.araceae.meter.wild", age));
 	}
 
 	private void today(GuiGraphicsExtractor graphics) {

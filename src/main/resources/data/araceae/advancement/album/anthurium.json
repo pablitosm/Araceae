@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/philodendron",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:anthurium_clarinervium"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/anthurium.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/anthurium.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/anthurium"
+	}
+}

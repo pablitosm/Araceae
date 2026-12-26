@@ -13,6 +13,16 @@ const CURVE = [[0, 0.03], [0.15, 0.16], [0.3, 0.27], [0.45, 0.36], [0.6, 0.45], 
 const curve = l => { const i = Math.max(1, CURVE.findIndex(([x]) => x >= l)), [x0, y0] = CURVE[i - 1], [x1, y1] = CURVE[i]; return y0 + (y1 - y0) * (l - x0) / (x1 - x0) }
 const CALM = 0.8 // cuanto contraste queda alrededor de la luz media
 
+/** La hoja recien salida, ya con los colores de vanilla: algo mas clara y amarillenta. */
+export function tender(image) {
+	const out = new Image(image.width, image.height)
+	for (let i = 0; i < image.data.length; i += 4) if (image.data[i + 3]) {
+		const [r, g, b] = image.data.subarray(i, i + 3)
+		out.set(i / 4 % image.width, Math.floor(i / 4 / image.width), [r * 1.16 + 10, g * 1.13 + 8, b].map(v => Math.min(255, Math.round(v))))
+	}
+	return out
+}
+
 /** petals: el dibujo lleva flores blancas, que se dejan como estan. light: para que no todas sean del mismo tono. */
 export function vanilla(image, { petals = false, light: bright = 1 } = {}) {
 	const out = new Image(image.width, image.height), pixels = []

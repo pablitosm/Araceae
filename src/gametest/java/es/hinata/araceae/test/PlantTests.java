@@ -210,10 +210,8 @@ public final class PlantTests {
 		helper.setBlock(POS, ghost);
 		var drop = Block.getDrops(ghost, level, pos, null, null, ItemStack.EMPTY).getFirst();
 		helper.assertValueEqual(drop.get(DataComponents.BLOCK_STATE).get(VariegatedPlantBlock.VARIEGATION), 2, "variegation of the drop");
-		helper.assertTrue(!block.hasChlorophyll(ghost), "a ghost cannot feed itself");
 		block.prune(level, pos);
-		var pruned = level.getBlockState(pos);
-		helper.assertTrue(block.hasChlorophyll(pruned) && pruned.getValue(PlantBlock.AGE) == 1, "pruning brings green back");
+		helper.assertValueEqual(level.getBlockState(pos), ghost.setValue(PlantBlock.AGE, 1), "a pruned ghost");
 		helper.assertTrue(dropped(helper).stream().anyMatch(s -> s.is(block.asItem())), "no cutting");
 		// Colocar el esqueje conserva lo que lleva guardado.
 		helper.setBlock(POS, Blocks.AIR);
@@ -339,7 +337,7 @@ public final class PlantTests {
 		helper.succeed();
 	}
 
-	/** Cortar no cambia los colores de la que queda, y una albina pequena rebrota pero no regala esquejes. */
+	/** Cortar no cambia los colores de la que queda, y una albina pequena no se corta, como las demas. */
 	@GameTest
 	public void cuttingVariegatedPlants(GameTestHelper helper) {
 		soil(helper);
@@ -354,13 +352,13 @@ public final class PlantTests {
 		level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(4)).forEach(ItemEntity::discard);
 		helper.setBlock(POS, albo.setValue(PlantBlock.AGE, 0).setValue(VariegatedPlantBlock.VARIEGATION, 2));
 		shear(helper, POS);
-		helper.assertValueEqual(level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION), 1, "a small ghost sprouts green");
+		helper.assertValueEqual(level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION), 2, "a small ghost");
 		helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), 0, "age of a small ghost");
 		helper.assertValueEqual(count(helper, plant(Variety.MONSTERA_DELICIOSA_ALBO)), 0, "free cuttings");
 		helper.succeed();
 	}
 
-	/** Hojas nuevas de una planta a medias: casi siempre igual, a veces mas verde o mas blanca. */
+	/** Hojas nuevas de una planta a medias: casi siempre igual, a veces mas verde y rara vez blanca. De adulta, siempre igual. */
 	@GameTest
 	public void variegationIsUnstable(GameTestHelper helper) {
 		soil(helper);
@@ -372,7 +370,15 @@ public final class PlantTests {
 			albo.grow(albo.defaultBlockState(), level, pos, level.getRandom());
 			seen[level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION)]++;
 		}
-		helper.assertTrue(seen[0] > 35 && seen[2] > 35 && seen[1] > 780, "shifts: " + seen[0] + " " + seen[1] + " " + seen[2]);
+		helper.assertTrue(seen[0] > 40 && seen[2] > 3 && seen[0] > seen[2] && seen[1] > 840, "shifts: " + seen[0] + " " + seen[1] + " " + seen[2]);
+		for (int variegation = 0; variegation < 3; variegation++) {
+			var grown = adult(Variety.MONSTERA_DELICIOSA_ALBO).setValue(VariegatedPlantBlock.VARIEGATION, variegation);
+			helper.setBlock(POS, grown);
+			for (int i = 0; i < 300; i++) {
+				albo.grow(level.getBlockState(pos), level, pos, level.getRandom());
+				helper.assertValueEqual(level.getBlockState(pos), grown, "an adult after " + i + " leaves");
+			}
+		}
 		helper.succeed();
 	}
 
@@ -494,13 +500,76 @@ public final class PlantTests {
 		helper.succeed();
 	}
 
+	/** De esqueje a adulta: la mayoria siguen a medias, algunas se van al verde y muy pocas a blancas. Y las blancas tambien crecen. */
+	@GameTest
+	public void variegationSettles(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var albo = plant(Variety.MONSTERA_DELICIOSA_ALBO);
+		int[] seen = new int[3];
+		for (int i = 0; i < 1000; i++) {
+			helper.setBlock(POS, Blocks.AIR);
+			helper.setBlock(POS, albo);
+			for (int leaf = 0; leaf < 30 && level.getBlockState(pos).getValue(PlantBlock.AGE) < PlantBlock.ADULT; leaf++) {
+				albo.grow(level.getBlockState(pos), level, pos, level.getRandom());
+			}
+			helper.assertValueEqual(level.getBlockState(pos).getValue(PlantBlock.AGE), PlantBlock.ADULT, "age");
+			seen[level.getBlockState(pos).getValue(VariegatedPlantBlock.VARIEGATION)]++;
+		}
+		System.out.println("ALBO de adultas: casi verdes " + seen[0] + ", a medias " + seen[1] + ", albinas " + seen[2]);
+		helper.assertTrue(seen[1] > seen[0] && seen[0] > seen[2] && seen[2] > 20, "adults: " + seen[0] + " " + seen[1] + " " + seen[2]);
+		helper.succeed();
+	}
+
+	/** Una etiqueta le pone nombre, y lo conserva al moverla, al cortarla y al guardar. */
+	@GameTest
+	public void plantsHaveNames(GameTestHelper helper) {
+		soil(helper);
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		var block = plant(Variety.FICUS_LYRATA);
+		helper.setBlock(POS, adult(Variety.FICUS_LYRATA));
+		block.tend(level, pos);
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+		var tag = new ItemStack(Items.NAME_TAG, 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, tag);
+		player.gameMode.useItemOn(player, level, tag, InteractionHand.MAIN_HAND, ground(pos).withPosition(pos));
+		helper.assertTrue(block.name(level, pos) == null && tag.getCount() == 2, "a blank tag was used");
+		tag.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Paco"));
+		player.gameMode.useItemOn(player, level, tag, InteractionHand.MAIN_HAND, ground(pos).withPosition(pos));
+		helper.assertTrue(block.name(level, pos) != null && block.name(level, pos).getString().equals("Paco") && tag.getCount() == 1, "no name");
+		block.prune(level, pos);
+		helper.assertTrue(block.name(level, pos) != null, "lost when pruned");
+		var saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+		helper.assertValueEqual(((PlantBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess())).name().getString(), "Paco", "saved name");
+		var planted = es.hinata.araceae.plant.Planted.lift(level, pos, false);
+		helper.assertValueEqual(es.hinata.araceae.item.PlantedItem.of(planted).getHoverName().getString(), "Paco", "name in the hand");
+		planted.place(level, pos);
+		helper.assertTrue(block.name(level, pos) != null, "lost when moved");
+		player.discard();
+		helper.succeed();
+	}
+
+	/** Los medidores de luz de los mundos de antes son ahora medidores de plantas. */
+	@GameTest
+	public void oldLightMetersStillWork(GameTestHelper helper) {
+		var ops = helper.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+		var old = new net.minecraft.nbt.CompoundTag();
+		old.putString("id", "araceae:light_meter");
+		old.putInt("count", 1);
+		helper.assertTrue(ItemStack.CODEC.parse(ops, old).getOrThrow().is(ModItems.METER), "lost the light meter");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void recipesAndWorldgenLoad(GameTestHelper helper) {
 		var server = helper.getLevel().getServer();
 		for (String name : ModBlocks.POTS.keySet()) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
-		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "guide", "plant_meter", "light_meter")) {
+		for (String name : List.of("moss_pole", "planter", "monstera_deliciosa_thai", "watering_can", "soap", "guide", "plant_meter")) {
 			helper.assertTrue(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Araceae.id(name))).isPresent(), "missing recipe " + name);
 		}
 		var features = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);

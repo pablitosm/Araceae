@@ -8,9 +8,9 @@ import { orchids } from './orchids.mjs'
 import { fills, hollow, items as pottingItems, pottingArt, tables, texts as pottingTexts } from './potting.mjs'
 import { homes, places, trader } from './wild.mjs'
 import { Image } from './png.mjs'
-import { clearPots, pots, rooted, roots } from './pots.mjs'
+import { clearPots, families, pots, rooted, roots } from './pots.mjs'
 import { houseplants, leafy, orchidBloom, paradise } from './houseplants.mjs'
-import { vanilla } from './vanilla.mjs'
+import { tender, vanilla } from './vanilla.mjs'
 import { bloom, looks, piece, sprites as aroids, withLook } from './sprites.mjs'
 
 // Con ARACEAE_OUT se escribe en otra carpeta, para probar.
@@ -188,7 +188,6 @@ texture('item/pollen', draw(['', '', '', '.......o', '......oyo..o', '.....oyyyo
 texture('item/watering_can', draw(['', '', '......kkkk', '.....k....k', 'lk...k....k', 'lkk..k....k', '.lkkkkkkkkkk', '..lkclcccmmk.k', '...kclcccmmkk.k', '....klcccmmk..k', '....klcccmmk..k', '....klcccmmkkk', '....klcccmmk', '....kkkkkkkk'], { k: '#5f3323', c: '#c4694a', l: '#eb9a74', m: '#9c4f37' }))
 const bottled = (body, light, dark) => draw(['', '......bbb', '......bbb', '......ggg', '......g.g', '.....g...g', '....gllllgg', '...glwllcccg', '...glwlccccg', '...glllcccdg', '...gllccccdg', '...glcccccdg', '....gcccddg', '.....ggggg'], { b: '#8a6443', g: '#a9c4cf', w: '#ffffff', l: light, c: body, d: dark })
 texture('item/plant_meter', draw(['', '....kkkkkkk', '...kcccccccm', '...kcwwwwwcm', '...kcwwrwgcm', '...kcwrwwgcm', '...kcwwkwwcm', '...kcccccccm', '....mmmmmmm', '......ks', '......ks', '......ks', '......ks', '......ks', '.......k'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', w: '#efe6cc', r: '#b8332c', g: '#5c9a3a', s: '#b9bcc0' }))
-texture('item/light_meter', draw(['', '.....wwww', '....wllllw', '...wllllllw', '...wlllllld', '....wlllld', '...kkkkkkkk', '...kcccccck', '...kcpppryk', '...kcpprpck', '...kcprppck', '...kcccccmk', '...kcyccgmk', '...kccccmmk', '...kkkkkkkk'], { k: '#5f3323', c: '#c4694a', m: '#7d3d2a', p: '#efe6cc', r: '#b8332c', g: '#5c9a3a', y: '#f2b632', w: '#cfd8da', l: '#fbfdf6', d: '#a9b4b8' }))
 texture('gui/potting_table', pottingArt)
 for (const [name, image] of Object.entries(pottingItems)) texture(`item/${name}`, image)
 // El libro del medidor y sus fotos, que hace tools/photos.mjs. Las fotos se suavizan al ampliarlas.
@@ -204,6 +203,11 @@ texture('item/album', draw(['', '...kkkkkkkkk', '..kddbbbbbbbk', '..kdbbbbbbbbk'
 texture('item/soap', bottled('#d9c873', '#f0e6a8', '#b39c4c'))
 // El icono del rincon acogedor: un corazon con dos hojitas.
 texture('mob_effect/cozy', draw(['', '......gg...gg', '.....gLLg.gLLg', '.....gLLLgLLLg', '......gggggggg', '...rrrr..g.rrrr', '..rppppr.grppppr', '..rpwpppprpppppr', '..rpppppppppppdr', '..rpppppppppppdr', '...rppppppppddr', '....rppppppddr', '.....rppppddr', '......rppddr', '.......rddr', '........rr'].map(row => row.padEnd(18, '.')), { g: '#3f6b2a', L: '#7fae4a', r: '#7a2630', p: '#e0596b', w: '#ffd3d8', d: '#b23c50' }, 18))
+// La mariposa del rincon acogedor, blanca porque el color se lo pone el juego: con las alas abiertas y a medio cerrar.
+const wings = { w: '#ffffff', s: '#c8c8c8', k: '#4a4a4a' }
+texture('particle/butterfly_0', draw(['', 'ww....ww', 'wsw..wsw', 'wwwkkwww', '.wwkkww.', '.wskksw.', '.ww..ww.'], wings, 8))
+texture('particle/butterfly_1', draw(['', '..w..w..', '..ww.ww.', '..swkws.', '...wkw..', '...skw..', '...w.w..'], wings, 8))
+asset('particles/butterfly', { textures: [own('butterfly_0'), own('butterfly_1')] })
 texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
 
 // --- Modelos
@@ -278,6 +282,7 @@ function vanillaLook(name, p) {
 			for (const kind of climbs ? ['free', 'held'] : ['free']) plant[kind].forEach((images, age) => images.forEach((image, i) => {
 				const worn = withLook(image, look, Image, kind === 'free'), box = bounds(worn), at = ((boxes[kind] ??= [])[age] ??= [])
 				texture(`block/${name}/${kind}_${age}_${i}${suffix}`, worn)
+				if (look === 'healthy') texture(`block/${name}/${kind}_${age}_${i}${suffix}_tender`, tender(worn))
 				at[i] = at[i] ? [image.width, ...[0, 1].map(k => Math.min(at[i][k + 1], box[k])), ...[2, 3].map(k => Math.max(at[i][k + 1], box[k]))] : [image.width, ...box]
 			}))
 			for (const age of [0, 1, 2, 3]) {
@@ -346,7 +351,7 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'guide', 'album', 'plant_meter', 'light_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+for (const name of ['pollen', 'seeds', 'watering_can', 'soap', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
 const tank = new Image(16, 16), tankWater = new Image(16, 16)
@@ -424,7 +429,6 @@ function recipe(name, unlock, json) {
 }
 recipe('moss_pole', 'minecraft:moss_block', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['M', 'S', 'M'], key: { M: 'minecraft:moss_block', S: 'minecraft:stick' }, result: { id: own('moss_pole'), count: 4 } })
 recipe('planter', 'minecraft:brick', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['B B', 'BBB'], key: { B: 'minecraft:brick' }, result: { id: own('planter') } })
-recipe('light_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['G', 'R', 'C'], key: { G: 'minecraft:glass_pane', R: 'minecraft:redstone', C: 'minecraft:copper_ingot' }, result: { id: own('light_meter') } })
 recipe('plant_meter', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['C', 'R', 'S'], key: { C: 'minecraft:copper_ingot', R: 'minecraft:redstone', S: 'minecraft:stick' }, result: { id: own('plant_meter') } })
 recipe('watering_can', 'minecraft:copper_ingot', { type: 'minecraft:crafting_shaped', category: 'equipment', pattern: ['  C', 'CB '], key: { C: 'minecraft:copper_ingot', B: 'minecraft:bucket' }, result: { id: own('watering_can') } })
 const shapeless = (name, ingredients) => recipe(name, ingredients[0], { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients, result: { id: own(name) } })
@@ -434,6 +438,8 @@ shapeless('orchid_ceramic_pot', [own('white_pot'), 'minecraft:flint'])
 recipe('orchid_basket', 'minecraft:string', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' T ', 'S S', 'SSS'], key: { T: 'minecraft:string', S: 'minecraft:stick' }, result: { id: own('orchid_basket') } })
 shapeless('terracotta_pot', ['minecraft:flower_pot'])
 for (const [name, pot] of Object.entries(pots)) if (pot.dye) shapeless(name, ['#araceae:dyeable_pots', `minecraft:${pot.dye}_dye`])
+// Los premios no se fabrican, pero se copian: el que tienes y una de barro dan dos.
+for (const [name, pot] of Object.entries(pots)) if (pot.prize) recipe(name, own(name), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own(name), pot.prize === 'complete' ? 'minecraft:gold_ingot' : own('terracotta_pot'), ...(pot.prize === 'complete' ? [own('terracotta_pot')] : [])], result: { id: own(name), count: 2 } })
 shapeless('face_pot', [own('white_pot'), 'minecraft:ink_sac']); shapeless('leaf_pot', [own('white_pot'), 'minecraft:vine']); shapeless('tile_pot', [own('white_pot'), 'minecraft:lapis_lazuli'])
 recipe('basket_pot', 'minecraft:bamboo', { type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['B B', 'BBB'], key: { B: 'minecraft:bamboo' }, result: { id: own('basket_pot') } })
 recipe('stand_pot', own('white_pot'), { type: 'minecraft:crafting_shaped', category: 'misc', pattern: [' P ', 'S S'], key: { P: own('white_pot'), S: 'minecraft:stick' }, result: { id: own('stand_pot') } })
@@ -447,6 +453,31 @@ recipe('album', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', cat
 recipe('guide', '#araceae:cuttings', { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: ['minecraft:book', '#araceae:cuttings'], result: { id: own('guide') } })
 // Cultivo in vitro: la unica forma de conseguir la Thai, como en la vida real.
 recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [own('monstera_deliciosa'), 'minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:diamond'], result: { id: own('monstera_deliciosa_thai') } })
+
+// --- Logros. Los del album los da Album.award, y con ellos las macetas de premio.
+const goals = {}
+function goal(name, parent, icon, [title, about], criteria, { frame, loot, hidden } = {}) {
+	goals[name] = { title, about }
+	data(`advancement/${name}`, { ...(parent && { parent: own(parent) }), criteria, display: { icon: { id: icon }, title: { translate: `advancements.araceae.${name}.title` }, description: { translate: `advancements.araceae.${name}.description` }, ...(frame && { frame }), ...(hidden && { hidden }), ...(!parent && { background: 'minecraft:gui/advancements/backgrounds/husbandry', show_toast: false, announce_to_chat: false }) }, ...(loot && { rewards: { loot: own(`advancement/${name}`) } }) })
+	if (loot) data(`loot_table/advancement/${name}`, { type: 'minecraft:advancement_reward', pools: [{ rolls: 1, entries: [{ type: 'minecraft:item', name: loot }] }] })
+}
+const has = items => ({ has: { trigger: 'minecraft:inventory_changed', conditions: { items: [{ items }] } } }), given = { done: { trigger: 'minecraft:impossible' } }
+const rests = amplifier => ({ rests: { trigger: 'minecraft:effects_changed', conditions: { effects: { [own('cozy')]: amplifier ? { amplifier: { min: amplifier } } : {} } } } })
+goal('root', null, own('monstera_deliciosa'), [['Araceae', 'Araceae'], ['Get your first cutting', 'Consigue tu primer esqueje']], has('#' + own('cuttings')))
+goal('substrate', 'root', own('potting_table'), [['Getting Your Hands Dirty', 'Manos en la tierra'], ['Mix a substrate at the potting table', 'Prepara un sustrato en la mesa']], has(own('substrate')))
+goal('cozy', 'root', own('white_pot'), [['Home Sweet Home', 'Hogar, verde hogar'], ['Rest near 5 different plants of your own, all looking good', 'Descansa junto a 5 plantas tuyas distintas y con buena cara']], rests(0))
+goal('butterflies', 'cozy', 'minecraft:oxeye_daisy', [['Visitors', 'Visitas'], ['Bring butterflies or fireflies with 10 different plants', 'Atrae mariposas o luciérnagas con 10 plantas distintas']], rests(1))
+goal('greenhouse', 'butterflies', own('drip_tank'), [['Urban Jungle', 'Selva en casa'], ['Rest near 15 different plants', 'Descansa junto a 15 plantas distintas']], rests(2), { frame: 'goal' })
+goal('variegated', 'root', own('monstera_deliciosa_albo'), [['Half and Half', 'Mitad y mitad'], ['Get an Albo, an Aurea or a Pink Princess', 'Consigue una Albo, una Aurea o una Pink Princess']], has(Object.keys(plants).filter(name => plants[name].unstable).map(own)))
+goal('hybrid', 'root', own('philodendron_glorious'), [['Something New', 'Algo nuevo'], ['Get a hybrid: Glorious or Splendid', 'Consigue un híbrido: Glorious o Splendid']], has([own('philodendron_glorious'), own('philodendron_splendid')]))
+goal('album/first', 'root', own('album'), [['Say Cheese', 'Sonríe'], ['Put a plant in your album', 'Guarda una planta en tu álbum']], given)
+const memberOf = family => Object.keys(plants).filter(name => plants[name].group === family)
+// En filas de tres: cada una cuelga de la anterior solo para que la pestana no sea una columna larguisima.
+Object.keys(families).forEach((family, i, all) => {
+	const [first] = memberOf(family), count = memberOf(family).length, group = guide['group.' + family]
+	goal(`album/${family}`, i % 3 ? `album/${all[i - 1]}` : 'album/first', own(first), [group, count > 1 ? [`Have the whole family in your album: ${count} plants`, `Ten a toda la familia en el álbum: ${count} plantas`] : ['Have it in your album', 'Tenla en el álbum']], given, { loot: own(`album_${family}_pot`), frame: 'goal' })
+})
+goal('album/complete', 'album/first', own('golden_pot'), [['The Whole Collection', 'La colección completa'], [`Fill the album: all ${Object.keys(plants).length} plants`, `Llena el álbum: las ${Object.keys(plants).length} plantas`]], given, { loot: own('golden_pot'), frame: 'challenge' })
 
 // --- Mundo
 for (const [place, { biomes, every, cave, plants: here }] of Object.entries(places)) {
@@ -494,14 +525,15 @@ const texts = {
 	'item.araceae.pollen': ['Pollen', 'Polen'], 'item.araceae.pollen.of': ['Pollen: %s', 'Polen: %s'], 'item.araceae.seeds': ['Seeds', 'Semillas'], 'item.araceae.seeds.of': ['Seeds: %s', 'Semillas: %s'],
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
 	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['healthy: with water nearby it grows faster', 'está sana: con agua cerca crece más rápido'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
-	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'], 'message.araceae.health.albino': ['no green left: prune it with shears', 'no le queda verde: pódala con tijeras'],
+	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'],
 	'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
 	'message.araceae.health.bugs': ['little bugs: use soap', 'tiene bichitos: échale jabón'], 'effect.araceae.cozy': ['Cozy Corner', 'Rincón acogedor'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
 	'block.araceae.dead_plant': ['Dead Plant', 'Planta seca'],
 	'message.araceae.health.rootbound': ['the cup is too small: repot it', 'el vasito se le queda pequeño: trasplántala'], 'message.araceae.too_small_to_cut': ['Too small to cut: let it grow first', 'Aún es pequeña para cortarla: deja que crezca'], 'message.araceae.pot_too_small': ['It does not fit in that pot', 'No cabe en esa maceta'],
 	'message.araceae.can_empty': ['The can is empty: fill it at any water', 'La regadera está vacía: llénala en cualquier agua'], 'message.araceae.wrong_remedy': ['It does not need that', 'No le hace falta eso'],
-	'item.araceae.light_meter': ['Light Meter', 'Medidor de luz'], 'gui.araceae.light.spot': ['This spot', 'Este hueco'], 'gui.araceae.light.here': ['Where you stand', 'Donde estás'],
+	'message.araceae.named': ['%s. %s', '%s. %s'], 'message.araceae.blank_tag': ['Write a name on the tag at an anvil first', 'Antes escribe un nombre en la etiqueta con un yunque'],
+	'gui.araceae.light.spot': ['This spot', 'Este hueco'], 'gui.araceae.light.here': ['Where you stand', 'Donde estás'],
 	'gui.araceae.light.good': ['Good: it needs %s or more', 'Bien: pide %s o más'], 'gui.araceae.light.sunny': ['Good: it can take the sun', 'Bien: aguanta el sol directo'],
 	'gui.araceae.light.dark': ['Too little: it needs %s', 'Muy poca: pide %s o más'], 'gui.araceae.light.burns': ['Too much: direct sun burns it', 'Te pasas: el sol la quema'],
 	'gui.araceae.light.suits': ['Fine for %s of %s plants', 'Bien para %s de %s plantas'], 'gui.araceae.light.suits.sun': ['Direct sun: only %s of %s like it', 'Sol directo: solo para %s de %s'],
@@ -526,9 +558,11 @@ const texts = {
 	'message.araceae.album.wild': ['It is wild: grow one of your own', 'Es silvestre: cultiva una tuya'], 'message.araceae.album.small': ['Not an adult yet', 'Aún no es adulta'],
 	'message.araceae.album.sick': ['It does not look its best: help it first', 'No está en su mejor momento: cuídala antes'], 'message.araceae.album.complete': ['Your album is complete: all %s plants!', '¡Álbum completo: las %s plantas!'],
 	'gui.araceae.album.empty': ['Your first photo', 'Tu primera foto'], 'gui.araceae.album.last': ['The latest one', 'La última'], 'gui.araceae.album.count': ['%s of %s plants', '%s de %s plantas'], 'gui.araceae.album.complete': ['Complete!', '¡Completo!'],
+	'gui.araceae.album.prize': ['Complete the family and you get: %s', 'Con la familia completa te llevas: %s'],
 	'gui.araceae.album.missing': ['%s. %s', '%s. %s'], 'gui.araceae.album.day': ['%s: day %s', '%s: día %s'], 'gui.araceae.album.since': ['Yours since day %s', 'Tuya desde el día %s'],
 	'message.araceae.incompatible': ['These two plants cannot be crossed', 'Estas dos plantas no se pueden cruzar'],
 }
+for (const [name, { title, about }] of Object.entries(goals)) { texts[`advancements.araceae.${name}.title`] = title; texts[`advancements.araceae.${name}.description`] = about }
 for (const [name, pot] of Object.entries(clearPots)) if (pot.en) texts[`block.araceae.${name}`] = [pot.en, pot.es]
 for (const [name, pot] of Object.entries(pots)) texts[`block.araceae.${name}`] = [pot.en, pot.es]
 for (const [key, text] of Object.entries(guide)) texts[`guide.araceae.${key}`] = text

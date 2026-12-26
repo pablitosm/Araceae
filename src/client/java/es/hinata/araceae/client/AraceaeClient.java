@@ -5,8 +5,10 @@ import es.hinata.araceae.item.Album;
 import es.hinata.araceae.item.AlbumItem;
 import es.hinata.araceae.item.GuideItem;
 import es.hinata.araceae.registry.ModMenus;
+import es.hinata.araceae.world.CozyCorner;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
@@ -19,6 +21,7 @@ public final class AraceaeClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		CustomUnbakedBlockStateModel.register(Araceae.id("leaves"), LeavesModel.Unbaked.CODEC);
 		Sway.register();
+		ParticleProviderRegistry.getInstance().register(CozyCorner.BUTTERFLY, ButterflyParticle.Provider::new);
 		GuideItem.opener = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
 		AlbumItem.opener = () -> Minecraft.getInstance().gui.setScreen(new AlbumScreen(Album.of(Minecraft.getInstance().player)));
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.METER, MeterScreen::new);

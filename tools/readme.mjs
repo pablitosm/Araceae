@@ -186,6 +186,7 @@ if (shots && existsSync(shots + '/cover.png')) {
 	shelves('plants', shot('readme_plants_0'), -54.38, 3, -47.6, -60.6, Object.entries(NAMES).map(([id, name]) => [id.split('_')[0].replace(/^./, c => c.toUpperCase()), name]))
 	shelves('problems', shot('readme_problems'), -58.38, 1, -55.7, -60.5, ['Healthy', 'Thirsty', 'Pale', 'Sunburnt', 'Little bugs'].map(name => [name]))
 	dissolve(crop(shot('readme_pots'), 200, 96, 1200, 520), K).save(DOCS + 'pots.png')
+	dissolve(crop(shot('readme_prizes'), 250, 200, 1100, 420), K).save(DOCS + 'prizes.png')
 	// The two books: a few double pages, one after another, on a dark board.
 	const books = (name, pages) => {
 		const height = 9 + pages.length * 159, desk = new Image(400, height)

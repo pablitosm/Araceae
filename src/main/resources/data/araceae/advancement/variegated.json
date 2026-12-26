@@ -1,0 +1,30 @@
+{
+	"parent": "araceae:root",
+	"criteria": {
+		"has": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"araceae:monstera_deliciosa_albo",
+							"araceae:monstera_deliciosa_aurea",
+							"araceae:philodendron_pink_princess"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:monstera_deliciosa_albo"
+		},
+		"title": {
+			"translate": "advancements.araceae.variegated.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.variegated.description"
+		}
+	}
+}

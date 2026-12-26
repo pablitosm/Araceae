@@ -62,6 +62,30 @@ const cap = s => s.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' '
 for (const [name, color] of Object.entries(GLAZES)) pots[name + '_pot'] = { en: `${cap(name)} Pot`, es: `Maceta ${ES[name]}`, side: side(color), top: top(color), elements: bowl, dye: name }
 for (const [name, en, es, color] of [['face', 'Sleepy Face Pot', 'Maceta con carita', '#f0dcc4'], ['leaf', 'Leaf Pot', 'Maceta con hoja', '#eceae2'], ['tile', 'Tile Pot', 'Maceta de azulejo', '#f1efe6']]) pots[name + '_pot'] = { en, es, side: side(color, ...painted[name]), top: top(color), elements: bowl }
 pots.basket_pot = { en: 'Wicker Basket', es: 'Cesta de mimbre', side: weave(), top: top('#b98c50'), elements: bowl }
+
+/** Los premios del album: el dibujo de su familia y el borde dorado. Las filas van de debajo del borde a abajo. */
+const GOLD = '#dcae3e', GOLD_DARK = '#a87a24'
+const gilded = rows => [GOLD_ROW, SHADE_ROW, ...rows], GOLD_ROW = 'oooooooooo', SHADE_ROW = 'OOOOOOOOOO'
+const inks = { g: '#4c8a3a', G: '#2f6230', l: '#8fbf58', k: '#5a4030', r: '#c4483c', p: '#d987a8', P: '#a8527c', y: '#e6b83c', w: '#fbf7ea', v: '#7a5aa8', o: GOLD, O: GOLD_DARK }
+export const families = {
+	monstera: ['Monstera Pot', 'Maceta de las monsteras', '#ece6d2', ['..gg..gg..', '.gGgggGgg.', '.gg.GG.gg.', '..ggGGgg..', '.gg.GG.gg.', '....GG....']],
+	philodendron: ['Philodendron Pot', 'Maceta de los filodendros', '#e9cfc4', ['..gg..gg..', '.ggggGggg.', '.ggggGggg.', '..gggGgg..', '...ggGg...', '....gG....']],
+	anthurium: ['Anthurium Pot', 'Maceta de los anturios', '#dfe6d6', ['..rr..rr..', '.rrrrrrrr.', '.rrryyrrr.', '..rryyrr..', '...ryyr...', '....rr....']],
+	alocasia: ['Alocasia Pot', 'Maceta de las alocasias', '#cfd8d2', ['....G.....', '...GwG....', '..GGwGG...', '..GwwwGG..', '.GGGwGGG..', '.GG.w.GG..']],
+	epipremnum: ['Pothos Pot', 'Maceta de los potos', '#f0e8c8', ['g....g....', 'gl..gl..g.', '.gG..gG.gl', '..g...g..g', '..gl..gl..', '...g...g..']],
+	aroid: ['Arum Pot', 'Maceta de las aráceas', '#a9bf9c', ['...ww.....', '..wwyw....', '..wwyww...', '..wwyww...', '...wwwG...', '.....G....']],
+	palm: ['Palm Pot', 'Maceta de las palmeras', '#ead9b0', ['.gg.gg.gg.', 'g..gGGg..g', '.gg.kk.gg.', 'g...kk...g', '....kk....', '....kk....']],
+	fern: ['Fern Pot', 'Maceta de los helechos', '#d9e2c2', ['.....G....', '..g.gGg.g.', '...ggGgg..', '..g.gGg.g.', '...ggGgg..', '.....G....']],
+	dracaena: ['Tough Plant Pot', 'Maceta de las duras', '#b8a690', ['..g....g..', '..gy.g.gy.', '.ggy.ggyg.', '.gGygGgyG.', '..GygGgy..', '..GygGgy..']],
+	tree: ['Little Tree Pot', 'Maceta de los arbolitos', '#d5dfe2', ['...gggg...', '..gglggg..', '..ggggGg..', '...gGGg...', '....kk....', '....kk....']],
+	leafy: ['Patterned Leaf Pot', 'Maceta de las hojas con dibujo', '#e6c9cf', ['....PP....', '..PPgPgP..', '.PgPgPgPP.', '.PPgPgPgP.', '..PgPgPP..', '....PP....']],
+	trailing: ['Trailing Pot', 'Maceta de las colgantes', '#c9cfe0', ['g.g..g.g.g', 'v.g..v.g.v', 'g.v..g.v.g', '..g..v.g..', '..v....v..', '..........']],
+	succulent: ['Succulent Pot', 'Maceta de las suculentas', '#e3b892', ['....ll....', '..l.gg.l..', '..glGGlg..', '.lgGllGgl.', '..gGGGGg..', '...gggg...']],
+	flower: ['Flower Pot of the Album', 'Maceta de las de flor', '#cbb8dc', ['...vv.....', '.vvvvvv...', '.vvyyvv...', '..vyyv.vv.', '.vvvvvvyv.', '..v..v.vv.']],
+	orchid: ['Orchid Collector Pot', 'Maceta de las orquídeas', '#f0eaf0', ['....pp....', '.pp.pp.pp.', '.pppPPppp.', '..ppyPpp..', '...pPPp...', '..pp..pp..']],
+}
+for (const [name, [en, es, color, rows]] of Object.entries(families)) pots[`album_${name}_pot`] = { en, es, side: side(color, gilded(rows), inks), top: top(GOLD), elements: bowl, prize: name }
+pots.golden_pot = { en: 'Golden Pot', es: 'Maceta dorada', side: side(GOLD, ['yyyyyyyyyy', 'OOOOOOOOOO', '....ww....', '...wggw...', '..wgllgw..', '...wggw...', '....ww....'], { ...inks, y: '#f7dc7e', w: '#f7dc7e', O: '#94691d' }), top: top('#f0cf6a'), elements: bowl, prize: 'complete' }
 const leg = (x, z) => box([x, 0, z], [x + 1, 11, z + 1], '#wood', [x, 5, x + 1, 16])
 pots.stand_pot = { en: 'Pot on a Stand', es: 'Maceta con patas', side: side('#eceae2'), top: top('#eceae2'), wood: 'minecraft:block/stripped_oak_log', elements: [
 	...[[2, 2], [13, 2], [2, 13], [13, 13]].map(([x, z]) => leg(x, z)), box([2, 5, 7.5], [14, 6, 8.5], '#wood', [2, 7, 14, 8]), box([7.5, 5, 2], [8.5, 6, 14], '#wood', [2, 7, 14, 8]),

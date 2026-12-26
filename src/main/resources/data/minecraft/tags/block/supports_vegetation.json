@@ -26,6 +26,22 @@
 		"araceae:leaf_pot",
 		"araceae:tile_pot",
 		"araceae:basket_pot",
+		"araceae:album_monstera_pot",
+		"araceae:album_philodendron_pot",
+		"araceae:album_anthurium_pot",
+		"araceae:album_alocasia_pot",
+		"araceae:album_epipremnum_pot",
+		"araceae:album_aroid_pot",
+		"araceae:album_palm_pot",
+		"araceae:album_fern_pot",
+		"araceae:album_dracaena_pot",
+		"araceae:album_tree_pot",
+		"araceae:album_leafy_pot",
+		"araceae:album_trailing_pot",
+		"araceae:album_succulent_pot",
+		"araceae:album_flower_pot",
+		"araceae:album_orchid_pot",
+		"araceae:golden_pot",
 		"araceae:stand_pot"
 	]
 }

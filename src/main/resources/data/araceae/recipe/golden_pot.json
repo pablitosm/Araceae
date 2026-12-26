@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"araceae:golden_pot",
+		"minecraft:gold_ingot",
+		"araceae:terracotta_pot"
+	],
+	"result": {
+		"id": "araceae:golden_pot",
+		"count": 2
+	}
+}

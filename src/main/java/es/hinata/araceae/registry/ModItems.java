@@ -56,9 +56,7 @@ public final class ModItems {
 	public static final Item SUBSTRATE = register("substrate", SubstrateItem::new);
 	/** No esta en el creativo: solo sale de recoger una planta. */
 	public static final Item PLANTED = register("planted", properties -> new PlantedItem(properties.stacksTo(1)));
-	/** Usado en una planta abre su lectura. */
-	/** Lo que ensena lo dibuja LightMeterHud, en el cliente. */
-	public static final Item LIGHT_METER = register("light_meter", properties -> new Item(properties.stacksTo(1)));
+	/** En la mano ensena la luz de lo que se mira, que lo dibuja LightMeterHud en el cliente. Usado en una planta abre su libro. */
 	public static final Item METER = register("plant_meter", properties -> new Item(properties.stacksTo(1)));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new);
 	/** Contra los bichitos. */
@@ -82,6 +80,8 @@ public final class ModItems {
 
 	/** Carga la clase, y con ella los objetos, y crea su pestana del modo creativo. */
 	public static void register() {
+		// Antes el medidor de luz iba aparte: los que haya guardados pasan a ser el de plantas.
+		BuiltInRegistries.ITEM.addAlias(Araceae.id("light_meter"), Araceae.id("plant_meter"));
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Araceae.id("main"), FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.araceae"))
 				.icon(() -> new ItemStack(ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA_ALBO)))
@@ -99,7 +99,6 @@ public final class ModItems {
 						output.accept(SubstrateItem.of(soil.recipe(), 1));
 					}
 					output.accept(METER);
-					output.accept(LIGHT_METER);
 					output.accept(WATERING_CAN);
 					output.accept(DRIP_TANK);
 					output.accept(SOAP);

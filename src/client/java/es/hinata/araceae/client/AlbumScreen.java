@@ -5,12 +5,11 @@ import static es.hinata.araceae.client.PlantBook.*;
 import es.hinata.araceae.Araceae;
 import es.hinata.araceae.item.Album;
 import es.hinata.araceae.plant.Variety;
+import es.hinata.araceae.registry.ModBlocks;
 import es.hinata.araceae.registry.ModItems;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
@@ -84,18 +83,14 @@ public final class AlbumScreen extends Screen {
 	}
 
 	private static Component name(Variety.Group group) {
-		return guide("group." + group.name().toLowerCase(Locale.ROOT));
-	}
-
-	private static List<Variety> of(Variety.Group group) {
-		return Arrays.stream(Variety.values()).filter(plant -> plant.group() == group).toList();
+		return guide("group." + group.id());
 	}
 
 	private static List<List<Row>> pages() {
 		List<List<Row>> pages = new ArrayList<>();
 		int left = 0;
 		for (Variety.Group group : Variety.Group.values()) {
-			var plants = of(group);
+			var plants = group.plants();
 			for (int i = 0; i < plants.size(); i += COLUMNS) {
 				boolean first = i == 0;
 				if (STEP_Y + (first ? GROUP_ROW : 0) > left) {
@@ -127,12 +122,15 @@ public final class AlbumScreen extends Screen {
 		for (var group : this.groups.entrySet()) {
 			this.book.link(graphics, name(group.getKey()), RIGHT, y, PAGE - 30, LINE, RIGHT + 4, group.getValue());
 			this.count(graphics, group.getKey(), RIGHT, y + 1);
+			if (this.book.hovered(RIGHT, y, PAGE, LINE)) {
+				this.book.tooltip(graphics, text("prize", ModBlocks.POTS.get(ModBlocks.prize(group.getKey())).getName()));
+			}
 			y += LINE;
 		}
 	}
 
 	private void count(GuiGraphicsExtractor graphics, Variety.Group group, int x, int y) {
-		var plants = of(group);
+		var plants = group.plants();
 		long have = plants.stream().filter(this.photos::containsKey).count();
 		var count = have + "/" + plants.size();
 		graphics.text(this.font, count, x + PAGE - this.font.width(count), y, have == plants.size() ? GREEN : FADED, false);

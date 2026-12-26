@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/leafy",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:tradescantia_zebrina"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/trailing.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/trailing.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/trailing"
+	}
+}

@@ -101,10 +101,6 @@ public final class CollectorTests {
 				used += 4 - left(helper);
 				// Aqui solo se mira el agua.
 				care.clean();
-				if (!ModBlocks.PLANTS.get(variety).hasChlorophyll(helper.getBlockState(PLANT))) {
-					helper.setBlock(PLANT, ModBlocks.PLANTS.get(variety).defaultBlockState());
-					ModBlocks.PLANTS.get(variety).tend(helper.getLevel(), helper.absolutePos(PLANT));
-				}
 			}
 			helper.assertTrue(used >= 8, variety + " drank only " + used);
 			helper.setBlock(PLANT, Blocks.AIR);
@@ -194,8 +190,16 @@ public final class CollectorTests {
 			click(helper, player, album, PLANT);
 			helper.assertValueEqual(Album.of(player).size(), before + 1, variety + " twice");
 			helper.assertBlockPresent(ModBlocks.PLANTS.get(variety), PLANT);
+			for (Variety.Group family : Variety.Group.values()) {
+				boolean whole = Album.of(player).keySet().containsAll(family.plants());
+				helper.assertValueEqual(player.getInventory().countItem(ModBlocks.POTS.get(ModBlocks.prize(family)).asItem()), whole ? 1 : 0, "prizes of " + family + " after " + variety);
+			}
 		}
 		helper.assertValueEqual(Album.of(player).size(), Variety.values().length, "complete");
+		// Al volver a entrar no se repiten.
+		Album.award(player);
+		helper.assertValueEqual(player.getInventory().countItem(ModBlocks.POTS.get("golden_pot").asItem()), 1, "golden pots");
+		helper.assertValueEqual(player.getInventory().countItem(ModBlocks.POTS.get(ModBlocks.prize(Variety.Group.FERN)).asItem()), 1, "fern pots");
 		helper.assertTrue(player.getMainHandItem().is(ModItems.ALBUM), "the album was used up");
 		player.discard();
 		helper.succeed();
@@ -302,7 +306,6 @@ public final class CollectorTests {
 			helper.setBlock(PLANT.below(), ModBlocks.POT);
 			click(helper, player, new ItemStack(ModBlocks.PLANTS.get(variety)), PLANT.below());
 			helper.assertBlockPresent(ModBlocks.PLANTS.get(variety), PLANT);
-			helper.assertTrue(ModBlocks.PLANTS.get(variety).hasChlorophyll(helper.getBlockState(PLANT)), variety + " has no green");
 		}
 		player.discard();
 		helper.succeed();

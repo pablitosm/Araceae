@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/monstera",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:philodendron_erubescens"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/philodendron.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/philodendron.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/philodendron"
+	}
+}

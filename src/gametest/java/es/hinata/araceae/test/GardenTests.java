@@ -143,10 +143,6 @@ public final class GardenTests {
 					click(helper, player, PotionContents.createItemStack(Items.POTION, Potions.WATER), POS);
 				}
 				care.clean();
-				// Lo blanco de una variegada se poda; aqui interesa el tiempo, asi que se vuelve verde sin mas.
-				if (!plant(variety).hasChlorophyll(helper.getBlockState(POS))) {
-					click(helper, player, new ItemStack(Items.SHEARS), POS);
-				}
 				tick(helper, POS);
 				helper.assertBlockPresent(plant(variety), POS);
 				adult = adult == 0 && helper.getBlockState(POS).getValue(PlantBlock.AGE) == PlantBlock.ADULT ? i : adult;
@@ -383,9 +379,6 @@ public final class GardenTests {
 				helper.setBlock(POS.below(), below);
 				click(helper, player, new ItemStack(plant(variety)), POS.below());
 				for (int i = 0; i < 200; i++) {
-					if (!plant(variety).hasChlorophyll(helper.getBlockState(POS))) {
-						click(helper, player, new ItemStack(Items.SHEARS), POS);
-					}
 					click(helper, player, new ItemStack(Items.BONE_MEAL), POS);
 				}
 				int most = below instanceof PotBlock ? 2 : 3;
@@ -502,7 +495,7 @@ public final class GardenTests {
 				var variety = Variety.values()[random.nextInt(Variety.values().length)];
 				ItemStack[] stacks = {new ItemStack(plant(variety)), new ItemStack(plant(variety)), VarietyItem.of(ModItems.SEEDS, variety, 1), VarietyItem.of(ModItems.POLLEN, variety, 1), new ItemStack(Items.SHEARS), new ItemStack(Items.BRUSH),
 						new ItemStack(ModItems.WATERING_CAN), new ItemStack(ModItems.WATERING_CAN), PotionContents.createItemStack(Items.POTION, Potions.WATER), new ItemStack(ModItems.SOAP), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL), new ItemStack(Items.BONE_MEAL),
-						new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.POT), new ItemStack(ModBlocks.POTS.get("clear_cup")), new ItemStack(ModBlocks.POTS.get("tile_pot")), new ItemStack(ModItems.METER), ItemStack.EMPTY};
+						new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.MOSS_POLE), new ItemStack(ModBlocks.POT), new ItemStack(ModBlocks.POTS.get("clear_cup")), new ItemStack(ModBlocks.POTS.get("tile_pot")), new ItemStack(ModItems.METER), new ItemStack(Items.NAME_TAG), ItemStack.EMPTY};
 				var stack = stacks[random.nextInt(stacks.length)];
 				what = "using " + stack + " on " + here + " at " + at;
 				click(helper, player, stack, random.nextInt(3) == 0 ? at.below() : at, Direction.values()[random.nextInt(6)]);

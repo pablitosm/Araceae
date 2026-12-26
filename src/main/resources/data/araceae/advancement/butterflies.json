@@ -1,0 +1,28 @@
+{
+	"parent": "araceae:cozy",
+	"criteria": {
+		"rests": {
+			"trigger": "minecraft:effects_changed",
+			"conditions": {
+				"effects": {
+					"araceae:cozy": {
+						"amplifier": {
+							"min": 1
+						}
+					}
+				}
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:oxeye_daisy"
+		},
+		"title": {
+			"translate": "advancements.araceae.butterflies.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.butterflies.description"
+		}
+	}
+}

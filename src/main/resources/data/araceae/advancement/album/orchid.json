@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/flower",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:phalaenopsis_amabilis"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/orchid.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/orchid.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/orchid"
+	}
+}

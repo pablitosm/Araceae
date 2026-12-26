@@ -1,0 +1,29 @@
+{
+	"parent": "araceae:root",
+	"criteria": {
+		"has": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"araceae:philodendron_glorious",
+							"araceae:philodendron_splendid"
+						]
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:philodendron_glorious"
+		},
+		"title": {
+			"translate": "advancements.araceae.hybrid.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.hybrid.description"
+		}
+	}
+}

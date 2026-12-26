@@ -61,8 +61,9 @@ bloom again and again. *Cattleya*, *Vanda* and
 
 ### How they grow
 
-Leaves come out one at a time, each with its own size, height and side, so no two plants look the same. The old ones stay where
-they are until the plant is full; then the oldest falls when a new one opens.
+Leaves come out one at a time, each with its own size, height and side, so no two plants look the same. If you are there you see
+the leaf open, and the newest one is always a lighter green. The old ones stay where they are until the plant is full; then the
+oldest falls when a new one opens. A few sparkles and a soft chime tell you when a plant of yours becomes an adult or blooms.
 
 Each one grows the way it does in real life:
 
@@ -104,7 +105,8 @@ Wild plants look after themselves. Yours want some water **every 4 or 5 days**, 
 **nothing kills them**: a plant that misses something looks poorly and stops growing until you help it, and it never loses a leaf. Time only
 counts while the area is loaded.
 
-Touch a plant with empty hands, or water it, and it sways and lets out a few hearts.
+Touch a plant with empty hands, or water it, and it sways and lets out a few hearts. You can also **give it a name** with a name tag:
+it keeps it when you move it, and the plant meter shows it.
 
 ![The guide book: what a thirsty plant looks like and how to fix it, and the list of plants](docs/screens.png)
 
@@ -135,7 +137,7 @@ their own photos, taken at home and in the wild. All of it is in English and Spa
 Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
 pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
 
-Not sure? Hold the **light meter** and look at a plant: it tells you at once if the light is too little, fine or too much. It works on empty
+Not sure? Hold the **plant meter** and look at a plant: it tells you at once if the light is too little, fine or too much. It works on empty
 spots too, before you put anything there.
 
 Humid air is a bonus: in a jungle, or with water within 4 blocks, they grow twice as fast. Where it snows, keep them under a roof.
@@ -143,6 +145,7 @@ Humid air is a bonus: in a jungle, or with water within 4 blocks, they grow twic
 ### A cozy corner
 
 Put **5 different plants** of your own together, all looking good, and rest within 5 blocks of them: you slowly heal, half a heart every 5 seconds.
+With **10** the butterflies come, and fireflies at night. With **15**, many more.
 
 ### A house full of plants
 
@@ -204,8 +207,9 @@ keeps its leaves and its age.
   bloom: they spread, or give a second plant when you dig up an adult.
 - **Hybrids.** *Gloriosum* × *melanochrysum* gives **Glorious**. *Verrucosum* × *melanochrysum* gives **Splendid**.
 
-**Variegation is a gamble.** With Albo, Aurea and Pink Princess, each new leaf can come out greener or paler. With no green left the
-plant cannot feed itself, and you have to prune it. Seeds keep the variegation 1 time in 20, and a plain green plant gives a
+**Variegation is a gamble.** With Albo, Aurea and Pink Princess, each new leaf can come out greener or paler until the plant is an adult.
+Then it stays as it is for ever. About 1 in 12 end up all white: the rarest, and slow to grow. Not the one you wanted? Cut it back and
+it tries again. Seeds keep the variegation 1 time in 20, and a plain green plant gives a
 variegated seedling 1 time in 200. The Thai Constellation is stable, but it only comes out of a lab.
 
 ## The collector's album
@@ -216,6 +220,12 @@ There is a slot for each of the 78 plants. Use the album on one of yours, adult 
 count. Click a photo to read the story of the plant. The collection is saved with each player, so if you lose the album you can make
 another one and nothing is missing.
 
+**Each whole family gives you its own pot**, with its plant painted on it and a golden rim, and the complete album gives you the golden one.
+They cannot be crafted from scratch, but once you have one you can copy it with a terracotta pot. There are also advancements for the
+album, the cozy corner, hybrids and more.
+
+![The prize pots of the album on a terrace, each with a plant of its family, and the golden pot in the middle](docs/prizes.png)
+
 ## Recipes
 
 They are all in the recipe book of the game.
@@ -225,7 +235,6 @@ They are all in the recipe book of the game.
 | **Guide book** | Book and any cutting |
 | **Collector's album** | Book, paper and any cutting |
 | **Plant meter** | Copper ingot, redstone and stick, in a column |
-| **Light meter** | Glass pane, redstone and copper ingot, in a column |
 | **Watering can** | 2 copper ingots and a bucket |
 | **Drip tank** | 2 copper ingots, 2 glass and a bucket |
 | **Soap** | Glass bottle, charcoal and wheat seeds |
@@ -242,6 +251,7 @@ They are all in the recipe book of the game.
 | **Face, leaf or tile pot** | White pot and an ink sac, a vine or lapis lazuli |
 | **Wicker basket** | 5 bamboo |
 | **Pot on a stand** | White pot and 2 sticks |
+| **Prize pots** | One you already have and a terracotta pot give 2. The golden one also needs a gold ingot |
 | **Thai Constellation** | *Monstera deliciosa*, glass bottle, sugar and diamond |
 
 ## Install

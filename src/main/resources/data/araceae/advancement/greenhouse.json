@@ -1,0 +1,29 @@
+{
+	"parent": "araceae:butterflies",
+	"criteria": {
+		"rests": {
+			"trigger": "minecraft:effects_changed",
+			"conditions": {
+				"effects": {
+					"araceae:cozy": {
+						"amplifier": {
+							"min": 2
+						}
+					}
+				}
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:drip_tank"
+		},
+		"title": {
+			"translate": "advancements.araceae.greenhouse.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.greenhouse.description"
+		},
+		"frame": "goal"
+	}
+}

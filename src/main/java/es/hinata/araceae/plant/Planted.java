@@ -9,6 +9,8 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -30,6 +32,11 @@ public record Planted(Optional<Block> pot, Optional<Mix> mix, List<Piece> pieces
 	public static final Codec<Planted> CODEC = RecordCodecBuilder.create(each -> each.group(
 			BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("pot").forGetter(Planted::pot), Mix.CODEC.optionalFieldOf("mix").forGetter(Planted::mix),
 			Piece.CODEC.listOf().fieldOf("pieces").forGetter(Planted::pieces)).apply(each, Planted::new));
+
+	/** El que le hayan puesto, o null. */
+	public @Nullable Component name() {
+		return this.pieces.isEmpty() ? null : this.pieces.getFirst().data().read("name", ComponentSerialization.CODEC).orElse(null);
+	}
 
 	public PlantBlock plant() {
 		return !this.pieces.isEmpty() && this.pieces.getFirst().state().getBlock() instanceof PlantBlock plant ? plant : ModBlocks.PLANTS.get(Variety.MONSTERA_DELICIOSA);

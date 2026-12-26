@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/succulent",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:streptocarpus_ionanthus"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/flower.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/flower.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/flower"
+	}
+}

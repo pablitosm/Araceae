@@ -1,0 +1,23 @@
+{
+	"parent": "araceae:album/first",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "araceae:ficus_elastica"
+		},
+		"title": {
+			"translate": "advancements.araceae.album/tree.title"
+		},
+		"description": {
+			"translate": "advancements.araceae.album/tree.description"
+		},
+		"frame": "goal"
+	},
+	"rewards": {
+		"loot": "araceae:advancement/album/tree"
+	}
+}
