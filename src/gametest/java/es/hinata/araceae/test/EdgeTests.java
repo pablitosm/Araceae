@@ -294,6 +294,40 @@ public final class EdgeTests {
 		helper.succeed();
 	}
 
+	/** La caja a la que se apunta es la de las hojas que se ven, en todas las plantas y a todas las edades. */
+	@GameTest
+	public void outlinesFollowTheLeaves(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		helper.setBlock(POT, Blocks.GRASS_BLOCK);
+		var sizes = new java.util.HashSet<String>();
+		for (Variety variety : Variety.values()) {
+			for (int age = 0; age <= PlantBlock.ADULT; age++) {
+				for (Bloom bloom : Bloom.values()) {
+					helper.setBlock(POS, plant(variety).defaultBlockState().setValue(PlantBlock.AGE, age).setValue(PlantBlock.BLOOM, bloom));
+					var box = helper.getBlockState(POS).getShape(level, pos).bounds();
+					String what = variety + " at " + age + " " + bloom + ": " + box;
+					helper.assertTrue(box.minX >= 0 && box.maxX <= 1 && box.minZ >= 0 && box.maxZ <= 1, "out of its block, " + what);
+					helper.assertTrue(box.minY > -0.01 && box.minY < 0.3 && box.maxY <= 2.01, "wrong height, " + what);
+					helper.assertTrue(box.getXsize() > 0.37 && box.getZsize() > 0.37 && box.getYsize() > 0.37, "too small, " + what);
+					sizes.add(box.toString());
+				}
+			}
+		}
+		helper.assertTrue(sizes.size() > 200, "they all look the same: " + sizes.size());
+		// Y cambia con cada hoja.
+		var block = plant(Variety.FICUS_LYRATA);
+		helper.setBlock(POS, block.defaultBlockState().setValue(PlantBlock.AGE, 1));
+		block.tend(level, pos);
+		var before = helper.getBlockState(POS).getShape(level, pos).bounds();
+		for (int i = 0; i < 12; i++) {
+			block.grow(helper.getBlockState(POS), level, pos, level.getRandom());
+		}
+		var after = helper.getBlockState(POS).getShape(level, pos).bounds();
+		helper.assertTrue(after.maxY > before.maxY, "it grew but its box did not: " + before + " " + after);
+		helper.succeed();
+	}
+
 	/** Todas las macetas se recuperan rompiendolas a mano, con lo que lleven dentro. */
 	@GameTest
 	public void everyPotBreaksByHand(GameTestHelper helper) {

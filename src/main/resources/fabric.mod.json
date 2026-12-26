@@ -10,6 +10,9 @@
 		"main": ["es.hinata.araceae.Araceae"],
 		"client": ["es.hinata.araceae.client.AraceaeClient"]
 	},
+	"mixins": [
+		{"config": "araceae.client.mixins.json", "environment": "client"}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "26.4.1",

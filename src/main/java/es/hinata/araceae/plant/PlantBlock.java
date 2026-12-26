@@ -78,13 +78,6 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	/** Lo que se acelera en el sustrato que le gusta. */
 	private static final float FAVOURITE = 1.5F;
 	private static final int DAY = 24000;
-	private static final VoxelShape[] SHAPES = {Block.column(8, 0, 7), Block.column(12, 0, 11), Block.column(14, 0, 15), Block.column(16, 0, 16)};
-
-	private static final VoxelShape[] SUNK_SHAPES = {Block.column(8, -PotBlock.SINK, 3), Block.column(12, -PotBlock.SINK, 4), Block.column(14, -PotBlock.SINK, 8), Block.column(16, -PotBlock.SINK, 9)};
-
-	/** En el vasito solo caben hasta jovenes. */
-	private static final VoxelShape[] CUP_SHAPES = {Block.column(8, -CupBlock.CUP_SINK, 1), Block.column(12, -CupBlock.CUP_SINK, 2), Block.column(14, -CupBlock.CUP_SINK, 5), Block.column(16, -CupBlock.CUP_SINK, 6)};
-
 	protected final Variety variety;
 
 	public PlantBlock(Variety variety, BlockBehaviour.Properties properties) {
@@ -109,7 +102,13 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return (!state.getValue(SUNK) ? SHAPES : PotBlock.sink(level, pos) == CupBlock.CUP_SINK ? CUP_SHAPES : SUNK_SHAPES)[state.getValue(AGE)];
+		return PlantOutline.of(this, state, level, pos);
+	}
+
+	/** El dibujo de esa hoja, de los que hay para su edad. */
+	public static <T> T pick(List<List<T>> pieces, int leaf) {
+		var drawn = pieces.get(Leaves.age(leaf));
+		return drawn.get(Leaves.drawing(leaf) % drawn.size());
 	}
 
 	@Override

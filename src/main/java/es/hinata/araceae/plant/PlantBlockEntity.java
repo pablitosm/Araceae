@@ -39,6 +39,8 @@ public final class PlantBlockEntity extends BlockEntity {
 	private volatile float open = 1;
 	/** Solo en la base. */
 	private @Nullable Component name;
+	/** Lo lleva PlantOutline. */
+	PlantOutline.@Nullable Made outline;
 
 	public PlantBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.PLANT_ENTITY, pos, state);

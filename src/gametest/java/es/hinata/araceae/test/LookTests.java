@@ -1,23 +1,23 @@
 package es.hinata.araceae.test;
 
-import es.hinata.araceae.plant.PlantBlock;
-import java.util.Arrays;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.core.BlockPos;
 import com.mojang.blaze3d.platform.InputConstants;
 import es.hinata.araceae.client.AlbumScreen;
 import es.hinata.araceae.client.GuideScreen;
 import es.hinata.araceae.client.MeterScreen;
 import es.hinata.araceae.item.Album;
 import es.hinata.araceae.item.Guide;
+import es.hinata.araceae.plant.PlantBlock;
 import es.hinata.araceae.plant.Variety;
 import es.hinata.araceae.registry.ModBlocks;
+import java.util.Arrays;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.minecraft.core.BlockPos;
 import net.minecraft.locale.Language;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 
 /** Coloca las plantas en un mundo plano y saca capturas para mirarlas. */
 public final class LookTests implements FabricClientGameTest {
@@ -57,6 +57,14 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			if (System.getenv("ARACEAE_METER") != null) {
 				server.runCommand("gamemode survival @a");
+				if (System.getenv("ARACEAE_METER").equals("cajas")) {
+					outlines(context, server);
+					return;
+				}
+				if (System.getenv("ARACEAE_METER").equals("fps")) {
+					frames(context, server);
+					return;
+				}
 				if (System.getenv("ARACEAE_METER").equals("can")) {
 					can(context, server);
 					return;
@@ -491,6 +499,126 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("gamemode creative @a");
 		server.runCommand("fill -12 -60 0 12 -52 14 air");
 		server.runCommand("clear @a");
+	}
+
+	/** Apuntando a lo alto de una planta de cada tipo se le da a ella, y se ve su caja. */
+	private static void outlines(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("tp @a 0.5 -60 0.5 0 0");
+		server.runCommand("gamerule random_tick_speed 0");
+		record View(String plant, int age, String pot, String more) {
+		}
+		for (View view : new View[] {new View("monstera_deliciosa", 3, "white_pot", ""), new View("monstera_deliciosa", 0, "white_pot", ""), new View("strelitzia_reginae", 3, "planter", ",bloom=flower"),
+				new View("pilea_peperomioides", 2, "white_pot", ""), new View("pilea_peperomioides", 3, "", ""), new View("dracaena_trifasciata", 3, "white_pot", ""), new View("aloe_vera", 1, "white_pot", ""),
+				new View("howea_forsteriana", 3, "white_pot", ""), new View("nephrolepis_exaltata", 3, "white_pot", ""), new View("phalaenopsis_amabilis", 3, "orchid_pot", ",bloom=flower"),
+				new View("ficus_lyrata", 3, "white_pot", ""), new View("hedera_helix", 3, "", ",support=south"), new View("monstera_dubia", 3, "", ",support=south"), new View("spathiphyllum_wallisii", 3, "stand_pot", ",bloom=flower")}) {
+			boolean held = view.more.contains("support");
+			server.runCommand("fill -1 -60 2 1 -57 3 air");
+			if (held) {
+				server.runCommand("fill 0 -60 3 0 -58 3 stone");
+			}
+			if (!view.pot.isEmpty()) {
+				server.runCommand("setblock 0 -60 2 araceae:" + view.pot);
+			}
+			var pos = new BlockPos(0, view.pot.isEmpty() ? -60 : -59, 2);
+			server.runCommand("setblock 0 " + pos.getY() + " 2 araceae:" + view.plant + "[age=" + view.age + view.more + (view.pot.isEmpty() || view.pot.equals("planter") || view.pot.equals("stand_pot") ? "" : ",sunk=true") + "]{tended:1b,water:10}");
+			context.waitTicks(15);
+			// Un poco por debajo de lo mas alto, por el centro de la caja.
+			String look = context.computeOnClient(client -> {
+				var box = client.level.getBlockState(pos).getShape(client.level, pos).bounds();
+				double y = pos.getY() + box.maxY - 0.06;
+				double z = pos.getZ() + (box.minZ + box.maxZ) / 2 - 0.5;
+				double x = pos.getX() + (box.minX + box.maxX) / 2 - 0.5;
+				double pitch = Math.toDegrees(Math.atan2(client.player.getEyeY() - y, Math.hypot(x, z)));
+				System.out.println("BOX " + view + " " + box);
+				return Math.toDegrees(Math.atan2(-x, z)) + " " + pitch;
+			});
+			server.runCommand("tp @a 0.5 -60 0.5 " + look);
+			context.waitTicks(10);
+			context.runOnClient(client -> {
+				if (!(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) || !hit.getBlockPos().equals(pos)) {
+					throw new AssertionError("aiming at the top of " + view + " hits " + (client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit ? hit.getBlockPos() + " " + hit.getType() : client.hitResult));
+				}
+			});
+			if (view.plant.equals("strelitzia_reginae")) {
+				// Y el servidor acepta el clic.
+				server.runCommand("item replace entity @a weapon.mainhand with araceae:watering_can");
+				context.waitTicks(5);
+				context.getInput().pressKey(options -> options.keyUse);
+				context.waitTicks(10);
+				server.runOnServer(running -> {
+					if (!(running.overworld().getBlockEntity(pos) instanceof es.hinata.araceae.plant.PlantBlockEntity plant) || plant.care().water() < 99) {
+						throw new AssertionError("watering it from the top does nothing");
+					}
+				});
+				server.runCommand("clear @a");
+				context.waitTicks(30);
+			}
+			context.takeScreenshot("caja_" + view.plant + "_" + view.age);
+		}
+	}
+
+	/** Lo que tarda en dibujarse la misma vista sin nada, con helechos del juego y con plantas nuestras, quietas y echando hojas. */
+	private static void frames(ClientGameTestContext context, TestServerContext server) {
+		context.getInput().resizeWindow(1920, 1080);
+		context.runOnClient(client -> {
+			client.options.enableVsync().set(false);
+			client.options.framerateLimit().set(260);
+			// Si no, al minuto sin tocar nada el juego se queda en 30.
+			client.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+		});
+		server.runCommand("gamerule random_tick_speed 0");
+		server.runCommand("tp @a 0.5 -52 -6 0 30");
+		var plants = java.util.List.copyOf(ModBlocks.PLANTS.values());
+		// Dos vueltas, para ver cuanto baila la medida.
+		for (int round = 0; round < 2; round++) {
+			for (String what : new String[] {"empty", "ferns", "plants", "potted", "opening"}) {
+				server.runOnServer(running -> {
+					var level = running.overworld();
+					for (int i = 0; i < 1024; i++) {
+						var pos = new BlockPos(i % 32 - 16, -60, i / 32 * 1);
+						boolean pot = what.equals("potted") || what.equals("opening");
+						var plant = plants.get(i % plants.size());
+						var state = plant.defaultBlockState().setValue(es.hinata.araceae.plant.PlantBlock.AGE, 3);
+						int quiet = net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
+						level.setBlock(pos.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), quiet);
+						level.setBlock(pos, what.equals("empty") ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : what.equals("ferns") ? net.minecraft.world.level.block.Blocks.FERN.defaultBlockState()
+								: pot ? ModBlocks.POTS.get("white_pot").defaultBlockState() : state, quiet);
+						if (pot) {
+							level.setBlock(pos.above(), state.setValue(es.hinata.araceae.plant.PlantBlock.SUNK, true), quiet);
+							plant.tend(level, pos.above());
+							plant.grow(level.getBlockState(pos.above()), level, pos.above(), level.getRandom());
+						}
+					}
+				});
+				context.waitTicks(80);
+				if (what.equals("opening")) {
+					// Diez hojas nuevas a la vez, que en una casa asi no pasa nunca.
+					server.runOnServer(running -> {
+						for (int i = 0; i < 10; i++) {
+							var pos = new BlockPos(i * 3 - 14, -59, 4 + i % 3);
+							if (running.overworld().getBlockState(pos).getBlock() instanceof es.hinata.araceae.plant.PlantBlock plant) {
+								plant.grow(running.overworld().getBlockState(pos), running.overworld(), pos, running.overworld().getRandom());
+							}
+						}
+					});
+					context.waitTicks(3);
+				}
+				double[] times = context.computeOnClient(client -> {
+					double[] each = new double[300];
+					for (int i = 0; i < each.length; i++) {
+						long start = System.nanoTime();
+						client.renderFrame(false);
+						each[i] = (System.nanoTime() - start) / 1e6;
+					}
+					java.util.Arrays.sort(each);
+					return each;
+				});
+				System.out.printf("FRAMES %d %-8s average %.2f ms, half under %.2f ms, slowest 1%% %.2f ms%n", round, what, java.util.Arrays.stream(times).average().orElse(0), times[150], times[297]);
+				if (round == 0) {
+					context.takeScreenshot("fps_" + what);
+				}
+			}
+		}
 	}
 
 	/** La regadera por todos los lados: en la mano, en el inventario, en un marco y en el suelo. */

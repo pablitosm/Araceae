@@ -175,10 +175,13 @@ const blooms = { // espata, espadice, fruto verde, fruto maduro y, si no es una 
 	succulent: ['#f08a4a', '#f3c65a', '#8aa860', '#a86a3a', 'spray'], flower: ['#e6a4dc', '#f5d84a', '#8aa860', '#b08a4a', 'star'],
 }
 const shades = (color, ...ks) => { const c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)); return ks.map(k => c.map(v => Math.min(255, Math.round(v * k)))) }
+const flowerArt = {}
 for (const [kind, [spathe, spadix, unripe, ripe, shape = 'flower']] of Object.entries(blooms)) {
 	const [a, b] = shades(spathe, 1, 0.8), [y] = shades(spadix, 1), berry = color => { const [x, y, z] = shades(color, 1.12, 1, 0.78); return { x, y, z } }
-	texture(`block/${kind}_flower`, vanilla(bloom(shape, { a, b, y }), { petals: true }))
-	texture(`block/${kind}_pollinated`, vanilla(bloom('fruit', berry(unripe)), { petals: true })); texture(`block/${kind}_fruit`, vanilla(bloom('fruit', berry(ripe)), { petals: true }))
+	for (const [state, art] of Object.entries({ flower: bloom(shape, { a, b, y }), pollinated: bloom('fruit', berry(unripe)), fruit: bloom('fruit', berry(ripe)) })) {
+		flowerArt[`${kind}_${state}`] = vanilla(art, { petals: true })
+		texture(`block/${kind}_${state}`, flowerArt[`${kind}_${state}`])
+	}
 }
 // Las orquideas llevan cada una su vara, que sale de la tierra.
 const sprays = Object.keys(plants).filter(name => plants[name].group === 'orchid')
@@ -272,6 +275,17 @@ for (const [prefix, drop] of [['', 0], ['low_', SINK]]) for (const size of [16, 
 	from: [8 - size / 2, -drop, 8], to: [8 + size / 2, size - drop, 8], shade_direction_override: 'up', rotation: { origin: [8, 8, 8], axis: 'y', angle: angle < -45 ? angle + 90 : angle }, ...(angle < -45 && { from: [8, -drop, 8 - size / 2], to: [8, size - drop, 8 + size / 2] }),
 	faces: Object.fromEntries((angle < -45 ? ['east', 'west'] : ['north', 'south']).map(f => [f, { uv: [0, 0, 16, 16], texture: '#trunk' }])),
 })) })
+/** Lo que ocupa cada dibujo de las plantas, para dibujarlas y para la caja a la que se apunta: PlantDrawing. */
+const drawings = {}
+function drawing(p, climbs, { trunk, stem, ...leaves }) {
+	const none = [16, 0, 0, 0, 0], spray = p.group === 'orchid', kind = p.bloom ?? p.group
+	const flowers = up => ['flower', 'pollinated', 'fruit'].map(state => {
+		const image = p.bloom === 'paradise' ? paradise(state) : spray ? orchidBloom(p.bloom, state) : flowerArt[`${kind}_${state}`], [x0, y0, x1, y1] = bounds(image)
+		return [image.width, x0, y0 - up, x1, y1 - up]
+	})
+	const whole = found => [0, 1, 2, 3].map(age => found?.[age] ?? none)
+	return { flat: p.habit === 'shingle', ...leaves, trunk: whole(trunk), ...(climbs && { stem: whole(stem) }), bloom: flowers(p.bloom === 'paradise' || spray ? 0 : 4), ...(climbs && { held_bloom: flowers(1) }) }
+}
 /** El tallo es un modelo normal; las hojas las pone una a una LeavesModel, que lee de la planta cuantas y cuales tiene. */
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = [], boxes = {}
@@ -291,11 +305,13 @@ function vanillaLook(name, p) {
 			for (const age of [0, 1, 2, 3]) {
 				const when = { age: String(age), look, ...(p.unstable && { variegation: String(level) }) }, trunk = plant.trunk[age]
 				if (trunk) {
+					(boxes.trunk ??= [])[age] = [trunk.width, ...bounds(trunk)]
 					const path = `block/${name}/trunk_${age}${suffix}`
 					texture(path, withLook(trunk, look, Image, false, true))
 					for (const low of [false, true]) { const model = low ? path.replace('trunk', 'low_trunk') : path; asset('models/' + model, { parent: own(`block/${low ? 'low_' : ''}trunk_${trunk.width}`), textures: { trunk: own(path) } }); parts.push({ when: { ...when, sunk: String(low), ...(climbs && !low && { support: 'none' }) }, apply: { model: own(model) } }) }
 				}
 				if (!climbs) continue
+				if (plant.stem[age]) (boxes.stem ??= [])[age] = [plant.stem[age].width, ...bounds(plant.stem[age])]
 				const image = plant.stem[age], big = image.width === 32, [x0, x1, v] = big ? [-8, 24, 8] : [0, 16, 16], path = `block/${name}/stem_${age}${suffix}`
 				texture(path, withLook(image, look, Image, false, true))
 				asset('models/' + path, { ambientocclusion: false, textures: { particle: own(path), front: own(path) }, elements: [
@@ -307,7 +323,8 @@ function vanillaLook(name, p) {
 			}
 		}
 	}
-	parts.unshift({ apply: { 'fabric:type': own('leaves'), plant: own(name), variegated: !!p.unstable, flat: p.habit === 'shingle', ...(climbs && { roots: stemTexture(p.stem ?? STEM) }), ...(p.bloom === 'paradise' && { flower: own('block/paradise') }), ...boxes } })
+	parts.unshift({ apply: { 'fabric:type': own('leaves'), plant: own(name), variegated: !!p.unstable, ...(climbs && { roots: stemTexture(p.stem ?? STEM) }), ...(p.bloom === 'paradise' && { flower: own('block/paradise') }) } })
+	drawings[name] = drawing(p, climbs, boxes)
 	// La flor del ave del paraiso, tan grande como la planta, la pone LeavesModel.
 	for (const state of p.bloom === 'paradise' ? [] : ['flower', 'pollinated', 'fruit']) {
 		const kind = `${p.bloom ?? p.group}_${state}`
@@ -327,6 +344,7 @@ const turned = (model, y) => ({ model, ...(y && { y }) })
 for (const [name, p] of Object.entries(plants)) {
 	vanillaLook(name, p)
 }
+asset('drawings', drawings)
 function loot(name, p) {
 	const keep = p.unstable ? { modifier: { type: 'minecraft:copy_state', block: own(name), properties: ['variegation'] } } : {}
 	data(`loot_table/blocks/${name}`, { type: 'minecraft:block', pools: [
