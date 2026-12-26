@@ -536,7 +536,6 @@ const texts = {
 	'gui.araceae.light.spot': ['This spot', 'Este hueco'], 'gui.araceae.light.here': ['Where you stand', 'Donde estás'],
 	'gui.araceae.light.good': ['Good: it needs %s or more', 'Bien: pide %s o más'], 'gui.araceae.light.sunny': ['Good: it can take the sun', 'Bien: aguanta el sol directo'],
 	'gui.araceae.light.dark': ['Too little: it needs %s', 'Muy poca: pide %s o más'], 'gui.araceae.light.burns': ['Too much: direct sun burns it', 'Te pasas: el sol la quema'],
-	'gui.araceae.light.suits': ['Fine for %s of %s plants', 'Bien para %s de %s plantas'], 'gui.araceae.light.suits.sun': ['Direct sun: only %s of %s like it', 'Sol directo: solo para %s de %s'],
 	'item.araceae.plant_meter': ['Plant Meter', 'Medidor de plantas'],
 	'gui.araceae.meter.wild': ['%s, wild', '%s, silvestre'],
 	'gui.araceae.meter.water': ['Water', 'Agua'], 'gui.araceae.meter.vigour': ['Vigour', 'Vigor'], 'gui.araceae.meter.light': ['Light', 'Luz'],

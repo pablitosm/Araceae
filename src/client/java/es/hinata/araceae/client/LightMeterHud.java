@@ -15,6 +15,8 @@ import net.minecraft.world.phys.HitResult;
 public final class LightMeterHud {
 	private static final int WIDTH = 196;
 	private static final int HEIGHT = 48;
+	/** Sin planta no hay frase que poner debajo. */
+	private static final int SHORT = 36;
 	private static final int PAD = 7;
 	/** Por encima de los corazones y del nombre del objeto. */
 	private static final int ABOVE_HOTBAR = 62;
@@ -22,7 +24,6 @@ public final class LightMeterHud {
 	private static final int INK = 0xFF4A3424;
 	private static final int GREEN = 0xFF3F6B2A;
 	private static final int RED = 0xFFB03A2A;
-	private static final int AMBER = 0xFFA85A14;
 
 	private LightMeterHud() {
 	}
@@ -39,7 +40,7 @@ public final class LightMeterHud {
 		}
 		boolean aiming = client.hitResult instanceof BlockHitResult && client.hitResult.getType() == HitResult.Type.BLOCK;
 		var reading = aiming ? LightReading.of(client.level, (BlockHitResult) client.hitResult) : LightReading.at(client.level, player.blockPosition());
-		draw(graphics, client.font, reading, aiming, (graphics.guiWidth() - WIDTH) / 2, graphics.guiHeight() - ABOVE_HOTBAR - HEIGHT);
+		draw(graphics, client.font, reading, aiming, (graphics.guiWidth() - WIDTH) / 2, graphics.guiHeight() - ABOVE_HOTBAR - height(reading));
 	}
 
 	private static final int NAME_ROOM = WIDTH - PAD * 3 - 37;
@@ -64,19 +65,16 @@ public final class LightMeterHud {
 		return reading.plant() != null ? name(font, reading.plant()) : text(aiming ? "spot" : "here");
 	}
 
-	private static Component verdict(LightReading reading) {
-		var plant = reading.plant();
-		if (plant == null) {
-			return text(reading.sun() ? "suits.sun" : "suits", reading.suited(), Variety.values().length);
-		}
-		return text(reading.verdict(plant).name().toLowerCase(java.util.Locale.ROOT), plant.minLight());
+	private static int height(LightReading reading) {
+		return reading.plant() == null ? SHORT : HEIGHT;
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics, Font font, LightReading reading, boolean aiming, int x, int y) {
-		graphics.fill(x + 2, y + 2, x + WIDTH + 2, y + HEIGHT + 2, 0x50000000);
-		graphics.fill(x, y, x + WIDTH, y + HEIGHT, 0xFF5A3B21);
-		graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + HEIGHT - 1, 0xFFB9854F);
-		graphics.fill(x + 3, y + 3, x + WIDTH - 3, y + HEIGHT - 3, 0xFFF5EACD);
+		int height = height(reading);
+		graphics.fill(x + 2, y + 2, x + WIDTH + 2, y + height + 2, 0x50000000);
+		graphics.fill(x, y, x + WIDTH, y + height, 0xFF5A3B21);
+		graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + height - 1, 0xFFB9854F);
+		graphics.fill(x + 3, y + 3, x + WIDTH - 3, y + height - 3, 0xFFF5EACD);
 		var plant = reading.plant();
 		var number = Component.literal(reading.light() + " / " + LightReading.MAX);
 		graphics.text(font, title(font, reading, aiming), x + PAD, y + 7, INK, false);
@@ -100,8 +98,8 @@ public final class LightMeterHud {
 			// La raya del minimo.
 			int mark = start + plant.minLight() * (CELL + 1) - 1;
 			graphics.fill(mark, y + 17, mark + 1, y + 30, INK);
+			graphics.text(font, text(verdict.name().toLowerCase(java.util.Locale.ROOT), plant.minLight()), x + PAD, y + 34, bad ? RED : GREEN, false);
 		}
-		graphics.text(font, verdict(reading), x + PAD, y + 34, bad ? RED : plant == null && reading.sun() ? AMBER : GREEN, false);
 	}
 
 	/** Lo que no cabria, o vacio. Lo miran las pruebas, en cada idioma. */
@@ -117,11 +115,6 @@ public final class LightMeterHud {
 			var line = text(each.name().toLowerCase(java.util.Locale.ROOT), 13);
 			if (font.width(line) > room) {
 				wrong.append("%s: %d of %d; ".formatted(line.getString(), font.width(line), room));
-			}
-		}
-		for (String each : new String[] {"suits", "suits.sun"}) {
-			if (font.width(text(each, 78, 78)) > room) {
-				wrong.append("%s: %d of %d; ".formatted(each, font.width(text(each, 78, 78)), room));
 			}
 		}
 		return wrong.toString();

@@ -426,9 +426,9 @@ public final class SoilTests {
 				helper.setBlock(POS, Blocks.AIR);
 				var spot = LightReading.at(level, pos);
 				helper.assertTrue(spot.plant() == null, "a plant in an empty spot");
-				helper.assertTrue(roof != Blocks.STONE || lamp > 0 || spot.suited() == 0, "plants for a dark room: " + spot);
-				helper.assertTrue(roof != Blocks.GLASS || spot.sun() && spot.suited() > 5 && spot.suited() < 30, "plants for the sun: " + spot);
-				helper.assertTrue(roof != Blocks.STONE || lamp < 15 || !spot.sun() && spot.suited() == 78, "plants under a lamp: " + spot);
+				helper.assertTrue(roof != Blocks.STONE || lamp > 0 || suited(spot) == 0, "plants for a dark room: " + spot);
+				helper.assertTrue(roof != Blocks.GLASS || spot.sun() && suited(spot) > 5 && suited(spot) < 30, "plants for the sun: " + spot);
+				helper.assertTrue(roof != Blocks.STONE || lamp < 15 || !spot.sun() && suited(spot) == 78, "plants under a lamp: " + spot);
 			}
 		}
 		// Apuntando: a la planta, a su maceta y al suelo.
@@ -639,5 +639,10 @@ public final class SoilTests {
 		}
 		player.discard();
 		helper.succeed();
+	}
+
+	/** Cuantas plantas estarian bien ahi. */
+	private static long suited(LightReading spot) {
+		return java.util.Arrays.stream(Variety.values()).map(spot::verdict).filter(verdict -> verdict == LightReading.Verdict.GOOD || verdict == LightReading.Verdict.SUNNY).count();
 	}
 }

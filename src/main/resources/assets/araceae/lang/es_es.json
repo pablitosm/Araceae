@@ -102,8 +102,6 @@
 	"gui.araceae.light.sunny": "Bien: aguanta el sol directo",
 	"gui.araceae.light.dark": "Muy poca: pide %s o más",
 	"gui.araceae.light.burns": "Te pasas: el sol la quema",
-	"gui.araceae.light.suits": "Bien para %s de %s plantas",
-	"gui.araceae.light.suits.sun": "Sol directo: solo para %s de %s",
 	"item.araceae.plant_meter": "Medidor de plantas",
 	"gui.araceae.meter.wild": "%s, silvestre",
 	"gui.araceae.meter.water": "Agua",

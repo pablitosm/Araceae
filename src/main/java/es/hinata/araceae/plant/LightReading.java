@@ -1,6 +1,5 @@
 package es.hinata.araceae.plant;
 
-import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -40,10 +39,5 @@ public record LightReading(@Nullable Variety plant, @Nullable Component name, in
 
 	public Verdict verdict(Variety variety) {
 		return this.light < variety.minLight() ? Verdict.DARK : !this.sun ? Verdict.GOOD : variety.likesSun() ? Verdict.SUNNY : Verdict.BURNS;
-	}
-
-	/** Cuantas plantas estarian bien aqui. */
-	public int suited() {
-		return (int) Arrays.stream(Variety.values()).map(this::verdict).filter(verdict -> verdict == Verdict.GOOD || verdict == Verdict.SUNNY).count();
 	}
 }

@@ -102,8 +102,6 @@
 	"gui.araceae.light.sunny": "Good: it can take the sun",
 	"gui.araceae.light.dark": "Too little: it needs %s",
 	"gui.araceae.light.burns": "Too much: direct sun burns it",
-	"gui.araceae.light.suits": "Fine for %s of %s plants",
-	"gui.araceae.light.suits.sun": "Direct sun: only %s of %s like it",
 	"item.araceae.plant_meter": "Plant Meter",
 	"gui.araceae.meter.wild": "%s, wild",
 	"gui.araceae.meter.water": "Water",
