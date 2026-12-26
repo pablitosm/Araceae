@@ -352,7 +352,8 @@ for (const name of ['moss_pole', 'planter']) {
 asset('models/item/moss_pole', { parent: 'minecraft:block/block', textures: { moss: 'minecraft:block/moss_block', particle: '#moss' }, elements: [cube([6, 0, 6], [10, 16, 10], '#moss')] })
 asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/moss_pole') } })
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
-asset('models/item/watering_can', can.model); asset('items/watering_can', { model: { type: 'minecraft:model', model: own('item/watering_can') } })
+asset('models/item/watering_can', { parent: 'minecraft:item/generated', textures: { layer0: own('item/watering_can') } }); asset('models/item/watering_can_in_hand', can.model)
+asset('items/watering_can', { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: ['gui'], model: { type: 'minecraft:model', model: own('item/watering_can') } }], fallback: { type: 'minecraft:model', model: own('item/watering_can_in_hand') } } })
 for (const name of ['pollen', 'seeds', 'soap', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
