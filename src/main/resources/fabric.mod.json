@@ -5,6 +5,7 @@
 	"name": "Araceae",
 	"description": "Collector plants and houseplants to grow, propagate and breed: monsteras, pothos, palms, ferns and more.",
 	"license": "All-Rights-Reserved",
+	"icon": "assets/araceae/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": ["es.hinata.araceae.Araceae"],

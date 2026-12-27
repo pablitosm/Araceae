@@ -315,6 +315,22 @@ function seeds(name, p) {
 	texture(`item/seeds/${name}`, image)
 	asset(`models/item/seeds/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/seeds/${name}`) } })
 }
+/** El icono del mod, el que sale en la lista de mods: una hoja de monstera de frente, mitad verde y mitad crema. */
+const ICON = [ // Media hoja, del nervio hacia fuera.
+	'..####..', '.#######', '########', '###.####', '###.....', '########', '########', '##.#####', '####....', '#######.', '#######.', '##.###..', '###.....', '#####...', '####....', '##......', '#.......']
+function icon() {
+	const size = 24, zoom = 8, middle = 11, top = 3, image = new Image(size * zoom, size * zoom), leaf = {}
+	ICON.forEach((row, y) => [...row].forEach((ch, i) => {
+		if (ch === '#') [-1, 1].forEach((side, k) => { const vein = (y + 1) % 4 === 2 && i < 5, edge = row[i + 1] !== '#'; leaf[[middle + side * (i + 1), top + y + Math.floor(i / 3)]] = (k ? ['#f3ecc4', '#dccf97', '#c9b978'] : ['#5fa544', '#3f8536', '#2f6b2f'])[vein ? 0 : edge ? 2 : 1] })
+	}))
+	for (let y = 1; y < top + ICON.length + 1; y++) leaf[[middle, y]] = y < top + 2 ? '#4c7a35' : '#a9cf72'
+	for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+		if (Math.min(x, size - 1 - x) + Math.min(y, size - 1 - y) < 2) continue
+		const far = Math.hypot(x - 11.5, y - 11.5), color = leaf[[x, y]] ?? (leaf[[x - 1, y - 1]] ? '#12251a' : far < 7 ? '#35664a' : far < 11 ? '#2c573f' : '#244934')
+		for (let v = 0; v < zoom; v++) for (let u = 0; u < zoom; u++) image.set(x * zoom + u, y * zoom + v, color)
+	}
+	image.save(`${ROOT}assets/${ID}/icon.png`)
+}
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = [], boxes = {}
 	for (const level of levels(p)) {
@@ -403,6 +419,7 @@ asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/mo
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
 asset('models/item/watering_can', { parent: 'minecraft:item/generated', textures: { layer0: own('item/watering_can') } }); asset('models/item/watering_can_in_hand', can.model)
 asset('items/watering_can', { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: ['gui'], model: { type: 'minecraft:model', model: own('item/watering_can') } }], fallback: { type: 'minecraft:model', model: own('item/watering_can_in_hand') } } })
+icon()
 { const model = name => ({ type: 'minecraft:model', model: own(`item/${name}`) }); asset('models/item/seeds', { parent: 'minecraft:item/generated', textures: { layer0: own('item/seeds') } }); asset('items/seeds', { model: { type: 'minecraft:select', property: 'minecraft:component', component: own('variety'), cases: Object.keys(plants).map(name => ({ when: name, model: model(`seeds/${name}`) })), fallback: model('seeds') } }) }
 for (const name of ['pollen', 'soap', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
