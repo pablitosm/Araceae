@@ -263,4 +263,6 @@ the mod in the `mods` folder of the server **and of every player**. Download it 
 
 It works with Sodium, Iris with shaders, Lithium, JEI, Mod Menu and Jade.
 
+You can put it in any modpack without asking. The rest is in the [license](LICENSE).
+
 <sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>

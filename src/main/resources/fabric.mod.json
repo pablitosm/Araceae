@@ -4,6 +4,11 @@
 	"version": "${version}",
 	"name": "Araceae",
 	"description": "Collector plants and houseplants to grow, propagate and breed: monsteras, pothos, palms, ferns and more.",
+	"contact": {
+		"homepage": "https://github.com/pablitosm/Araceae",
+		"sources": "https://github.com/pablitosm/Araceae",
+		"issues": "https://github.com/pablitosm/Araceae/issues"
+	},
 	"license": "All-Rights-Reserved",
 	"icon": "assets/araceae/icon.png",
 	"environment": "*",
