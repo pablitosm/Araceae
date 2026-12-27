@@ -267,6 +267,32 @@ public final class EdgeTests {
 		helper.succeed();
 	}
 
+	/** Criar un hibrido o una variegada de semilla tambien da su logro, y una corriente no da ninguno. */
+	@GameTest
+	public void sowingEarnsTheGoalsToo(GameTestHelper helper) {
+		var player = player(helper, GameType.SURVIVAL);
+		var goals = helper.getLevel().getServer().getAdvancements();
+		var sown = new java.util.HashSet<Variety>();
+		for (Variety seed : new Variety[] {Variety.ALOCASIA_REGINULA, Variety.PHILODENDRON_GLORIOUS, Variety.MONSTERA_DELICIOSA_ALBO}) {
+			for (int i = 0; i < (seed == Variety.MONSTERA_DELICIOSA_ALBO ? 400 : 1); i++) {
+				helper.setBlock(POS, Blocks.AIR);
+				helper.setBlock(POS.below(), Blocks.GRASS_BLOCK);
+				var stack = VarietyItem.of(ModItems.SEEDS, seed, 1);
+				player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+				var below = helper.absolutePos(POS.below());
+				stack.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(below), Direction.UP, below, false)));
+				sown.add(((PlantBlock) helper.getBlockState(POS).getBlock()).variety());
+				for (String id : new String[] {"hybrid", "variegated"}) {
+					boolean due = sown.contains(id.equals("hybrid") ? Variety.PHILODENDRON_GLORIOUS : Variety.MONSTERA_DELICIOSA_ALBO);
+					helper.assertValueEqual(player.getAdvancements().getOrStartProgress(goals.get(Araceae.id(id))).isDone(), due, id + " after " + sown);
+				}
+			}
+		}
+		helper.assertTrue(sown.contains(Variety.MONSTERA_DELICIOSA_ALBO), "no variegated seedling in 400");
+		player.discard();
+		helper.succeed();
+	}
+
 	/** Una casa enorme no se nota: mil plantas y un jugador en medio gastan una parte muy pequena de cada tick. */
 	@GameTest
 	public void aThousandPlantsAreCheap(GameTestHelper helper) {

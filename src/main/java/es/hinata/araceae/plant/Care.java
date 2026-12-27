@@ -23,6 +23,11 @@ public final class Care {
 	private static final int PALE = 60;
 	private static final int UNSCARRED = 90;
 	private static final int RAIN = 15;
+	/** Los ratos de sol que aguanta antes de quemarse: un dia largo. Lo blanco y lo rosa, que no tienen con que defenderse, algo mas de medio. */
+	private static final int SUN = 12;
+	private static final int VARIEGATED_SUN = 6;
+	/** A la sombra se le pasa el doble de rapido. */
+	private static final int SHADE = 2;
 	/** Una vez cada muchos meses por planta: con cincuenta en casa, una visita por semana. */
 	private static final float BUGS = 0.0002F;
 
@@ -33,6 +38,8 @@ public final class Care {
 	private boolean tended;
 	private int water = MAX_WATER;
 	private int vigor = FIRST_VIGOR;
+	/** El sol que lleva acumulado. De noche no baja: solo a la sombra. */
+	private int sun;
 	private boolean burnt;
 	private boolean bugs;
 
@@ -64,11 +71,15 @@ public final class Care {
 			this.water = Math.max(0, this.water - 1);
 		}
 		this.bugs |= random.nextFloat() < BUGS;
-		boolean burning = site.health() == Health.SUNBURNT && site.day() && !site.rain();
-		// Lo blanco y lo rosa no tienen con que defenderse del sol.
-		int harm = burning ? variety.species() == variety ? 5 : 9 : site.health() == Health.DARK ? 4 : site.health() == Health.COLD ? 10 : 0;
+		boolean exposed = site.health() == Health.SUNBURNT;
+		boolean hardened = variety.species() == variety;
+		int limit = hardened ? SUN : VARIEGATED_SUN;
+		boolean shining = exposed && site.day() && !site.rain();
+		this.sun = shining ? Math.min(limit, this.sun + 1) : exposed ? this.sun : Math.max(0, this.sun - SHADE);
+		boolean burning = shining && this.sun >= limit;
+		int harm = burning ? hardened ? 5 : 9 : site.health() == Health.DARK ? 4 : site.health() == Health.COLD ? 10 : 0;
 		this.vigor = Math.clamp(harm > 0 ? this.vigor - harm : this.vigor + (site.health() == Health.GOOD ? 6 : 3), MIN_VIGOR, MAX_VIGOR);
-		this.burnt = burning || this.burnt && this.vigor < UNSCARRED;
+		this.burnt = burning || this.burnt && (this.sun > 0 || this.vigor < UNSCARRED);
 	}
 
 	public void water(int amount) {
@@ -86,8 +97,14 @@ public final class Care {
 		return had;
 	}
 
-	/** Al podar se van las hojas quemadas. */
+	/** Cierto si le quedan marcas del sol. */
+	public boolean burnt() {
+		return this.burnt;
+	}
+
+	/** Al podar se van las hojas quemadas, y las nuevas empiezan de cero. */
 	public void prune() {
+		this.sun = 0;
 		this.burnt = false;
 	}
 
@@ -112,6 +129,7 @@ public final class Care {
 		output.putBoolean("tended", true);
 		output.putInt("water", this.water);
 		output.putInt("vigor", this.vigor);
+		output.putInt("sun", this.sun);
 		output.putBoolean("burnt", this.burnt);
 		output.putBoolean("bugs", this.bugs);
 	}
@@ -122,6 +140,7 @@ public final class Care {
 		this.water = Math.clamp(input.getIntOr("water", MAX_WATER), 0, MAX_WATER);
 		this.vigor = Math.clamp(input.getIntOr("vigor", FIRST_VIGOR), MIN_VIGOR, MAX_VIGOR);
 		this.burnt = input.getBooleanOr("burnt", false);
+		this.sun = Math.clamp(input.getIntOr("sun", this.burnt ? SUN : 0), 0, SUN);
 		this.bugs = input.getBooleanOr("bugs", false);
 	}
 }

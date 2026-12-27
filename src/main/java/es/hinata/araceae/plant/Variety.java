@@ -246,6 +246,10 @@ public enum Variety {
 		return this.unstable;
 	}
 
+	public boolean isHybrid() {
+		return HYBRIDS.containsValue(this);
+	}
+
 	public Variety species() {
 		return this.species == null ? this : this.species;
 	}

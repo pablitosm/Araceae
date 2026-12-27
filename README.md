@@ -134,8 +134,9 @@ their own photos, taken at home and in the wild. All of it is in English and Spa
 | **Ivy, hoya, tradescantia** | 8 | Fine |
 | **Succulents** | 11 | Fine |
 
-Direct sun burns most of them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
-pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn easily.
+About a day of direct sun burns most of them, so there is time to move them. The green *deliciosa*, golden pothos, snake plants, aloe, jade, echeveria, ivy, the dragon tree, the
+pygmy date palm, the bird of paradise and two of the figs can take it. Variegated plants need one more level of light and burn in half the
+time. Leaves, trapdoors, carpets or stained glass overhead make shade; clear glass does not.
 
 Not sure? Hold the **plant meter** and look at a plant: it tells you at once if the light is too little, fine or too much. It works on empty
 spots too, before you put anything there.
@@ -160,7 +161,7 @@ holds 32. Outdoors, the rain fills it too, and a comparator reads how much is le
 |---|---|---|
 | **Droopy** | It is thirsty | Water it: it perks up at once |
 | **Pale yellow** | Too dark, or too cold | A lamp nearby, or a roof where it snows |
-| **Brown edges** | Direct sun, even through glass | Some leaves overhead are enough |
+| **Brown edges** | A day in direct sun, even through glass | Shade: some leaves or stained glass overhead. Shears remove the marks at once |
 | **White fluff** | Little bugs, once in a blue moon | Soap. They do no harm and do not spread |
 
 ## Substrates

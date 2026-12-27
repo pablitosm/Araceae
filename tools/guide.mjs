@@ -12,8 +12,8 @@ export const guide = {
 		'The tank waters your plants within %s blocks when they start to dry.\n\nA bucket gives %s waterings and it holds %s. Rain fills it too.\n\n2 copper, 2 glass and a bucket.',
 		'El depósito riega tus plantas a %s bloques cuando empiezan a secarse.\n\nUn cubo son %s riegos y caben %s. La lluvia también lo llena.\n\n2 cobres, 2 cristales y un cubo.'],
 	light: ['Light', 'Luz'], 'light.text': [
-		'Each plant has a minimum. Below it, it turns yellow. Lamps count.\n\nDirect sun burns most of them, even through glass. Leaves overhead are enough shade.\n\nVariegated ones burn faster.',
-		'Cada planta pide un mínimo. Con menos, amarillea. Las lámparas valen.\n\nEl sol directo quema a casi todas, incluso tras un cristal. Unas hojas encima bastan.\n\nLas variegadas se queman antes.'],
+		'Each plant has a minimum. Below it, it turns yellow. Lamps count.\n\nA day in the sun burns most, even through glass. Leaves or stained glass overhead give shade.\n\nVariegated ones burn sooner.',
+		'Cada planta pide un mínimo. Con menos, amarillea. Las lámparas valen.\n\nUn día al sol quema a casi todas, incluso tras un cristal. Dan sombra unas hojas o cristal de color.\n\nLas variegadas, antes.'],
 	place: ['Air and place', 'Aire y sitio'], 'place.text': [
 		'Most like humid air: a jungle, or water within 4 blocks. In dry air they grow at half speed.\n\nIn snowy places, keep them under a roof.',
 		'A casi todas les gusta el aire húmedo: selva, o agua a 4 bloques. Con aire seco crecen a la mitad.\n\nDonde nieva, ponlas bajo techo.'],
@@ -39,7 +39,7 @@ export const guide = {
 		'Nothing kills your plants. If something is missing they look poorly and stop growing, and they recover once you fix it.\n\nThe next pages show how each problem looks.',
 		'Nada mata a tus plantas. Si les falta algo se ponen feas y no crecen, y al arreglarlo se recuperan.\n\nEn las páginas siguientes: cómo se ve cada problema.'],
 	thirst: ['Thirst', 'Sed'], 'thirst.text': ['Limp and dull.\n\nWhy: no water.\nFix: water it. It perks up at once.', 'Mustia y apagada.\n\nCausa: falta de riego.\nRemedio: regarla. Revive al momento.'],
-	sunburn: ['Sunburn', 'Quemadura'], 'sunburn.text': ['Brown, dry edges.\n\nWhy: direct sun.\nFix: give it shade. The marks fade as it recovers.', 'Bordes secos y marrones.\n\nCausa: sol directo.\nRemedio: sombra. Se va al recuperarse.'],
+	sunburn: ['Sunburn', 'Quemadura'], 'sunburn.text': ['Brown, dry edges.\n\nWhy: a day in direct sun.\nFix: shade, and the marks fade. Or prune them off.', 'Bordes secos y marrones.\n\nCausa: un día al sol.\nRemedio: sombra, y se le pasa. O pódala.'],
 	pale: ['Pale leaves', 'Amarilla'], 'pale.text': ['All yellow.\n\nWhy: too dark, or too cold.\nFix: a lamp nearby, or a roof where it snows.', 'Toda amarilla.\n\nCausa: poca luz o mucho frío.\nRemedio: una lámpara cerca, o un techo donde nieva.'],
 	bugs: ['Little bugs', 'Bichitos'], 'bugs.text': ['White fluff.\n\nWhy: just chance, once in a blue moon. They do no harm and do not spread.\nFix: soap.', 'Borra blanca.\n\nCausa: casualidad, muy de vez en cuando. No hacen daño ni se contagian.\nRemedio: jabón.'],
 	tools: ['Tools', 'Utensilios'], 'tools.text': [

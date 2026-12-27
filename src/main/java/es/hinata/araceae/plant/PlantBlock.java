@@ -191,7 +191,7 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 	/** Pasa el tiempo para una planta cultivada: bebe y se le nota lo que le falta. */
 	private void age(PlantBlockEntity plant, Health health, ServerLevel level, BlockPos pos, RandomSource random) {
 		Care care = plant.care();
-		care.step(new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside()), this.variety, random);
+		care.step(new Care.Site(health, level.isRainingAt(pos), level.isBrightOutside() && !level.isRaining()), this.variety, random);
 		if (care.water() < DripTankBlock.THIRSTY && DripTankBlock.drink(level, pos)) {
 			care.water(Care.MAX_WATER);
 		}
@@ -623,14 +623,18 @@ public class PlantBlock extends VegetationBlock implements BonemealableBlock, En
 		if (care != null && care.problem() != null) {
 			return care.problem();
 		}
+		// Lo que la pone fea va antes que lo que solo no la deja crecer.
+		Condition place = Condition.valueOf(Health.of(level, pos, this.variety).name());
+		if (place != Condition.GOOD && place != Condition.DRY) {
+			return place;
+		}
 		if (isRootbound(state, level, pos)) {
 			return Condition.ROOTBOUND;
 		}
 		if (this.isCramped(state, level, pos)) {
 			return Condition.CRAMPED;
 		}
-		Condition place = Condition.valueOf(Health.of(level, pos, this.variety).name());
-		return place == Condition.GOOD && care != null && !care.thrives() ? Condition.WEAK : place;
+		return care == null ? place : care.burnt() ? Condition.HEALING : !care.thrives() ? Condition.WEAK : place;
 	}
 
 	/** Por la base, si ya es joven o tiene tramos encima; por un tramo de arriba, siempre. */

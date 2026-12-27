@@ -395,8 +395,9 @@ public final class SoilTests {
 	public void theLightMeterAgreesWithThePlants(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var pos = helper.absolutePos(POS);
+		Block tinted = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("red_stained_glass"));
 		// Una caja cerrada con el techo de lo que toque.
-		for (Block roof : new Block[] {Blocks.STONE, Blocks.GLASS, Blocks.OAK_LEAVES}) {
+		for (Block roof : new Block[] {Blocks.STONE, Blocks.GLASS, Blocks.OAK_LEAVES, tinted, Blocks.OAK_TRAPDOOR}) {
 			for (int lamp : new int[] {0, 8, 15}) {
 				for (int x = 1; x < 6; x++) {
 					for (int z = 1; z < 6; z++) {
@@ -428,6 +429,8 @@ public final class SoilTests {
 				helper.assertTrue(spot.plant() == null, "a plant in an empty spot");
 				helper.assertTrue(roof != Blocks.STONE || lamp > 0 || suited(spot) == 0, "plants for a dark room: " + spot);
 				helper.assertTrue(roof != Blocks.GLASS || spot.sun() && suited(spot) > 5 && suited(spot) < 30, "plants for the sun: " + spot);
+				helper.assertTrue(roof == Blocks.GLASS || !spot.sun(), "no shade under " + roof + ": " + spot);
+				helper.assertTrue(roof != tinted && roof != Blocks.OAK_TRAPDOOR || spot.light() == 15, "dark under " + roof + ": " + spot);
 				helper.assertTrue(roof != Blocks.STONE || lamp < 15 || !spot.sun() && suited(spot) == 78, "plants under a lamp: " + spot);
 			}
 		}

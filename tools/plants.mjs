@@ -479,20 +479,22 @@ recipe('monstera_deliciosa_thai', own('monstera_deliciosa'), { type: 'minecraft:
 
 // --- Logros. Los del album los da Album.award, y con ellos las macetas de premio.
 const goals = {}
-function goal(name, parent, icon, [title, about], criteria, { frame, loot, hidden } = {}) {
+function goal(name, parent, icon, [title, about], criteria, { frame, loot, hidden, any } = {}) {
 	goals[name] = { title, about }
-	data(`advancement/${name}`, { ...(parent && { parent: own(parent) }), criteria, display: { icon: { id: icon }, title: { translate: `advancements.araceae.${name}.title` }, description: { translate: `advancements.araceae.${name}.description` }, ...(frame && { frame }), ...(hidden && { hidden }), ...(!parent && { background: 'minecraft:gui/advancements/backgrounds/husbandry', show_toast: false, announce_to_chat: false }) }, ...(loot && { rewards: { loot: own(`advancement/${name}`) } }) })
+	data(`advancement/${name}`, { ...(parent && { parent: own(parent) }), criteria, ...(any && { requirements: [Object.keys(criteria)] }), display: { icon: { id: icon }, title: { translate: `advancements.araceae.${name}.title` }, description: { translate: `advancements.araceae.${name}.description` }, ...(frame && { frame }), ...(hidden && { hidden }), ...(!parent && { background: 'minecraft:gui/advancements/backgrounds/husbandry', show_toast: false, announce_to_chat: false }) }, ...(loot && { rewards: { loot: own(`advancement/${name}`) } }) })
 	if (loot) data(`loot_table/advancement/${name}`, { type: 'minecraft:advancement_reward', pools: [{ rolls: 1, entries: [{ type: 'minecraft:item', name: loot }] }] })
 }
 const has = items => ({ has: { trigger: 'minecraft:inventory_changed', conditions: { items: [{ items }] } } }), given = { done: { trigger: 'minecraft:impossible' } }
+// O el esqueje en la mano, o sembrarla: lo da SeedItem.
+const hasOrSows = items => ({ ...has(items), sown: { trigger: 'minecraft:impossible' } })
 const rests = amplifier => ({ rests: { trigger: 'minecraft:effects_changed', conditions: { effects: { [own('cozy')]: amplifier ? { amplifier: { min: amplifier } } : {} } } } })
 goal('root', null, own('monstera_deliciosa'), [['Araceae', 'Araceae'], ['Get your first cutting', 'Consigue tu primer esqueje']], has('#' + own('cuttings')))
 goal('substrate', 'root', own('potting_table'), [['Getting Your Hands Dirty', 'Manos en la tierra'], ['Mix a substrate at the potting table', 'Prepara un sustrato en la mesa']], has(own('substrate')))
 goal('cozy', 'root', own('white_pot'), [['Home Sweet Home', 'Hogar, verde hogar'], ['Rest near 5 different plants of your own, all looking good', 'Descansa junto a 5 plantas tuyas distintas y con buena cara']], rests(0))
 goal('butterflies', 'cozy', 'minecraft:oxeye_daisy', [['Visitors', 'Visitas'], ['Bring butterflies or fireflies with 10 different plants', 'Atrae mariposas o luciérnagas con 10 plantas distintas']], rests(1))
 goal('greenhouse', 'butterflies', own('drip_tank'), [['Urban Jungle', 'Selva en casa'], ['Rest near 15 different plants', 'Descansa junto a 15 plantas distintas']], rests(2), { frame: 'goal' })
-goal('variegated', 'root', own('monstera_deliciosa_albo'), [['Half and Half', 'Mitad y mitad'], ['Get an Albo, an Aurea or a Pink Princess', 'Consigue una Albo, una Aurea o una Pink Princess']], has(Object.keys(plants).filter(name => plants[name].unstable).map(own)))
-goal('hybrid', 'root', own('philodendron_glorious'), [['Something New', 'Algo nuevo'], ['Get a hybrid: Glorious or Splendid', 'Consigue un híbrido: Glorious o Splendid']], has([own('philodendron_glorious'), own('philodendron_splendid')]))
+goal('variegated', 'root', own('monstera_deliciosa_albo'), [['Half and Half', 'Mitad y mitad'], ['Get an Albo, an Aurea or a Pink Princess', 'Consigue una Albo, una Aurea o una Pink Princess']], hasOrSows(Object.keys(plants).filter(name => plants[name].unstable).map(own)), { any: true })
+goal('hybrid', 'root', own('philodendron_glorious'), [['Something New', 'Algo nuevo'], ['Get a hybrid: Glorious or Splendid', 'Consigue un híbrido: Glorious o Splendid']], hasOrSows([own('philodendron_glorious'), own('philodendron_splendid')]), { any: true })
 goal('album/first', 'root', own('album'), [['Say Cheese', 'Sonríe'], ['Put a plant in your album', 'Guarda una planta en tu álbum']], given)
 const memberOf = family => Object.keys(plants).filter(name => plants[name].group === family)
 // En filas de tres: cada una cuelga de la anterior solo para que la pestana no sea una columna larguisima.
@@ -512,6 +514,8 @@ for (const [place, { biomes, every, cave, plants: here }] of Object.entries(plac
 	] : [{ type: 'minecraft:rarity_filter', chance: every }, { type: 'minecraft:in_square' }, { type: 'minecraft:heightmap', heightmap: 'MOTION_BLOCKING_NO_LEAVES' }, { type: 'minecraft:biome' }] })
 }
 const tag = (path, values) => data(`tags/${path}`, { values })
+// Dejan pasar la luz pero paran el sol: cristal tintado de color, alfombras y trampillas de toldo.
+tag('block/shade', [...['white', 'light_gray', 'gray', 'black', 'brown', 'red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'light_blue', 'blue', 'purple', 'magenta', 'pink'].map(color => `minecraft:${color}_stained_glass`), '#minecraft:wool_carpets', '#minecraft:trapdoors'])
 for (const [place, { biomes }] of Object.entries(places)) tag(`worldgen/biome/wild_${place}`, biomes.map(biome => biome[0] === '#' ? biome : 'minecraft:' + biome))
 if (/PLACES = List.of\((.*?)\)/.exec(readFileSync(new URL('../src/main/java/es/hinata/araceae/registry/ModWorldgen.java', import.meta.url), 'utf8'))[1].replaceAll('"', '') !== Object.keys(places).join(', ')) throw new Error('Los sitios de wild.mjs no son los de ModWorldgen')
 for (const [kind, { uses, plants: sold }] of Object.entries(trader)) {
@@ -549,7 +553,7 @@ const texts = {
 	'message.araceae.age.0': ['rooting', 'enraizando'], 'message.araceae.age.1': ['juvenile', 'juvenil'], 'message.araceae.age.2': ['young', 'joven'], 'message.araceae.age.3': ['adult', 'adulta'],
 	'message.araceae.health.good': ['growing well', 'creciendo bien'], 'message.araceae.health.dry': ['healthy: with water nearby it grows faster', 'está sana: con agua cerca crece más rápido'], 'message.araceae.health.sunburnt': ['too much direct sun: give it shade', 'demasiado sol directo: dale sombra'],
 	'message.araceae.health.dark': ['too dark to grow', 'sin luz para crecer'], 'message.araceae.health.cold': ['too cold: put it under a roof', 'demasiado frío: ponla bajo techo'], 'message.araceae.health.cramped': ['no room above: it needs two blocks', 'sin sitio arriba: necesita dos bloques'],
-	'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'],
+	'message.araceae.health.thirsty': ['thirsty: water it', 'tiene sed: riégala'], 'message.araceae.health.weak': ['recovering', 'recuperándose'], 'message.araceae.health.healing': ['recovering from the sun', 'recuperándose del sol'],
 	'message.araceae.health.bugs': ['little bugs: use soap', 'tiene bichitos: échale jabón'], 'effect.araceae.cozy': ['Cozy Corner', 'Rincón acogedor'],
 	'block.araceae.clear_cup': ['Clear Nursery Cup', 'Vasito transparente'], 'tag.item.araceae.dyeable_pots': ['Dyeable Pots', 'Macetas que se tiñen'],
 	'block.araceae.dead_plant': ['Dead Plant', 'Planta seca'],

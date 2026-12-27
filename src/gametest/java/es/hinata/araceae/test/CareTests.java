@@ -177,12 +177,27 @@ public final class CareTests {
 	public void sunBurnsVariegatedFaster(GameTestHelper helper) {
 		var pink = new Care();
 		var green = new Care();
-		for (int i = 0; i < 5; i++) {
+		for (int i = 1; i <= 14; i++) {
 			pink.step(SUN, Variety.PHILODENDRON_PINK_PRINCESS, RandomSource.create(3));
 			green.step(SUN, Variety.PHILODENDRON_ERUBESCENS, RandomSource.create(3));
+			helper.assertValueEqual(pink.look(), i < 6 ? Look.HEALTHY : Look.BURNT, "variegated after " + i);
+			helper.assertValueEqual(green.look(), i < 12 ? Look.HEALTHY : Look.BURNT, "green after " + i);
 		}
-		helper.assertValueEqual(pink.look(), Look.BURNT, "look");
-		helper.assertTrue(pink.vigor() < green.vigor() && green.vigor() < 80, "vigour " + pink.vigor() + " and " + green.vigor());
+		helper.assertTrue(pink.vigor() < green.vigor() && green.vigor() < Care.MAX_VIGOR, "vigour " + pink.vigor() + " and " + green.vigor());
+		// Un rato a la sombra a tiempo, o lluvia, y no llega a quemarse; de noche ni sube ni baja.
+		var moved = new Care();
+		for (int i = 0; i < 60; i++) {
+			moved.step(i % 9 < 5 ? SUN : i % 9 < 6 ? new Care.Site(Health.SUNBURNT, false, false) : GOOD, Variety.PHILODENDRON_PINK_PRINCESS, RandomSource.create(3));
+			moved.clean();
+			moved.water(Care.MAX_WATER);
+			helper.assertValueEqual(moved.look(), Look.HEALTHY, "in the sun now and then, " + i);
+		}
+		// Al podar empieza de cero: no se vuelve a quemar enseguida.
+		green.prune();
+		for (int i = 1; i <= 11; i++) {
+			green.step(SUN, Variety.PHILODENDRON_ERUBESCENS, RandomSource.create(3));
+		}
+		helper.assertValueEqual(green.look(), Look.HEALTHY, "look after pruning");
 		// De noche no quema.
 		var night = new Care();
 		night.step(new Care.Site(Health.SUNBURNT, false, false), Variety.PHILODENDRON_PINK_PRINCESS, RandomSource.create(3));
@@ -385,6 +400,29 @@ public final class CareTests {
 		planted = Planted.lift(level, pos, false);
 		helper.setBlock(POS.below(), pot("white_pot"));
 		helper.assertValueEqual(planted.obstacle(level, pos), "pot_too_small", "a climbing plant in a small pot");
+		helper.succeed();
+	}
+
+	/** El sol se dice antes que la maceta pequena, y una quemada que ya esta a la sombra se esta recuperando. */
+	@GameTest
+	public void theSunIsMentionedFirst(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var pos = helper.absolutePos(POS);
+		helper.setBlock(POS.below(), ModBlocks.POTS.get("clear_cup"));
+		var small = state(Variety.ANTHURIUM_CLARINERVIUM, 1);
+		var block = (PlantBlock) small.getBlock();
+		helper.setBlock(POS, small);
+		block.tend(level, pos);
+		GardenTests.settleLight(level, pos);
+		helper.assertValueEqual(block.condition(level.getBlockState(pos), level, pos), Condition.SUNBURNT, "in the sun");
+		for (int i = 0; i < 12; i++) {
+			care(helper, POS).step(SUN, Variety.ANTHURIUM_CLARINERVIUM, RandomSource.create(3));
+		}
+		helper.assertTrue(care(helper, POS).burnt(), "not burnt");
+		helper.setBlock(POS.below(), Blocks.GRASS_BLOCK);
+		helper.setBlock(POS.above(2), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("red_stained_glass")));
+		GardenTests.settleLight(level, pos);
+		helper.assertValueEqual(block.condition(level.getBlockState(pos), level, pos), Condition.HEALING, "burnt in the shade");
 		helper.succeed();
 	}
 

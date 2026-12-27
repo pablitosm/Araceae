@@ -43,6 +43,16 @@ public final class CozyTests {
 		plant(helper, 5, Variety.values()[5], true);
 		CozyCorner.rest(player);
 		helper.assertTrue(player.getHealth() == 11 && player.hasEffect(CozyCorner.COZY), "no cozy corner: " + player.getHealth());
+		// Las que cuelgan de un techo alto tambien, hasta el borde; mas alla no.
+		player.setHealth(10);
+		for (int up : new int[] {5, 6}) {
+			player.snapTo(at.x, at.y - up, at.z);
+			player.setHealth(10);
+			CozyCorner.rest(player);
+			helper.assertValueEqual(player.getHealth(), up == 5 ? 11F : 10F, "plants " + up + " blocks above");
+		}
+		player.snapTo(at.x, at.y, at.z);
+		player.setHealth(11);
 		var first = new BlockPos(1, 2, 1);
 		helper.setBlock(first, helper.getBlockState(first).setValue(PlantBlock.LOOK, Look.WILTED));
 		CozyCorner.rest(player);

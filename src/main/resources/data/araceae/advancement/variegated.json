@@ -14,8 +14,17 @@
 					}
 				]
 			}
+		},
+		"sown": {
+			"trigger": "minecraft:impossible"
 		}
 	},
+	"requirements": [
+		[
+			"has",
+			"sown"
+		]
+	],
 	"display": {
 		"icon": {
 			"id": "araceae:monstera_deliciosa_albo"

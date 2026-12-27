@@ -13,8 +13,17 @@
 					}
 				]
 			}
+		},
+		"sown": {
+			"trigger": "minecraft:impossible"
 		}
 	},
+	"requirements": [
+		[
+			"has",
+			"sown"
+		]
+	],
 	"display": {
 		"icon": {
 			"id": "araceae:philodendron_glorious"

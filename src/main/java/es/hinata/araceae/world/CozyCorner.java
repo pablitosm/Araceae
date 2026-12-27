@@ -30,7 +30,6 @@ public final class CozyCorner {
 	public static final int LOTS = 15;
 	private static final int[] VISITORS = {0, 3, 6};
 	public static final int RANGE = 5;
-	private static final int HEIGHT_RANGE = 3;
 	/** Cada 5 segundos, medio corazon. */
 	private static final int INTERVAL = 100;
 	/** Solo el icono: la cura la da el rincon, y se apaga solo al alejarse. */
@@ -78,7 +77,7 @@ public final class CozyCorner {
 	/** Las distintas que hay cerca, cultivadas y con buena cara, y donde esta una de cada. */
 	public static Map<Variety, BlockPos> plants(ServerLevel level, BlockPos center) {
 		var found = new EnumMap<Variety, BlockPos>(Variety.class);
-		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RANGE, -HEIGHT_RANGE, -RANGE), center.offset(RANGE, HEIGHT_RANGE, RANGE))) {
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RANGE, -RANGE, -RANGE), center.offset(RANGE, RANGE, RANGE))) {
 			if (level.hasChunkAt(pos) && level.getBlockState(pos).getBlock() instanceof PlantBlock plant && level.getBlockState(pos).getValue(PlantBlock.LOOK) == Look.HEALTHY && plant.isTended(level, pos)) {
 				found.put(plant.variety(), pos.immutable());
 			}
