@@ -74,6 +74,10 @@ public final class LookTests implements FabricClientGameTest {
 					cozy(context, server);
 					return;
 				}
+				if (System.getenv("ARACEAE_METER").equals("mods")) {
+					mods(context, server);
+					return;
+				}
 				if (System.getenv("ARACEAE_METER").equals("album")) {
 					album(context, server);
 					return;
@@ -557,6 +561,50 @@ public final class LookTests implements FabricClientGameTest {
 			}
 			context.takeScreenshot("caja_" + view.plant + "_" + view.age);
 		}
+	}
+
+	/** Para mirar con otros mods puestos: un jardin de dia y de noche, las semillas en el buscador de JEI y el icono en Mod Menu. */
+	private static void mods(ClientGameTestContext context, TestServerContext server) {
+		context.getInput().resizeWindow(1600, 900);
+		server.runCommand("gamerule random_tick_speed 0");
+		var all = Variety.values();
+		for (int i = 0; i < 40; i++) {
+			String at = "%d %%d %d".formatted(9 - i % 10 * 2, 3 + i / 10 * 2);
+			server.runCommand("setblock " + at.formatted(-60) + " araceae:white_pot");
+			server.runCommand("setblock " + at.formatted(-59) + " araceae:%s[age=3,sunk=true]{tended:1b,water:100,vigor:100}".formatted(all[i * 2 % all.length].id()));
+		}
+		server.runCommand("setblock 0 -60 2 lantern");
+		server.runCommand("tp @a 0.5 -58.5 -0.5 0 22");
+		// Los sombreados tardan en compilarse.
+		context.waitTicks(200);
+		context.takeScreenshot("mods_day");
+		server.runCommand("time set midnight");
+		context.waitTicks(40);
+		context.takeScreenshot("mods_night");
+		server.runCommand("time set noon");
+		server.runCommand("tp @a 1.5 -60 1.2 0 -5");
+		context.waitTicks(40);
+		context.takeScreenshot("mods_near");
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitTicks(10);
+		context.getInput().holdControl();
+		context.getInput().pressKey(InputConstants.KEY_F);
+		context.getInput().releaseControl();
+		context.getInput().typeChars("@araceae seeds");
+		context.waitTicks(20);
+		context.takeScreenshot("mods_search");
+		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("modmenu")) {
+			context.setScreen(() -> {
+				try {
+					return (net.minecraft.client.gui.screens.Screen) Class.forName("com.terraformersmc.modmenu.gui.ModsScreen").getConstructor(net.minecraft.client.gui.screens.Screen.class).newInstance((Object) null);
+				} catch (ReflectiveOperationException e) {
+					throw new AssertionError(e);
+				}
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("mods_list");
+		}
+		context.setScreen(() -> null);
 	}
 
 	/** Lo que tarda en dibujarse la misma vista sin nada, con helechos del juego y con plantas nuestras, quietas y echando hojas. */

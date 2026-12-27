@@ -261,4 +261,6 @@ You need Minecraft 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric A
 the mod in the `mods` folder of the server **and of every player**. Download it from
 [Releases](https://github.com/pablitosm/Araceae/releases): it is a pre-release, so back up your world first.
 
+It works with Sodium, Iris with shaders, Lithium, JEI, Mod Menu and Jade.
+
 <sub>All rights reserved. Not an official Minecraft product, nor approved by or associated with Mojang or Microsoft.</sub>
