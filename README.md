@@ -204,7 +204,7 @@ keeps its leaves and its age.
 
 - **Cuttings.** Use shears on a young or adult plant. It sprouts again. On a climber, everything from the cut up comes off, with one cutting per block.
 - **Runners.** Pothos, spider plants, pileas, tradescantias and several more spread on their own, up to a limit.
-- **Seeds.** Brush a flower for its pollen, use it on the flower of another plant, and wait for the fruit. Ferns never
+- **Seeds.** Brush a flower for its pollen, use it on the flower of another plant, and wait for the fruit. The seeds show a leaf of their plant. Ferns never
   bloom: they spread, or give a second plant when you dig up an adult.
 - **Hybrids.** *Gloriosum* × *melanochrysum* gives **Glorious**. *Verrucosum* × *melanochrysum* gives **Splendid**.
 

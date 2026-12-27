@@ -1,6 +1,559 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "araceae:item/seeds"
+		"type": "minecraft:select",
+		"property": "minecraft:component",
+		"component": "araceae:variety",
+		"cases": [
+			{
+				"when": "monstera_deliciosa",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_deliciosa"
+				}
+			},
+			{
+				"when": "monstera_deliciosa_albo",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_deliciosa_albo"
+				}
+			},
+			{
+				"when": "monstera_deliciosa_aurea",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_deliciosa_aurea"
+				}
+			},
+			{
+				"when": "monstera_deliciosa_thai",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_deliciosa_thai"
+				}
+			},
+			{
+				"when": "monstera_adansonii",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_adansonii"
+				}
+			},
+			{
+				"when": "monstera_obliqua",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_obliqua"
+				}
+			},
+			{
+				"when": "monstera_dubia",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/monstera_dubia"
+				}
+			},
+			{
+				"when": "philodendron_erubescens",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_erubescens"
+				}
+			},
+			{
+				"when": "philodendron_pink_princess",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_pink_princess"
+				}
+			},
+			{
+				"when": "philodendron_gloriosum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_gloriosum"
+				}
+			},
+			{
+				"when": "philodendron_melanochrysum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_melanochrysum"
+				}
+			},
+			{
+				"when": "philodendron_verrucosum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_verrucosum"
+				}
+			},
+			{
+				"when": "philodendron_glorious",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_glorious"
+				}
+			},
+			{
+				"when": "philodendron_splendid",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_splendid"
+				}
+			},
+			{
+				"when": "anthurium_clarinervium",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/anthurium_clarinervium"
+				}
+			},
+			{
+				"when": "anthurium_warocqueanum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/anthurium_warocqueanum"
+				}
+			},
+			{
+				"when": "alocasia_reginula",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/alocasia_reginula"
+				}
+			},
+			{
+				"when": "epipremnum_aureum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/epipremnum_aureum"
+				}
+			},
+			{
+				"when": "epipremnum_marble_queen",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/epipremnum_marble_queen"
+				}
+			},
+			{
+				"when": "epipremnum_neon",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/epipremnum_neon"
+				}
+			},
+			{
+				"when": "epipremnum_pinnatum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/epipremnum_pinnatum"
+				}
+			},
+			{
+				"when": "scindapsus_pictus",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/scindapsus_pictus"
+				}
+			},
+			{
+				"when": "syngonium_podophyllum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/syngonium_podophyllum"
+				}
+			},
+			{
+				"when": "philodendron_hederaceum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_hederaceum"
+				}
+			},
+			{
+				"when": "philodendron_brasil",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/philodendron_brasil"
+				}
+			},
+			{
+				"when": "zamioculcas_zamiifolia",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/zamioculcas_zamiifolia"
+				}
+			},
+			{
+				"when": "spathiphyllum_wallisii",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/spathiphyllum_wallisii"
+				}
+			},
+			{
+				"when": "aglaonema_commutatum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/aglaonema_commutatum"
+				}
+			},
+			{
+				"when": "dieffenbachia_seguine",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dieffenbachia_seguine"
+				}
+			},
+			{
+				"when": "caladium_bicolor",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/caladium_bicolor"
+				}
+			},
+			{
+				"when": "anthurium_andraeanum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/anthurium_andraeanum"
+				}
+			},
+			{
+				"when": "chamaedorea_elegans",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/chamaedorea_elegans"
+				}
+			},
+			{
+				"when": "howea_forsteriana",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/howea_forsteriana"
+				}
+			},
+			{
+				"when": "dypsis_lutescens",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dypsis_lutescens"
+				}
+			},
+			{
+				"when": "rhapis_excelsa",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/rhapis_excelsa"
+				}
+			},
+			{
+				"when": "phoenix_roebelenii",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/phoenix_roebelenii"
+				}
+			},
+			{
+				"when": "nephrolepis_exaltata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/nephrolepis_exaltata"
+				}
+			},
+			{
+				"when": "adiantum_raddianum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/adiantum_raddianum"
+				}
+			},
+			{
+				"when": "asplenium_nidus",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/asplenium_nidus"
+				}
+			},
+			{
+				"when": "platycerium_bifurcatum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/platycerium_bifurcatum"
+				}
+			},
+			{
+				"when": "phlebodium_aureum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/phlebodium_aureum"
+				}
+			},
+			{
+				"when": "asparagus_setaceus",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/asparagus_setaceus"
+				}
+			},
+			{
+				"when": "dracaena_trifasciata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dracaena_trifasciata"
+				}
+			},
+			{
+				"when": "dracaena_laurentii",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dracaena_laurentii"
+				}
+			},
+			{
+				"when": "dracaena_fragrans",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dracaena_fragrans"
+				}
+			},
+			{
+				"when": "dracaena_reflexa",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dracaena_reflexa"
+				}
+			},
+			{
+				"when": "dracaena_marginata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dracaena_marginata"
+				}
+			},
+			{
+				"when": "chlorophytum_comosum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/chlorophytum_comosum"
+				}
+			},
+			{
+				"when": "ficus_elastica",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/ficus_elastica"
+				}
+			},
+			{
+				"when": "ficus_tineke",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/ficus_tineke"
+				}
+			},
+			{
+				"when": "ficus_lyrata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/ficus_lyrata"
+				}
+			},
+			{
+				"when": "ficus_benjamina",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/ficus_benjamina"
+				}
+			},
+			{
+				"when": "strelitzia_reginae",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/strelitzia_reginae"
+				}
+			},
+			{
+				"when": "pachira_aquatica",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/pachira_aquatica"
+				}
+			},
+			{
+				"when": "heptapleurum_arboricola",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/heptapleurum_arboricola"
+				}
+			},
+			{
+				"when": "goeppertia_orbifolia",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/goeppertia_orbifolia"
+				}
+			},
+			{
+				"when": "goeppertia_insignis",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/goeppertia_insignis"
+				}
+			},
+			{
+				"when": "maranta_leuconeura",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/maranta_leuconeura"
+				}
+			},
+			{
+				"when": "begonia_maculata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/begonia_maculata"
+				}
+			},
+			{
+				"when": "pilea_peperomioides",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/pilea_peperomioides"
+				}
+			},
+			{
+				"when": "peperomia_argyreia",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/peperomia_argyreia"
+				}
+			},
+			{
+				"when": "tradescantia_zebrina",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/tradescantia_zebrina"
+				}
+			},
+			{
+				"when": "hoya_carnosa",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/hoya_carnosa"
+				}
+			},
+			{
+				"when": "hedera_helix",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/hedera_helix"
+				}
+			},
+			{
+				"when": "aloe_vera",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/aloe_vera"
+				}
+			},
+			{
+				"when": "crassula_ovata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/crassula_ovata"
+				}
+			},
+			{
+				"when": "echeveria_elegans",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/echeveria_elegans"
+				}
+			},
+			{
+				"when": "haworthiopsis_attenuata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/haworthiopsis_attenuata"
+				}
+			},
+			{
+				"when": "phalaenopsis_amabilis",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/phalaenopsis_amabilis"
+				}
+			},
+			{
+				"when": "streptocarpus_ionanthus",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/streptocarpus_ionanthus"
+				}
+			},
+			{
+				"when": "phalaenopsis_schilleriana",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/phalaenopsis_schilleriana"
+				}
+			},
+			{
+				"when": "cattleya_labiata",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/cattleya_labiata"
+				}
+			},
+			{
+				"when": "vanda_coerulea",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/vanda_coerulea"
+				}
+			},
+			{
+				"when": "dendrobium_nobile",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/dendrobium_nobile"
+				}
+			},
+			{
+				"when": "oncidium_sphacelatum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/oncidium_sphacelatum"
+				}
+			},
+			{
+				"when": "cymbidium_lowianum",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/cymbidium_lowianum"
+				}
+			},
+			{
+				"when": "paphiopedilum_insigne",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/paphiopedilum_insigne"
+				}
+			},
+			{
+				"when": "ludisia_discolor",
+				"model": {
+					"type": "minecraft:model",
+					"model": "araceae:item/seeds/ludisia_discolor"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "araceae:item/seeds"
+		}
 	}
 }

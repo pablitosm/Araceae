@@ -227,7 +227,9 @@ public final class LookTests implements FabricClientGameTest {
 			for (String tool : new String[] {"planter", "watering_can", "soap"}) {
 				server.runCommand("give @a araceae:" + tool);
 			}
-			server.runCommand("give @a araceae:seeds[araceae:variety=\"philodendron_glorious\"]");
+			for (String seed : new String[] {"philodendron_glorious", "monstera_deliciosa", "vanda_coerulea", "caladium_bicolor"}) {
+				server.runCommand("give @a araceae:seeds[araceae:variety=\"" + seed + "\"]");
+			}
 			server.runCommand("give @a araceae:pollen[araceae:variety=\"alocasia_reginula\"]");
 			server.runCommand("gamemode survival @a");
 			context.waitTicks(10);

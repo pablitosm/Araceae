@@ -212,7 +212,9 @@ const wings = { w: '#ffffff', s: '#c8c8c8', k: '#4a4a4a' }
 texture('particle/butterfly_0', draw(['', 'ww....ww', 'wsw..wsw', 'wwwkkwww', '.wwkkww.', '.wskksw.', '.ww..ww.'], wings, 8))
 texture('particle/butterfly_1', draw(['', '..w..w..', '..ww.ww.', '..swkws.', '...wkw..', '...skw..', '...w.w..'], wings, 8))
 asset('particles/butterfly', { textures: [own('butterfly_0'), own('butterfly_1')] })
-texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }))
+const SEED_COLORS = { d: '#4a3520', b: '#8a6a3c', l: '#c4a066' }
+const SEEDS = ['', '', '', '', '', '', '', '..dd', '.dbbd', '.dbld', '..dd..dd', '.....dbbd', '.dd..dbld..dd', 'dbbd..dd..dbbd', 'dbld......dbld', '.dd........dd']
+texture('item/seeds', draw(['', '', '', '....dd', '...dbbd...dd', '...dbld..dbbd', '....dd...dbld', '..........dd', '......dd', '.....dbbd', '..dd.dbld..dd', '.dbbd.dd..dbbd', '.dbld.....dbld', '..dd.......dd'], SEED_COLORS))
 
 // --- Modelos
 const sheet = (from, to, sides) => ({ from, to, shade_direction_override: 'up', faces: Object.fromEntries(sides.map(f => [f, { uv: [0, 0, 16, 16], texture: '#bloom' }])) })
@@ -287,6 +289,32 @@ function drawing(p, climbs, { trunk, stem, ...leaves }) {
 	return { flat: p.habit === 'shingle', ...leaves, trunk: whole(trunk), ...(climbs && { stem: whole(stem) }), bloom: flowers(p.bloom === 'paradise' || spray ? 0 : 4), ...(climbs && { held_bloom: flowers(1) }) }
 }
 /** El tallo es un modelo normal; las hojas las pone una a una LeavesModel, que lee de la planta cuantas y cuales tiene. */
+/** Las semillas llevan al lado una hoja de su planta: la mas grande que cabe entera, para reconocerlas de un vistazo.
+ * Las orquideas, que tienen todas la misma hoja, llevan sus flores: el trozo de vara que mas tiene. */
+function seeds(name, p) {
+	const image = draw(SEEDS, SEED_COLORS), room = 11
+	const size = leaf => { const [x0, y0, x1, y1] = bounds(leaf); return [x1 - x0, y1 - y0] }
+	const filled = leaf => leaf.data.filter((v, i) => i % 4 === 3 && v).length
+	const all = apart(name, p.unstable ? 1 : undefined).free.flat()
+	const flowers = () => {
+		const spray = vanilla(orchidBloom(name, 'flower'), { petals: true }), crops = []
+		for (let top = 0; top <= 16 - room; top++) for (let left = 0; left <= 16 - room; left++) {
+			const crop = new Image(room, room)
+			for (let y = 0; y < room; y++) for (let x = 0; x < room; x++) { const at = ((top + y) * 16 + left + x) * 4; if (spray.data[at + 3]) crop.set(x, y, [...spray.data.slice(at, at + 3)]) }
+			crops.push(crop)
+		}
+		return crops.sort((a, b) => filled(b) - filled(a))[0]
+	}
+	const fit = p.group === 'orchid' && name !== 'ludisia_discolor' ? flowers() : all.filter(leaf => size(leaf).every(side => side <= room)).sort((a, b) => filled(b) - filled(a))[0]
+	if (!fit) throw new Error('Sin hoja para las semillas: ' + name)
+	const [x0, y0, x1] = bounds(fit)
+	for (let y = 0; y < room; y++) for (let x = x0; x < x1; x++) {
+		const at = ((y0 + y) * fit.width + x) * 4
+		if (y0 + y < fit.height && fit.data[at + 3]) image.set(16 - x1 + x, y, [...fit.data.slice(at, at + 3)])
+	}
+	texture(`item/seeds/${name}`, image)
+	asset(`models/item/seeds/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/seeds/${name}`) } })
+}
 function vanillaLook(name, p) {
 	const climbs = p.habit === 'climber' || p.habit === 'shingle', parts = [], boxes = {}
 	for (const level of levels(p)) {
@@ -343,6 +371,7 @@ const TURNS = { north: 0, east: 90, south: 180, west: 270 }
 const turned = (model, y) => ({ model, ...(y && { y }) })
 for (const [name, p] of Object.entries(plants)) {
 	vanillaLook(name, p)
+	seeds(name, p)
 }
 asset('drawings', drawings)
 function loot(name, p) {
@@ -374,7 +403,8 @@ asset('items/moss_pole', { model: { type: 'minecraft:model', model: own('item/mo
 asset('items/planter', { model: { type: 'minecraft:model', model: own('block/planter') } })
 asset('models/item/watering_can', { parent: 'minecraft:item/generated', textures: { layer0: own('item/watering_can') } }); asset('models/item/watering_can_in_hand', can.model)
 asset('items/watering_can', { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: ['gui'], model: { type: 'minecraft:model', model: own('item/watering_can') } }], fallback: { type: 'minecraft:model', model: own('item/watering_can_in_hand') } } })
-for (const name of ['pollen', 'seeds', 'soap', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
+{ const model = name => ({ type: 'minecraft:model', model: own(`item/${name}`) }); asset('models/item/seeds', { parent: 'minecraft:item/generated', textures: { layer0: own('item/seeds') } }); asset('items/seeds', { model: { type: 'minecraft:select', property: 'minecraft:component', component: own('variety'), cases: Object.keys(plants).map(name => ({ when: name, model: model(`seeds/${name}`) })), fallback: model('seeds') } }) }
+for (const name of ['pollen', 'soap', 'guide', 'album', 'plant_meter', 'bark', 'perlite']) { asset(`models/item/${name}`, { parent: 'minecraft:item/generated', textures: { layer0: own(`item/${name}`) } }); asset(`items/${name}`, { model: { type: 'minecraft:model', model: own(`item/${name}`) } }) }
 
 // El deposito de riego: cobre, cristal y dentro el agua que quede, en cuatro alturas.
 const tank = new Image(16, 16), tankWater = new Image(16, 16)
