@@ -39,7 +39,7 @@ public final class ServerTests implements FabricClientGameTest {
 		context.waitTicks(40);
 		run(context, "gamerule random_tick_speed 0", "gamerule advance_time false", "time set noon", "gamemode creative", "tp @s 0.5 210 0.5");
 		context.waitFor(client -> client.level.hasChunkAt(PLANT) && client.player.blockPosition().getX() == 0, 400);
-		run(context, "fill -8 199 -8 8 199 8 grass_block", "fill -8 200 -8 8 206 8 air", "tp @s 0.5 200 0.5 0 40", "gamemode survival");
+		run(context, "fill -8 199 -8 8 199 8 grass_block", "fill -8 200 -8 8 206 8 air", "kill @e[type=item]", "tp @s 0.5 200 0.5 0 40", "gamemode survival");
 		see(context, "the floor", client -> client.level.getBlockState(PLANT.below()).is(Blocks.GRASS_BLOCK));
 		guide(context);
 		meterAndAlbum(context);
@@ -62,7 +62,7 @@ public final class ServerTests implements FabricClientGameTest {
 	}
 
 	private static void guide(ClientGameTestContext context) {
-		run(context, "give @s araceae:guide");
+		run(context, "clear", "give @s araceae:guide");
 		hold(context);
 		use(context);
 		opens(context, GuideScreen.class);
@@ -96,7 +96,7 @@ public final class ServerTests implements FabricClientGameTest {
 	}
 
 	private static void seedsAndWater(ClientGameTestContext context) {
-		run(context, "clear", "kill @e[type=item]", "fill 0 200 2 0 202 3 air", "give @s araceae:seeds[araceae:variety=spathiphyllum_wallisii]", "tp @s 0.5 200 0.5 0 45");
+		run(context, "kill @e[type=item]", "clear", "fill 0 200 2 0 202 3 air", "give @s araceae:seeds[araceae:variety=spathiphyllum_wallisii]", "tp @s 0.5 200 0.5 0 45");
 		hold(context);
 		use(context);
 		see(context, "the seedling", client -> client.level.getBlockState(PLANT).getBlock() instanceof PlantBlock);
@@ -139,9 +139,13 @@ public final class ServerTests implements FabricClientGameTest {
 	}
 
 	private static void leave(ClientGameTestContext context) {
-		context.runOnClient(client -> client.disconnectWithProgressScreen());
+		context.runOnClient(client -> client.disconnectFromWorld(net.minecraft.network.chat.Component.literal("Disconnected")));
 		context.runOnClient(client -> client.gui.setScreen(new TitleScreen()));
-		context.waitTicks(20);
+		// Tiempo de verdad: los ticks de la prueba van mas rapidos, y volveria a entrar antes de que el servidor se apague.
+		long until = System.nanoTime() + 3_000_000_000L;
+		while (System.nanoTime() < until) {
+			context.waitTick();
+		}
 	}
 
 	private static void run(ClientGameTestContext context, String... commands) {
