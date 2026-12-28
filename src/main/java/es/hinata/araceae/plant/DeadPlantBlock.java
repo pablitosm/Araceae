@@ -20,10 +20,10 @@ public final class DeadPlantBlock extends VegetationBlock {
 	public static final BooleanProperty SUNK = PlantBlock.SUNK;
 	/** Mas abajo todavia: en un vasito. */
 	public static final BooleanProperty CUP = BooleanProperty.create("cup");
-	private static final VoxelShape SHAPE = Block.column(12, 0, 13);
-	private static final VoxelShape SUNK_SHAPE = Block.column(12, -PotBlock.SINK, 13 - PotBlock.SINK);
+	private static final VoxelShape SHAPE = Block.column(12, 0, 16);
+	private static final VoxelShape SUNK_SHAPE = Block.column(12, -PotBlock.SINK, 16 - PotBlock.SINK);
 
-	private static final VoxelShape CUP_SHAPE = Block.column(12, -CupBlock.CUP_SINK, 13 - CupBlock.CUP_SINK);
+	private static final VoxelShape CUP_SHAPE = Block.column(12, -CupBlock.CUP_SINK, 16 - CupBlock.CUP_SINK);
 
 	public DeadPlantBlock(BlockBehaviour.Properties properties) {
 		super(properties);

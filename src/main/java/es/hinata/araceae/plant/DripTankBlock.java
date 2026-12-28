@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Deposito de riego por goteo. No hace nada por su cuenta: son las plantas de alrededor las que beben de el cuando empiezan a secarse. */
@@ -38,7 +39,7 @@ public final class DripTankBlock extends Block {
 	public static final int THIRSTY = 40;
 	/** Los riegos que le quedan. */
 	public static final IntegerProperty WATER = IntegerProperty.create("water", 0, CAPACITY);
-	private static final VoxelShape SHAPE = Block.column(10, 0, 14);
+	private static final VoxelShape SHAPE = Shapes.or(Block.column(10, 0, 14), Block.column(4, 14, 15));
 
 	public DripTankBlock(BlockBehaviour.Properties properties) {
 		super(properties);

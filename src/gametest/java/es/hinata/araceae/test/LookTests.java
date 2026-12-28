@@ -41,7 +41,7 @@ public final class LookTests implements FabricClientGameTest {
 			""";
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("ARACEAE_PHOTOS") != null || System.getenv("ARACEAE_VIDEO") != null || System.getenv("ARACEAE_WILD") != null || System.getenv("ARACEAE_SERVER") != null || System.getenv("ARACEAE_PAIR") != null) {
+		if (System.getenv("ARACEAE_PHOTOS") != null || System.getenv("ARACEAE_VIDEO") != null || System.getenv("ARACEAE_WILD") != null || System.getenv("ARACEAE_SERVER") != null || System.getenv("ARACEAE_PAIR") != null || System.getenv("ARACEAE_SHAPES") != null) {
 			return;
 		}
 		try (var world = context.worldBuilder().create()) {
@@ -521,7 +521,8 @@ public final class LookTests implements FabricClientGameTest {
 					server.runCommand("setblock 0 -59 2 araceae:" + pot);
 					server.runCommand("setblock 0 -58 2 araceae:%s[age=%d,sunk=true]{tended:1b,water:10}".formatted(plant, age));
 					server.runCommand("item replace entity @a weapon.mainhand with araceae:watering_can");
-					server.runCommand("tp @a 0.5 -60 0.5 0 0");
+					// La de orquidea llega justo a la altura de los ojos: se mira por encima de su borde.
+					server.runCommand("tp @a 0.5 -60 0.5 0 " + (pot.equals("orchid_pot") ? -3 : 0));
 					context.waitTicks(6);
 					String what = plant + " " + age + " in " + pot + " on a shelf";
 					context.runOnClient(client -> {
@@ -538,6 +539,19 @@ public final class LookTests implements FabricClientGameTest {
 					});
 				}
 			}
+		}
+		// Las secas tambien se meten en la maceta.
+		server.runCommand("tp @a 0.5 -60 0.5 0 0");
+		for (String[] dry : new String[][] {{"white_pot", "false"}, {"clear_cup", "true"}}) {
+			server.runCommand("setblock 0 -58 2 air");
+			server.runCommand("setblock 0 -59 2 araceae:" + dry[0]);
+			server.runCommand("setblock 0 -58 2 araceae:dead_plant[sunk=true,cup=" + dry[1] + "]");
+			context.waitTicks(6);
+			context.runOnClient(client -> {
+				if (!(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) || !hit.getBlockPos().equals(pos)) {
+					throw new AssertionError("aiming at a dead plant in " + dry[0] + " hits " + client.hitResult.getType() + " " + client.hitResult.getLocation());
+				}
+			});
 		}
 		context.takeScreenshot("caja_balda");
 		server.runCommand("clear @a");
@@ -568,7 +582,7 @@ public final class LookTests implements FabricClientGameTest {
 			context.waitTicks(15);
 			// Un poco por debajo de lo mas alto, por el centro de la caja.
 			String look = context.computeOnClient(client -> {
-				var box = client.level.getBlockState(pos).getShape(client.level, pos).bounds();
+				var box = client.level.getBlockState(pos).getShape(client.level, pos).toAabbs().stream().max(java.util.Comparator.comparingDouble(part -> part.maxY)).orElseThrow();
 				double y = pos.getY() + box.maxY - 0.06;
 				double z = pos.getZ() + (box.minZ + box.maxZ) / 2 - 0.5;
 				double x = pos.getX() + (box.minX + box.maxX) / 2 - 0.5;

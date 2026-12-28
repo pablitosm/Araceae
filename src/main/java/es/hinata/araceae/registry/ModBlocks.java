@@ -38,7 +38,7 @@ public final class ModBlocks {
 	public static final Map<Variety, PlantBlock> PLANTS = new EnumMap<>(Variety.class);
 	public static final Block MOSS_POLE = register("moss_pole", Blocks.MOSS_BLOCK, properties -> new MossPoleBlock(properties.noOcclusion()));
 	/** Maceta: ocupa el bloque entero para que la planta de encima no quede en el aire. No copia a la terracota, que rota a mano no suelta nada. */
-	public static final Block POT = register("planter", Blocks.FLOWER_POT, properties -> new PotBlock(false, properties.strength(0.6F).mapColor(MapColor.COLOR_ORANGE).pushReaction(PushReaction.IMMOVEABLE)));
+	public static final Block POT = register("planter", Blocks.FLOWER_POT, properties -> new PotBlock(14, properties.strength(0.6F).mapColor(MapColor.COLOR_ORANGE).pushReaction(PushReaction.IMMOVEABLE)));
 	/** Las bonitas, por nombre y en el orden en que salen en el creativo. */
 	public static final Map<String, PotBlock> POTS = new LinkedHashMap<>();
 	public static final Block DRIP_TANK = register("drip_tank", Blocks.GLASS, DripTankBlock::new);
@@ -52,22 +52,23 @@ public final class ModBlocks {
 		POTS.put("clear_cup", register("clear_cup", Blocks.FLOWER_POT, properties -> new CupBlock(properties.sound(BlockSoundSets.GLASS))));
 		for (String name : new String[] {"orchid_pot", "orchid_ceramic_pot", "orchid_basket"}) {
 			var sound = name.equals("orchid_pot") ? BlockSoundSets.GLASS : name.equals("orchid_basket") ? BlockSoundSets.SCAFFOLDING : BlockSoundSets.DECORATED_POT;
-			POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new OrchidPotBlock(properties.sound(sound))));
+			int width = name.equals("orchid_pot") ? 8 : name.equals("orchid_basket") ? 12 : 10;
+			POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new OrchidPotBlock(width, properties.sound(sound))));
 		}
-		pot("terracotta_pot", true, BlockSoundSets.DECORATED_POT);
+		pot("terracotta_pot", BlockSoundSets.DECORATED_POT);
 		for (DyeColor color : DyeColor.values()) {
-			pot(color.getSerializedName() + "_pot", true, BlockSoundSets.DECORATED_POT);
+			pot(color.getSerializedName() + "_pot", BlockSoundSets.DECORATED_POT);
 		}
 		for (String painted : new String[] {"face_pot", "leaf_pot", "tile_pot"}) {
-			pot(painted, true, BlockSoundSets.DECORATED_POT);
+			pot(painted, BlockSoundSets.DECORATED_POT);
 		}
-		pot("basket_pot", true, BlockSoundSets.SCAFFOLDING);
-		pot("stand_pot", false, BlockSoundSets.DECORATED_POT);
+		pot("basket_pot", BlockSoundSets.SCAFFOLDING);
+		POTS.put("stand_pot", register("stand_pot", Blocks.FLOWER_POT, properties -> new PotBlock(12, properties.sound(BlockSoundSets.DECORATED_POT))));
 		// Los premios del album: una por familia completa, y la dorada por tenerlas todas.
 		for (Variety.Group family : Variety.Group.values()) {
-			pot(prize(family), true, BlockSoundSets.DECORATED_POT);
+			pot(prize(family), BlockSoundSets.DECORATED_POT);
 		}
-		pot("golden_pot", true, BlockSoundSets.DECORATED_POT);
+		pot("golden_pot", BlockSoundSets.DECORATED_POT);
 		for (Variety variety : Variety.values()) {
 			// Como una flor y no como la hierba, que desaparece al colocar algo encima.
 			PLANTS.put(variety, register(variety.id(), Blocks.DANDELION, base -> {
@@ -91,8 +92,8 @@ public final class ModBlocks {
 		return "album_" + family.id() + "_pot";
 	}
 
-	private static void pot(String name, boolean small, ResourceKey<BlockSoundSet> sound) {
-		POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new PotBlock(small, properties.sound(sound))));
+	private static void pot(String name, ResourceKey<BlockSoundSet> sound) {
+		POTS.put(name, register(name, Blocks.FLOWER_POT, properties -> new PotBlock(properties.sound(sound))));
 	}
 
 	private static <T extends Block> T register(String name, Block like, Function<BlockBehaviour.Properties, T> factory) {

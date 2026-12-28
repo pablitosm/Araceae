@@ -1,5 +1,6 @@
 package es.hinata.araceae.client;
 
+import es.hinata.araceae.plant.DeadPlantBlock;
 import es.hinata.araceae.plant.PlantBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +36,7 @@ public final class TallPick {
 	/** Donde da la mirada en esa planta, si se sale de su bloque. */
 	private static @Nullable BlockHitResult clip(BlockGetter level, BlockPos pos, Vec3 eye, Vec3 end) {
 		var state = level.getBlockState(pos);
-		if (!(state.getBlock() instanceof PlantBlock)) {
+		if (!(state.getBlock() instanceof PlantBlock) && !(state.getBlock() instanceof DeadPlantBlock)) {
 			return null;
 		}
 		var shape = state.getShape(level, pos);

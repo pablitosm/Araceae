@@ -17,7 +17,7 @@ public abstract class ClearPotBlock extends PotBlock {
 	public static final IntegerProperty ROOTS = IntegerProperty.create("roots", 0, 3);
 
 	protected ClearPotBlock(BlockBehaviour.Properties properties) {
-		super(true, properties);
+		super(properties);
 		this.registerDefaultState(this.defaultBlockState().setValue(ROOTS, 0));
 	}
 

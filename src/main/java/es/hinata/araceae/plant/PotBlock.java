@@ -61,13 +61,24 @@ public class PotBlock extends Block implements EntityBlock {
 	/** Lo que baja la planta en una maceta pequena, en pixeles. */
 	public static final int SINK = 7;
 	private static final VoxelShape SMALL = Block.column(10, 0, 16 - SINK);
-	private static final VoxelShape TALL = Block.column(14, 0, 16);
 
 	private final boolean small;
+	private final VoxelShape shape;
 
-	public PotBlock(boolean small, BlockBehaviour.Properties properties) {
+	/** Una maceta pequena. */
+	public PotBlock(BlockBehaviour.Properties properties) {
+		this(true, SMALL, properties);
+	}
+
+	/** Una de un bloque de alto. width: lo que mide de ancho su dibujo. */
+	public PotBlock(int width, BlockBehaviour.Properties properties) {
+		this(false, Block.column(width, 0, 16), properties);
+	}
+
+	private PotBlock(boolean small, VoxelShape shape, BlockBehaviour.Properties properties) {
 		super(properties);
 		this.small = small;
+		this.shape = shape;
 		this.registerDefaultState(this.stateDefinition.any().setValue(FILL, Fill.PLAIN));
 	}
 
@@ -105,6 +116,12 @@ public class PotBlock extends Block implements EntityBlock {
 		return level.getBlockState(plant.below()).getBlock() instanceof PotBlock pot ? pot.sink() : SINK;
 	}
 
+	/** Lo que sobresale el borde de la maceta de debajo por encima del suelo de la planta, en pixeles: por debajo no se la ve bien. */
+	static int rim(BlockGetter level, BlockPos plant) {
+		var below = level.getBlockState(plant.below());
+		return below.getBlock() instanceof PotBlock ? (int) Math.round(below.getShape(level, plant.below()).max(Direction.Axis.Y) * 16) - 16 : -16;
+	}
+
 	/** La edad a la que se le queda pequena a la planta. */
 	public int maxAge() {
 		return PlantBlock.ADULT;
@@ -112,7 +129,7 @@ public class PotBlock extends Block implements EntityBlock {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return this.small ? SMALL : TALL;
+		return this.shape;
 	}
 
 	/** La llena, o le cambia el sustrato aunque tenga planta. mix null es tierra de las de antes. */

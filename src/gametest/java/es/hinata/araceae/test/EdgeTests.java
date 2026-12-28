@@ -335,7 +335,7 @@ public final class EdgeTests {
 					String what = variety + " at " + age + " " + bloom + ": " + box;
 					helper.assertTrue(box.minX >= 0 && box.maxX <= 1 && box.minZ >= 0 && box.maxZ <= 1, "out of its block, " + what);
 					helper.assertTrue(box.minY > -0.01 && box.minY < 0.3 && box.maxY <= 2.01, "wrong height, " + what);
-					helper.assertTrue(box.getXsize() > 0.37 && box.getZsize() > 0.37 && box.getYsize() > 0.37, "too small, " + what);
+					helper.assertTrue(box.getXsize() > 0.24 && box.getZsize() > 0.24 && box.getYsize() > 0.24, "too small, " + what);
 					sizes.add(box.toString());
 				}
 			}
@@ -352,6 +352,47 @@ public final class EdgeTests {
 		var after = helper.getBlockState(POS).getShape(level, pos).bounds();
 		helper.assertTrue(after.maxY > before.maxY, "it grew but its box did not: " + before + " " + after);
 		helper.succeed();
+	}
+
+	/** La caja de cada maceta, y la del deposito, mide lo mismo que su dibujo. */
+	@GameTest
+	public void potsAreAsBigAsTheyLook(GameTestHelper helper) {
+		var blocks = new java.util.LinkedHashMap<String, net.minecraft.world.level.block.Block>(ModBlocks.POTS);
+		blocks.put("planter", ModBlocks.POT);
+		blocks.put("drip_tank", ModBlocks.DRIP_TANK);
+		blocks.put("moss_pole", ModBlocks.MOSS_POLE);
+		blocks.forEach((name, block) -> {
+			var elements = elements(name);
+			var low = new double[] {99, 99, 99};
+			var high = new double[] {-99, -99, -99};
+			for (var element : elements) {
+				for (int i = 0; i < 3; i++) {
+					low[i] = Math.min(low[i], element.getAsJsonObject().getAsJsonArray("from").get(i).getAsDouble());
+					high[i] = Math.max(high[i], element.getAsJsonObject().getAsJsonArray("to").get(i).getAsDouble());
+				}
+			}
+			helper.setBlock(POS, Blocks.AIR);
+			helper.setBlock(POT, block);
+			var pos = helper.absolutePos(POT);
+			var box = helper.getBlockState(POT).getShape(helper.getLevel(), pos).bounds();
+			var drawn = new net.minecraft.world.phys.AABB(low[0] / 16, low[1] / 16, low[2] / 16, high[0] / 16, high[1] / 16, high[2] / 16);
+			helper.assertValueEqual(box, drawn, "the box of " + name);
+		});
+		helper.succeed();
+	}
+
+	private static com.google.gson.JsonArray elements(String model) {
+		for (String name : new String[] {model, model + "_empty", model + "_0"}) {
+			try (var file = EdgeTests.class.getResourceAsStream("/assets/araceae/models/block/" + name + ".json")) {
+				if (file != null) {
+					var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(file, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+					return json.has("elements") ? json.getAsJsonArray("elements") : elements(json.get("parent").getAsString().replace("araceae:block/", ""));
+				}
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}
+		throw new AssertionError("no model " + model);
 	}
 
 	/** Todas las macetas se recuperan rompiendolas a mano, con lo que lleven dentro. */
