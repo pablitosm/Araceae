@@ -41,7 +41,7 @@ public final class LookTests implements FabricClientGameTest {
 			""";
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("ARACEAE_PHOTOS") != null || System.getenv("ARACEAE_VIDEO") != null || System.getenv("ARACEAE_WILD") != null || System.getenv("ARACEAE_SERVER") != null) {
+		if (System.getenv("ARACEAE_PHOTOS") != null || System.getenv("ARACEAE_VIDEO") != null || System.getenv("ARACEAE_WILD") != null || System.getenv("ARACEAE_SERVER") != null || System.getenv("ARACEAE_PAIR") != null) {
 			return;
 		}
 		try (var world = context.worldBuilder().create()) {
@@ -507,8 +507,46 @@ public final class LookTests implements FabricClientGameTest {
 		server.runCommand("clear @a");
 	}
 
+	/** En una balda, a la altura de los ojos, se apunta a la parte que se mete en la maceta. Y el servidor acepta el clic. */
+	private static void shelfOutlines(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("gamerule random_tick_speed 0");
+		server.runCommand("clear @a");
+		server.runCommand("fill -1 -60 2 1 -56 3 air");
+		server.runCommand("setblock 0 -60 2 stone");
+		var pos = new BlockPos(0, -58, 2);
+		for (String pot : new String[] {"white_pot", "clear_cup", "orchid_pot"}) {
+			for (String plant : new String[] {"pilea_peperomioides", "ficus_lyrata", "monstera_deliciosa"}) {
+				for (int age = 0; age < 3; age++) {
+					server.runCommand("setblock 0 -58 2 air");
+					server.runCommand("setblock 0 -59 2 araceae:" + pot);
+					server.runCommand("setblock 0 -58 2 araceae:%s[age=%d,sunk=true]{tended:1b,water:10}".formatted(plant, age));
+					server.runCommand("item replace entity @a weapon.mainhand with araceae:watering_can");
+					server.runCommand("tp @a 0.5 -60 0.5 0 0");
+					context.waitTicks(6);
+					String what = plant + " " + age + " in " + pot + " on a shelf";
+					context.runOnClient(client -> {
+						if (!(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) || !hit.getBlockPos().equals(pos)) {
+							throw new AssertionError("aiming at " + what + " hits " + client.hitResult.getType() + " " + client.hitResult.getLocation());
+						}
+					});
+					context.getInput().pressKey(options -> options.keyUse);
+					context.waitTicks(6);
+					server.runOnServer(running -> {
+						if (!(running.overworld().getBlockEntity(pos) instanceof es.hinata.araceae.plant.PlantBlockEntity found) || found.care().water() < 99) {
+							throw new AssertionError("watering does nothing to " + what);
+						}
+					});
+				}
+			}
+		}
+		context.takeScreenshot("caja_balda");
+		server.runCommand("clear @a");
+		server.runCommand("fill -1 -60 2 1 -56 3 air");
+	}
+
 	/** Apuntando a lo alto de una planta de cada tipo se le da a ella, y se ve su caja. */
 	private static void outlines(ClientGameTestContext context, TestServerContext server) {
+		shelfOutlines(context, server);
 		server.runCommand("tp @a 0.5 -60 0.5 0 0");
 		server.runCommand("gamerule random_tick_speed 0");
 		record View(String plant, int age, String pot, String more) {
@@ -603,8 +641,38 @@ public final class LookTests implements FabricClientGameTest {
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("mods_list");
+			modMenuLinks(context);
 		}
 		context.setScreen(() -> null);
+	}
+
+	/** Los botones de la web y de avisar de fallos estan encendidos y preguntan antes de abrir la direccion buena. */
+	private static void modMenuLinks(ClientGameTestContext context) {
+		context.runOnClient(client -> client.gui.screen().children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance).map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow().setValue("araceae"));
+		context.waitTicks(10);
+		context.takeScreenshot("mods_ours");
+		var list = context.computeOnClient(client -> client.gui.screen());
+		for (String[] each : new String[][] {{"Website", "https://github.com/pablitosm/Araceae"}, {"Issues", "https://github.com/pablitosm/Araceae/issues"}}) {
+			context.runOnClient(client -> {
+				var button = client.gui.screen().children().stream().filter(net.minecraft.client.gui.components.AbstractWidget.class::isInstance).map(net.minecraft.client.gui.components.AbstractWidget.class::cast)
+						.filter(widget -> widget.getMessage().getString().contains(each[0])).findFirst().orElseThrow(() -> new AssertionError("no button " + each[0]));
+				if (!button.isActive()) {
+					throw new AssertionError(each[0] + " is off");
+				}
+				button.onClick(new net.minecraft.client.input.MouseButtonEvent(button.getX() + 2, button.getY() + 2, new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+			});
+			context.waitTicks(5);
+			context.takeScreenshot("mods_link_" + each[0].toLowerCase(java.util.Locale.ROOT));
+			context.runOnClient(client -> {
+				var asked = client.gui.screen();
+				if (!(asked instanceof net.minecraft.client.gui.screens.ConfirmLinkScreen) || !asked.getNarrationMessage().getString().contains(each[1])) {
+					throw new AssertionError(each[0] + " leads to " + asked + ": " + (asked == null ? "" : asked.getNarrationMessage().getString()));
+				}
+				System.out.println("MODMENU bien: " + each[0] + " -> " + each[1]);
+			});
+			context.setScreen(() -> list);
+			context.waitTicks(5);
+		}
 	}
 
 	/** Lo que tarda en dibujarse la misma vista sin nada, con helechos del juego y con plantas nuestras, quietas y echando hojas. */

@@ -56,6 +56,13 @@ fabricApi {
 	}
 }
 
+// Segundo jugador, para probar con dos clientes a la vez; ver PairTests.
+loom.runs.create('secondClient') {
+	inherit loom.runs.clientGameTest
+	runDir "build/run/secondClient"
+	programArgs "--username", "Blas"
+	ideConfigGenerated = false
+}
 
 loom.runs.configureEach {
 	vmArg "-Xmx2G"
